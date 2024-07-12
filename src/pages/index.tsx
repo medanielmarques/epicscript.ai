@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button"
 import { api } from "@/utils/api"
 import Head from "next/head"
 
@@ -15,9 +16,9 @@ export default function Home() {
       </Head>
       <main>
         <section>
-          <button onClick={() => createPost.mutate({ name: "hello" })}>
+          <Button onClick={() => createPost.mutate({ name: "hello" })}>
             Create post
-          </button>{" "}
+          </Button>
         </section>
       </main>
     </>

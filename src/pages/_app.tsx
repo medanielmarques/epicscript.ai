@@ -1,10 +1,10 @@
 import "@/styles/globals.css"
 import { api } from "@/utils/api"
 import { supabase } from "@/utils/supabase"
+import { HighlightInit } from "@highlight-run/next/client"
 import { SessionContextProvider } from "@supabase/auth-helpers-react"
 import { type AppType } from "next/app"
 import { Inter } from "next/font/google"
-
 import posthog from "posthog-js"
 import { PostHogProvider } from "posthog-js/react"
 
@@ -26,6 +26,19 @@ if (shouldTrackAnalytics) {
 const MyApp: AppType = ({ Component, pageProps }) => {
   return (
     <main className={inter.className}>
+      {isProduction && (
+        <HighlightInit
+          projectId={process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID}
+          serviceName="epicscri.pt-client"
+          tracingOrigins
+          networkRecording={{
+            enabled: true,
+            recordHeadersAndBody: true,
+            urlBlocklist: [],
+          }}
+        />
+      )}
+
       <PostHogProvider>
         <SessionContextProvider supabaseClient={supabase}>
           <Component {...pageProps} />

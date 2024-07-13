@@ -17,9 +17,7 @@ export const env = createEnv({
     NEXT_PUBLIC_SUPABASE_URL: z.string(),
     NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string(),
 
-    // OPTIONAL
-    // NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID: z.string(),
-    // NEXT_PUBLIC_HIGHLIGHT_SERVICE_NAME: z.string(),
+    NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID: z.string(),
   },
 
   runtimeEnv: {
@@ -33,11 +31,8 @@ export const env = createEnv({
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
 
-    // OPTIONAL
-    // NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID:
-    //   process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID,
-    // NEXT_PUBLIC_HIGHLIGHT_SERVICE_NAME:
-    //   process.env.NEXT_PUBLIC_HIGHLIGHT_SERVICE_NAME,
+    NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID:
+      process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID,
   },
 
   skipValidation: !!process.env.SKIP_ENV_VALIDATION,

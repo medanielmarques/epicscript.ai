@@ -14,9 +14,10 @@ const inter = Inter({
 })
 
 const isProduction = process.env.NODE_ENV === "production"
-const shouldTrackAnalytics = isProduction && typeof window !== "undefined"
+const readyToTrackAnalyticsInProd =
+  isProduction && typeof window !== "undefined"
 
-if (shouldTrackAnalytics) {
+if (readyToTrackAnalyticsInProd) {
   posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
     api_host: "/ingest",
     ui_host: "https://us.posthog.com",

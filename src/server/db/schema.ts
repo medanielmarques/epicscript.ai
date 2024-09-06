@@ -1,21 +1,14 @@
-// Example model schema from the Drizzle docs
-// https://orm.drizzle.team/docs/sql-schema-declaration
+import { createId as create_cuid } from "@paralleldrive/cuid2"
 import { sql } from "drizzle-orm"
-import { index, int, sqliteTableCreator, text } from "drizzle-orm/sqlite-core"
+import { index, int, sqliteTable, text } from "drizzle-orm/sqlite-core"
 
-/**
- * This is an example of how to use the multi-project schema feature of Drizzle ORM. Use the same
- * database instance for multiple projects.
- *
- * @see https://orm.drizzle.team/docs/goodies#multi-project-schema
- */
-export const createTable = sqliteTableCreator((name) => `epicscri.pt_${name}`)
-
-export const posts = createTable(
-  "post",
+export const commentsSummary = sqliteTable(
+  "comments_summary",
   {
-    id: int("id", { mode: "number" }).primaryKey({ autoIncrement: true }),
-    name: text("name", { length: 256 }),
+    id: text("id", { mode: "text" }).primaryKey().$default(create_cuid),
+    summary: text("summary", { mode: "json" }).notNull(),
+    videoId: text("video_id", { length: 11 }).unique().notNull(),
+    userId: text("user_id", { length: 36 }).notNull(),
     createdAt: int("created_at", { mode: "timestamp" })
       .default(sql`(unixepoch())`)
       .notNull(),
@@ -24,6 +17,27 @@ export const posts = createTable(
     ),
   },
   (example) => ({
-    nameIndex: index("name_idx").on(example.name),
+    // nameIndex: index("name_idx").on(example.name),
+  }),
+)
+
+export const summaryCommentIds = sqliteTable(
+  "summary_comment_ids",
+  {
+    id: text("id", { mode: "text" }).primaryKey().$default(create_cuid),
+    comment_id: text("comment_id", { length: 24 }).unique().notNull(),
+    comment_summary_id: text("comment_summary_id", { length: 30 })
+      .notNull()
+
+      .references(() => commentsSummary.id),
+    createdAt: int("created_at", { mode: "timestamp" })
+      .default(sql`(unixepoch())`)
+      .notNull(),
+    updatedAt: int("updated_at", { mode: "timestamp" }).$onUpdate(
+      () => new Date(),
+    ),
+  },
+  (example) => ({
+    // nameIndex: index("name_idx").on(example.name),
   }),
 )

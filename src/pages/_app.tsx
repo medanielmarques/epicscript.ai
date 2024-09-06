@@ -41,7 +41,10 @@ const MyApp: AppType = ({ Component, pageProps }) => {
       )}
 
       <PostHogProvider>
-        <SessionContextProvider supabaseClient={supabase}>
+        <SessionContextProvider
+          initialSession={pageProps.initialSession}
+          supabaseClient={supabase}
+        >
           <Component {...pageProps} />
         </SessionContextProvider>
       </PostHogProvider>

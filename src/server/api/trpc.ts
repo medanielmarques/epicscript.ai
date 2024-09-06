@@ -7,6 +7,8 @@
  * need to use are documented accordingly near the end.
  */
 import { db } from "@/server/db"
+import { getUserFromContext } from "@/utils/serverUser"
+import { type User } from "@supabase/supabase-js"
 import { initTRPC } from "@trpc/server"
 import { type CreateNextContextOptions } from "@trpc/server/adapters/next"
 import superjson from "superjson"
@@ -32,9 +34,10 @@ type CreateContextOptions = Record<string, never>
  *
  * @see https://create.t3.gg/en/usage/trpc#-serverapitrpcts
  */
-const createInnerTRPCContext = (_opts: CreateContextOptions) => {
+const createInnerTRPCContext = (_opts: CreateContextOptions, user?: User) => {
   return {
     db,
+    user,
   }
 }
 
@@ -44,8 +47,10 @@ const createInnerTRPCContext = (_opts: CreateContextOptions) => {
  *
  * @see https://trpc.io/docs/context
  */
-export const createTRPCContext = (_opts: CreateNextContextOptions) => {
-  return createInnerTRPCContext({})
+export const createTRPCContext = async (_opts: CreateNextContextOptions) => {
+  const user = await getUserFromContext(_opts)
+
+  return createInnerTRPCContext({}, user)
 }
 
 /**

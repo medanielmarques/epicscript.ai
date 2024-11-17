@@ -8,6 +8,10 @@ export const env = createEnv({
       .default("development"),
     DATABASE_URL: z.string(),
     DATABASE_TOKEN: z.string().optional(),
+
+    RESEND_API_KEY: z.string(),
+
+    OPENAI_API_KEY: z.string(),
   },
 
   client: {
@@ -24,6 +28,10 @@ export const env = createEnv({
     NODE_ENV: process.env.NODE_ENV,
     DATABASE_URL: process.env.DATABASE_URL,
     DATABASE_TOKEN: process.env.DATABASE_TOKEN,
+
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+
+    OPENAI_API_KEY: process.env.OPENAI_API_KEY,
 
     NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,

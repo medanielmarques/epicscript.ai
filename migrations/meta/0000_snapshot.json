@@ -1,30 +1,16 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "038ef694-30da-4a50-8933-649e54be4171",
+  "id": "4e049dd1-00c2-4c34-8219-6c4ad48e60a5",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
-    "comments_summary": {
-      "name": "comments_summary",
+    "table": {
+      "name": "table",
       "columns": {
         "id": {
           "name": "id",
           "type": "text",
           "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "summary": {
-          "name": "summary",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "video_id": {
-          "name": "video_id",
-          "type": "text(11)",
-          "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
@@ -51,83 +37,8 @@
           "autoincrement": false
         }
       },
-      "indexes": {
-        "comments_summary_video_id_unique": {
-          "name": "comments_summary_video_id_unique",
-          "columns": [
-            "video_id"
-          ],
-          "isUnique": true
-        }
-      },
+      "indexes": {},
       "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {}
-    },
-    "summary_comment_ids": {
-      "name": "summary_comment_ids",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "comment_id": {
-          "name": "comment_id",
-          "type": "text(24)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "comment_summary_id": {
-          "name": "comment_summary_id",
-          "type": "text(30)",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": "(unixepoch())"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        }
-      },
-      "indexes": {
-        "summary_comment_ids_comment_id_unique": {
-          "name": "summary_comment_ids_comment_id_unique",
-          "columns": [
-            "comment_id"
-          ],
-          "isUnique": true
-        }
-      },
-      "foreignKeys": {
-        "summary_comment_ids_comment_summary_id_comments_summary_id_fk": {
-          "name": "summary_comment_ids_comment_summary_id_comments_summary_id_fk",
-          "tableFrom": "summary_comment_ids",
-          "tableTo": "comments_summary",
-          "columnsFrom": [
-            "comment_summary_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {}
     }

@@ -1,4 +1,12 @@
 import { Button } from "@/components/ui/button"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import Underline from "@tiptap/extension-underline"
@@ -6,9 +14,15 @@ import { type Editor, EditorContent, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import {
   Bold,
+  Heading1,
+  Heading2,
+  Heading3,
   Italic,
+  List,
+  ListOrdered,
   Loader2,
   Minus,
+  Pilcrow,
   Underline as UnderlineIcon,
 } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -264,7 +278,6 @@ function ScriptEditor() {
     </div>
   )
 }
-
 function Header({
   editor,
   title,
@@ -285,10 +298,21 @@ function Header({
           className="text-black-3 text-4 rounded-8 mb-2 w-full min-w-[100px] max-w-full grow px-2 py-1 font-medium outline-none"
         />
         <div className="flex items-center gap-2">
-          <select
-            className="h-8 rounded border border-gray-200 px-2 text-sm"
-            onChange={(e) => {
-              const value = e.target.value
+          <Select
+            value={
+              editor?.isActive("heading", { level: 1 })
+                ? "h1"
+                : editor?.isActive("heading", { level: 2 })
+                  ? "h2"
+                  : editor?.isActive("heading", { level: 3 })
+                    ? "h3"
+                    : editor?.isActive("bulletList")
+                      ? "bullet"
+                      : editor?.isActive("orderedList")
+                        ? "ordered"
+                        : "paragraph"
+            }
+            onValueChange={(value) => {
               if (!editor) return
 
               switch (value) {
@@ -312,27 +336,59 @@ function Header({
                   break
               }
             }}
-            value={
-              editor?.isActive("heading", { level: 1 })
-                ? "h1"
-                : editor?.isActive("heading", { level: 2 })
-                  ? "h2"
-                  : editor?.isActive("heading", { level: 3 })
-                    ? "h3"
-                    : editor?.isActive("bulletList")
-                      ? "bullet"
-                      : editor?.isActive("orderedList")
-                        ? "ordered"
-                        : "paragraph"
-            }
           >
-            <option value="paragraph">Paragraph</option>
-            <option value="h1">Heading 1</option>
-            <option value="h2">Heading 2</option>
-            <option value="h3">Heading 3</option>
-            <option value="bullet">Bullet List</option>
-            <option value="ordered">Numbered List</option>
-          </select>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Select style" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectGroup>
+                  <div className="px-2 py-1.5 text-sm font-semibold">
+                    Hierarchy
+                  </div>
+                  <SelectItem value="paragraph">
+                    <div className="flex items-center gap-2">
+                      <Pilcrow className="h-4 w-4" />
+                      <span>Paragraph</span>
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="h1">
+                    <div className="flex items-center gap-2">
+                      <Heading1 className="h-4 w-4" />
+                      <span>Heading 1</span>
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="h2">
+                    <div className="flex items-center gap-2">
+                      <Heading2 className="h-4 w-4" />
+                      <span>Heading 2</span>
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="h3">
+                    <div className="flex items-center gap-2">
+                      <Heading3 className="h-4 w-4" />
+                      <span>Heading 3</span>
+                    </div>
+                  </SelectItem>
+                </SelectGroup>
+                <SelectGroup>
+                  <div className="px-2 py-1.5 text-sm font-semibold">Lists</div>
+                  <SelectItem value="bullet">
+                    <div className="flex items-center gap-2">
+                      <List className="h-4 w-4" />
+                      <span>Bullet List</span>
+                    </div>
+                  </SelectItem>
+                  <SelectItem value="ordered">
+                    <div className="flex items-center gap-2">
+                      <ListOrdered className="h-4 w-4" />
+                      <span>Numbered List</span>
+                    </div>
+                  </SelectItem>
+                </SelectGroup>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
 
           <Button
             variant="ghost"

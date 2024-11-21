@@ -231,7 +231,7 @@ function ScriptEditor() {
     editorProps: {
       attributes: {
         class:
-          "prose prose-lg max-w-none focus:outline-none min-h-screen px-8 py-6 prose-headings:text-gray-500 prose-p:text-gray-300 text-center",
+          "prose prose-lg max-w-[800px] mx-auto focus:outline-none min-h-screen px-8 py-6 prose-headings:text-gray-500 prose-p:text-gray-300 text-center",
       },
     },
     autofocus: true,
@@ -247,50 +247,7 @@ function ScriptEditor() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="sticky top-0 z-10 border-b border-gray-200 bg-white">
-        <div className="px-6 py-2">
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="Document title"
-            className="text-black-3 text-4 rounded-8 mb-2 w-full min-w-[100px] max-w-full grow px-2 py-1 font-medium outline-none"
-          />
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => editor?.chain().focus().toggleBold().run()}
-              className={cn(editor?.isActive("bold") && "bg-gray-100")}
-            >
-              <Bold className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => editor?.chain().focus().toggleItalic().run()}
-              className={cn(editor?.isActive("italic") && "bg-gray-100")}
-            >
-              <Italic className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => editor?.chain().focus().toggleUnderline().run()}
-              className={cn(editor?.isActive("underline") && "bg-gray-100")}
-            >
-              <UnderlineIcon className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => editor?.chain().focus().setHorizontalRule().run()}
-            >
-              <Minus className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-      </div>
+      <Header editor={editor} title={title} setTitle={setTitle} />
 
       <FloatingFormatMenu editor={editor} position={menuPosition} />
 
@@ -298,15 +255,68 @@ function ScriptEditor() {
         <div className="flex-1">
           <EditorContent
             editor={editor}
-            className="prose-pre:whitespace-pre-wrap min-h-screen focus:outline-none"
+            className="prose-pre:whitespace-pre-wrap mx-auto min-h-screen max-w-[800px] focus:outline-none"
           />
         </div>
 
-        <AIResearchSidebar
-          editor={editor}
-          aiResult={aiResult}
-          onSearch={handleAISearch}
+        <AIResearchSidebar editor={editor} onSearch={handleAISearch} />
+      </div>
+    </div>
+  )
+}
+
+function Header({
+  editor,
+  title,
+  setTitle,
+}: {
+  editor: Editor | null
+  title: string
+  setTitle: (title: string) => void
+}) {
+  return (
+    <div className="sticky top-0 z-10 border-b border-gray-200 bg-white">
+      <div className="px-6 py-2">
+        <input
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Document title"
+          className="text-black-3 text-4 rounded-8 mb-2 w-full min-w-[100px] max-w-full grow px-2 py-1 font-medium outline-none"
         />
+        <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => editor?.chain().focus().toggleBold().run()}
+            className={cn(editor?.isActive("bold") && "bg-gray-100")}
+          >
+            <Bold className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => editor?.chain().focus().toggleItalic().run()}
+            className={cn(editor?.isActive("italic") && "bg-gray-100")}
+          >
+            <Italic className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => editor?.chain().focus().toggleUnderline().run()}
+            className={cn(editor?.isActive("underline") && "bg-gray-100")}
+          >
+            <UnderlineIcon className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => editor?.chain().focus().setHorizontalRule().run()}
+          >
+            <Minus className="h-4 w-4" />
+          </Button>
+        </div>
       </div>
     </div>
   )

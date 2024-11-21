@@ -9,15 +9,9 @@ import {
   Italic,
   Loader2,
   Minus,
-  Search,
   Underline as UnderlineIcon,
 } from "lucide-react"
 import { useEffect, useState } from "react"
-
-type AISearchResult = {
-  content: string
-  loading: boolean
-}
 
 type FloatingMenuPosition = {
   x: number
@@ -114,6 +108,8 @@ function FloatingFormatMenu({
 }) {
   if (!position.show) return null
 
+  const utils = api.useUtils()
+
   return (
     <div
       className="fixed z-50 flex gap-1 rounded-md border border-gray-200 bg-white p-1 shadow-lg"
@@ -167,56 +163,55 @@ function FloatingFormatMenu({
       >
         <UnderlineIcon className="h-4 w-4" />
       </Button>
+      <Button
+        size="sm"
+        variant="ghost"
+        onClick={() =>
+          utils.research.openaiapi.fetch({
+            query:
+              editor?.state.selection.content().content?.firstChild?.text || "",
+          })
+        }
+        className="hover:bg-gray-100"
+      >
+        Search with AI ✨
+      </Button>
     </div>
   )
 }
 
 function AIResearchSidebar({
   editor,
-  aiResult,
   onSearch,
 }: {
-  editor: any
-  aiResult: AISearchResult
+  editor: Editor | null
   onSearch: () => void
 }) {
+  const { data, isLoading } = api.research.openaiapi.useQuery(
+    {
+      query: editor?.state.selection.content().content?.firstChild?.text || "",
+    },
+    {
+      enabled: false,
+    },
+  )
+
   return (
     <div className="w-full border-l border-gray-200 bg-white md:w-96">
       <div className="sticky top-0 mx-auto max-w-2xl p-4">
-        <div className="mb-4 flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
           <h5 className="text-center text-lg font-semibold">
             AI Research Assistant
           </h5>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={onSearch}
-            disabled={
-              !editor?.state.selection.content().content?.firstChild?.text
-            }
-            className={cn(
-              "w-full gap-2",
-              editor?.state.selection.content().content?.firstChild?.text
-                ? "opacity-100"
-                : "opacity-50",
-            )}
-          >
-            {aiResult.loading ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Search className="h-4 w-4" />
-            )}
-            Search Selection
-          </Button>
         </div>
 
         <div className="prose prose-sm max-w-none">
-          {aiResult.loading ? (
+          {isLoading ? (
             <div className="flex items-center justify-center py-8">
               <Loader2 className="h-6 w-6 animate-spin" />
             </div>
-          ) : aiResult.content ? (
-            <div className="rounded-lg bg-gray-50 p-4">{aiResult.content}</div>
+          ) : data?.content ? (
+            <div className="rounded-lg bg-gray-50 p-4">{data.content}</div>
           ) : (
             <p className="py-8 text-center text-gray-500">
               Highlight any text in your script to search for information using
@@ -258,8 +253,8 @@ function ScriptEditor() {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Script title"
-            className="mb-2 w-full border-none text-xl font-bold placeholder:text-gray-300 focus:outline-none"
+            placeholder="Document title"
+            className="text-black-3 text-4 rounded-8 mb-2 w-full min-w-[100px] max-w-full grow px-2 py-1 font-medium outline-none"
           />
           <div className="flex items-center gap-2">
             <Button

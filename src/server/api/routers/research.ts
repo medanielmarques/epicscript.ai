@@ -7,9 +7,12 @@ export const researchRouter = createTRPCRouter({
   openaiapi: publicProcedure
     .input(z.object({ query: z.string() }))
     .query(async ({ input }) => {
+      console.log("input", input)
+
       if (1 === 1) {
         return {
-          content: "Hello",
+          content:
+            "Hello lore ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quos. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quos.",
         }
       }
 
@@ -35,8 +38,7 @@ export const researchRouter = createTRPCRouter({
       })
 
       return {
-        content:
-          response.choices[0]?.message?.content || "No response generated",
+        content: response.choices[0]?.message?.content || "",
       }
     }),
 })

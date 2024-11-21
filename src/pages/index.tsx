@@ -231,7 +231,7 @@ function ScriptEditor() {
     editorProps: {
       attributes: {
         class:
-          "prose prose-lg max-w-[800px] mx-auto focus:outline-none min-h-screen px-8 py-6 prose-headings:text-gray-500 prose-p:text-gray-300 text-center",
+          "prose prose-lg [&_ol]:list-decimal [&_ul]:list-disc max-w-[800px] mx-auto focus:outline-none min-h-screen px-8 py-6",
       },
     },
     autofocus: true,
@@ -285,6 +285,55 @@ function Header({
           className="text-black-3 text-4 rounded-8 mb-2 w-full min-w-[100px] max-w-full grow px-2 py-1 font-medium outline-none"
         />
         <div className="flex items-center gap-2">
+          <select
+            className="h-8 rounded border border-gray-200 px-2 text-sm"
+            onChange={(e) => {
+              const value = e.target.value
+              if (!editor) return
+
+              switch (value) {
+                case "paragraph":
+                  editor.chain().focus().setParagraph().run()
+                  break
+                case "h1":
+                  editor.chain().focus().setHeading({ level: 1 }).run()
+                  break
+                case "h2":
+                  editor.chain().focus().setHeading({ level: 2 }).run()
+                  break
+                case "h3":
+                  editor.chain().focus().setHeading({ level: 3 }).run()
+                  break
+                case "bullet":
+                  editor.chain().focus().toggleBulletList().run()
+                  break
+                case "ordered":
+                  editor.chain().focus().toggleOrderedList().run()
+                  break
+              }
+            }}
+            value={
+              editor?.isActive("heading", { level: 1 })
+                ? "h1"
+                : editor?.isActive("heading", { level: 2 })
+                  ? "h2"
+                  : editor?.isActive("heading", { level: 3 })
+                    ? "h3"
+                    : editor?.isActive("bulletList")
+                      ? "bullet"
+                      : editor?.isActive("orderedList")
+                        ? "ordered"
+                        : "paragraph"
+            }
+          >
+            <option value="paragraph">Paragraph</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="h3">Heading 3</option>
+            <option value="bullet">Bullet List</option>
+            <option value="ordered">Numbered List</option>
+          </select>
+
           <Button
             variant="ghost"
             size="sm"

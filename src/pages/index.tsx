@@ -10,7 +10,7 @@ import {
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import Underline from "@tiptap/extension-underline"
-import { type Editor, EditorContent, useEditor } from "@tiptap/react"
+import { type Editor, EditorContent, Extension, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import {
   Bold,
@@ -240,12 +240,12 @@ function AIResearchSidebar({
 
 function ScriptEditor() {
   const editor = useEditor({
-    extensions: [StarterKit, Underline],
+    extensions: [StarterKit, Underline] as Extension[],
     content: "<p>Start writing</p>",
     editorProps: {
       attributes: {
         class:
-          "prose prose-lg [&_ol]:list-decimal [&_ul]:list-disc max-w-[800px] mx-auto focus:outline-none min-h-screen px-8 py-6",
+          "prose prose-lg  [&_ol]:list-decimal [&_ul]:list-disc max-w-[800px] mx-auto focus:outline-none min-h-screen px-8 py-6",
       },
     },
     autofocus: true,
@@ -269,7 +269,7 @@ function ScriptEditor() {
         <div className="flex-1">
           <EditorContent
             editor={editor}
-            className="prose-pre:whitespace-pre-wrap mx-auto min-h-screen max-w-[800px] focus:outline-none"
+            className="mx-auto min-h-screen max-w-[800px] focus:outline-none prose-pre:whitespace-pre-wrap"
           />
         </div>
 
@@ -278,6 +278,7 @@ function ScriptEditor() {
     </div>
   )
 }
+
 function Header({
   editor,
   title,

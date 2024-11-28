@@ -56,6 +56,15 @@ export function FloatingFormatMenu({ editor }: { editor: Editor | null }) {
   const position = useFloatingMenu(editor)
   const utils = api.useUtils()
 
+  const handleAISearch = () => {
+    const text =
+      editor?.view.state.doc.textBetween(
+        editor.state.selection.from,
+        editor.state.selection.to,
+      ) || ""
+    utils.research.openaiapi.fetch({ query: text })
+  }
+
   if (!position.show) return null
 
   return (
@@ -115,15 +124,10 @@ export function FloatingFormatMenu({ editor }: { editor: Editor | null }) {
       <Button
         size="sm"
         variant="ghost"
-        onClick={() =>
-          utils.research.openaiapi.fetch({
-            query:
-              editor?.state.selection.content().content?.firstChild?.text || "",
-          })
-        }
+        onClick={handleAISearch}
         className="hover:bg-gray-100"
       >
-        Search with AI ✨
+        Ask AI ✨
       </Button>
     </div>
   )

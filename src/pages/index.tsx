@@ -1,23 +1,32 @@
 import { FloatingFormatMenu } from "@/components/floating-formatting-menu"
 import { Header } from "@/components/header"
 import { ResearchSidebar } from "@/components/research-sidebar"
+import Bold from "@tiptap/extension-bold"
+import Italic from "@tiptap/extension-italic"
+import Strike from "@tiptap/extension-strike"
 import Underline from "@tiptap/extension-underline"
 import { EditorContent, Extension, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import { useState } from "react"
 
 export default function Home() {
-  return <ScriptEditor />
-}
-
-function ScriptEditor() {
   const editor = useEditor({
-    extensions: [StarterKit, Underline] as Extension[],
+    extensions: [
+      StarterKit.configure({
+        bold: false,
+        italic: false,
+        strike: false,
+      }),
+      Bold,
+      Italic,
+      Strike,
+      Underline,
+    ] as Extension[],
     content: "<p>Start writing</p>",
     editorProps: {
       attributes: {
         class:
-          "prose prose-lg  [&_ol]:list-decimal [&_ul]:list-disc max-w-[800px] mx-auto focus:outline-none min-h-screen px-8 py-6",
+          "prose prose-lg [&_ol]:list-decimal [&_ul]:list-disc max-w-[800px] mx-auto focus:outline-none min-h-screen px-8 py-6",
       },
     },
     autofocus: true,

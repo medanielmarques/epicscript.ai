@@ -41,6 +41,9 @@ dependencies:
   '@tanstack/react-query':
     specifier: ^5.50.0
     version: 5.51.1(react@18.3.1)
+  '@tiptap/extension-bold':
+    specifier: ^2.10.3
+    version: 2.10.3(@tiptap/core@2.10.0)
   '@tiptap/extension-bullet-list':
     specifier: ^2.9.1
     version: 2.9.1(@tiptap/core@2.10.0)
@@ -50,6 +53,9 @@ dependencies:
   '@tiptap/extension-heading':
     specifier: ^2.9.1
     version: 2.9.1(@tiptap/core@2.10.0)
+  '@tiptap/extension-italic':
+    specifier: ^2.10.3
+    version: 2.10.3(@tiptap/core@2.10.0)
   '@tiptap/extension-list-item':
     specifier: ^2.9.1
     version: 2.9.1(@tiptap/core@2.10.0)
@@ -59,6 +65,9 @@ dependencies:
   '@tiptap/extension-paragraph':
     specifier: ^2.9.1
     version: 2.9.1(@tiptap/core@2.10.0)
+  '@tiptap/extension-strike':
+    specifier: ^2.10.3
+    version: 2.10.3(@tiptap/core@2.10.0)
   '@tiptap/extension-task-item':
     specifier: ^2.9.1
     version: 2.9.1(@tiptap/core@2.10.0)(@tiptap/pm@2.9.1)
@@ -1997,8 +2006,16 @@ packages:
       '@tiptap/core': 2.9.1(@tiptap/pm@2.9.1)
     dev: false
 
-  /@tiptap/extension-bold@2.9.1(@tiptap/core@2.9.1):
-    resolution: {integrity: sha512-e2P1zGpnnt4+TyxTC5pX/lPxPasZcuHCYXY0iwQ3bf8qRQQEjDfj3X7EI+cXqILtnhOiviEOcYmeu5op2WhQDg==}
+  /@tiptap/extension-bold@2.10.3(@tiptap/core@2.10.0):
+    resolution: {integrity: sha512-xnF1tS2BsORenr11qyybW120gHaeHKiKq+ZOP14cGA0MsriKvWDnaCSocXP/xMEYHy7+2uUhJ0MsKkHVj4bPzQ==}
+    peerDependencies:
+      '@tiptap/core': ^2.7.0
+    dependencies:
+      '@tiptap/core': 2.10.0(@tiptap/pm@2.9.1)
+    dev: false
+
+  /@tiptap/extension-bold@2.10.3(@tiptap/core@2.9.1):
+    resolution: {integrity: sha512-xnF1tS2BsORenr11qyybW120gHaeHKiKq+ZOP14cGA0MsriKvWDnaCSocXP/xMEYHy7+2uUhJ0MsKkHVj4bPzQ==}
     peerDependencies:
       '@tiptap/core': ^2.7.0
     dependencies:
@@ -2141,8 +2158,16 @@ packages:
       '@tiptap/pm': 2.9.1
     dev: false
 
-  /@tiptap/extension-italic@2.9.1(@tiptap/core@2.9.1):
-    resolution: {integrity: sha512-VkNA6Vz96+/+7uBlsgM7bDXXx4b62T1fDam/3UKifA72aD/fZckeWrbT7KrtdUbzuIniJSbA0lpTs5FY29+86Q==}
+  /@tiptap/extension-italic@2.10.3(@tiptap/core@2.10.0):
+    resolution: {integrity: sha512-wAiO6ZxoHx2H90phnKttLWGPjPZXrfKxhOCsqYrK8BpRByhr48godOFRuGwYnKaiwoVjpxc63t+kDJDWvqmgMw==}
+    peerDependencies:
+      '@tiptap/core': ^2.7.0
+    dependencies:
+      '@tiptap/core': 2.10.0(@tiptap/pm@2.9.1)
+    dev: false
+
+  /@tiptap/extension-italic@2.10.3(@tiptap/core@2.9.1):
+    resolution: {integrity: sha512-wAiO6ZxoHx2H90phnKttLWGPjPZXrfKxhOCsqYrK8BpRByhr48godOFRuGwYnKaiwoVjpxc63t+kDJDWvqmgMw==}
     peerDependencies:
       '@tiptap/core': ^2.7.0
     dependencies:
@@ -2197,8 +2222,16 @@ packages:
       '@tiptap/core': 2.9.1(@tiptap/pm@2.9.1)
     dev: false
 
-  /@tiptap/extension-strike@2.9.1(@tiptap/core@2.9.1):
-    resolution: {integrity: sha512-V5aEXdML+YojlPhastcu7w4biDPwmzy/fWq0T2qjfu5Te/THcqDmGYVBKESBm5x6nBy5OLkanw2O+KHu2quDdg==}
+  /@tiptap/extension-strike@2.10.3(@tiptap/core@2.10.0):
+    resolution: {integrity: sha512-jYoPy6F6njYp3txF3u23bgdRy/S5ATcWDO9LPZLHSeikwQfJ47nqb+EUNo5M8jIOgFBTn4MEbhuZ6OGyhnxopA==}
+    peerDependencies:
+      '@tiptap/core': ^2.7.0
+    dependencies:
+      '@tiptap/core': 2.10.0(@tiptap/pm@2.9.1)
+    dev: false
+
+  /@tiptap/extension-strike@2.10.3(@tiptap/core@2.9.1):
+    resolution: {integrity: sha512-jYoPy6F6njYp3txF3u23bgdRy/S5ATcWDO9LPZLHSeikwQfJ47nqb+EUNo5M8jIOgFBTn4MEbhuZ6OGyhnxopA==}
     peerDependencies:
       '@tiptap/core': ^2.7.0
     dependencies:
@@ -2302,7 +2335,7 @@ packages:
     dependencies:
       '@tiptap/core': 2.9.1(@tiptap/pm@2.9.1)
       '@tiptap/extension-blockquote': 2.9.1(@tiptap/core@2.9.1)
-      '@tiptap/extension-bold': 2.9.1(@tiptap/core@2.9.1)
+      '@tiptap/extension-bold': 2.10.3(@tiptap/core@2.9.1)
       '@tiptap/extension-bullet-list': 2.9.1(@tiptap/core@2.9.1)
       '@tiptap/extension-code': 2.9.1(@tiptap/core@2.9.1)
       '@tiptap/extension-code-block': 2.9.1(@tiptap/core@2.9.1)(@tiptap/pm@2.9.1)
@@ -2313,11 +2346,11 @@ packages:
       '@tiptap/extension-heading': 2.9.1(@tiptap/core@2.9.1)
       '@tiptap/extension-history': 2.9.1(@tiptap/core@2.9.1)(@tiptap/pm@2.9.1)
       '@tiptap/extension-horizontal-rule': 2.9.1(@tiptap/core@2.9.1)(@tiptap/pm@2.9.1)
-      '@tiptap/extension-italic': 2.9.1(@tiptap/core@2.9.1)
+      '@tiptap/extension-italic': 2.10.3(@tiptap/core@2.9.1)
       '@tiptap/extension-list-item': 2.9.1(@tiptap/core@2.9.1)
       '@tiptap/extension-ordered-list': 2.9.1(@tiptap/core@2.9.1)
       '@tiptap/extension-paragraph': 2.9.1(@tiptap/core@2.9.1)
-      '@tiptap/extension-strike': 2.9.1(@tiptap/core@2.9.1)
+      '@tiptap/extension-strike': 2.10.3(@tiptap/core@2.9.1)
       '@tiptap/extension-text': 2.9.1(@tiptap/core@2.9.1)
       '@tiptap/extension-text-style': 2.9.1(@tiptap/core@2.9.1)
       '@tiptap/pm': 2.9.1

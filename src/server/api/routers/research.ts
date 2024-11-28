@@ -34,7 +34,7 @@ export const researchRouter = createTRPCRouter({
           },
         ],
         temperature: 0.7,
-        max_tokens: 500,
+        max_tokens: 100,
       })
 
       return {

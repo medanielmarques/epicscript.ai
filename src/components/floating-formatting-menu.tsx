@@ -2,7 +2,12 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import { Editor, useEditor } from "@tiptap/react"
-import { Bold, Italic, Minus, UnderlineIcon } from "lucide-react"
+import {
+  Bold as BoldIcon,
+  Italic as ItalicIcon,
+  Minus,
+  UnderlineIcon,
+} from "lucide-react"
 import { useEffect, useState } from "react"
 
 export type FloatingMenuPosition = {
@@ -71,7 +76,7 @@ export function FloatingFormatMenu({ editor }: { editor: Editor | null }) {
           editor?.isActive("bold") && "bg-gray-200",
         )}
       >
-        <Bold className="h-4 w-4" />
+        <BoldIcon className="h-4 w-4" />
       </Button>
       <Button
         size="sm"
@@ -82,7 +87,7 @@ export function FloatingFormatMenu({ editor }: { editor: Editor | null }) {
           editor?.isActive("italic") && "bg-gray-200",
         )}
       >
-        <Italic className="h-4 w-4" />
+        <ItalicIcon className="h-4 w-4" />
       </Button>
       <Button
         size="sm"
@@ -106,6 +111,7 @@ export function FloatingFormatMenu({ editor }: { editor: Editor | null }) {
       >
         <UnderlineIcon className="h-4 w-4" />
       </Button>
+      <div className="my-auto h-5 w-[1px] bg-gray-200" />
       <Button
         size="sm"
         variant="ghost"

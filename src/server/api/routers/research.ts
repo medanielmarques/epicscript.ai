@@ -4,39 +4,40 @@ import OpenAI from "openai"
 import { z } from "zod"
 
 const characterInfoSchema = z.object({
-  aliases: z.array(z.string()),
-  affiliations: z.array(z.string()),
-  firstAppearance: z.string(),
+  keyTraits: z.array(z.string()),
+  relationships: z.array(z.string()),
+  characterDevelopment: z.array(z.string()),
+  significantMoments: z.array(z.string()),
 })
 
 const showInfoSchema = z.object({
-  genres: z.array(z.string()),
-  runtime: z.string(),
-  totalSeasons: z.number(),
-  status: z.string(),
+  keyCharacterArcs: z.array(z.string()),
+  majorThemes: z.array(z.string()),
+  pivotalEpisodes: z.array(z.string()),
 })
 
 const episodeInfoSchema = z.object({
-  seasonNumber: z.number(),
-  episodeNumber: z.number(),
-  airDate: z.string(),
-  previousEpisode: z.string().optional(),
-  nextEpisode: z.string().optional(),
+  seasonContext: z.string(),
+  plotThreads: z.array(z.string()),
+  characterDevelopments: z.array(z.string()),
+  thematicElements: z.array(z.string()),
+  impactOnSeries: z.string(),
 })
 
 const arcInfoSchema = z.object({
-  timeline: z.string(),
-  relatedArcs: z.array(z.string()),
-  significance: z.string(),
+  buildup: z.array(z.string()),
+  climax: z.string(),
+  aftermath: z.string(),
+  characterImpact: z.array(z.string()),
+  thematicSignificance: z.array(z.string()),
 })
 
 const movieInfoSchema = z.object({
-  genres: z.array(z.string()),
-  runtime: z.string(),
-  releaseDate: z.string(),
-  director: z.string(),
-  boxOffice: z.string().optional(),
-  relatedMovies: z.array(z.string()).optional(),
+  thematicElements: z.array(z.string()),
+  characterArcs: z.array(z.string()),
+  keySequences: z.array(z.string()),
+  visualMotifs: z.array(z.string()),
+  impactAndLegacy: z.string().optional(),
 })
 
 const baseResponseSchema = {
@@ -69,26 +70,26 @@ For Characters:
 {
   "name": "character name",
   "type": "character",
-  "description": "brief description",
-  "keyPoints": ["key developments", "important traits"],
+  "description": "focused character analysis highlighting their role and significance",
+  "keyPoints": ["defining moments", "crucial decisions", "major transformations"],
   "characterInfo": {
-    "aliases": ["alias1", "alias2"],
-    "affiliations": ["group1", "group2"],
-    "firstAppearance": "show/episode/chapter"
+    "keyTraits": ["core personality traits", "internal conflicts", "motivations"],
+    "relationships": ["key relationships and their significance"],
+    "characterDevelopment": ["how they change", "what drives their evolution"],
+    "significantMoments": ["scenes that define their character"]
   }
 }
 
 For Shows:
 {
-  "name": "show name",
+  "name": "show name/season",
   "type": "show",
-  "description": "brief overview",
-  "keyPoints": ["major themes", "notable aspects"],
+  "description": "analysis focusing on themes, narrative arcs, and significance",
+  "keyPoints": ["major narrative threads", "crucial developments", "turning points"],
   "showInfo": {
-    "genres": ["genre1", "genre2"],
-    "runtime": "XX minutes",
-    "totalSeasons": X,
-    "status": "Ongoing/Completed"
+    "keyCharacterArcs": ["specific character journeys and transformations"],
+    "majorThemes": ["thematic elements and their exploration"],
+    "pivotalEpisodes": ["key episodes with their significance"]
   }
 }
 
@@ -96,14 +97,14 @@ For Episodes:
 {
   "name": "episode title",
   "type": "episode",
-  "description": "episode summary",
-  "keyPoints": ["key events", "important moments"],
+  "description": "analysis of episode's significance and themes",
+  "keyPoints": ["crucial scenes", "character moments", "plot developments"],
   "episodeInfo": {
-    "seasonNumber": X,
-    "episodeNumber": X,
-    "airDate": "YYYY-MM-DD",
-    "previousEpisode": "previous title",
-    "nextEpisode": "next title"
+    "seasonContext": "how this episode fits into the larger season narrative",
+    "plotThreads": ["main storylines and their developments"],
+    "characterDevelopments": ["character growth and key moments"],
+    "thematicElements": ["themes explored in the episode"],
+    "impactOnSeries": "how this episode affects the overall story"
   }
 }
 
@@ -111,12 +112,29 @@ For Arcs:
 {
   "name": "arc name",
   "type": "arc",
-  "description": "arc overview",
-  "keyPoints": ["major events", "key developments"],
+  "description": "analysis of the arc's significance and themes",
+  "keyPoints": ["major developments", "turning points", "key scenes"],
   "arcInfo": {
-    "timeline": "when it takes place",
-    "relatedArcs": ["related arc names"],
-    "significance": "impact on overall story"
+    "buildup": ["events leading to climax", "mounting tension points"],
+    "climax": "analysis of the arc's peak moment",
+    "aftermath": "impact on story and characters",
+    "characterImpact": ["how characters are affected and changed"],
+    "thematicSignificance": ["themes explored", "symbolic elements"]
+  }
+}
+
+For Movies:
+{
+  "name": "movie title",
+  "type": "movie",
+  "description": "analysis focusing on themes and significance",
+  "keyPoints": ["crucial scenes", "major developments", "turning points"],
+  "movieInfo": {
+    "thematicElements": ["core themes", "symbolic motifs"],
+    "characterArcs": ["major character developments"],
+    "keySequences": ["pivotal scenes and their significance"],
+    "visualMotifs": ["recurring visual elements and their meaning"],
+    "impactAndLegacy": "cultural impact and lasting influence"
   }
 }
 
@@ -124,24 +142,8 @@ For Plots:
 {
   "name": "plot point/storyline",
   "type": "plot",
-  "description": "plot summary",
-  "keyPoints": ["major developments", "key revelations"]
-}
-
-For Movies:
-{
-  "name": "movie title",
-  "type": "movie",
-  "description": "movie overview",
-  "keyPoints": ["major plot points", "notable aspects"],
-  "movieInfo": {
-    "genres": ["genre1", "genre2"],
-    "runtime": "XXX minutes",
-    "releaseDate": "YYYY-MM-DD",
-    "director": "director name",
-    "boxOffice": "$XXX million",
-    "relatedMovies": ["related movie titles"]
-  }
+  "description": "analysis of the plot's significance and execution",
+  "keyPoints": ["setup", "development", "resolution", "impact"]
 }`
 
       return openai.chat.completions

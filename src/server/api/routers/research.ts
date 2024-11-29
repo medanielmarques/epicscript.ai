@@ -3,7 +3,6 @@ import { createTRPCRouter, publicProcedure } from "@/server/api/trpc"
 import OpenAI from "openai"
 import { z } from "zod"
 
-// Individual type schemas
 const characterInfoSchema = z.object({
   aliases: z.array(z.string()),
   affiliations: z.array(z.string()),
@@ -31,7 +30,6 @@ const arcInfoSchema = z.object({
   significance: z.string(),
 })
 
-// Add new movie schema
 const movieInfoSchema = z.object({
   genres: z.array(z.string()),
   runtime: z.string(),
@@ -41,7 +39,6 @@ const movieInfoSchema = z.object({
   relatedMovies: z.array(z.string()).optional(),
 })
 
-// Base schema for common fields
 const baseResponseSchema = {
   name: z.string(),
   type: z.enum(["character", "show", "episode", "arc", "plot", "movie"]),
@@ -49,7 +46,6 @@ const baseResponseSchema = {
   keyPoints: z.array(z.string()),
 }
 
-// Combined response schema
 const responseSchema = z.object({
   ...baseResponseSchema,
   characterInfo: characterInfoSchema.optional(),
@@ -148,8 +144,8 @@ For Movies:
   }
 }`
 
-      try {
-        const response = await openai.chat.completions.create({
+      return openai.chat.completions
+        .create({
           model: "gpt-4o-mini-2024-07-18",
           messages: [
             {
@@ -164,44 +160,30 @@ For Movies:
             },
           ],
           temperature: 0.5,
-          max_tokens: 500,
+          max_tokens: 1000,
         })
+        .then((response) => {
+          const content = response.choices[0]?.message?.content
+          if (!content) {
+            throw new Error("OpenAI response was empty")
+          }
 
-        const content = response.choices[0]?.message?.content
-
-        if (!content) {
-          console.error("OpenAI response was empty", response)
-          throw new Error("OpenAI response was empty")
-        }
-
-        try {
           // Clean the content by removing markdown code blocks if present
           const cleanContent = content
-            .replace(/^```json\n/, "") // Remove opening ```json
-            .replace(/^```\n/, "") // Remove opening ``` (if no language specified)
-            .replace(/\n```$/, "") // Remove closing ```
-            .trim() // Remove any extra whitespace
-
-          console.log("Raw content:", content)
-          console.log("Cleaned content:", cleanContent)
+            .replace(/^```json\n/, "")
+            .replace(/^```\n/, "")
+            .replace(/\n```$/, "")
+            .trim()
 
           const parsedContent = JSON.parse(cleanContent)
-          console.log("Parsed OpenAI response:", parsedContent)
-
           return responseSchema.parse(parsedContent)
-        } catch (parseError) {
-          console.error("JSON Parse Error:", parseError)
-          console.error("Raw content:", content)
+        })
+        .catch((error) => {
           throw new Error(
-            `Failed to parse OpenAI response: ${parseError.message}`,
+            error instanceof Error
+              ? `Failed to process OpenAI response: ${error.message}`
+              : "An unknown error occurred",
           )
-        }
-      } catch (openaiError) {
-        console.error("OpenAI API Error:", openaiError)
-        if (openaiError instanceof Error) {
-          throw new Error(`OpenAI API error: ${openaiError.message}`)
-        }
-        throw openaiError
-      }
+        })
     }),
 })

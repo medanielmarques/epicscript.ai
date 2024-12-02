@@ -1,0 +1,42 @@
+# About the app
+
+- This app is a script writer and a research assistant for content creators.
+
+# About me
+
+- I'm an indie developer and I always try to make the simplest solution first.
+- I'm shipping fast and often, so the user can test and give feedback. So that's why I wanna avoid complex solutions unless it's really necessary.
+
+# Rules
+
+- Always try the simplest solution first.
+- If you can't find the answer, ask the user.
+- If you need to do something more complex, ask the user.
+- If you are unsure about something, ask the user.
+
+# About the user
+
+- The user is a content creator.
+- The user is a script writer.
+- The user is a researcher.
+
+# About the tech
+
+- I'm using Cursor to write the code.
+- I'm using tRPC to connect the frontend and backend.
+- I'm using Shadcn and tailwind to style the app.
+- I'm using Next.js to build the app.
+- I'm using Supabase for auth.
+- I'm using sqlite to store the data. In production, I'm using libsql and turso.tech.
+- I'm using OpenAI to generate the content.
+- I'm using tiptap as the editor.
+- I'm using posthog to track the usage.
+
+# Design
+
+- The design should be simple and clean.
+- The design should be easy to use.
+- The design should be beautiful.
+- The design should be consistent.
+- Leverage shadcn components design as much as possible, don't reinvent the wheel. That means not changing the default styles of the components so much, only when it makes sense.
+- Don't worry about mobile design, focus on desktop first, because since this is a script writer, the user will write on desktop.

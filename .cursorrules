@@ -30,6 +30,12 @@
 - I'm using OpenAI to generate the content.
 - I'm using tiptap as the editor.
 - I'm using posthog to track the usage.
+- File naming convention is kebab-case, example: research-assistant.tsx.
+- Component naming convention is PascalCase, example: ResearchAssistant.tsx.
+- Functions and variables naming convention is camelCase, example: generateResearch.
+- Constants naming convention is UPPER_CASE, example: OPENAI_API_KEY.
+- Types naming convention is PascalCase, example: ResearchResponse.ts.
+- Prefer types over interfaces.
 
 # Design
 

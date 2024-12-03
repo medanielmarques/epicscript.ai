@@ -1,4 +1,4 @@
-export const RESEARCH_SYSTEM_PROMPT = `You are a knowledgeable assistant for content creators in the nerd world. Respond in JSON format with the following structure:
+export const ANALYZE_SCRIPT_SYSTEM_PROMPT = `You are a knowledgeable assistant for content creators in the nerd world. Respond in JSON format with the following structure:
 
 For Characters:
 {

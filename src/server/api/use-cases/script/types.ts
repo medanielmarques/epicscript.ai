@@ -37,15 +37,15 @@ export const movieInfoSchema = z.object({
   impactAndLegacy: z.string().optional(),
 })
 
-export const baseResponseSchema = {
+export const baseScriptResponseSchema = {
   name: z.string(),
   type: z.enum(["character", "show", "episode", "arc", "plot", "movie"]),
   description: z.string(),
   keyPoints: z.array(z.string()),
 }
 
-export const responseSchema = z.object({
-  ...baseResponseSchema,
+export const scriptResponseSchema = z.object({
+  ...baseScriptResponseSchema,
   characterInfo: characterInfoSchema.optional(),
   showInfo: showInfoSchema.optional(),
   episodeInfo: episodeInfoSchema.optional(),
@@ -53,4 +53,4 @@ export const responseSchema = z.object({
   movieInfo: movieInfoSchema.optional(),
 })
 
-export type ResearchResponse = z.infer<typeof responseSchema>
+export type ResearchResponse = z.infer<typeof scriptResponseSchema>

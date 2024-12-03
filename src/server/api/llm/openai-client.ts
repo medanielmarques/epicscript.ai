@@ -1,10 +1,10 @@
 import { env } from "@/env"
 import OpenAI from "openai"
 
-import { responseSchema } from "../use-cases/research/types"
-import { RESEARCH_SYSTEM_PROMPT } from "./prompts/research-prompt"
+import { scriptResponseSchema } from "../use-cases/script/types"
+import { ANALYZE_SCRIPT_SYSTEM_PROMPT } from "./prompts/analyze-script-prompt"
 
-export async function getResearchFromOpenAI(query: string) {
+export async function getScriptAnalysisFromAI(query: string) {
   const openai = new OpenAI({
     apiKey: env.OPENAI_API_KEY,
   })
@@ -15,7 +15,7 @@ export async function getResearchFromOpenAI(query: string) {
       {
         role: "system",
         content:
-          RESEARCH_SYSTEM_PROMPT +
+          ANALYZE_SCRIPT_SYSTEM_PROMPT +
           "\nRespond with only the JSON object, no markdown formatting or code blocks.",
       },
       {
@@ -39,5 +39,5 @@ export async function getResearchFromOpenAI(query: string) {
     .trim()
 
   const parsedContent = JSON.parse(cleanContent)
-  return responseSchema.parse(parsedContent)
+  return scriptResponseSchema.parse(parsedContent)
 }

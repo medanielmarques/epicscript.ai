@@ -1,4 +1,4 @@
-export const MOCK_RESEARCH_RESPONSE = {
+export const MOCK_SCRIPT_ANALYSIS_RESPONSE = {
   name: "Dressrosa Arc",
   type: "arc",
   description:

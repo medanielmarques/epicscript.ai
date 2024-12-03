@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "next build",
-    "postbuild": "pnpm db:generate && pnpm db:migrate",
+    "build": "next build && pnpm db:generate && pnpm db:migrate",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",

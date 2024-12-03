@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "next build",
+    "postbuild": "pnpm db:generate && pnpm db:migrate",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "dev": "next dev",
     "lint": "next lint",

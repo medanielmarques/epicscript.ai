@@ -26,8 +26,7 @@
 - I'm using tRPC to connect the frontend and backend.
 - I'm using Shadcn and tailwind to style the app.
 - I'm using Next.js and the pages router to build the app.
-- I'm using Supabase for auth.
-- I'm using sqlite to store the data. In production, I'm using libsql and turso.tech.
+- I'm using Supabase for auth and db. The db is postgres.
 - I'm using OpenAI to generate the content.
 - I'm using tiptap as the editor.
 - I'm using posthog to track the usage.

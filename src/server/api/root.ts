@@ -1,4 +1,4 @@
-import { researchRouter } from "@/server/api/routers/research"
+import { contentRouter } from "@/server/api/routers/research"
 import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc"
 
 /**
@@ -7,7 +7,7 @@ import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc"
  * All routers added in /api/routers should be manually added here.
  */
 export const appRouter = createTRPCRouter({
-  research: researchRouter,
+  contentRouter,
 })
 
 // export type definition of API

@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "next build && pnpm db:generate && pnpm db:migrate",
+    "build": "next build",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "dev": "next dev",
     "lint": "next lint",
+    "postinstall": "pnpm db:generate && pnpm db:migrate",
     "start": "next start"
   },
   "dependencies": {

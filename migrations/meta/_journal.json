@@ -8,6 +8,13 @@
       "when": 1733189789369,
       "tag": "0000_big_hellion",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1733252987184,
+      "tag": "0001_regular_whiplash",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { createTRPCRouter, publicProcedure } from "@/server/api/trpc"
+import { createScript } from "@/server/api/use-cases/script/create-script"
 import { getScriptAnalysis } from "@/server/api/use-cases/script/get-script-analysis"
-import { saveScript } from "@/server/api/use-cases/script/save-script"
 import { updateScript } from "@/server/api/use-cases/script/update-script"
 import { z } from "zod"
 
@@ -17,7 +17,7 @@ export const scriptRouter = createTRPCRouter({
         content: z.string().optional(),
       }),
     )
-    .mutation(async ({ input }) => saveScript(input)),
+    .mutation(async ({ input }) => createScript(input)),
 
   update: publicProcedure
     .input(

@@ -7,10 +7,12 @@ const nanoid = (defaultLength = 12) => customAlphabet(alphabet, defaultLength)
 export const scripts = pgTable("scripts", {
   id: text("id").primaryKey().$default(nanoid()),
   userId: text("user_id").notNull(),
-  title: text("title").notNull(),
-  content: json("content").notNull(),
+  title: text("title"),
+  content: json("content"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
   deletedAt: timestamp("deleted_at"),
 })
 
@@ -22,6 +24,8 @@ export const researchCards = pgTable("research_cards", {
   content: text("content").notNull(),
   analysis: json("analysis").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
   deletedAt: timestamp("deleted_at"),
 })

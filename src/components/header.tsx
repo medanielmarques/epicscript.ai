@@ -22,17 +22,21 @@ import {
   Pilcrow,
   UnderlineIcon,
 } from "lucide-react"
+import { useEffect, useState } from "react"
 
-export function Header({
-  editor,
-  title,
-  setTitle,
-}: {
-  editor: Editor | null
-  title: string
-  setTitle: (title: string) => void
-}) {
+export function Header({ editor }: { editor: Editor | null }) {
+  const { data: script } = api.scriptRouter.get.useQuery({
+    id: "glcjgwpkpmtw",
+  })
   const { mutate: updateScript } = api.scriptRouter.update.useMutation()
+
+  const [title, setTitle] = useState(script?.title ?? "")
+
+  useEffect(() => {
+    if (script?.title) {
+      setTitle(script.title)
+    }
+  }, [script?.title])
 
   return (
     <div className="sticky top-0 z-10 border-b border-gray-200 bg-white">

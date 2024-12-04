@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm"
 type UpdateScriptInput = {
   id: string
   title?: string
-  content?: string
+  content?: Record<string, any>
 }
 
 export async function updateScript({ id, title, content }: UpdateScriptInput) {
@@ -14,7 +14,7 @@ export async function updateScript({ id, title, content }: UpdateScriptInput) {
       .update(scripts)
       .set({
         ...(title && { title }),
-        ...(content && { content: JSON.parse(content) }),
+        ...(content && { content }),
       })
       .where(eq(scripts.id, id))
 

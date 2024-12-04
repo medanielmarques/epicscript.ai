@@ -2,16 +2,11 @@ import { db } from "@/server/db"
 import { scripts } from "@/server/db/schema"
 import { CreateScriptInput } from "@/types/script"
 
-export async function createScript({
-  userId,
-  title,
-  content,
-}: CreateScriptInput) {
+export async function createScript({ userId, title }: CreateScriptInput) {
   try {
     await db.insert(scripts).values({
       userId,
       title,
-      content,
     })
 
     return { success: true }

@@ -8,6 +8,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
+import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import {
   Bold,
@@ -31,6 +32,8 @@ export function Header({
   title: string
   setTitle: (title: string) => void
 }) {
+  const { mutate: updateScript } = api.scriptRouter.update.useMutation()
+
   return (
     <div className="sticky top-0 z-10 border-b border-gray-200 bg-white">
       <div className="px-6 py-2">
@@ -38,6 +41,12 @@ export function Header({
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+          onBlur={(e) => {
+            updateScript({
+              id: "glcjgwpkpmtw",
+              title: e.target.value,
+            })
+          }}
           placeholder="Document title"
           className="text-black-3 text-4 rounded-8 mb-2 w-full min-w-[100px] max-w-full grow px-2 py-1 font-medium outline-none"
         />

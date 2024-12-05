@@ -1,3 +1,4 @@
+import { cardRouter } from "@/server/api/routers/card"
 import { scriptRouter } from "@/server/api/routers/script"
 import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc"
 
@@ -8,6 +9,7 @@ import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc"
  */
 export const appRouter = createTRPCRouter({
   scriptRouter,
+  cardRouter,
 })
 
 // export type definition of API

@@ -1,0 +1,1 @@
+ALTER TABLE "research_cards" RENAME COLUMN "analysis" TO "content";

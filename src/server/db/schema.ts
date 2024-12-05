@@ -21,8 +21,7 @@ export const researchCards = pgTable("research_cards", {
   scriptId: text("script_id")
     .notNull()
     .references(() => scripts.id),
-  content: text("content").notNull(),
-  analysis: json("analysis").notNull(),
+  content: json("content").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

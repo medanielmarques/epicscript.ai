@@ -45,24 +45,27 @@ type MovieInfo = BaseInfo & {
   }
 }
 
-export function ResearchInfoCard({ data }: { data: any }) {
-  switch (data.type) {
+export function ResearchInfoCard({ data }: { data: Record<string, any> }) {
+  // Since the content is stored as JSON in the database, we need to parse it if it's a string
+  const cardData = typeof data === "string" ? JSON.parse(data) : data
+
+  switch (cardData.type) {
     case "character":
-      return <CharacterCard data={data} />
+      return <CharacterCard data={cardData} />
     case "show":
-      return <ShowCard data={data} />
+      return <ShowCard data={cardData} />
     case "movie":
-      return <MovieCard data={data} />
+      return <MovieCard data={cardData} />
     default:
       return (
         <Card className="border-gray-200 bg-white shadow-lg">
-          <InfoCardHeader title={data.name} type={data.type} />
+          <InfoCardHeader title={cardData.name} type={cardData.type} />
           <CardContent className="space-y-3">
-            <p className="text-sm text-gray-700">{data.description}</p>
+            <p className="text-sm text-gray-700">{cardData.description}</p>
             <div>
               <p className="mb-1 text-xs text-gray-500">Key Points</p>
               <ul className="space-y-1 text-sm text-gray-600">
-                {data.keyPoints.map((point: string, i: number) => (
+                {cardData.keyPoints?.map((point: string, i: number) => (
                   <li
                     key={i}
                     className="before:mr-2 before:text-gray-400 before:content-['•']"

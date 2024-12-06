@@ -12,12 +12,14 @@ export function ResearchSidebar({ editor }: { editor: Editor | null }) {
 
   return (
     <div className="w-full border-l border-gray-200 bg-white md:w-96">
-      <div className="sticky top-0 mx-auto p-4">
-        <div className="flex flex-col gap-4">
-          <h5 className="text-center text-lg font-semibold">
-            AI Research Assistant
-          </h5>
+      <div className="sticky top-0 z-10 border-b border-gray-200 bg-white p-4">
+        <h5 className="text-center text-lg font-semibold">
+          AI Research Assistant
+        </h5>
+      </div>
 
+      <div className="scrollbar-hide max-h-[calc(100vh-4rem)] overflow-y-auto p-4">
+        <div className="flex flex-col gap-4">
           {isLoadingCards ? (
             <div className="flex items-center justify-center py-8">
               <Loader2 className="h-6 w-6 animate-spin" />

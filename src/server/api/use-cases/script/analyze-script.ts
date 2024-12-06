@@ -1,6 +1,6 @@
 import { env } from "@/env"
 import { getScriptAnalysisFromAI } from "@/server/api/llm/openai-client"
-import { MOCK_SCRIPT_ANALYSIS_RESPONSE } from "@/server/api/mocks/script-analysis-mock"
+import { MOCK_SHOW_CARD } from "@/server/api/mocks/cards-mock"
 import { createCard } from "@/server/api/use-cases/card/create-card"
 import { scriptResponseSchema } from "@/server/api/use-cases/script/types"
 
@@ -8,7 +8,7 @@ export async function analyzeScript(id: string, query: string) {
   let analysis: any
 
   if (env.NODE_ENV === "development") {
-    analysis = scriptResponseSchema.parse(MOCK_SCRIPT_ANALYSIS_RESPONSE)
+    analysis = scriptResponseSchema.parse(MOCK_SHOW_CARD)
   } else {
     analysis = await getScriptAnalysisFromAI(query)
   }

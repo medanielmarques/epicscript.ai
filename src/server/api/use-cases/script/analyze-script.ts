@@ -5,11 +5,13 @@ import { createCard } from "@/server/api/use-cases/card/create-card"
 import { scriptResponseSchema } from "@/server/api/use-cases/script/types"
 
 export async function analyzeScript(id: string, query: string) {
-  if (env.NODE_ENV === "development") {
-    return scriptResponseSchema.parse(MOCK_SCRIPT_ANALYSIS_RESPONSE)
-  }
+  let analysis: any
 
-  const analysis = await getScriptAnalysisFromAI(query)
+  if (env.NODE_ENV === "development") {
+    analysis = scriptResponseSchema.parse(MOCK_SCRIPT_ANALYSIS_RESPONSE)
+  } else {
+    analysis = await getScriptAnalysisFromAI(query)
+  }
 
   await createCard(id, analysis)
 

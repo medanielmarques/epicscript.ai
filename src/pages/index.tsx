@@ -8,7 +8,7 @@ import Strike from "@tiptap/extension-strike"
 import Underline from "@tiptap/extension-underline"
 import { EditorContent, Extension, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 
 export default function Home() {
   const { data: script } = api.scriptRouter.get.useQuery({
@@ -16,6 +16,16 @@ export default function Home() {
   })
 
   const { mutate: updateScript } = api.scriptRouter.update.useMutation()
+
+  const { mutate: analyzeScript } = api.scriptRouter.analyze.useMutation({
+    onSuccess: () => {
+      // Refetch cards after successful analysis
+      void utils.cardRouter.get.invalidate()
+    },
+  })
+
+  const utils = api.useContext()
+  const previousParagraphRef = useRef<string>("")
 
   const editor = useEditor({
     extensions: [
@@ -49,6 +59,7 @@ export default function Home() {
     }
   }, [editor, script?.content])
 
+  // Auto-save useEffect
   useEffect(() => {
     if (!editor) return
 
@@ -68,7 +79,44 @@ export default function Home() {
       editor.off("update", handleUpdate)
       clearTimeout(typingTimeout)
     }
-  }, [editor])
+  }, [editor, updateScript])
+
+  // Paragraph analysis useEffect
+  useEffect(() => {
+    if (!editor) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        // Reset the previous paragraph reference when Enter is pressed
+        previousParagraphRef.current = ""
+
+        setTimeout(() => {
+          const { state } = editor
+          const { doc, selection } = state
+          const { from } = selection
+
+          const before = doc.resolve(from - 1)
+          const paragraph = before.nodeBefore
+
+          if (paragraph && paragraph.type.name === "paragraph") {
+            const paragraphText = paragraph.textContent
+
+            if (paragraphText && paragraphText.trim()) {
+              previousParagraphRef.current = paragraphText.trim()
+              analyzeScript({ id: "glcjgwpkpmtw", query: paragraphText.trim() })
+            }
+          }
+        }, 0)
+      }
+    }
+
+    const editorElement = editor.view.dom
+    editorElement.addEventListener("keydown", handleKeyDown)
+
+    return () => {
+      editorElement.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [editor, analyzeScript])
 
   return (
     <div className="flex min-h-screen flex-col">

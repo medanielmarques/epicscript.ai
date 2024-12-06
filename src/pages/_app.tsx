@@ -5,6 +5,7 @@ import { HighlightInit } from "@highlight-run/next/client"
 import { SessionContextProvider } from "@supabase/auth-helpers-react"
 import { type AppType } from "next/app"
 import { Inter } from "next/font/google"
+import Head from "next/head"
 import posthog from "posthog-js"
 import { PostHogProvider } from "posthog-js/react"
 
@@ -24,31 +25,40 @@ if (readyToTrackAnalyticsInProd) {
   })
 }
 
+const title =
+  process.env.NODE_ENV === "development" ? "EpicScript (dev)" : "EpicScript"
+
 const MyApp: AppType = ({ Component, pageProps }) => {
   return (
-    <main className={inter.className}>
-      {isProduction && (
-        <HighlightInit
-          projectId={process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID}
-          serviceName="epicscri.pt-client"
-          tracingOrigins
-          networkRecording={{
-            enabled: true,
-            recordHeadersAndBody: true,
-            urlBlocklist: [],
-          }}
-        />
-      )}
+    <>
+      <Head>
+        <title>{title}</title>
+      </Head>
 
-      <PostHogProvider>
-        <SessionContextProvider
-          initialSession={pageProps.initialSession}
-          supabaseClient={supabase}
-        >
-          <Component {...pageProps} />
-        </SessionContextProvider>
-      </PostHogProvider>
-    </main>
+      <main className={inter.className}>
+        {isProduction && (
+          <HighlightInit
+            projectId={process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID}
+            serviceName="epicscri.pt-client"
+            tracingOrigins
+            networkRecording={{
+              enabled: true,
+              recordHeadersAndBody: true,
+              urlBlocklist: [],
+            }}
+          />
+        )}
+
+        <PostHogProvider>
+          <SessionContextProvider
+            initialSession={pageProps.initialSession}
+            supabaseClient={supabase}
+          >
+            <Component {...pageProps} />
+          </SessionContextProvider>
+        </PostHogProvider>
+      </main>
+    </>
   )
 }
 

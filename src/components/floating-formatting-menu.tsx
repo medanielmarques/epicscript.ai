@@ -57,12 +57,13 @@ export function FloatingFormatMenu({ editor }: { editor: Editor | null }) {
   const utils = api.useUtils()
 
   const handleAISearch = () => {
-    const text =
+    const query =
       editor?.view.state.doc.textBetween(
         editor.state.selection.from,
         editor.state.selection.to,
       ) || ""
-    utils.research.openaiapi.fetch({ query: text })
+
+    // utils.scriptRouter.research.query({ query })
   }
 
   if (!position.show) return null

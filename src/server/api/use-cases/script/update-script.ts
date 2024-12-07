@@ -1,5 +1,6 @@
 import { db } from "@/server/db"
 import { scripts } from "@/server/db/schema"
+import { encrypt } from "@/utils/encryption"
 import { eq } from "drizzle-orm"
 
 type UpdateScriptInput = {
@@ -10,12 +11,19 @@ type UpdateScriptInput = {
 
 export async function updateScript({ id, title, content }: UpdateScriptInput) {
   try {
+    const updateData: Record<string, any> = {}
+
+    if (title) {
+      updateData.title = encrypt(title)
+    }
+
+    if (content) {
+      updateData.content = encrypt(JSON.stringify(content))
+    }
+
     const updatedScript = await db
       .update(scripts)
-      .set({
-        ...(title && { title }),
-        ...(content && { content }),
-      })
+      .set(updateData)
       .where(eq(scripts.id, id))
 
     return updatedScript

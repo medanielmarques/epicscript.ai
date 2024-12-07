@@ -22,11 +22,15 @@ import {
   Pilcrow,
   UnderlineIcon,
 } from "lucide-react"
+import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
 
 export function Header({ editor }: { editor: Editor | null }) {
+  const router = useRouter()
+  const { scriptId } = router.query as { scriptId: string }
+
   const { data: script } = api.scriptRouter.get.useQuery({
-    id: "glcjgwpkpmtw",
+    id: scriptId,
   })
   const { mutate: updateScript } = api.scriptRouter.update.useMutation()
 
@@ -45,7 +49,7 @@ export function Header({ editor }: { editor: Editor | null }) {
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          onBlur={() => updateScript({ id: "glcjgwpkpmtw", title })}
+          onBlur={() => updateScript({ id: scriptId, title })}
           placeholder="Document title"
           className="text-black-3 text-4 rounded-8 mb-2 w-full min-w-[100px] max-w-full grow px-2 py-1 font-medium outline-none"
         />

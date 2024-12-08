@@ -14,6 +14,8 @@ export const env = createEnv({
     OPENAI_API_KEY: z.string(),
 
     ENCRYPTION_KEY: z.string(),
+
+    DISCORD_WEBHOOK_URL_WAITLIST: z.string(),
   },
 
   client: {
@@ -36,6 +38,8 @@ export const env = createEnv({
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
 
     ENCRYPTION_KEY: process.env.ENCRYPTION_KEY,
+
+    DISCORD_WEBHOOK_URL_WAITLIST: process.env.DISCORD_WEBHOOK_URL_WAITLIST,
 
     NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,

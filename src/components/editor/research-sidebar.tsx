@@ -1,8 +1,7 @@
+import { ResearchInfoCard } from "@/components/editor/research-info-card"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { Loader2 } from "lucide-react"
-
-import { ResearchInfoCard } from "./research-info-card"
 
 export function ResearchSidebar({ editor }: { editor: Editor | null }) {
   const { data: cards, isLoading: isLoadingCards } =
@@ -18,7 +17,7 @@ export function ResearchSidebar({ editor }: { editor: Editor | null }) {
         </h5>
       </div>
 
-      <div className="scrollbar-hide max-h-[calc(100vh-4rem)] overflow-y-auto p-4">
+      <div className="max-h-[calc(100vh-4rem)] overflow-y-auto p-4 scrollbar-hide">
         <div className="flex flex-col gap-4">
           {isLoadingCards ? (
             <div className="flex items-center justify-center py-8">

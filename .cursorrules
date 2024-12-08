@@ -37,6 +37,7 @@
 - Types naming convention is PascalCase, example: ResearchResponse.ts.
 - Prefer types over interfaces.
 - The backend file structure is in the folder src/server/api. It has a main file that exports all the routers: root.ts, and then each router has its own file. Routers should act as controllers. Use cases should have the logic to perform an action, and then the controller should call the use case.
+- I'm using @/ to refer to the src folder.
 
 # Design
 

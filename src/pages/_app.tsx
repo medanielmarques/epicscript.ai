@@ -1,4 +1,5 @@
 import { AuthGuard } from "@/components/auth/auth-guard"
+import { Toaster } from "@/components/ui/toaster"
 import "@/styles/globals.css"
 import { api } from "@/utils/api"
 import { supabase } from "@/utils/supabase"
@@ -61,6 +62,7 @@ const MyApp: AppType = ({ Component, pageProps }) => {
           </SessionContextProvider>
         </PostHogProvider>
       </main>
+      <Toaster />
     </>
   )
 }

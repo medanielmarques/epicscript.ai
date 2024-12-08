@@ -1,3 +1,4 @@
+import { useToast } from "@/hooks/use-toast"
 import { api } from "@/utils/api"
 import { useState } from "react"
 
@@ -15,11 +16,15 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
 
 export function EmailForm() {
   const [error, setError] = useState<string | null>(null)
+  const { toast } = useToast()
 
   const { mutate: submitEmail, isPending } = api.waitlist.join.useMutation({
     onSuccess: () => {
-      // You could add a toast notification here
       setError(null)
+      toast({
+        className: "bg-green-100 text-green-900 font-bold",
+        title: "✅ Thanks for joining! We'll keep you updated.",
+      })
     },
     onError: (err) => {
       setError(err.message)

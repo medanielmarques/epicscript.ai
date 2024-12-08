@@ -2,6 +2,8 @@ import { cardRouter } from "@/server/api/routers/card"
 import { scriptRouter } from "@/server/api/routers/script"
 import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc"
 
+import { waitlistRouter } from "./routers/waitlist"
+
 /**
  * This is the primary router for your server.
  *
@@ -10,6 +12,7 @@ import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc"
 export const appRouter = createTRPCRouter({
   scriptRouter,
   cardRouter,
+  waitlist: waitlistRouter,
 })
 
 // export type definition of API

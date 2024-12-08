@@ -5,6 +5,8 @@ import { api } from "@/utils/api"
 import { supabase } from "@/utils/supabase"
 import { HighlightInit } from "@highlight-run/next/client"
 import { SessionContextProvider } from "@supabase/auth-helpers-react"
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { type AppType } from "next/app"
 import { Inter } from "next/font/google"
 import Head from "next/head"
@@ -58,6 +60,8 @@ const MyApp: AppType = ({ Component, pageProps }) => {
           >
             <AuthGuard>
               <Component {...pageProps} />
+              <Analytics />
+              <SpeedInsights />
             </AuthGuard>
           </SessionContextProvider>
         </PostHogProvider>

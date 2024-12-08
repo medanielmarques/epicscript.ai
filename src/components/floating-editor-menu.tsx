@@ -52,7 +52,7 @@ function useFloatingMenu(editor: ReturnType<typeof useEditor>) {
   return menuPosition
 }
 
-export function FloatingFormatMenu({ editor }: { editor: Editor | null }) {
+export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
   const position = useFloatingMenu(editor)
   const utils = api.useUtils()
 

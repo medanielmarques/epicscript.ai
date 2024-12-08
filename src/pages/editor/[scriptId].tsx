@@ -1,4 +1,4 @@
-import { FloatingFormatMenu } from "@/components/floating-formatting-menu"
+import { FloatingEditorMenu } from "@/components/floating-editor-menu"
 import { Header } from "@/components/header"
 import { ResearchSidebar } from "@/components/research-sidebar"
 import { useAutoSave } from "@/hooks/use-auto-save"
@@ -31,7 +31,7 @@ export default function EditorPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header editor={editor} />
-      <FloatingFormatMenu editor={editor} />
+      <FloatingEditorMenu editor={editor} />
       <div className="flex flex-1">
         <div className="flex-1">
           <EditorContent

@@ -9,7 +9,7 @@
 import { db } from "@/server/db"
 import { getUserFromContext } from "@/utils/serverUser"
 import { type User } from "@supabase/supabase-js"
-import { initTRPC } from "@trpc/server"
+import { TRPCError, initTRPC } from "@trpc/server"
 import { type CreateNextContextOptions } from "@trpc/server/adapters/next"
 import superjson from "superjson"
 import { ZodError } from "zod"
@@ -21,6 +21,11 @@ import { ZodError } from "zod"
  *
  * These allow you to access things when processing a request, like the database, the session, etc.
  */
+
+export type Context = {
+  db: typeof db
+  user: User | undefined
+}
 
 type CreateContextOptions = Record<string, never>
 
@@ -104,3 +109,23 @@ export const createTRPCRouter = t.router
  * are logged in.
  */
 export const publicProcedure = t.procedure
+
+const isAuthed = t.middleware(async ({ ctx, next }) => {
+  if (!ctx.user) {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+      message: "You must be logged in to access this resource",
+    })
+  }
+
+  return next({
+    ctx: {
+      ...ctx,
+      // Ensure user is available in ctx
+      user: ctx.user,
+      userId: ctx.user.id,
+    },
+  })
+})
+
+export const protectedProcedure = t.procedure.use(isAuthed)

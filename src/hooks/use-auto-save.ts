@@ -3,7 +3,7 @@ import { Editor } from "@tiptap/react"
 import { useEffect } from "react"
 
 export function useAutoSave(editor: Editor | null, scriptId: string) {
-  const { mutate: updateScript } = api.scriptRouter.update.useMutation()
+  const { mutate: updateScript } = api.script.update.useMutation()
 
   useEffect(() => {
     if (!editor) return

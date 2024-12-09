@@ -4,10 +4,9 @@ import { Editor } from "@tiptap/react"
 import { Loader2 } from "lucide-react"
 
 export function ResearchSidebar({ editor }: { editor: Editor | null }) {
-  const { data: cards, isLoading: isLoadingCards } =
-    api.cardRouter.get.useQuery({
-      scriptId: "glcjgwpkpmtw",
-    })
+  const { data: cards, isLoading: isLoadingCards } = api.cards.get.useQuery({
+    scriptId: "glcjgwpkpmtw",
+  })
 
   return (
     <div className="w-full border-l border-gray-200 bg-white md:w-96">

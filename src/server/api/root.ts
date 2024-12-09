@@ -9,8 +9,8 @@ import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc"
  * All routers added in /api/routers should be manually added here.
  */
 export const appRouter = createTRPCRouter({
-  scriptRouter,
-  cardRouter,
+  script: scriptRouter,
+  cards: cardRouter,
   waitlist: waitlistRouter,
 })
 

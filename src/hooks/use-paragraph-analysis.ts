@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react"
 
 export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
   const utils = api.useUtils()
-  const { mutate: analyzeScript } = api.scriptRouter.analyze.useMutation({
+  const { mutate: analyzeScript } = api.script.analyze.useMutation({
     onSuccess: () => {
-      void utils.cardRouter.get.invalidate()
+      void utils.cards.get.invalidate()
     },
   })
 

@@ -63,7 +63,7 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
         editor.state.selection.to,
       ) || ""
 
-    // utils.scriptRouter.research.query({ query })
+    // utils.script.research.query({ query })
   }
 
   if (!position.show) return null

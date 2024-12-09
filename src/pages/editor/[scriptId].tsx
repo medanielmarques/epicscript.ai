@@ -13,7 +13,7 @@ export default function EditorPage() {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 
-  const { data: script } = api.scriptRouter.get.useQuery({
+  const { data: script } = api.script.get.useQuery({
     id: scriptId,
   })
 

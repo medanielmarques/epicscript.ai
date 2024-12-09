@@ -1,4 +1,4 @@
-import { createTRPCRouter, publicProcedure } from "@/server/api/trpc"
+import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
 import { analyzeScript } from "@/server/api/use-cases/script/analyze-script"
 import { createScript } from "@/server/api/use-cases/script/create-script"
 import { getScript } from "@/server/api/use-cases/script/get-script"
@@ -6,11 +6,11 @@ import { updateScript } from "@/server/api/use-cases/script/update-script"
 import { z } from "zod"
 
 export const scriptRouter = createTRPCRouter({
-  analyze: publicProcedure
+  analyze: protectedProcedure
     .input(z.object({ id: z.string(), query: z.string() }))
     .mutation(async ({ input }) => analyzeScript(input.id, input.query)),
 
-  create: publicProcedure
+  create: protectedProcedure
     .input(
       z.object({
         userId: z.string(),
@@ -19,7 +19,7 @@ export const scriptRouter = createTRPCRouter({
     )
     .mutation(async ({ input }) => createScript(input)),
 
-  update: publicProcedure
+  update: protectedProcedure
     .input(
       z.object({
         id: z.string(),
@@ -29,7 +29,7 @@ export const scriptRouter = createTRPCRouter({
     )
     .mutation(async ({ input }) => updateScript(input)),
 
-  get: publicProcedure
+  get: protectedProcedure
     .input(z.object({ id: z.string() }))
     .query(async ({ input }) => getScript(input.id)),
 })

@@ -2,8 +2,7 @@ import { useSupabaseClient } from "@supabase/auth-helpers-react"
 import { useRouter } from "next/router"
 import { type ReactNode, useEffect } from "react"
 
-// Lista de rotas públicas que não precisam de autenticação
-const PUBLIC_ROUTES = ["/"]
+const PROTECTED_ROUTES = ["/user", "/editor"]
 
 type AuthGuardProps = {
   children: ReactNode
@@ -19,22 +18,31 @@ export function AuthGuard({ children }: AuthGuardProps) {
         data: { session },
       } = await supabase.auth.getSession()
 
-      const isPublicRoute = PUBLIC_ROUTES.includes(router.pathname)
+      const isProtectedRoute = PROTECTED_ROUTES.some((route) =>
+        router.pathname.startsWith(route),
+      )
 
-      if (!session && !isPublicRoute) {
-        router.push("/")
+      if (!session && isProtectedRoute) {
+        void router.push("/")
       } else if (session && router.pathname === "/") {
-        router.push("/user")
+        void router.push("/user")
       }
     }
 
-    checkAuth()
+    // Initial check
+    void checkAuth()
 
-    // Opcional: escutar mudanças na sessão
+    // Listen to auth changes
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(() => {
-      checkAuth()
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      // Immediately check and redirect if needed
+      if (
+        !session &&
+        PROTECTED_ROUTES.some((route) => router.pathname.startsWith(route))
+      ) {
+        void router.push("/")
+      }
     })
 
     return () => {

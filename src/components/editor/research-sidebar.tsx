@@ -1,10 +1,9 @@
 import { ResearchInfoCard } from "@/components/editor/research-info-card"
 import { api } from "@/utils/api"
-import { Editor } from "@tiptap/react"
 import { Loader2 } from "lucide-react"
 import { useRouter } from "next/router"
 
-export function ResearchSidebar({ editor }: { editor: Editor | null }) {
+export function ResearchSidebar() {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 

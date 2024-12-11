@@ -11,8 +11,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
+import { Bookmark, Lightbulb, Search } from "lucide-react"
 import { useRef, useState } from "react"
 
 type NewResearchCardProps = {
@@ -101,226 +103,166 @@ export function NewResearchCard({
         open={!isCollapsed}
         onOpenChange={(open) => handleCollapseChange(!open)}
       >
-        <Popover
-          open={isCollapsed ? false : isOpen && isHovering}
-          onOpenChange={setIsOpen}
-        >
-          <PopoverTrigger asChild>
-            <div className="flex items-center justify-between p-4">
-              <div
-                className="flex-1 cursor-pointer"
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}
-              >
-                <h3 className="font-medium">{content.context.topic}</h3>
-                <div className="flex items-center gap-2">
-                  <p className="text-sm text-muted-foreground">
-                    {content.context.type}
-                  </p>
-                  <Badge
-                    variant={
-                      content.context.confidence === "high"
-                        ? "default"
-                        : content.context.confidence === "medium"
-                          ? "secondary"
-                          : "outline"
-                    }
-                  >
-                    {content.context.confidence}
-                  </Badge>
-                </div>
-              </div>
-              <CollapsibleTrigger asChild>
-                <Button variant="ghost" size="sm">
-                  {isCollapsed ? "Show" : "Hide"}
-                </Button>
-              </CollapsibleTrigger>
-            </div>
-          </PopoverTrigger>
-          <PopoverContent
-            className="w-[200px] p-2"
+        <div className="flex items-center justify-between p-4">
+          <div
+            className="flex-1 cursor-pointer"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
-            <div className="space-y-2">
-              <p className="text-center text-sm text-muted-foreground">
-                Wanna try something different?
+            <h3 className="font-medium">{content.context.topic}</h3>
+            <div className="flex items-center gap-2">
+              <p className="text-sm text-muted-foreground">
+                {content.context.type}
               </p>
-              <div className="flex flex-col gap-2">
-                <Button
-                  variant="default"
-                  size="sm"
-                  className="w-full"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    regenerateCard({ id })
-                  }}
-                >
-                  Regenerate
-                </Button>
-                <Button
-                  variant="destructive"
-                  size="sm"
-                  className="w-full"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    onDelete()
-                  }}
-                >
-                  Delete
-                </Button>
-              </div>
+              <Badge
+                variant={
+                  content.context.confidence === "high"
+                    ? "default"
+                    : content.context.confidence === "medium"
+                      ? "secondary"
+                      : "outline"
+                }
+              >
+                {content.context.confidence}
+              </Badge>
             </div>
-          </PopoverContent>
-        </Popover>
+          </div>
+          <CollapsibleTrigger asChild>
+            <Button variant="ghost" size="sm">
+              {isCollapsed ? "Show" : "Hide"}
+            </Button>
+          </CollapsibleTrigger>
+        </div>
 
         <CollapsibleContent>
-          <div className="space-y-4 p-4 pt-0">
-            <Section title="Key Points">
-              <List items={content.keyPoints} />
-            </Section>
+          <div className="border-t">
+            <Tabs defaultValue="essentials">
+              <TabsList className="w-full">
+                <TabsTrigger
+                  value="essentials"
+                  className="flex-1 [&[data-state=active]>svg]:fill-foreground [&[data-state=active]>svg]:text-foreground"
+                >
+                  <Bookmark className="mr-2 h-4 w-4" />
+                  Essentials
+                </TabsTrigger>
+                <TabsTrigger
+                  value="research"
+                  className="flex-1 [&[data-state=active]>svg]:fill-foreground [&[data-state=active]>svg]:text-foreground"
+                >
+                  <Search className="mr-2 h-4 w-4" />
+                  Research
+                </TabsTrigger>
+                <TabsTrigger
+                  value="insights"
+                  className="flex-1 [&[data-state=active]>svg]:fill-foreground [&[data-state=active]>svg]:text-foreground"
+                >
+                  <Lightbulb className="mr-2 h-4 w-4" />
+                  Insights
+                </TabsTrigger>
+              </TabsList>
 
-            {content.productionDetails?.relevant && (
-              <Section title="Production Details">
-                <div className="space-y-2">
-                  {content.productionDetails.details.map((detail, i) => (
-                    <div key={i} className="rounded-md bg-gray-50 p-2">
-                      <p className="text-sm text-gray-700">{detail.fact}</p>
-                      <div className="mt-1 flex items-center gap-2 text-xs text-gray-500">
-                        <span>Source: {detail.source}</span>
-                        <Badge variant="outline" className="text-xs">
-                          {detail.confidence}
-                        </Badge>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Section>
-            )}
-
-            {content.technicalAnalysis?.relevant && (
-              <Section title="Technical Analysis">
-                {content.technicalAnalysis.details.map((detail, i) => (
-                  <div key={i} className="space-y-1">
-                    <p className="text-sm font-medium text-gray-700">
-                      {detail.aspect}
-                    </p>
-                    <p className="text-sm text-gray-600">{detail.analysis}</p>
-                    {detail.comparisons.length > 0 && (
-                      <div className="flex flex-wrap gap-1">
-                        {detail.comparisons.map((comp, j) => (
-                          <Badge key={j} variant="secondary">
-                            {comp}
-                          </Badge>
-                        ))}
-                      </div>
-                    )}
+              <div className="p-4">
+                <TabsContent value="essentials">
+                  <div className="space-y-3">
+                    <Section title="Key Points">
+                      <List items={content.essentials.keyPoints} />
+                    </Section>
+                    <Section title="Quick Facts">
+                      {content.essentials.quickFacts.map((fact, i) => (
+                        <div key={i} className="rounded-md bg-gray-50 p-2">
+                          <p className="text-sm">{fact.fact}</p>
+                          <div className="mt-1 flex items-center gap-2">
+                            <span className="text-xs text-gray-500">
+                              Source: {fact.source}
+                            </span>
+                            <Badge variant="outline">{fact.confidence}</Badge>
+                          </div>
+                        </div>
+                      ))}
+                    </Section>
                   </div>
-                ))}
-              </Section>
-            )}
+                </TabsContent>
 
-            <Section title="Cultural Context">
-              <div className="space-y-3">
-                <p className="text-sm text-gray-600">
-                  {content.culturalContext.timeContext}
-                </p>
-                <div>
-                  <p className="mb-1 text-xs text-gray-500">Impact</p>
-                  <List items={content.culturalContext.impact} />
-                </div>
-                <div>
-                  <p className="mb-1 text-xs text-gray-500">Reception</p>
-                  <div className="space-y-2">
-                    <p className="text-sm text-gray-600">
-                      {content.culturalContext.reception.critical}
-                    </p>
-                    <p className="text-sm text-gray-600">
-                      {content.culturalContext.reception.audience}
-                    </p>
-                    <List items={content.culturalContext.reception.metrics} />
+                <TabsContent value="research">
+                  <div className="space-y-4">
+                    <Section title="Research Suggestions">
+                      {content.research.suggestions.map((suggestion, i) => (
+                        <div key={i} className="space-y-1">
+                          <div className="flex items-center gap-2">
+                            <Badge
+                              variant={
+                                suggestion.priority === "high"
+                                  ? "default"
+                                  : "outline"
+                              }
+                            >
+                              {suggestion.priority}
+                            </Badge>
+                            <p className="font-medium">{suggestion.topic}</p>
+                          </div>
+                          <div className="flex flex-wrap gap-1">
+                            {suggestion.keywords.map((keyword, j) => (
+                              <Badge key={j} variant="secondary">
+                                {keyword}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </Section>
+
+                    <Section title="Sources">
+                      {content.research.sources.map((source, i) => (
+                        <div key={i} className="rounded-md border p-2">
+                          <div className="flex items-center gap-2">
+                            <Badge variant="outline">{source.type}</Badge>
+                            <p className="text-sm font-medium">
+                              {source.title}
+                            </p>
+                          </div>
+                          <p className="mt-1 text-sm text-gray-600">
+                            {source.relevance}
+                          </p>
+                        </div>
+                      ))}
+                    </Section>
                   </div>
-                </div>
+                </TabsContent>
+
+                <TabsContent value="insights">
+                  <div className="space-y-4">
+                    <Section title="Angles">
+                      <List items={content.insights.angles} />
+                    </Section>
+                    <Section title="Visual Ideas">
+                      <List items={content.insights.visualIdeas} />
+                    </Section>
+                    <Section title="Context">
+                      {content.insights.context.historical && (
+                        <div className="rounded-md bg-gray-50 p-2">
+                          <p className="text-xs text-gray-500">
+                            Historical Context
+                          </p>
+                          <p className="text-sm">
+                            {content.insights.context.historical}
+                          </p>
+                        </div>
+                      )}
+                      {content.insights.context.cultural && (
+                        <div className="mt-2 rounded-md bg-gray-50 p-2">
+                          <p className="text-xs text-gray-500">
+                            Cultural Context
+                          </p>
+                          <p className="text-sm">
+                            {content.insights.context.cultural}
+                          </p>
+                        </div>
+                      )}
+                    </Section>
+                  </div>
+                </TabsContent>
               </div>
-            </Section>
-
-            <Section title="Research Suggestions">
-              {content.researchSuggestions.map((suggestion, i) => (
-                <div key={i} className="space-y-1 rounded-md border p-2">
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm font-medium text-gray-700">
-                      {suggestion.topic}
-                    </p>
-                    <Badge
-                      variant={
-                        suggestion.priority === "high"
-                          ? "default"
-                          : suggestion.priority === "medium"
-                            ? "secondary"
-                            : "outline"
-                      }
-                    >
-                      {suggestion.priority}
-                    </Badge>
-                  </div>
-                  <p className="text-sm text-gray-600">
-                    {suggestion.relevance}
-                  </p>
-                  <div className="flex flex-wrap gap-1">
-                    {suggestion.keywords.map((keyword, j) => (
-                      <Badge key={j} variant="outline">
-                        {keyword}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </Section>
-
-            <Section title="References">
-              {content.references.map((ref, i) => (
-                <div key={i} className="space-y-1 rounded-md border p-2">
-                  <div className="flex items-center gap-2">
-                    <Badge variant="outline">{ref.type}</Badge>
-                    <p className="text-sm font-medium text-gray-700">
-                      {ref.title}
-                    </p>
-                  </div>
-                  <p className="text-sm text-gray-600">{ref.why}</p>
-                  {ref.key_timestamp && (
-                    <p className="text-xs text-gray-500">
-                      Timestamp: {ref.key_timestamp}
-                    </p>
-                  )}
-                  {ref.quote && (
-                    <p className="text-sm italic text-gray-600">
-                      "{ref.quote}"
-                    </p>
-                  )}
-                </div>
-              ))}
-            </Section>
-
-            <Section title="Content Enhancement">
-              <div className="space-y-3">
-                <div>
-                  <p className="mb-1 text-xs text-gray-500">Information Gaps</p>
-                  <List items={content.contentEnhancement.gaps} />
-                </div>
-                <div>
-                  <p className="mb-1 text-xs text-gray-500">Unique Angles</p>
-                  <List items={content.contentEnhancement.angles} />
-                </div>
-                <div>
-                  <p className="mb-1 text-xs text-gray-500">Potential Hooks</p>
-                  <List items={content.contentEnhancement.hooks} />
-                </div>
-                <div>
-                  <p className="mb-1 text-xs text-gray-500">Visual Ideas</p>
-                  <List items={content.contentEnhancement.visualIdeas} />
-                </div>
-              </div>
-            </Section>
+            </Tabs>
           </div>
         </CollapsibleContent>
       </Collapsible>

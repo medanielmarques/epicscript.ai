@@ -1,55 +1,48 @@
+type Confidence = "high" | "medium" | "low"
+
+type Context = {
+  topic: string
+  type: string
+  confidence: Confidence
+}
+
+type QuickFact = {
+  fact: string
+  source: string
+  confidence: Confidence
+}
+
+type ResearchSuggestion = {
+  topic: string
+  keywords: string[]
+  priority: Confidence
+}
+
+type Source = {
+  type: string
+  title: string
+  relevance: string
+}
+
+type InsightContext = {
+  historical: string
+  cultural: string
+}
+
 export type ResearchCardContent = {
-  context: {
-    topic: string
-    type: string
-    confidence: "high" | "medium" | "low"
-    category: string
+  context: Context
+  essentials: {
+    keyPoints: string[]
+    quickFacts: QuickFact[]
   }
-  keyPoints: string[]
-  productionDetails?: {
-    relevant: boolean
-    details: Array<{
-      fact: string
-      source: string
-      confidence: "high" | "medium" | "low"
-    }>
+  research: {
+    suggestions: ResearchSuggestion[]
+    sources: Source[]
   }
-  technicalAnalysis?: {
-    relevant: boolean
-    details: Array<{
-      aspect: string
-      analysis: string
-      comparisons: string[]
-    }>
-  }
-  culturalContext: {
-    timeContext: string
-    impact: string[]
-    reception: {
-      critical: string
-      audience: string
-      metrics: string[]
-    }
-  }
-  researchSuggestions: Array<{
-    topic: string
-    relevance: string
-    keywords: string[]
-    priority: "high" | "medium" | "low"
-    estimatedValue: string
-  }>
-  references: Array<{
-    type: "video" | "article" | "wiki" | "book" | "interview"
-    title: string
-    why: string
-    key_timestamp?: string
-    quote?: string
-  }>
-  contentEnhancement: {
-    gaps: string[]
+  insights: {
     angles: string[]
-    hooks: string[]
     visualIdeas: string[]
+    context: InsightContext
   }
 }
 

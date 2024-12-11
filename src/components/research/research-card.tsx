@@ -54,7 +54,6 @@ export function NewResearchCard({
   isCollapsed: initialCollapsed,
   onDelete,
 }: NewResearchCardProps) {
-  const [isHovered, setIsHovered] = useState(false)
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
 
   const utils = api.useUtils()
@@ -71,51 +70,62 @@ export function NewResearchCard({
   }
 
   return (
-    <Card
-      className="relative overflow-hidden"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      {isHovered ? (
-        <div className="absolute inset-0 flex items-center justify-center gap-4 bg-white/95">
-          <Button variant="outline" onClick={() => regenerateCard({ id })}>
-            Regenerate
-          </Button>
-          <Button variant="destructive" onClick={onDelete}>
-            Delete
-          </Button>
-        </div>
-      ) : null}
-
+    <Card className="relative">
       <Collapsible
         open={!isCollapsed}
         onOpenChange={(open) => handleCollapseChange(!open)}
       >
-        <div className="flex items-center justify-between p-4">
-          <div>
-            <h3 className="font-medium">{content.context.topic}</h3>
-            <div className="flex items-center gap-2">
-              <p className="text-sm text-muted-foreground">
-                {content.context.type}
-              </p>
-              <Badge
-                variant={
-                  content.context.confidence === "high"
-                    ? "default"
-                    : content.context.confidence === "medium"
-                      ? "secondary"
-                      : "outline"
-                }
-              >
-                {content.context.confidence}
-              </Badge>
+        <div className="space-y-2 p-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="font-medium">{content.context.topic}</h3>
+              <div className="flex items-center gap-2">
+                <p className="text-sm text-muted-foreground">
+                  {content.context.type}
+                </p>
+                <Badge
+                  variant={
+                    content.context.confidence === "high"
+                      ? "default"
+                      : content.context.confidence === "medium"
+                        ? "secondary"
+                        : "outline"
+                  }
+                >
+                  {content.context.confidence}
+                </Badge>
+              </div>
             </div>
+            <CollapsibleTrigger asChild>
+              <Button variant="ghost" size="sm">
+                {isCollapsed ? "Show" : "Hide"}
+              </Button>
+            </CollapsibleTrigger>
           </div>
-          <CollapsibleTrigger asChild>
-            <Button variant="ghost" size="sm">
-              {isCollapsed ? "Show" : "Hide"}
+
+          <div className="flex items-center gap-2 border-t pt-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={(e) => {
+                e.stopPropagation()
+                regenerateCard({ id })
+              }}
+            >
+              Regenerate
             </Button>
-          </CollapsibleTrigger>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={(e) => {
+                e.stopPropagation()
+                onDelete()
+              }}
+              className="text-destructive hover:text-destructive"
+            >
+              Delete
+            </Button>
+          </div>
         </div>
 
         <CollapsibleContent>

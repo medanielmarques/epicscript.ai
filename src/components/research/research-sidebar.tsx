@@ -15,20 +15,11 @@ export function ResearchSidebar() {
   const utils = api.useUtils()
 
   const { data: cards, isLoading } = api.cards.get.useQuery({ scriptId })
-  // const { mutate: updateAllCards } = api.cards.updateAll.useMutation()
   const { mutate: deleteCard } = api.cards.delete.useMutation({
     onSuccess: () => {
       void utils.cards.get.invalidate()
     },
   })
-
-  const handleCollapseAll = () => {
-    // updateAllCards({ scriptId, isCollapsed: true })
-  }
-
-  const handleExpandAll = () => {
-    // updateAllCards({ scriptId, isCollapsed: false })
-  }
 
   return (
     <div
@@ -37,31 +28,25 @@ export function ResearchSidebar() {
         isCollapsed ? "w-12" : "w-full md:w-96",
       )}
     >
+      {/* Collapse button - positioned in the middle */}
+      <div className="fixed inset-y-0 flex w-12 items-center">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="z-20 -ml-4 h-8 w-8 transform rounded-full border bg-white shadow-sm"
+          onClick={() => setIsCollapsed(!isCollapsed)}
+        >
+          {isCollapsed ? (
+            <ChevronLeft className="h-4 w-4" />
+          ) : (
+            <ChevronRight className="h-4 w-4" />
+          )}
+        </Button>
+      </div>
+
       {/* Main content - only show when not collapsed */}
       <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>
-        <div className="sticky top-0 z-10 border-b border-gray-200 bg-white p-4">
-          <div className="flex items-center justify-between">
-            <div className="flex gap-2">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8"
-                onClick={() => setIsCollapsed(true)}
-              >
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-
-              <Button variant="outline" size="sm" onClick={handleCollapseAll}>
-                Hide All
-              </Button>
-              <Button variant="outline" size="sm" onClick={handleExpandAll}>
-                Show All
-              </Button>
-            </div>
-          </div>
-        </div>
-
-        <div className="max-h-[calc(100vh-4rem)] overflow-y-auto p-4 scrollbar-hide">
+        <div className="max-h-screen overflow-y-auto p-6 scrollbar-hide">
           <div className="flex flex-col gap-4">
             {isLoading ? (
               <ResearchCardSkeleton />
@@ -87,22 +72,10 @@ export function ResearchSidebar() {
 
       {/* Collapsed state - show minimal UI */}
       {isCollapsed && (
-        <div className="flex h-full flex-col">
-          <div className="border-b border-gray-200 p-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8"
-              onClick={() => setIsCollapsed(false)}
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </Button>
-          </div>
-          <div className="flex flex-1 items-center justify-center">
-            <span className="rotate-90 text-sm font-medium text-gray-500">
-              Research
-            </span>
-          </div>
+        <div className="fixed inset-y-0 right-0 flex w-12 items-center justify-center">
+          <span className="rotate-90 text-sm font-medium text-gray-500">
+            Research
+          </span>
         </div>
       )}
     </div>

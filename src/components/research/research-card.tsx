@@ -61,6 +61,7 @@ export function NewResearchCard({
 }: NewResearchCardProps) {
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
   const [isOpen, setIsOpen] = useState(false)
+  const [isHovering, setIsHovering] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout>()
 
   const utils = api.useUtils()
@@ -78,15 +79,20 @@ export function NewResearchCard({
 
   const handleMouseEnter = () => {
     if (isCollapsed) return
+    setIsHovering(true)
     clearTimeout(timeoutRef.current)
-    setIsOpen(true)
+    timeoutRef.current = setTimeout(() => {
+      setIsOpen(true)
+    }, 500)
   }
 
   const handleMouseLeave = () => {
     if (isCollapsed) return
+    setIsHovering(false)
+    clearTimeout(timeoutRef.current)
     timeoutRef.current = setTimeout(() => {
       setIsOpen(false)
-    }, 300)
+    }, 100)
   }
 
   return (
@@ -95,7 +101,10 @@ export function NewResearchCard({
         open={!isCollapsed}
         onOpenChange={(open) => handleCollapseChange(!open)}
       >
-        <Popover open={isCollapsed ? false : isOpen} onOpenChange={setIsOpen}>
+        <Popover
+          open={isCollapsed ? false : isOpen && isHovering}
+          onOpenChange={setIsOpen}
+        >
           <PopoverTrigger asChild>
             <div className="flex items-center justify-between p-4">
               <div

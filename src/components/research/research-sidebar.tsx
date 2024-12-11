@@ -2,6 +2,7 @@ import { NewResearchCard } from "@/components/research/research-card"
 import { ResearchCardSkeleton } from "@/components/research/research-card-skeleton"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useRouter } from "next/router"
@@ -36,31 +37,25 @@ export function ResearchSidebar() {
         isCollapsed ? "w-12" : "w-full md:w-96",
       )}
     >
-      {/* Collapse toggle button */}
-      <Button
-        variant="ghost"
-        size="icon"
-        className="absolute -left-4 top-1/2 z-20 h-8 w-8 -translate-y-1/2 rounded-full border bg-white shadow-md"
-        onClick={() => setIsCollapsed(!isCollapsed)}
-      >
-        {isCollapsed ? (
-          <ChevronRight className="h-4 w-4" />
-        ) : (
-          <ChevronLeft className="h-4 w-4" />
-        )}
-      </Button>
-
       {/* Main content - only show when not collapsed */}
       <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>
         <div className="sticky top-0 z-10 border-b border-gray-200 bg-white p-4">
           <div className="flex items-center justify-between">
-            <h5 className="text-lg font-semibold">AI Research Assistant</h5>
             <div className="flex gap-2">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8"
+                onClick={() => setIsCollapsed(true)}
+              >
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+
               <Button variant="outline" size="sm" onClick={handleCollapseAll}>
-                Collapse All
+                Hide All
               </Button>
               <Button variant="outline" size="sm" onClick={handleExpandAll}>
-                Expand All
+                Show All
               </Button>
             </div>
           </div>
@@ -75,7 +70,7 @@ export function ResearchSidebar() {
                 <NewResearchCard
                   key={card.id}
                   id={card.id}
-                  content={card.content}
+                  content={card.content as ResearchCardContent}
                   isCollapsed={card.isCollapsed}
                   onDelete={() => deleteCard({ id: card.id })}
                 />
@@ -92,10 +87,22 @@ export function ResearchSidebar() {
 
       {/* Collapsed state - show minimal UI */}
       {isCollapsed && (
-        <div className="flex h-full items-center justify-center">
-          <span className="rotate-90 text-sm font-medium text-gray-500">
-            Research
-          </span>
+        <div className="flex h-full flex-col">
+          <div className="border-b border-gray-200 p-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8"
+              onClick={() => setIsCollapsed(false)}
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+          </div>
+          <div className="flex flex-1 items-center justify-center">
+            <span className="rotate-90 text-sm font-medium text-gray-500">
+              Research
+            </span>
+          </div>
         </div>
       )}
     </div>

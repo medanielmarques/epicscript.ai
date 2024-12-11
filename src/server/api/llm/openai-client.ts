@@ -1,8 +1,7 @@
 import { env } from "@/env"
+import { ANALYZE_SCRIPT_SYSTEM_PROMPT } from "@/server/api/llm/prompts/analyze-script-prompt"
+import { scriptResponseSchema } from "@/server/api/use-cases/script/types"
 import OpenAI from "openai"
-
-import { scriptResponseSchema } from "../use-cases/script/types"
-import { ANALYZE_SCRIPT_SYSTEM_PROMPT } from "./prompts/analyze-script-prompt"
 
 export async function getScriptAnalysisFromAI(query: string) {
   const openai = new OpenAI({

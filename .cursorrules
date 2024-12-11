@@ -45,5 +45,5 @@
 - The design should be easy to use.
 - The design should be beautiful.
 - The design should be consistent.
-- Leverage shadcn components design as much as possible, don't reinvent the wheel. That means not changing the default styles of the components so much, only when it makes sense.
+- Leverage shadcn components design as much as possible, don't reinvent the wheel. That means not changing the default styles of the components so much, only when it makes sense. Leverage shadcn ui components to do that, even if i dont have the component in the codebase yet, I'll install it if you in include one that is not in the codebase yet.
 - Don't worry about mobile design, focus on desktop first, because since this is a script writer, the user will write on desktop.

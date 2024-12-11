@@ -78,15 +78,7 @@ export function NewResearchCard({
     >
       {isHovered ? (
         <div className="absolute inset-0 flex items-center justify-center gap-4 bg-white/95">
-          <Button
-            variant="outline"
-            onClick={() =>
-              regenerateCard({
-                id,
-                feedback: "Previous analysis was not relevant",
-              })
-            }
-          >
+          <Button variant="outline" onClick={() => regenerateCard({ id })}>
             Regenerate
           </Button>
           <Button variant="destructive" onClick={onDelete}>

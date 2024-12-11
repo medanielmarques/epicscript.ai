@@ -9,6 +9,7 @@ export async function getCards(scriptId: string) {
       columns: {
         id: true,
         content: true,
+        isCollapsed: true,
       },
     })
 

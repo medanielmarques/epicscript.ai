@@ -1,6 +1,6 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { Header } from "@/components/editor/header"
-import { ResearchSidebar } from "@/components/editor/research-sidebar"
+import { ResearchSidebar } from "@/components/research/research-sidebar"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
 import { useScriptEditor } from "@/hooks/use-script-editor"
@@ -40,7 +40,7 @@ export default function EditorPage() {
           />
         </div>
 
-        <ResearchSidebar editor={editor} />
+        <ResearchSidebar />
       </div>
     </div>
   )

@@ -16,8 +16,16 @@ export const cardRouter = createTRPCRouter({
     .query(async ({ input }) => getCards(input.scriptId)),
 
   update: protectedProcedure
-    .input(z.object({ id: z.string(), content: z.any() }))
-    .mutation(async ({ input }) => updateCard(input.id, input.content)),
+    .input(
+      z.object({
+        id: z.string(),
+        content: z.any(),
+        isCollapsed: z.boolean(),
+      }),
+    )
+    .mutation(async ({ input }) =>
+      updateCard(input.id, input.content, input.isCollapsed),
+    ),
 
   delete: protectedProcedure
     .input(z.object({ id: z.string() }))

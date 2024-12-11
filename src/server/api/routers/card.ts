@@ -24,11 +24,6 @@ export const cardRouter = createTRPCRouter({
     .mutation(async ({ input }) => deleteCard(input.id)),
 
   regenerate: protectedProcedure
-    .input(
-      z.object({
-        id: z.string(),
-        feedback: z.string(),
-      }),
-    )
-    .mutation(async ({ input }) => regenerateCard(input.id, input.feedback)),
+    .input(z.object({ id: z.string() }))
+    .mutation(async ({ input }) => regenerateCard(input.id)),
 })

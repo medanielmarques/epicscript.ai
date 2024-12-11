@@ -1,4 +1,4 @@
-import { json, pgTable, text, timestamp } from "drizzle-orm/pg-core"
+import { boolean, json, pgTable, text, timestamp } from "drizzle-orm/pg-core"
 import { customAlphabet } from "nanoid"
 
 const alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -22,9 +22,13 @@ export const researchCards = pgTable("research_cards", {
     .notNull()
     .references(() => scripts.id),
   content: json("content").notNull(),
+  paragraphId: text("paragraph_id"),
+  isCollapsed: boolean("is_collapsed").notNull().default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()
     .$onUpdate(() => new Date()),
   deletedAt: timestamp("deleted_at"),
 })
+
+// export type Card = typeof cards.$inferSelect

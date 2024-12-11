@@ -6,14 +6,21 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
 import {
   Bookmark,
-  Eye,
-  EyeOff,
+  ChevronDown,
+  ChevronUp,
   Lightbulb,
+  MoreVertical,
   RotateCw,
   Search,
   Trash2,
@@ -86,47 +93,61 @@ export function NewResearchCard({
         open={!isCollapsed}
         onOpenChange={(open) => handleCollapseChange(!open)}
       >
-        <div className="flex items-center justify-between p-4">
-          <div className="flex-1">
-            <h3 className="font-medium">{content.context.topic}</h3>
-            <div className="flex items-center gap-2">
-              <p className="text-sm text-muted-foreground">
-                {content.context.type}
-              </p>
-              <Badge
-                variant={
-                  content.context.confidence === "high"
-                    ? "default"
-                    : content.context.confidence === "medium"
-                      ? "secondary"
-                      : "outline"
-                }
-              >
-                {content.context.confidence}
-              </Badge>
-            </div>
-          </div>
+        <CollapsibleTrigger asChild>
+          <Button
+            variant="ghost"
+            className="h-6 w-full rounded-none hover:bg-muted/50"
+          >
+            {isCollapsed ? (
+              <ChevronDown className="h-3 w-3" />
+            ) : (
+              <ChevronUp className="h-3 w-3" />
+            )}
+          </Button>
+        </CollapsibleTrigger>
 
-          <div className="flex items-center gap-1">
-            <CollapsibleTrigger asChild>
-              <Button variant="ghost" size="icon">
-                {isCollapsed ? (
-                  <Eye className="h-4 w-4" />
-                ) : (
-                  <EyeOff className="h-4 w-4" />
-                )}
-              </Button>
-            </CollapsibleTrigger>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => regenerateCard({ id })}
-            >
-              <RotateCw className="h-4 w-4" />
-            </Button>
-            <Button variant="ghost" size="icon" onClick={() => {}}>
-              <Trash2 className="h-4 w-4 text-destructive" />
-            </Button>
+        <div className="p-4">
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <h3 className="truncate font-medium">{content.context.topic}</h3>
+              <div className="flex items-center gap-2">
+                <p className="text-sm text-muted-foreground">
+                  {content.context.type}
+                </p>
+                <Badge
+                  variant={
+                    content.context.confidence === "high"
+                      ? "default"
+                      : content.context.confidence === "medium"
+                        ? "secondary"
+                        : "outline"
+                  }
+                >
+                  {content.context.confidence}
+                </Badge>
+              </div>
+            </div>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <MoreVertical className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => regenerateCard({ id })}>
+                  <RotateCw className="mr-2 h-4 w-4" />
+                  Regenerate
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => {}}
+                  className="text-destructive focus:bg-destructive/10 focus:text-destructive"
+                >
+                  <Trash2 className="mr-2 h-4 w-4" />
+                  Delete
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
 

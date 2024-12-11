@@ -6,9 +6,14 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import type { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 type NewResearchCardProps = {
   id: string
@@ -55,6 +60,8 @@ export function NewResearchCard({
   onDelete,
 }: NewResearchCardProps) {
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
+  const [isOpen, setIsOpen] = useState(false)
+  const timeoutRef = useRef<NodeJS.Timeout>()
 
   const utils = api.useUtils()
   const { mutate: updateCard } = api.cards.update.useMutation()
@@ -69,64 +76,94 @@ export function NewResearchCard({
     updateCard({ id, isCollapsed: collapsed })
   }
 
+  const handleMouseEnter = () => {
+    if (isCollapsed) return
+    clearTimeout(timeoutRef.current)
+    setIsOpen(true)
+  }
+
+  const handleMouseLeave = () => {
+    if (isCollapsed) return
+    timeoutRef.current = setTimeout(() => {
+      setIsOpen(false)
+    }, 300)
+  }
+
   return (
     <Card className="relative">
       <Collapsible
         open={!isCollapsed}
         onOpenChange={(open) => handleCollapseChange(!open)}
       >
-        <div className="space-y-2 p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-medium">{content.context.topic}</h3>
-              <div className="flex items-center gap-2">
-                <p className="text-sm text-muted-foreground">
-                  {content.context.type}
-                </p>
-                <Badge
-                  variant={
-                    content.context.confidence === "high"
-                      ? "default"
-                      : content.context.confidence === "medium"
-                        ? "secondary"
-                        : "outline"
-                  }
+        <Popover open={isCollapsed ? false : isOpen} onOpenChange={setIsOpen}>
+          <PopoverTrigger asChild>
+            <div className="flex items-center justify-between p-4">
+              <div
+                className="flex-1 cursor-pointer"
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+              >
+                <h3 className="font-medium">{content.context.topic}</h3>
+                <div className="flex items-center gap-2">
+                  <p className="text-sm text-muted-foreground">
+                    {content.context.type}
+                  </p>
+                  <Badge
+                    variant={
+                      content.context.confidence === "high"
+                        ? "default"
+                        : content.context.confidence === "medium"
+                          ? "secondary"
+                          : "outline"
+                    }
+                  >
+                    {content.context.confidence}
+                  </Badge>
+                </div>
+              </div>
+              <CollapsibleTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  {isCollapsed ? "Show" : "Hide"}
+                </Button>
+              </CollapsibleTrigger>
+            </div>
+          </PopoverTrigger>
+          <PopoverContent
+            className="w-[200px] p-2"
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          >
+            <div className="space-y-2">
+              <p className="text-center text-sm text-muted-foreground">
+                Wanna try something different?
+              </p>
+              <div className="flex flex-col gap-2">
+                <Button
+                  variant="default"
+                  size="sm"
+                  className="w-full"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    regenerateCard({ id })
+                  }}
                 >
-                  {content.context.confidence}
-                </Badge>
+                  Regenerate
+                </Button>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  className="w-full"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onDelete()
+                  }}
+                >
+                  Delete
+                </Button>
               </div>
             </div>
-            <CollapsibleTrigger asChild>
-              <Button variant="ghost" size="sm">
-                {isCollapsed ? "Show" : "Hide"}
-              </Button>
-            </CollapsibleTrigger>
-          </div>
-
-          <div className="flex items-center gap-2 border-t pt-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={(e) => {
-                e.stopPropagation()
-                regenerateCard({ id })
-              }}
-            >
-              Regenerate
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={(e) => {
-                e.stopPropagation()
-                onDelete()
-              }}
-              className="text-destructive hover:text-destructive"
-            >
-              Delete
-            </Button>
-          </div>
-        </div>
+          </PopoverContent>
+        </Popover>
 
         <CollapsibleContent>
           <div className="space-y-4 p-4 pt-0">

@@ -9,7 +9,15 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
-import { Bookmark, Lightbulb, Search } from "lucide-react"
+import {
+  Bookmark,
+  Eye,
+  EyeOff,
+  Lightbulb,
+  RotateCw,
+  Search,
+  Trash2,
+} from "lucide-react"
 import { useRef, useState } from "react"
 
 type NewResearchCardProps = {
@@ -79,7 +87,7 @@ export function NewResearchCard({
         onOpenChange={(open) => handleCollapseChange(!open)}
       >
         <div className="flex items-center justify-between p-4">
-          <div className="flex-1 cursor-pointer">
+          <div className="flex-1">
             <h3 className="font-medium">{content.context.topic}</h3>
             <div className="flex items-center gap-2">
               <p className="text-sm text-muted-foreground">
@@ -98,11 +106,28 @@ export function NewResearchCard({
               </Badge>
             </div>
           </div>
-          <CollapsibleTrigger asChild>
-            <Button variant="ghost" size="sm">
-              {isCollapsed ? "Show" : "Hide"}
+
+          <div className="flex items-center gap-1">
+            <CollapsibleTrigger asChild>
+              <Button variant="ghost" size="icon">
+                {isCollapsed ? (
+                  <Eye className="h-4 w-4" />
+                ) : (
+                  <EyeOff className="h-4 w-4" />
+                )}
+              </Button>
+            </CollapsibleTrigger>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => regenerateCard({ id })}
+            >
+              <RotateCw className="h-4 w-4" />
             </Button>
-          </CollapsibleTrigger>
+            <Button variant="ghost" size="icon" onClick={() => {}}>
+              <Trash2 className="h-4 w-4 text-destructive" />
+            </Button>
+          </div>
         </div>
 
         <CollapsibleContent>

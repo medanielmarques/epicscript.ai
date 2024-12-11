@@ -6,11 +6,6 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
@@ -59,11 +54,9 @@ export function NewResearchCard({
   id,
   content,
   isCollapsed: initialCollapsed,
-  onDelete,
 }: NewResearchCardProps) {
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
-  const [isOpen, setIsOpen] = useState(false)
-  const [isHovering, setIsHovering] = useState(false)
+
   const timeoutRef = useRef<NodeJS.Timeout>()
 
   const utils = api.useUtils()
@@ -79,24 +72,6 @@ export function NewResearchCard({
     updateCard({ id, isCollapsed: collapsed })
   }
 
-  const handleMouseEnter = () => {
-    if (isCollapsed) return
-    setIsHovering(true)
-    clearTimeout(timeoutRef.current)
-    timeoutRef.current = setTimeout(() => {
-      setIsOpen(true)
-    }, 500)
-  }
-
-  const handleMouseLeave = () => {
-    if (isCollapsed) return
-    setIsHovering(false)
-    clearTimeout(timeoutRef.current)
-    timeoutRef.current = setTimeout(() => {
-      setIsOpen(false)
-    }, 100)
-  }
-
   return (
     <Card className="relative">
       <Collapsible
@@ -104,11 +79,7 @@ export function NewResearchCard({
         onOpenChange={(open) => handleCollapseChange(!open)}
       >
         <div className="flex items-center justify-between p-4">
-          <div
-            className="flex-1 cursor-pointer"
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-          >
+          <div className="flex-1 cursor-pointer">
             <h3 className="font-medium">{content.context.topic}</h3>
             <div className="flex items-center gap-2">
               <p className="text-sm text-muted-foreground">

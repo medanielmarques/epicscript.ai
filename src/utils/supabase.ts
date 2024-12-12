@@ -9,9 +9,16 @@ export const supabaseServer = createClient(
   env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
 )
 
+function getBaseUrl() {
+  if (process.env.NEXT_PUBLIC_VERCEL_ENV === "preview") {
+    return `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
+  }
+
+  return process.env.NEXT_PUBLIC_BASE_URL || `https://${process.env.VERCEL_URL}`
+}
+
 export async function signInWithMagicLink(email: string) {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_BASE_URL || `https://${process.env.VERCEL_URL}`
+  const baseUrl = getBaseUrl()
 
   await supabase.auth.signInWithOtp({
     email,

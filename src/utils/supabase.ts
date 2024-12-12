@@ -10,7 +10,7 @@ export const supabaseServer = createClient(
 )
 
 function getBaseUrl() {
-  if (process.env.NEXT_PUBLIC_VERCEL_ENV !== "preview") {
+  if (process.env.NEXT_PUBLIC_VERCEL_ENV === "preview") {
     console.log("Preview environment detected")
     console.log(process.env.NEXT_PUBLIC_VERCEL_URL)
     return `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`

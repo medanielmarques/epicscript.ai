@@ -25,13 +25,12 @@ import {
   Search,
   Trash2,
 } from "lucide-react"
-import { useRef, useState } from "react"
+import { useState } from "react"
 
 type NewResearchCardProps = {
   id: string
   content: ResearchCardContent
   isCollapsed: boolean
-  onDelete: () => void
 }
 
 function Section({
@@ -72,14 +71,16 @@ export function NewResearchCard({
 }: NewResearchCardProps) {
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
 
-  const timeoutRef = useRef<NodeJS.Timeout>()
-
   const utils = api.useUtils()
+
   const { mutate: updateCard } = api.cards.update.useMutation()
+
+  const { mutate: deleteCard } = api.cards.delete.useMutation({
+    onSuccess: () => utils.cards.get.invalidate(),
+  })
+
   const { mutate: regenerateCard } = api.cards.regenerate.useMutation({
-    onSuccess: () => {
-      void utils.cards.get.invalidate()
-    },
+    onSuccess: () => utils.cards.get.invalidate(),
   })
 
   const handleCollapseChange = (collapsed: boolean) => {
@@ -140,7 +141,7 @@ export function NewResearchCard({
                   Regenerate
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  onClick={() => {}}
+                  onClick={() => deleteCard({ id })}
                   className="text-destructive focus:bg-destructive/10 focus:text-destructive"
                 >
                   <Trash2 className="mr-2 h-4 w-4" />

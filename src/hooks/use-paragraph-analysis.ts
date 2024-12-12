@@ -32,7 +32,11 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
           if (paragraph && paragraph.type.name === "paragraph") {
             const paragraphText = paragraph.textContent
 
-            if (paragraphText && paragraphText.trim()) {
+            if (
+              paragraphText &&
+              paragraphText.trim() &&
+              paragraphText.length > 150
+            ) {
               previousParagraphRef.current = paragraphText.trim()
               analyzeScript({
                 id: scriptId,

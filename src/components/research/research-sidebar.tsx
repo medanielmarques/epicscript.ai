@@ -15,11 +15,6 @@ export function ResearchSidebar() {
   const utils = api.useUtils()
 
   const { data: cards, isLoading } = api.cards.get.useQuery({ scriptId })
-  const { mutate: deleteCard } = api.cards.delete.useMutation({
-    onSuccess: () => {
-      void utils.cards.get.invalidate()
-    },
-  })
 
   return (
     <div
@@ -57,7 +52,6 @@ export function ResearchSidebar() {
                   id={card.id}
                   content={card.content as ResearchCardContent}
                   isCollapsed={card.isCollapsed}
-                  onDelete={() => deleteCard({ id: card.id })}
                 />
               ))
             ) : (

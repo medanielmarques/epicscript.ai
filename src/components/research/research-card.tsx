@@ -93,12 +93,11 @@ export function ResearchCard({
 
   return (
     <Card className="relative">
-      {isPendingRegenerateCard ||
-        (isPendingDeleteCard && (
-          <div className="absolute inset-0 z-50 flex items-center justify-center rounded-lg bg-background/80 backdrop-blur-sm">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          </div>
-        ))}
+      {(isPendingRegenerateCard || isPendingDeleteCard) && (
+        <div className="absolute inset-0 z-50 flex items-center justify-center rounded-lg bg-background/80 backdrop-blur-sm">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      )}
       <Collapsible
         open={!isCollapsed}
         onOpenChange={(open) => handleCollapseChange(!open)}

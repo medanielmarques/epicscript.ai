@@ -14,6 +14,9 @@ export const regenerateCard = async (id: string) => {
   if (!card || !card.content) throw new Error("Card not found")
 
   if (process.env.NODE_ENV === "development") {
+    // Add artificial delay in development to simulate API call
+    await new Promise((resolve) => setTimeout(resolve, 2000))
+
     return db
       .update(researchCards)
       .set({ content: MOCK_RESEARCH_CARD })

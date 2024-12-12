@@ -20,6 +20,7 @@ import {
   ChevronDown,
   ChevronUp,
   Lightbulb,
+  Loader2,
   MoreVertical,
   RotateCw,
   Search,
@@ -75,13 +76,15 @@ export function ResearchCard({
 
   const { mutate: updateCard } = api.cards.update.useMutation()
 
-  const { mutate: deleteCard } = api.cards.delete.useMutation({
-    onSuccess: () => utils.cards.get.invalidate(),
-  })
+  const { mutate: deleteCard, isPending: isPendingDeleteCard } =
+    api.cards.delete.useMutation({
+      onSuccess: () => utils.cards.get.invalidate(),
+    })
 
-  const { mutate: regenerateCard } = api.cards.regenerate.useMutation({
-    onSuccess: () => utils.cards.get.invalidate(),
-  })
+  const { mutate: regenerateCard, isPending: isPendingRegenerateCard } =
+    api.cards.regenerate.useMutation({
+      onSuccess: () => utils.cards.get.invalidate(),
+    })
 
   const handleCollapseChange = (collapsed: boolean) => {
     setIsCollapsed(collapsed)
@@ -90,6 +93,12 @@ export function ResearchCard({
 
   return (
     <Card className="relative">
+      {isPendingRegenerateCard ||
+        (isPendingDeleteCard && (
+          <div className="absolute inset-0 z-50 flex items-center justify-center rounded-lg bg-background/80 backdrop-blur-sm">
+            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          </div>
+        ))}
       <Collapsible
         open={!isCollapsed}
         onOpenChange={(open) => handleCollapseChange(!open)}

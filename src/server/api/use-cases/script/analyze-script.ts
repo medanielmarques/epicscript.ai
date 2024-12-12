@@ -8,6 +8,9 @@ export async function analyzeScript(id: string, query: string) {
   let analysis: any
 
   if (env.NODE_ENV === "development") {
+    // Add artificial delay in development to simulate API call
+    await new Promise((resolve) => setTimeout(resolve, 2000))
+
     analysis = scriptResponseSchema.parse(MOCK_RESEARCH_CARD)
   } else {
     analysis = await getScriptAnalysisFromAI(query)

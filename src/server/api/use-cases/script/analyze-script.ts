@@ -4,11 +4,7 @@ import { MOCK_RESEARCH_CARD } from "@/server/api/mocks/research-card-mock"
 import { createCard } from "@/server/api/use-cases/card/create-card"
 import { scriptResponseSchema } from "@/server/api/use-cases/script/types"
 
-export async function analyzeScript(
-  id: string,
-  query: string,
-  paragraphId?: string,
-) {
+export async function analyzeScript(id: string, query: string) {
   let analysis: any
 
   if (env.NODE_ENV === "development") {
@@ -17,7 +13,7 @@ export async function analyzeScript(
     analysis = await getScriptAnalysisFromAI(query)
   }
 
-  await createCard(id, analysis, paragraphId)
+  await createCard(id, analysis, query)
 
   return { success: true }
 }

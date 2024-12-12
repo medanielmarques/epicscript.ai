@@ -25,11 +25,11 @@ export function ResearchSidebar() {
     <div
       className={cn(
         "relative flex flex-col border-l border-gray-200 bg-white transition-all duration-300",
-        isCollapsed ? "w-12" : "w-full md:w-96",
+        isCollapsed ? "w-16" : "w-full md:w-96",
       )}
     >
       {/* Collapse button - positioned in the middle */}
-      <div className="fixed inset-y-0 flex w-12 items-center">
+      <div className="fixed inset-y-0 flex w-16 items-center">
         <Button
           variant="ghost"
           size="icon"
@@ -72,7 +72,7 @@ export function ResearchSidebar() {
 
       {/* Collapsed state - show minimal UI */}
       {isCollapsed && (
-        <div className="fixed inset-y-0 right-0 flex w-12 items-center justify-center">
+        <div className="fixed inset-y-0 right-0 flex w-16 items-center justify-center">
           <span className="rotate-90 text-sm font-medium text-gray-500">
             Research
           </span>

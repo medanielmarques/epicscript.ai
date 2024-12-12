@@ -27,7 +27,7 @@ import {
 } from "lucide-react"
 import { useState } from "react"
 
-type NewResearchCardProps = {
+type ResearchCardProps = {
   id: string
   content: ResearchCardContent
   isCollapsed: boolean
@@ -64,11 +64,11 @@ function List({ items }: { items: string[] }) {
   )
 }
 
-export function NewResearchCard({
+export function ResearchCard({
   id,
   content,
   isCollapsed: initialCollapsed,
-}: NewResearchCardProps) {
+}: ResearchCardProps) {
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
 
   const utils = api.useUtils()

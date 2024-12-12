@@ -1,4 +1,4 @@
-import { NewResearchCard } from "@/components/research/research-card"
+import { ResearchCard } from "@/components/research/research-card"
 import { ResearchCardSkeleton } from "@/components/research/research-card-skeleton"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -52,7 +52,7 @@ export function ResearchSidebar() {
               <ResearchCardSkeleton />
             ) : cards?.length ? (
               cards.map((card) => (
-                <NewResearchCard
+                <ResearchCard
                   key={card.id}
                   id={card.id}
                   content={card.content as ResearchCardContent}

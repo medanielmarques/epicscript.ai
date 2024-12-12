@@ -7,8 +7,16 @@ import { z } from "zod"
 
 export const scriptRouter = createTRPCRouter({
   analyze: protectedProcedure
-    .input(z.object({ id: z.string(), query: z.string() }))
-    .mutation(async ({ input }) => analyzeScript(input.id, input.query)),
+    .input(
+      z.object({
+        id: z.string(),
+        query: z.string(),
+        paragraphId: z.string().optional(),
+      }),
+    )
+    .mutation(async ({ input }) =>
+      analyzeScript(input.id, input.query, input.paragraphId),
+    ),
 
   create: protectedProcedure
     .input(

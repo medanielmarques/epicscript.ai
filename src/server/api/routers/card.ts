@@ -8,8 +8,16 @@ import { z } from "zod"
 
 export const cardRouter = createTRPCRouter({
   create: protectedProcedure
-    .input(z.object({ scriptId: z.string(), content: z.any() }))
-    .mutation(async ({ input }) => createCard(input.scriptId, input.content)),
+    .input(
+      z.object({
+        scriptId: z.string(),
+        content: z.any(),
+        paragraphId: z.string().optional(),
+      }),
+    )
+    .mutation(async ({ input }) =>
+      createCard(input.scriptId, input.content, input.paragraphId),
+    ),
 
   get: protectedProcedure
     .input(z.object({ scriptId: z.string() }))
@@ -19,8 +27,8 @@ export const cardRouter = createTRPCRouter({
     .input(
       z.object({
         id: z.string(),
-        content: z.any(),
-        isCollapsed: z.boolean(),
+        content: z.any().optional(),
+        isCollapsed: z.boolean().optional(),
       }),
     )
     .mutation(async ({ input }) =>

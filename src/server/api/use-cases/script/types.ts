@@ -1,56 +1,45 @@
 import { z } from "zod"
 
-export const characterInfoSchema = z.object({
-  keyTraits: z.array(z.string()),
-  relationships: z.array(z.string()),
-  characterDevelopment: z.array(z.string()),
-  significantMoments: z.array(z.string()),
-})
-
-export const showInfoSchema = z.object({
-  keyCharacterArcs: z.array(z.string()),
-  majorThemes: z.array(z.string()),
-  pivotalEpisodes: z.array(z.string()),
-})
-
-export const episodeInfoSchema = z.object({
-  seasonContext: z.string(),
-  plotThreads: z.array(z.string()),
-  characterDevelopments: z.array(z.string()),
-  thematicElements: z.array(z.string()),
-  impactOnSeries: z.string(),
-})
-
-export const arcInfoSchema = z.object({
-  buildup: z.array(z.string()),
-  climax: z.string(),
-  aftermath: z.string(),
-  characterImpact: z.array(z.string()),
-  thematicSignificance: z.array(z.string()),
-})
-
-export const movieInfoSchema = z.object({
-  thematicElements: z.array(z.string()),
-  characterArcs: z.array(z.string()),
-  keySequences: z.array(z.string()),
-  visualMotifs: z.array(z.string()),
-  impactAndLegacy: z.string().optional(),
-})
-
-export const baseScriptResponseSchema = {
-  name: z.string(),
-  type: z.enum(["character", "show", "episode", "arc", "plot", "movie"]),
-  description: z.string(),
-  keyPoints: z.array(z.string()),
-}
-
 export const scriptResponseSchema = z.object({
-  ...baseScriptResponseSchema,
-  characterInfo: characterInfoSchema.optional(),
-  showInfo: showInfoSchema.optional(),
-  episodeInfo: episodeInfoSchema.optional(),
-  arcInfo: arcInfoSchema.optional(),
-  movieInfo: movieInfoSchema.optional(),
+  context: z.object({
+    topic: z.string(),
+    type: z.string(),
+    confidence: z.enum(["high", "medium", "low"]),
+  }),
+  essentials: z.object({
+    keyPoints: z.array(z.string()),
+    quickFacts: z.array(
+      z.object({
+        fact: z.string(),
+        source: z.string(),
+        confidence: z.enum(["high", "medium", "low"]),
+      }),
+    ),
+  }),
+  research: z.object({
+    suggestions: z.array(
+      z.object({
+        topic: z.string(),
+        keywords: z.array(z.string()),
+        priority: z.enum(["high", "medium", "low"]),
+      }),
+    ),
+    sources: z.array(
+      z.object({
+        type: z.string(),
+        title: z.string(),
+        relevance: z.string(),
+      }),
+    ),
+  }),
+  insights: z.object({
+    angles: z.array(z.string()),
+    visualIdeas: z.array(z.string()),
+    context: z.object({
+      historical: z.string().optional(),
+      cultural: z.string().optional(),
+    }),
+  }),
 })
 
 export type ResearchResponse = z.infer<typeof scriptResponseSchema>

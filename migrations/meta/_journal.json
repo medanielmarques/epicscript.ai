@@ -57,6 +57,20 @@
       "when": 1733882858079,
       "tag": "0007_sudden_nico_minoru",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1734011278783,
+      "tag": "0008_bored_lady_vermin",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1734011908891,
+      "tag": "0009_bored_sprite",
+      "breakpoints": true
     }
   ]
 }

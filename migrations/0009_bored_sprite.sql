@@ -1,0 +1,1 @@
+ALTER TABLE "research_cards" ALTER COLUMN "analyzed_paragraph" SET DATA TYPE text;

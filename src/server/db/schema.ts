@@ -23,6 +23,7 @@ export const researchCards = pgTable("research_cards", {
     .references(() => scripts.id),
   content: json("content").notNull(),
   paragraphId: text("paragraph_id"),
+  analyzedParagraph: text("analyzed_paragraph"),
   isCollapsed: boolean("is_collapsed").notNull().default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")

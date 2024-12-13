@@ -1,3 +1,4 @@
+import { ExportMenu } from "@/components/editor/export-menu"
 import { Button } from "@/components/ui/button"
 import {
   Select,
@@ -45,14 +46,17 @@ export function Header({ editor }: { editor: Editor | null }) {
   return (
     <div className="sticky top-0 z-10 border-b border-gray-200 bg-white">
       <div className="px-6 py-2">
-        <input
-          type="text"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          onBlur={() => updateScript({ id: scriptId, title })}
-          placeholder="Document title"
-          className="text-black-3 text-4 rounded-8 mb-2 w-full min-w-[100px] max-w-full grow px-2 py-1 font-medium outline-none"
-        />
+        <div className="flex items-center justify-between">
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            onBlur={() => updateScript({ id: scriptId, title })}
+            placeholder="Document title"
+            className="text-black-3 text-4 rounded-8 mb-2 w-full min-w-[100px] max-w-full grow px-2 py-1 font-medium outline-none"
+          />
+          <ExportMenu editor={editor} title={title} />
+        </div>
         <div className="flex items-center gap-2">
           <Select
             value={

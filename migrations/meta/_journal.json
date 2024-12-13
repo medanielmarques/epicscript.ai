@@ -71,6 +71,13 @@
       "when": 1734011908891,
       "tag": "0009_bored_sprite",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1734116486618,
+      "tag": "0010_legal_scourge",
+      "breakpoints": true
     }
   ]
 }

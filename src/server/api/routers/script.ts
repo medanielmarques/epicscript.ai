@@ -14,7 +14,9 @@ export const scriptRouter = createTRPCRouter({
         query: z.string(),
       }),
     )
-    .mutation(async ({ input }) => analyzeScript(input.id, input.query)),
+    .mutation(async ({ input, ctx }) =>
+      analyzeScript({ userId: ctx.userId, id: input.id, query: input.query }),
+    ),
 
   create: protectedProcedure
     .input(z.object({ title: z.string().optional() }))

@@ -1,0 +1,1 @@
+ALTER TABLE "research_cards" ADD COLUMN "user_id" text NOT NULL;

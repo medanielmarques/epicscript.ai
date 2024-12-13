@@ -17,13 +17,10 @@ export const scriptRouter = createTRPCRouter({
     .mutation(async ({ input }) => analyzeScript(input.id, input.query)),
 
   create: protectedProcedure
-    .input(
-      z.object({
-        userId: z.string(),
-        title: z.string().optional(),
-      }),
-    )
-    .mutation(async ({ input }) => createScript(input)),
+    .input(z.object({ title: z.string().optional() }))
+    .mutation(async ({ input, ctx }) =>
+      createScript({ userId: ctx.userId, title: input.title }),
+    ),
 
   update: protectedProcedure
     .input(

@@ -12,11 +12,16 @@ export const cardRouter = createTRPCRouter({
       z.object({
         scriptId: z.string(),
         content: z.any(),
-        paragraphId: z.string().optional(),
+        analyzedParagraph: z.string(),
       }),
     )
-    .mutation(async ({ input }) =>
-      createCard(input.scriptId, input.content, input.paragraphId),
+    .mutation(async ({ input, ctx }) =>
+      createCard({
+        userId: ctx.userId,
+        scriptId: input.scriptId,
+        content: input.content,
+        analyzedParagraph: input.analyzedParagraph,
+      }),
     ),
 
   get: protectedProcedure

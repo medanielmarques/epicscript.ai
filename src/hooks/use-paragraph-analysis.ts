@@ -41,7 +41,6 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
               analyzeScript({
                 id: scriptId,
                 query: paragraphText.trim(),
-                paragraphId: paragraph.attrs.id,
               })
             }
           }

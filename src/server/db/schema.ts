@@ -18,6 +18,7 @@ export const scripts = pgTable("scripts", {
 
 export const researchCards = pgTable("research_cards", {
   id: text("id").primaryKey().$default(nanoid(17)),
+  userId: text("user_id").notNull(),
   scriptId: text("script_id")
     .notNull()
     .references(() => scripts.id),

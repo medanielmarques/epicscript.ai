@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { api } from "@/utils/api"
+import { JSONContent } from "@tiptap/react"
 import { PlusCircle } from "lucide-react"
 import { useRouter } from "next/router"
 
@@ -17,6 +18,21 @@ export default function ScriptsPage() {
 
   const handleScriptClick = (scriptId: string) => {
     router.push(`/editor/${scriptId}`)
+  }
+
+  const getTextFromContent = (content: string | null) => {
+    if (!content) return "No content yet"
+
+    try {
+      const parsed = JSON.parse(content) as JSONContent
+      const firstParagraph = parsed.content?.find(
+        (node) => node.type === "paragraph",
+      )
+      const text = firstParagraph?.content?.[0]?.text || "No content yet"
+      return text.substring(0, 150)
+    } catch (e) {
+      return "No content yet"
+    }
   }
 
   if (isLoading) {
@@ -80,9 +96,7 @@ export default function ScriptsPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="line-clamp-2 text-muted-foreground">
-                    {script.content
-                      ? script.content.substring(0, 150)
-                      : "No content yet"}
+                    {getTextFromContent(script.content)}
                   </p>
                 </CardContent>
                 <CardFooter className="flex justify-end">

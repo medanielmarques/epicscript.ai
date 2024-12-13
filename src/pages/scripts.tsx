@@ -1,3 +1,4 @@
+import { Header } from "@/components/header"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -46,8 +47,9 @@ export default function ScriptsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
-      <div className="container mx-auto py-8">
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main className="container mx-auto py-8">
         <div className="mb-8 flex items-center justify-between">
           <h1 className="text-3xl font-bold">My Scripts</h1>
           <Button
@@ -95,7 +97,7 @@ export default function ScriptsPage() {
             ))}
           </div>
         )}
-      </div>
-    </main>
+      </main>
+    </div>
   )
 }

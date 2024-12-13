@@ -2,7 +2,7 @@ import { useSupabaseClient } from "@supabase/auth-helpers-react"
 import { useRouter } from "next/router"
 import { type ReactNode, useEffect } from "react"
 
-const PROTECTED_ROUTES = ["/user", "/editor"]
+const PROTECTED_ROUTES = ["/scripts", "/editor"]
 
 type AuthGuardProps = {
   children: ReactNode
@@ -25,7 +25,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
       if (!session && isProtectedRoute) {
         void router.push("/")
       } else if (session && router.pathname === "/") {
-        void router.push("/user")
+        void router.push("/scripts")
       }
     }
 

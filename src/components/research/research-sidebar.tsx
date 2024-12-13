@@ -56,8 +56,8 @@ export function ResearchSidebar() {
               ))
             ) : (
               <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-center text-sm text-gray-500">
-                Highlight any text in your script to search for information
-                using AI
+                Start writing your script and cards with information will appear
+                here
               </div>
             )}
           </div>

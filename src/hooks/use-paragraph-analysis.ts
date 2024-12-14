@@ -4,11 +4,12 @@ import { useEffect, useRef } from "react"
 
 export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
   const utils = api.useUtils()
-  const { mutate: analyzeScript } = api.script.analyze.useMutation({
-    onSuccess: () => {
-      void utils.cards.get.invalidate()
-    },
-  })
+  const { mutate: analyzeScriptAndSaveCard } =
+    api.cards.analyzeScriptAndSaveCard.useMutation({
+      onSuccess: () => {
+        void utils.cards.get.invalidate()
+      },
+    })
 
   const previousParagraphRef = useRef<string>("")
   const hasContentRef = useRef(false)
@@ -38,8 +39,8 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
               paragraphText.length > 150
             ) {
               previousParagraphRef.current = paragraphText.trim()
-              analyzeScript({
-                id: scriptId,
+              analyzeScriptAndSaveCard({
+                scriptId,
                 query: paragraphText.trim(),
               })
             }
@@ -64,7 +65,10 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
         previousParagraphRef.current
       ) {
         hasContentRef.current = true
-        analyzeScript({ id: scriptId, query: previousParagraphRef.current })
+        analyzeScriptAndSaveCard({
+          scriptId,
+          query: previousParagraphRef.current,
+        })
       }
     }
 
@@ -76,5 +80,5 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
       editorElement.removeEventListener("keydown", handleKeyDown)
       editor.off("update", handleUpdate)
     }
-  }, [editor, analyzeScript, scriptId])
+  }, [editor, analyzeScriptAndSaveCard, scriptId])
 }

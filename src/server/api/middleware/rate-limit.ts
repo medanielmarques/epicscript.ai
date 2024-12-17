@@ -3,12 +3,9 @@ import { rateLimits } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
 import { and, eq, gt, sql } from "drizzle-orm"
 
-type RateLimitConfig = {
-  limit: number
-  windowInSeconds: 60
-}
+type RateLimitedEndpoint = keyof typeof RATE_LIMITS
 
-const RATE_LIMITS: Record<string, RateLimitConfig> = {
+const RATE_LIMITS = {
   "script.create": { limit: 5, windowInSeconds: 60 },
   "script.getAll": { limit: 20, windowInSeconds: 60 },
   "script.get": { limit: 10, windowInSeconds: 60 },
@@ -18,9 +15,12 @@ const RATE_LIMITS: Record<string, RateLimitConfig> = {
   "card.update": { limit: 30, windowInSeconds: 60 },
   "card.delete": { limit: 30, windowInSeconds: 60 },
   "card.regenerate": { limit: 30, windowInSeconds: 60 },
-}
+} as const
 
-export async function checkRateLimit(userId: string, endpoint: string) {
+export async function checkRateLimit(
+  userId: string,
+  endpoint: RateLimitedEndpoint,
+) {
   const config = RATE_LIMITS[endpoint]
   if (!config) return
 
@@ -37,7 +37,7 @@ export async function checkRateLimit(userId: string, endpoint: string) {
         gt(rateLimits.timestamp, windowStart),
       ),
     )
-    .then((result) => result[0].count)
+    .then((result) => result[0]?.count ?? 0)
 
   if (count >= config.limit) {
     throw new TRPCError({

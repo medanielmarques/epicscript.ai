@@ -1,0 +1,54 @@
+import { db } from "@/server/db"
+import { rateLimits } from "@/server/db/schema"
+import { TRPCError } from "@trpc/server"
+import { and, eq, gt, sql } from "drizzle-orm"
+
+type RateLimitConfig = {
+  limit: number
+  windowInSeconds: 60
+}
+
+const RATE_LIMITS: Record<string, RateLimitConfig> = {
+  "script.create": { limit: 5, windowInSeconds: 60 },
+  "script.getAll": { limit: 20, windowInSeconds: 60 },
+  "script.get": { limit: 10, windowInSeconds: 60 },
+  "script.update": { limit: 30, windowInSeconds: 60 },
+  "card.analyzeScriptAndSaveCard": { limit: 10, windowInSeconds: 60 },
+  "card.get": { limit: 25, windowInSeconds: 60 },
+  "card.update": { limit: 30, windowInSeconds: 60 },
+  "card.delete": { limit: 30, windowInSeconds: 60 },
+  "card.regenerate": { limit: 30, windowInSeconds: 60 },
+}
+
+export async function checkRateLimit(userId: string, endpoint: string) {
+  const config = RATE_LIMITS[endpoint]
+  if (!config) return
+
+  const windowStart = new Date(Date.now() - config.windowInSeconds * 1000)
+
+  // Count requests in the current window
+  const count = await db
+    .select({ count: sql<number>`count(*)` })
+    .from(rateLimits)
+    .where(
+      and(
+        eq(rateLimits.userId, userId),
+        eq(rateLimits.endpoint, endpoint),
+        gt(rateLimits.timestamp, windowStart),
+      ),
+    )
+    .then((result) => result[0].count)
+
+  if (count >= config.limit) {
+    throw new TRPCError({
+      code: "TOO_MANY_REQUESTS",
+      message: `Rate limit exceeded for ${endpoint}. Please try again later.`,
+    })
+  }
+
+  // Record this request
+  await db.insert(rateLimits).values({
+    userId,
+    endpoint,
+  })
+}

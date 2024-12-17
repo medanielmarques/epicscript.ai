@@ -1,3 +1,4 @@
+import { checkRateLimit } from "@/server/api/middleware/rate-limit"
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
 import { analyzeScriptAndSaveCard } from "@/server/api/use-cases/card/analyze-script-and-save-card"
 import { deleteCard } from "@/server/api/use-cases/card/delete-card"
@@ -14,17 +15,21 @@ export const cardRouter = createTRPCRouter({
         query: z.string(),
       }),
     )
-    .mutation(async ({ input, ctx }) =>
-      analyzeScriptAndSaveCard({
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.userId, "card.analyzeScriptAndSaveCard")
+      return analyzeScriptAndSaveCard({
         userId: ctx.userId,
         scriptId: input.scriptId,
         query: input.query,
-      }),
-    ),
+      })
+    }),
 
   get: protectedProcedure
     .input(z.object({ scriptId: z.string() }))
-    .query(async ({ input }) => getCards(input.scriptId)),
+    .query(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.userId, "card.get")
+      return getCards(input.scriptId)
+    }),
 
   update: protectedProcedure
     .input(
@@ -34,15 +39,22 @@ export const cardRouter = createTRPCRouter({
         isCollapsed: z.boolean().optional(),
       }),
     )
-    .mutation(async ({ input }) =>
-      updateCard(input.id, input.content, input.isCollapsed),
-    ),
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.userId, "card.update")
+      return updateCard(input.id, input.content, input.isCollapsed)
+    }),
 
   delete: protectedProcedure
     .input(z.object({ id: z.string() }))
-    .mutation(async ({ input }) => deleteCard(input.id)),
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.userId, "card.delete")
+      return deleteCard(input.id)
+    }),
 
   regenerate: protectedProcedure
     .input(z.object({ id: z.string() }))
-    .mutation(async ({ input }) => regenerateCard(input.id)),
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.userId, "card.regenerate")
+      return regenerateCard(input.id)
+    }),
 })

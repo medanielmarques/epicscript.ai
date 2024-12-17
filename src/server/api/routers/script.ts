@@ -1,3 +1,4 @@
+import { checkRateLimit } from "@/server/api/middleware/rate-limit"
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
 import { createScript } from "@/server/api/use-cases/script/create-script"
 import { getAllScripts } from "@/server/api/use-cases/script/get-all-scripts"
@@ -8,9 +9,10 @@ import { z } from "zod"
 export const scriptRouter = createTRPCRouter({
   create: protectedProcedure
     .input(z.object({ title: z.string().optional() }))
-    .mutation(async ({ input, ctx }) =>
-      createScript({ userId: ctx.userId, title: input.title }),
-    ),
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.userId, "script.create")
+      return createScript({ userId: ctx.userId, title: input.title })
+    }),
 
   update: protectedProcedure
     .input(
@@ -20,13 +22,20 @@ export const scriptRouter = createTRPCRouter({
         content: z.record(z.any()).optional(),
       }),
     )
-    .mutation(async ({ input }) => updateScript(input)),
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.userId, "script.update")
+      return updateScript(input)
+    }),
 
   get: protectedProcedure
     .input(z.object({ id: z.string() }))
-    .query(async ({ input }) => getScript(input.id)),
+    .query(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.userId, "script.get")
+      return getScript(input.id)
+    }),
 
   getAll: protectedProcedure.query(async ({ ctx }) => {
+    await checkRateLimit(ctx.userId, "script.getAll")
     return getAllScripts(ctx.userId)
   }),
 })

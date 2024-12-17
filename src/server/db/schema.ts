@@ -33,4 +33,11 @@ export const researchCards = pgTable("research_cards", {
   deletedAt: timestamp("deleted_at"),
 })
 
+export const rateLimits = pgTable("rate_limits", {
+  id: text("id").primaryKey().$default(nanoid()),
+  userId: text("user_id").notNull(),
+  endpoint: text("endpoint").notNull(),
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+})
+
 // export type Card = typeof cards.$inferSelect

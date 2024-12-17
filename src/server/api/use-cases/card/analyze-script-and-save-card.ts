@@ -15,7 +15,6 @@ export async function analyzeScriptAndSaveCard({
   scriptId: string
   query: string
 }) {
-  // Get the analysis
   let analysis: any
 
   if (env.NODE_ENV === "development") {
@@ -25,7 +24,6 @@ export async function analyzeScriptAndSaveCard({
     analysis = await getScriptAnalysisFromAI(query)
   }
 
-  // Save to database
   await db
     .insert(researchCards)
     .values({

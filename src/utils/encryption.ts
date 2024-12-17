@@ -1,37 +1,45 @@
 import { env } from "@/env"
 import crypto from "crypto"
 
-// A chave precisa ter exatamente 32 bytes (256 bits)
 const ENCRYPTION_KEY = Buffer.from(env.ENCRYPTION_KEY, "utf8").slice(0, 32)
-
-const ALGORITHM = "aes-256-cbc"
+const ALGORITHM = "aes-256-gcm"
+const AUTH_TAG_LENGTH = 16
 
 export function encrypt(text: string): string {
-  // Gera um IV de 16 bytes
-  const iv = crypto.randomBytes(16)
-  const cipher = crypto.createCipheriv(ALGORITHM, ENCRYPTION_KEY, iv)
+  // Generate a random 12-byte nonce (96 bits is recommended for GCM)
+  const nonce = crypto.randomBytes(12)
+  const cipher = crypto.createCipheriv(ALGORITHM, ENCRYPTION_KEY, nonce)
 
   let encrypted = cipher.update(text, "utf8", "hex")
   encrypted += cipher.final("hex")
 
-  // Retorna IV e texto criptografado concatenados
-  return `${iv.toString("hex")}:${encrypted}`
+  // Get the authentication tag
+  const authTag = cipher.getAuthTag()
+
+  // Return nonce:authTag:encryptedData
+  return `${nonce.toString("hex")}:${authTag.toString("hex")}:${encrypted}`
 }
 
 export function decrypt(encryptedText: string): string {
   try {
-    const [ivHex, encrypted] = encryptedText.split(":")
+    const [nonceHex, authTagHex, encrypted] = encryptedText.split(":")
 
-    if (!ivHex || !encrypted) {
+    if (!nonceHex || !authTagHex || !encrypted) {
       throw new Error("Invalid encrypted text format")
     }
 
-    const iv = Buffer.from(ivHex, "hex")
-    if (iv.length !== 16) {
-      throw new Error("Invalid IV length")
+    const nonce = Buffer.from(nonceHex, "hex")
+    const authTag = Buffer.from(authTagHex, "hex")
+
+    if (nonce.length !== 12) {
+      throw new Error("Invalid nonce length")
+    }
+    if (authTag.length !== AUTH_TAG_LENGTH) {
+      throw new Error("Invalid auth tag length")
     }
 
-    const decipher = crypto.createDecipheriv(ALGORITHM, ENCRYPTION_KEY, iv)
+    const decipher = crypto.createDecipheriv(ALGORITHM, ENCRYPTION_KEY, nonce)
+    decipher.setAuthTag(authTag)
 
     let decrypted = decipher.update(encrypted, "hex", "utf8")
     decrypted += decipher.final("utf8")

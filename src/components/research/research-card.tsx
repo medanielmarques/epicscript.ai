@@ -92,7 +92,7 @@ export function ResearchCard({
   }
 
   return (
-    <Card className="group relative transition-shadow hover:shadow-md">
+    <Card className="relative transition-shadow hover:shadow-md">
       {(isPendingRegenerateCard || isPendingDeleteCard) && (
         <div className="absolute inset-0 z-50 flex items-center justify-center rounded-lg bg-background/80 backdrop-blur-sm">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -104,7 +104,7 @@ export function ResearchCard({
       >
         <div className="border-b">
           <CollapsibleTrigger asChild>
-            <div className="relative flex cursor-pointer items-center p-4 transition-colors hover:bg-muted/50">
+            <div className="group relative flex cursor-pointer items-center p-4 transition-colors hover:bg-muted/50">
               <div className="absolute inset-0 z-10 hidden items-center justify-center bg-background/80 group-hover:flex">
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <div className="text-2xl font-bold transition-transform group-hover:animate-[spin_0.5s_ease-in-out]">

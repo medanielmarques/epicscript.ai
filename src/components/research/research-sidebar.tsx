@@ -2,6 +2,7 @@ import { ResearchCard } from "@/components/research/research-card"
 import { ResearchCardSkeleton } from "@/components/research/research-card-skeleton"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { useLoadingCardsStore } from "@/stores/loading-cards-store"
 import { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
 import { ChevronLeft, ChevronRight } from "lucide-react"
@@ -13,6 +14,7 @@ export function ResearchSidebar() {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
   const utils = api.useUtils()
+  const loadingCards = useLoadingCardsStore((state) => state.loadingCards)
 
   const { data: cards, isLoading } = api.cards.get.useQuery({ scriptId })
 
@@ -43,6 +45,12 @@ export function ResearchSidebar() {
       <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>
         <div className="max-h-screen overflow-y-auto p-6 scrollbar-hide">
           <div className="flex flex-col gap-4">
+            {/* Show loading skeletons */}
+            {Array.from({ length: loadingCards }).map((_, i) => (
+              <ResearchCardSkeleton key={`loading-${i}`} />
+            ))}
+
+            {/* Show existing cards or empty state */}
             {isLoading ? (
               <ResearchCardSkeleton />
             ) : cards?.length ? (

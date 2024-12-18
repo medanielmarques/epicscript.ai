@@ -1,12 +1,19 @@
+import { useLoadingCardsStore } from "@/stores/loading-cards-store"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { useEffect, useRef } from "react"
 
 export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
   const utils = api.useUtils()
+  const { incrementLoading, decrementLoading } = useLoadingCardsStore()
+
   const { mutate: analyzeScriptAndSaveCard } =
     api.cards.analyzeScriptAndSaveCard.useMutation({
-      onSuccess: () => {
+      onMutate: () => {
+        incrementLoading()
+      },
+      onSettled: () => {
+        decrementLoading()
         void utils.cards.get.invalidate()
       },
     })

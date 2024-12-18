@@ -31,6 +31,7 @@ export const researchCards = pgTable("research_cards", {
     .defaultNow()
     .$onUpdate(() => new Date()),
   deletedAt: timestamp("deleted_at"),
+  paragraphHash: text("paragraph_hash"),
 })
 
 export const rateLimits = pgTable("rate_limits", {

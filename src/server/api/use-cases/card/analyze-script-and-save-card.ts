@@ -5,6 +5,8 @@ import { scriptResponseSchema } from "@/server/api/use-cases/script/types"
 import { db } from "@/server/db"
 import { researchCards } from "@/server/db/schema"
 import { encrypt } from "@/utils/encryption"
+import crypto from "crypto"
+import { and, eq } from "drizzle-orm"
 
 export async function analyzeScriptAndSaveCard({
   userId,
@@ -15,6 +17,25 @@ export async function analyzeScriptAndSaveCard({
   scriptId: string
   query: string
 }) {
+  // Create a consistent hash for comparison
+  const paragraphHash = crypto
+    .createHash("sha256")
+    .update(query.trim())
+    .digest("hex")
+
+  const encryptedQuery = encrypt(query)
+
+  const existingCard = await db.query.researchCards.findFirst({
+    where: and(
+      eq(researchCards.scriptId, scriptId),
+      eq(researchCards.paragraphHash, paragraphHash),
+    ),
+  })
+
+  if (existingCard) {
+    throw new Error("This paragraph has already been analyzed")
+  }
+
   let analysis: any
 
   if (env.NODE_ENV === "development") {
@@ -30,7 +51,8 @@ export async function analyzeScriptAndSaveCard({
       userId,
       scriptId,
       content: analysis,
-      analyzedParagraph: encrypt(query),
+      analyzedParagraph: encryptedQuery,
+      paragraphHash,
     })
     .catch((error) => {
       console.error("Error saving script analysis:", error)

@@ -105,9 +105,14 @@ export function ResearchCard({
         <div className="border-b">
           <CollapsibleTrigger asChild>
             <div className="relative flex cursor-pointer items-center p-4 transition-colors hover:bg-muted/50">
-              <div className="absolute inset-0 z-10 hidden items-center justify-center bg-background/60 group-hover:flex">
-                <div className="text-2xl text-muted-foreground transition-transform group-hover:animate-[spin_0.5s_ease-in-out]">
-                  {isCollapsed ? "+" : "−"}
+              <div className="absolute inset-0 z-10 hidden items-center justify-center bg-background/80 group-hover:flex">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <div className="text-2xl font-bold transition-transform group-hover:animate-[spin_0.5s_ease-in-out]">
+                    {isCollapsed ? "+" : "−"}
+                  </div>
+                  <span className="text-sm font-bold">
+                    {isCollapsed ? "Click to expand" : "Click to collapse"}
+                  </span>
                 </div>
               </div>
 

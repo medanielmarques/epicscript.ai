@@ -106,18 +106,7 @@ export function ResearchCard({
           <div className="relative">
             <CollapsibleTrigger asChild>
               <div className="group relative flex cursor-pointer items-center p-4 transition-colors hover:bg-muted/50">
-                <div className="absolute inset-0 z-10 hidden items-center justify-center bg-background/80 group-hover:flex">
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <div className="text-2xl font-bold transition-transform group-hover:animate-[spin_0.5s_ease-in-out]">
-                      {isCollapsed ? "+" : "−"}
-                    </div>
-                    <span className="text-sm font-bold">
-                      {isCollapsed ? "Click to expand" : "Click to collapse"}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex w-full items-center justify-between gap-4">
+                <div className="flex w-full items-center justify-between gap-4 transition-opacity group-hover:opacity-0">
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate pr-12 font-medium">
                       {content.context.topic}
@@ -138,6 +127,17 @@ export function ResearchCard({
                         {content.context.confidence}
                       </Badge>
                     </div>
+                  </div>
+                </div>
+
+                <div className="absolute inset-0 right-12 z-10 hidden items-center justify-center group-hover:flex">
+                  <div className="flex items-center gap-2">
+                    <div className="text-2xl font-bold transition-transform group-hover:animate-[spin_0.5s_ease-in-out]">
+                      {isCollapsed ? "+" : "−"}
+                    </div>
+                    <span className="text-sm font-bold">
+                      {isCollapsed ? "Click to expand" : "Click to collapse"}
+                    </span>
                   </div>
                 </div>
               </div>

@@ -17,6 +17,28 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
   useEffect(() => {
     if (!editor) return
 
+    const handlePaste = (event: ClipboardEvent) => {
+      const clipboardText = event.clipboardData?.getData("text/plain")
+      if (!clipboardText) return
+
+      // Split the pasted text into paragraphs
+      const paragraphs = clipboardText
+        .split(/\n\s*\n/) // Split on empty lines
+        .map((text) => text.trim())
+        .filter((text) => text.length >= 150)
+        .filter((text, index, self) => self.indexOf(text) === index) // Remove duplicates
+        .slice(0, 10)
+
+      if (paragraphs.length > 0) {
+        paragraphs.forEach((text) => {
+          analyzeScriptAndSaveCard({
+            scriptId,
+            query: text,
+          })
+        })
+      }
+    }
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Enter" && !event.shiftKey) {
         previousParagraphRef.current = ""
@@ -74,10 +96,12 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
 
     const editorElement = editor.view.dom
     editorElement.addEventListener("keydown", handleKeyDown)
+    editorElement.addEventListener("paste", handlePaste)
     editor.on("update", handleUpdate)
 
     return () => {
       editorElement.removeEventListener("keydown", handleKeyDown)
+      editorElement.removeEventListener("paste", handlePaste)
       editor.off("update", handleUpdate)
     }
   }, [editor, analyzeScriptAndSaveCard, scriptId])

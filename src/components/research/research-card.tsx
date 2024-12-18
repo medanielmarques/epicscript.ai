@@ -92,7 +92,7 @@ export function ResearchCard({
   }
 
   return (
-    <Card className="relative">
+    <Card className="group relative transition-shadow hover:shadow-md">
       {(isPendingRegenerateCard || isPendingDeleteCard) && (
         <div className="absolute inset-0 z-50 flex items-center justify-center rounded-lg bg-background/80 backdrop-blur-sm">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -102,65 +102,70 @@ export function ResearchCard({
         open={!isCollapsed}
         onOpenChange={(open) => handleCollapseChange(!open)}
       >
-        <CollapsibleTrigger asChild>
-          <Button
-            variant="ghost"
-            className="h-6 w-full rounded-none hover:bg-muted/50"
-          >
-            {isCollapsed ? (
-              <ChevronDown className="h-3 w-3" />
-            ) : (
-              <ChevronUp className="h-3 w-3" />
-            )}
-          </Button>
-        </CollapsibleTrigger>
+        <div className="border-b">
+          <CollapsibleTrigger asChild>
+            <div className="relative flex cursor-pointer items-center p-4 transition-colors hover:bg-muted/50">
+              <div className="absolute inset-0 z-10 hidden items-center justify-center bg-background/60 group-hover:flex">
+                <div className="text-2xl text-muted-foreground transition-transform group-hover:animate-[spin_0.5s_ease-in-out]">
+                  {isCollapsed ? "+" : "−"}
+                </div>
+              </div>
 
-        <div className="p-4">
-          <div className="flex items-center justify-between gap-4">
-            <div className="min-w-0 flex-1">
-              <h3 className="truncate font-medium">{content.context.topic}</h3>
-              <div className="flex items-center gap-2">
-                <p className="text-sm text-muted-foreground">
-                  {content.context.type}
-                </p>
-                <Badge
-                  variant={
-                    content.context.confidence === "high"
-                      ? "default"
-                      : content.context.confidence === "medium"
-                        ? "secondary"
-                        : "outline"
-                  }
-                >
-                  {content.context.confidence}
-                </Badge>
+              <div className="flex w-full items-center justify-between gap-4">
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate pr-4 font-medium">
+                    {content.context.topic}
+                  </h3>
+                  <div className="flex items-center gap-2">
+                    <p className="text-sm text-muted-foreground">
+                      {content.context.type}
+                    </p>
+                    <Badge
+                      variant={
+                        content.context.confidence === "high"
+                          ? "default"
+                          : content.context.confidence === "medium"
+                            ? "secondary"
+                            : "outline"
+                      }
+                    >
+                      {content.context.confidence}
+                    </Badge>
+                  </div>
+                </div>
+
+                <div className="z-50 flex items-center gap-2">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <MoreVertical className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="z-50">
+                      <DropdownMenuItem onClick={() => regenerateCard({ id })}>
+                        <RotateCw className="mr-2 h-4 w-4" />
+                        Regenerate
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => deleteCard({ id })}
+                        className="text-destructive focus:bg-destructive/10 focus:text-destructive"
+                      >
+                        <Trash2 className="mr-2 h-4 w-4" />
+                        Delete
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
               </div>
             </div>
-
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <MoreVertical className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => regenerateCard({ id })}>
-                  <RotateCw className="mr-2 h-4 w-4" />
-                  Regenerate
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => deleteCard({ id })}
-                  className="text-destructive focus:bg-destructive/10 focus:text-destructive"
-                >
-                  <Trash2 className="mr-2 h-4 w-4" />
-                  Delete
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </div>
+          </CollapsibleTrigger>
         </div>
 
-        <CollapsibleContent>
+        <CollapsibleContent className="animate-accordion-down">
           <div className="border-t">
             <Tabs defaultValue="essentials">
               <TabsList className="w-full">

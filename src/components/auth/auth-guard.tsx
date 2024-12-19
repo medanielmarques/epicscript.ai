@@ -1,3 +1,4 @@
+import { env } from "@/env"
 import { useSupabaseClient } from "@supabase/auth-helpers-react"
 import { useRouter } from "next/router"
 import { type ReactNode, useEffect } from "react"
@@ -13,6 +14,8 @@ export function AuthGuard({ children }: AuthGuardProps) {
   const router = useRouter()
 
   useEffect(() => {
+    if (env.NEXT_PUBLIC_IS_E2E_TEST) return
+
     const checkAuth = async () => {
       const {
         data: { session },

@@ -33,21 +33,30 @@ export function ExportMenu({ editor, title }: ExportMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm">
+        <Button data-testid="export-menu-trigger" variant="outline" size="sm">
           <Download className="mr-2 h-4 w-4" />
           Export
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => handleExport("pdf")}>
+        <DropdownMenuItem
+          data-testid="export-menu-item-pdf"
+          onClick={() => handleExport("pdf")}
+        >
           <File className="mr-2 h-4 w-4" />
           Export as PDF
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => handleExport("docx")}>
+        <DropdownMenuItem
+          data-testid="export-menu-item-docx"
+          onClick={() => handleExport("docx")}
+        >
           <FileText className="mr-2 h-4 w-4" />
           Export as DOCX
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => handleExport("txt")}>
+        <DropdownMenuItem
+          data-testid="export-menu-item-txt"
+          onClick={() => handleExport("txt")}
+        >
           <FileType className="mr-2 h-4 w-4" />
           Export as TXT
         </DropdownMenuItem>

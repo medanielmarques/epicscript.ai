@@ -104,7 +104,7 @@ export function ResearchCard({
       >
         <div className="border-b">
           <div className="relative">
-            <CollapsibleTrigger asChild>
+            <CollapsibleTrigger data-testid="research-card-trigger" asChild>
               <div className="group relative flex cursor-pointer items-center p-4 transition-colors hover:bg-muted/50">
                 <div className="flex w-full items-center justify-between gap-4 transition-opacity group-hover:opacity-0">
                   <div className="min-w-0 flex-1">
@@ -145,7 +145,10 @@ export function ResearchCard({
 
             <div className="absolute right-4 top-4 z-50">
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
+                <DropdownMenuTrigger
+                  data-testid="research-card-menu-trigger"
+                  asChild
+                >
                   <Button
                     variant="ghost"
                     size="icon"
@@ -155,11 +158,15 @@ export function ResearchCard({
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="z-50">
-                  <DropdownMenuItem onClick={() => regenerateCard({ id })}>
+                  <DropdownMenuItem
+                    data-testid="research-card-menu-item-regenerate"
+                    onClick={() => regenerateCard({ id })}
+                  >
                     <RotateCw className="mr-2 h-4 w-4" />
                     Regenerate
                   </DropdownMenuItem>
                   <DropdownMenuItem
+                    data-testid="research-card-menu-item-delete"
                     onClick={() => deleteCard({ id })}
                     className="text-destructive focus:bg-destructive/10 focus:text-destructive"
                   >
@@ -177,6 +184,7 @@ export function ResearchCard({
             <Tabs defaultValue="essentials">
               <TabsList className="w-full">
                 <TabsTrigger
+                  data-testid="research-card-tabs-trigger-essentials"
                   value="essentials"
                   className="flex-1 [&[data-state=active]>svg]:fill-foreground [&[data-state=active]>svg]:text-foreground"
                 >
@@ -184,6 +192,7 @@ export function ResearchCard({
                   Essentials
                 </TabsTrigger>
                 <TabsTrigger
+                  data-testid="research-card-tabs-trigger-research"
                   value="research"
                   className="flex-1 [&[data-state=active]>svg]:fill-foreground [&[data-state=active]>svg]:text-foreground"
                 >
@@ -191,6 +200,7 @@ export function ResearchCard({
                   Research
                 </TabsTrigger>
                 <TabsTrigger
+                  data-testid="research-card-tabs-trigger-insights"
                   value="insights"
                   className="flex-1 [&[data-state=active]>svg]:fill-foreground [&[data-state=active]>svg]:text-foreground"
                 >

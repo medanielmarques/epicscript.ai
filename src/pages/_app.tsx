@@ -19,8 +19,10 @@ const inter = Inter({
 })
 
 const isProduction = process.env.NODE_ENV === "production"
+const isE2ETest = process.env.NEXT_PUBLIC_IS_E2E_TEST === "true"
+
 const readyToTrackAnalyticsInProd =
-  isProduction && typeof window !== "undefined"
+  isProduction && !isE2ETest && typeof window !== "undefined"
 
 if (readyToTrackAnalyticsInProd) {
   posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
@@ -32,7 +34,13 @@ if (readyToTrackAnalyticsInProd) {
 const title =
   process.env.NODE_ENV === "development" ? "EpicScript (dev)" : "EpicScript"
 
-const MyApp: AppType = ({ Component, pageProps }) => {
+type AppPropsWithSession = AppType & {
+  pageProps: {
+    initialSession?: unknown
+  }
+}
+
+const MyApp: AppPropsWithSession = ({ Component, pageProps }) => {
   return (
     <>
       <Head>

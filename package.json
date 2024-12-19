@@ -11,7 +11,11 @@
     "dev": "next dev",
     "lint": "next lint",
     "postinstall": "pnpm db:generate && pnpm db:migrate",
-    "start": "next start"
+    "start": "next start",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:debug": "playwright test --debug",
+    "test:e2e:codegen": "playwright codegen"
   },
   "dependencies": {
     "@highlight-run/next": "^7.5.12",

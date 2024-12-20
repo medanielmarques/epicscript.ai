@@ -56,7 +56,7 @@ const createInnerTRPCContext = (_opts: CreateContextOptions, user?: User) => {
 export const createTRPCContext = async (_opts: CreateNextContextOptions) => {
   let user: User | undefined
 
-  if (env.IS_E2E_TEST) {
+  if (Boolean(env.IS_E2E_TEST)) {
     user = {
       id: "test-user-id",
       email: "test@test.com",

@@ -19,7 +19,7 @@ const inter = Inter({
 })
 
 const isProduction = process.env.NODE_ENV === "production"
-const isE2ETest = process.env.NEXT_PUBLIC_IS_E2E_TEST === "true"
+const isE2ETest = Boolean(process.env.NEXT_PUBLIC_IS_E2E_TEST)
 
 const readyToTrackAnalyticsInProd =
   isProduction && !isE2ETest && typeof window !== "undefined"

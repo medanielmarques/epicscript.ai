@@ -77,6 +77,7 @@ export default function ScriptsPage() {
             {scripts.map((script) => (
               <Card
                 data-testid="script-card"
+                data-script-id={script.id}
                 key={script.id}
                 className="cursor-pointer transition-colors hover:bg-accent/50"
                 onClick={() => handleScriptClick(script.id)}

@@ -9,7 +9,8 @@ services:
     ports:
       - "54321:5432"
     volumes:
-      - db:/var/lib/postgresql/data
+      - db_test:/var/lib/postgresql/data
+    container_name: epicscript-e2e-db
 volumes:
-  db:
+  db_test:
     driver: local

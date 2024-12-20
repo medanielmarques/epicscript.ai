@@ -17,7 +17,10 @@ export const env = createEnv({
 
     DISCORD_WEBHOOK_URL_WAITLIST: z.string(),
 
-    IS_E2E_TEST: z.boolean().default(false),
+    IS_E2E_TEST: z.preprocess(
+      (str) => str === "true",
+      z.boolean().default(false),
+    ),
   },
 
   client: {
@@ -29,7 +32,10 @@ export const env = createEnv({
 
     NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID: z.string(),
 
-    NEXT_PUBLIC_IS_E2E_TEST: z.boolean().default(false),
+    NEXT_PUBLIC_IS_E2E_TEST: z.preprocess(
+      (str) => str === "true",
+      z.boolean().default(false),
+    ),
   },
 
   runtimeEnv: {

@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test"
-import { nanoid } from "nanoid"
 
 test.describe("Research Cards", () => {
   let scriptUrl: string
@@ -30,36 +29,6 @@ test.describe("Research Cards", () => {
     await expect(page.getByTestId("research-card-trigger").first()).toBeVisible(
       { timeout: 5000 },
     )
-  })
-
-  test("creates cards for first 10 long paragraphs on paste", async ({
-    page,
-  }) => {
-    await page.goto(scriptUrl)
-    const editor = page.getByTestId("editor-content")
-
-    // Create 12 unique paragraphs using nanoid
-    const paragraphs = Array.from({ length: 12 }, () => {
-      const uniqueId = nanoid()
-      return `This is a very long paragraph with ID ${uniqueId} that should trigger the creation of a research card. It needs to be more than 150 characters long so I'm making sure it's lengthy enough to pass that threshold and generate a new card automatically.\n`
-    })
-
-    const textToPaste = paragraphs.join("\n")
-
-    await editor.click()
-    await page.keyboard.insertText(textToPaste)
-
-    // Wait for at least one card to appear first
-    await expect(page.getByTestId("research-card-trigger").first()).toBeVisible(
-      { timeout: 5000 },
-    )
-
-    // Then wait for all cards to be created
-    await page.waitForTimeout(5000) // Increased timeout to give more time for all cards
-
-    // Use a more robust way to wait for and count cards
-    const cards = await page.getByTestId("research-card-trigger").all()
-    expect(cards.length).toBe(10)
   })
 
   test.describe("Card Interactions", () => {

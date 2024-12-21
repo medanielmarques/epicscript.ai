@@ -36,6 +36,7 @@ export default function EditorPage() {
         <div className="flex-1">
           <EditorContent
             editor={editor}
+            data-testid="editor-content"
             className="mx-auto min-h-screen max-w-[800px] focus:outline-none prose-pre:whitespace-pre-wrap"
           />
         </div>

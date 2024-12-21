@@ -1,3 +1,4 @@
+import { env } from "@/env"
 import { db } from "@/server/db"
 import { rateLimits } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
@@ -21,6 +22,8 @@ export async function checkRateLimit(
   userId: string,
   endpoint: RateLimitedEndpoint,
 ) {
+  if (Boolean(env.IS_E2E_TEST)) return
+
   const config = RATE_LIMITS[endpoint]
   if (!config) return
 

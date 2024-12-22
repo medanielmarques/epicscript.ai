@@ -7,7 +7,7 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
     <button
       type="submit"
       disabled={isPending}
-      className="font-geist-sans rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-500 hover:shadow-indigo-500/25 disabled:opacity-50"
+      className="rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-500 hover:shadow-indigo-500/25 disabled:opacity-50"
     >
       {isPending ? "Joining..." : "Join the waitlist"}
     </button>
@@ -51,7 +51,7 @@ export function EmailForm() {
         name="email"
         type="email"
         placeholder="Your best e-mail"
-        className="font-geist-sans flex-1 rounded-lg border border-neutral-300 bg-white/80 px-4 py-3 shadow-sm backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-neutral-700 dark:bg-black/30"
+        className="flex-1 rounded-lg border border-neutral-300 bg-white/80 px-4 py-3 shadow-sm backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-neutral-700 dark:bg-black/30"
         required
       />
       <SubmitButton isPending={isPending} />

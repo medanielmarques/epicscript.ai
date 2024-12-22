@@ -17,7 +17,7 @@ test.describe("Research Cards", () => {
     await Promise.all([
       page.waitForURL(/\/editor\/[\w-]+/, {
         waitUntil: "networkidle",
-        timeout: 60000,
+        timeout: 20000,
       }),
       page.waitForLoadState("domcontentloaded"),
     ])

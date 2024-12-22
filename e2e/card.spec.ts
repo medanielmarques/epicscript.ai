@@ -4,12 +4,25 @@ test.describe("Research Cards", () => {
   let scriptUrl: string
 
   test.beforeEach(async ({ page }) => {
-    // Setup: Create a new script and navigate to it
-    await page.goto("/scripts")
+    // Wait for the initial page load with networkidle
+    await page.goto("/scripts", { waitUntil: "networkidle" })
+
+    // Wait for the create button to be ready and visible
+    await page
+      .getByTestId("create-script-button")
+      .waitFor({ state: "visible", timeout: 10000 })
     await page.getByTestId("create-script-button").click()
-    await page.waitForURL(/\/editor\/[\w-]+/)
+
+    // Wait for navigation with more specific conditions
+    await Promise.all([
+      page.waitForURL(/\/editor\/[\w-]+/, {
+        waitUntil: "networkidle",
+        timeout: 60000,
+      }),
+      page.waitForLoadState("domcontentloaded"),
+    ])
+
     scriptUrl = page.url()
-    await page.waitForLoadState("networkidle")
   })
 
   test("creates card when hitting Enter on long paragraph", async ({

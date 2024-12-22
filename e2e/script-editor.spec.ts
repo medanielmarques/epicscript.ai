@@ -4,12 +4,26 @@ test.describe("Script Editor", () => {
   let scriptUrl: string
 
   test.beforeEach(async ({ page }) => {
-    await page.goto("/scripts")
+    await page.goto("/scripts", { waitUntil: "networkidle" })
+
+    await page
+      .getByTestId("create-script-button")
+      .waitFor({ state: "visible", timeout: 10000 })
     await page.getByTestId("create-script-button").click()
 
-    await page.waitForURL(/\/editor\/[\w-]+/)
+    await Promise.all([
+      page.waitForURL(/\/editor\/[\w-]+/, {
+        waitUntil: "networkidle",
+        timeout: 60000,
+      }),
+      page.waitForLoadState("domcontentloaded"),
+    ])
+
     scriptUrl = page.url()
-    await page.waitForLoadState("networkidle")
+
+    await page
+      .getByTestId("editor-content")
+      .waitFor({ state: "visible", timeout: 10000 })
   })
 
   test("user can update the title", async ({ page }) => {

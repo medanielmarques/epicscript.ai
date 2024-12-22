@@ -4,42 +4,63 @@ test.describe("Script Creation", () => {
   test("should create a new script and redirect to editor", async ({
     page,
   }) => {
-    // Navigate to the scripts page
-    await page.goto("/scripts")
+    // Wait for the initial page load with networkidle
+    await page.goto("/scripts", { waitUntil: "networkidle" })
 
-    // Click the create script button
-    const createButton = page.getByTestId("create-script-button")
-    await createButton.click()
+    // Wait for the create button to be ready and visible
+    await page
+      .getByTestId("create-script-button")
+      .waitFor({ state: "visible", timeout: 10000 })
+    await page.getByTestId("create-script-button").click()
 
-    // Wait for navigation and verify we're on the editor page
-    await page.waitForURL(/\/editor\/[\w-]+/)
+    // Wait for navigation with more specific conditions
+    await Promise.all([
+      page.waitForURL(/\/editor\/[\w-]+/, {
+        waitUntil: "networkidle",
+        timeout: 60000,
+      }),
+      page.waitForLoadState("domcontentloaded"),
+    ])
 
     // Verify the URL matches the expected pattern
     const currentUrl = page.url()
-    console.log(currentUrl)
     expect(currentUrl).toMatch(/\/editor\/[\w-]+/)
+
+    // Verify we're on the editor page by checking for editor-specific elements
+    await expect(page.getByTestId("editor-content")).toBeVisible({
+      timeout: 10000,
+    })
   })
 
   test("should redirect to editor when clicking on existing script", async ({
     page,
   }) => {
-    // Navigate to the scripts page
-    await page.goto("/scripts")
+    // Wait for the initial page load with networkidle
+    await page.goto("/scripts", { waitUntil: "networkidle" })
 
     // Get the first script card and extract its ID from the data attribute
     const scriptCard = page.getByTestId("script-card").first()
+    await scriptCard.waitFor({ state: "visible", timeout: 10000 })
     const scriptId = await scriptCard.getAttribute("data-script-id")
     expect(scriptId).toBeTruthy()
 
     // Click on the script card
     await scriptCard.click()
 
-    // Wait for navigation and verify we're on the editor page with the correct ID
-    await page.waitForURL(`/editor/${scriptId}`)
+    // Wait for navigation with more specific conditions
+    await Promise.all([
+      page.waitForURL(/\/editor\/[\w-]+/, {
+        waitUntil: "networkidle",
+        timeout: 60000,
+      }),
+      page.waitForLoadState("domcontentloaded"),
+    ])
 
-    // Verify the exact URL
+    // Verify we're on the editor page
     const currentUrl = page.url()
-    console.log(currentUrl)
-    expect(currentUrl).toEqual(expect.stringContaining(`/editor/${scriptId}`))
+    expect(currentUrl).toContain(`/editor/${scriptId}`)
+    await expect(page.getByTestId("editor-content")).toBeVisible({
+      timeout: 10000,
+    })
   })
 })

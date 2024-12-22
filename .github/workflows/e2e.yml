@@ -15,8 +15,8 @@ concurrency:
 env:
   DATABASE_URL: postgresql://postgres:postgres@localhost:5432/epicscript_test
   ENCRYPTION_KEY: c8fd955f9050dc8b0e662060c6e5eece378c88cd7da7bb9acf004ef5419812ea
-  IS_E2E_TEST: true
-  NEXT_PUBLIC_IS_E2E_TEST: true
+  IS_E2E_TEST: "true"
+  NEXT_PUBLIC_IS_E2E_TEST: "true"
   SKIP_ENV_VALIDATION: true
 
 jobs:

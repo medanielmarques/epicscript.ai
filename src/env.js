@@ -16,6 +16,11 @@ export const env = createEnv({
     ENCRYPTION_KEY: z.string(),
 
     DISCORD_WEBHOOK_URL_WAITLIST: z.string(),
+
+    IS_E2E_TEST: z.preprocess(
+      (str) => str === "true",
+      z.boolean().default(false),
+    ),
   },
 
   client: {
@@ -26,6 +31,11 @@ export const env = createEnv({
     NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string(),
 
     NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID: z.string(),
+
+    NEXT_PUBLIC_IS_E2E_TEST: z.preprocess(
+      (str) => str === "true",
+      z.boolean().default(false),
+    ),
   },
 
   runtimeEnv: {
@@ -49,6 +59,9 @@ export const env = createEnv({
 
     NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID:
       process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID,
+
+    IS_E2E_TEST: process.env.IS_E2E_TEST,
+    NEXT_PUBLIC_IS_E2E_TEST: process.env.NEXT_PUBLIC_IS_E2E_TEST,
   },
 
   skipValidation: !!process.env.SKIP_ENV_VALIDATION,

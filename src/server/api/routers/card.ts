@@ -16,9 +16,9 @@ export const cardRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.userId, "card.analyzeScriptAndSaveCard")
+      await checkRateLimit(ctx.user.id, "card.analyzeScriptAndSaveCard")
       return analyzeScriptAndSaveCard({
-        userId: ctx.userId,
+        userId: ctx.user.id,
         scriptId: input.scriptId,
         query: input.query,
       })
@@ -27,7 +27,7 @@ export const cardRouter = createTRPCRouter({
   get: protectedProcedure
     .input(z.object({ scriptId: z.string() }))
     .query(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.userId, "card.get")
+      await checkRateLimit(ctx.user.id, "card.get")
       return getCards(input.scriptId)
     }),
 
@@ -40,21 +40,21 @@ export const cardRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.userId, "card.update")
+      await checkRateLimit(ctx.user.id, "card.update")
       return updateCard(input.id, input.content, input.isCollapsed)
     }),
 
   delete: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.userId, "card.delete")
+      await checkRateLimit(ctx.user.id, "card.delete")
       return deleteCard(input.id)
     }),
 
   regenerate: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.userId, "card.regenerate")
+      await checkRateLimit(ctx.user.id, "card.regenerate")
       return regenerateCard(input.id)
     }),
 })

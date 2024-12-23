@@ -1,0 +1,16 @@
+version: "3.7"
+services:
+  db:
+    image: postgres:15.6-alpine
+    restart: always
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "54321:5432"
+    volumes:
+      - db_test:/var/lib/postgresql/data
+    container_name: epicscript-e2e-db
+volumes:
+  db_test:
+    driver: local

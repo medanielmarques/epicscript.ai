@@ -38,8 +38,10 @@ export async function analyzeScriptAndSaveCard({
 
   let analysis: any
 
-  if (env.NODE_ENV === "development") {
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+  if (env.NODE_ENV === "development" || Boolean(env.IS_E2E_TEST)) {
+    if (env.NODE_ENV === "development") {
+      await new Promise((resolve) => setTimeout(resolve, 2000))
+    }
     analysis = scriptResponseSchema.parse(MOCK_RESEARCH_CARD)
   } else {
     analysis = await getScriptAnalysisFromAI(query)

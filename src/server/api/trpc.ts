@@ -6,6 +6,7 @@
  * TL;DR - This is where all the tRPC server stuff is created and plugged in. The pieces you will
  * need to use are documented accordingly near the end.
  */
+import { env } from "@/env"
 import { db } from "@/server/db"
 import { getUserFromContext } from "@/utils/serverUser"
 import { type User } from "@supabase/supabase-js"
@@ -53,7 +54,16 @@ const createInnerTRPCContext = (_opts: CreateContextOptions, user?: User) => {
  * @see https://trpc.io/docs/context
  */
 export const createTRPCContext = async (_opts: CreateNextContextOptions) => {
-  const user = await getUserFromContext(_opts)
+  let user: User | undefined
+
+  if (Boolean(env.IS_E2E_TEST)) {
+    user = {
+      id: "test-user-id",
+      email: "test@test.com",
+    }
+  } else {
+    user = await getUserFromContext(_opts)
+  }
 
   return createInnerTRPCContext({}, user)
 }
@@ -123,7 +133,6 @@ const isAuthed = t.middleware(async ({ ctx, next }) => {
       ...ctx,
       // Ensure user is available in ctx
       user: ctx.user,
-      userId: ctx.user.id,
     },
   })
 })

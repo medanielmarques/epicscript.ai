@@ -53,6 +53,7 @@ export default function ScriptsPage() {
         <div className="mb-8 flex items-center justify-between">
           <h1 className="text-3xl font-bold">My Scripts</h1>
           <Button
+            data-testid="create-script-button"
             onClick={handleCreateScript}
             className="flex items-center gap-2"
           >
@@ -75,6 +76,8 @@ export default function ScriptsPage() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {scripts.map((script) => (
               <Card
+                data-testid="script-card"
+                data-script-id={script.id}
                 key={script.id}
                 className="cursor-pointer transition-colors hover:bg-accent/50"
                 onClick={() => handleScriptClick(script.id)}

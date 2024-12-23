@@ -56,6 +56,7 @@ export function ResearchSidebar() {
             ) : cards?.length ? (
               cards.map((card) => (
                 <ResearchCard
+                  data-testid={`research-card-${card.id}`}
                   key={card.id}
                   id={card.id}
                   content={card.content as ResearchCardContent}

@@ -10,8 +10,8 @@ export const scriptRouter = createTRPCRouter({
   create: protectedProcedure
     .input(z.object({ title: z.string().optional() }))
     .mutation(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.userId, "script.create")
-      return createScript({ userId: ctx.userId, title: input.title })
+      await checkRateLimit(ctx.user.id, "script.create")
+      return createScript({ userId: ctx.user.id, title: input.title })
     }),
 
   update: protectedProcedure
@@ -23,19 +23,19 @@ export const scriptRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.userId, "script.update")
+      await checkRateLimit(ctx.user.id, "script.update")
       return updateScript(input)
     }),
 
   get: protectedProcedure
     .input(z.object({ id: z.string() }))
     .query(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.userId, "script.get")
+      await checkRateLimit(ctx.user.id, "script.get")
       return getScript(input.id)
     }),
 
   getAll: protectedProcedure.query(async ({ ctx }) => {
-    await checkRateLimit(ctx.userId, "script.getAll")
-    return getAllScripts(ctx.userId)
+    await checkRateLimit(ctx.user.id, "script.getAll")
+    return getAllScripts(ctx.user.id)
   }),
 })

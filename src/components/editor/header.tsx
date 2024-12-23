@@ -48,6 +48,7 @@ export function Header({ editor }: { editor: Editor | null }) {
       <div className="px-6 py-2">
         <div className="flex items-center justify-between">
           <input
+            data-testid="script-title-input"
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}

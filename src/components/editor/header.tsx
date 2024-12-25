@@ -8,6 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
@@ -44,7 +45,7 @@ export function Header({ editor }: { editor: Editor | null }) {
   }, [script?.title])
 
   return (
-    <div className="sticky top-0 z-10 border-b border-gray-200 bg-white">
+    <div className="sticky top-0 z-10 border-b border-gray-200 bg-background">
       <div className="px-6 py-2">
         <div className="flex items-center justify-between">
           <input
@@ -54,9 +55,12 @@ export function Header({ editor }: { editor: Editor | null }) {
             onChange={(e) => setTitle(e.target.value)}
             onBlur={() => updateScript({ id: scriptId, title })}
             placeholder="Document title"
-            className="text-black-3 text-4 rounded-8 mb-2 w-full min-w-[100px] max-w-full grow px-2 py-1 font-medium outline-none"
+            className="rounded-8 mb-2 w-full min-w-[100px] max-w-full grow bg-background px-2 py-1 font-medium text-foreground outline-none"
           />
-          <ExportMenu editor={editor} title={title} />
+          <div className="flex items-center gap-2">
+            <ToggleTheme />
+            <ExportMenu editor={editor} title={title} />
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <Select

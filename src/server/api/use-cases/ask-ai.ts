@@ -1,0 +1,71 @@
+import { env } from "@/env"
+import { EnhancementType, SimplificationStyle } from "@/server/api/routers/ai"
+import { OpenAI } from "openai"
+
+const openai = new OpenAI({
+  apiKey: env.OPENAI_API_KEY,
+})
+
+// Constantes para limites de tokens
+const MAX_INPUT_TOKENS = 4000
+const MAX_OUTPUT_TOKENS = 1000
+
+type AskAIParams = {
+  prompt?: string
+  text?: string
+  type?: keyof typeof EnhancementType
+  style?: keyof typeof SimplificationStyle
+  userId: string
+}
+
+const getEnhancementPrompt = (
+  text: string,
+  type: keyof typeof EnhancementType,
+  style?: keyof typeof SimplificationStyle,
+): string => {
+  switch (type) {
+    case "SUMMARIZE":
+      return `Summarize the following text in a clear and concise way, keeping the main points:\n\n${text}`
+    case "SIMPLIFY":
+      const stylePrompt = style ? `Use a ${style.toLowerCase()} tone for` : ""
+      return `${stylePrompt} Simplify the following text, keeping the main message but using more accessible language:\n\n${text}`
+    case "MAKE_LONGER":
+      return `Expand the following text, adding more details and relevant examples:\n\n${text}`
+    default:
+      return text
+  }
+}
+
+export const askAI = async ({
+  prompt,
+  text,
+  type,
+  style,
+  userId,
+}: AskAIParams): Promise<string> => {
+  // Limita o tamanho do input
+  const finalPrompt = type
+    ? getEnhancementPrompt(text?.slice(0, MAX_INPUT_TOKENS) ?? "", type, style)
+    : prompt?.slice(0, MAX_INPUT_TOKENS)
+
+  if (!finalPrompt) {
+    throw new Error("Invalid prompt")
+  }
+
+  try {
+    const completion = await openai.chat.completions.create({
+      messages: [{ role: "user", content: finalPrompt }],
+      model: "gpt-4o-mini-2024-07-18",
+      max_tokens: MAX_OUTPUT_TOKENS,
+      temperature: 0.7,
+      user: userId,
+    })
+
+    return (
+      completion.choices[0]?.message?.content ?? "Couldn't generate a response"
+    )
+  } catch (error) {
+    console.error("Error calling OpenAI:", error)
+    throw new Error("Error processing your request")
+  }
+}

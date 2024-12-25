@@ -18,8 +18,9 @@ type AICommandsMenuProps = {
 
 export function AICommandsMenu({ editor }: AICommandsMenuProps) {
   const [prompt, setPrompt] = useState("")
+  const [answer, setAnswer] = useState<string | null>(null)
   const utils = api.useUtils()
-  const { mutate: askAI } = api.ai.ask.useMutation()
+  const { mutate: askAI, isLoading: isAsking } = api.ai.ask.useMutation()
   const { mutate: enhance } = api.ai.enhance.useMutation()
 
   const handleAsk = () => {
@@ -36,7 +37,8 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
       },
       {
         onSuccess: (data) => {
-          editor.chain().focus().insertContent(data.content).run()
+          setAnswer(data.content)
+          setPrompt("")
         },
       },
     )
@@ -86,10 +88,13 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
           size="sm"
           className="w-full"
           onClick={handleAsk}
-          disabled={!prompt}
+          disabled={!prompt || isAsking}
         >
-          Ask
+          {isAsking ? "Thinking..." : "Ask"}
         </Button>
+        {answer && (
+          <div className="mt-2 rounded-md bg-muted p-3 text-sm">{answer}</div>
+        )}
       </div>
 
       <DropdownMenuSeparator />

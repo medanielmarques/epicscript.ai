@@ -1,4 +1,5 @@
 import { AuthGuard } from "@/components/auth/auth-guard"
+import { ThemeProvider } from "@/components/ui/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import "@/styles/globals.css"
 import { api } from "@/utils/api"
@@ -67,9 +68,11 @@ const MyApp: AppPropsWithSession = ({ Component, pageProps }) => {
             supabaseClient={supabase}
           >
             <AuthGuard>
-              <Component {...pageProps} />
-              <Analytics />
-              <SpeedInsights />
+              <ThemeProvider attribute="class" defaultTheme="system">
+                <Component {...pageProps} />
+                <Analytics />
+                <SpeedInsights />
+              </ThemeProvider>
             </AuthGuard>
           </SessionContextProvider>
         </PostHogProvider>

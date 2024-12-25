@@ -21,7 +21,7 @@ export function ResearchSidebar() {
   return (
     <div
       className={cn(
-        "relative flex flex-col border-l border-gray-200 bg-white transition-all duration-300",
+        "relative flex flex-col border-l border-gray-200 bg-background transition-all duration-300",
         isCollapsed ? "w-16" : "w-full md:w-96",
       )}
     >
@@ -30,7 +30,7 @@ export function ResearchSidebar() {
         <Button
           variant="ghost"
           size="icon"
-          className="z-20 -ml-4 h-8 w-8 transform rounded-full border bg-white shadow-sm"
+          className="z-20 -ml-4 h-8 w-8 transform rounded-full border bg-background shadow-sm"
           onClick={() => setIsCollapsed(!isCollapsed)}
         >
           {isCollapsed ? (
@@ -64,7 +64,7 @@ export function ResearchSidebar() {
                 />
               ))
             ) : (
-              <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-center text-sm text-gray-500">
+              <div className="rounded-lg border border-gray-200 bg-muted p-4 text-center text-sm text-muted-foreground">
                 Start writing your script and cards with information will appear
                 here
               </div>

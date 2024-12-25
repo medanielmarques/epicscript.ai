@@ -58,8 +58,8 @@ export function Header({ editor }: { editor: Editor | null }) {
             className="rounded-8 mb-2 w-full min-w-[100px] max-w-full grow bg-background px-2 py-1 font-medium text-foreground outline-none"
           />
           <div className="flex items-center gap-2">
-            <ToggleTheme />
             <ExportMenu editor={editor} title={title} />
+            <ToggleTheme />
           </div>
         </div>
         <div className="flex items-center gap-2">

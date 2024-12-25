@@ -20,10 +20,10 @@ export function Header() {
           EpicScript
         </Link>
         <div className="flex items-center gap-2">
-          <ToggleTheme />
           <Button variant="ghost" onClick={handleSignOut}>
             Sign out
           </Button>
+          <ToggleTheme />
         </div>
       </div>
     </header>

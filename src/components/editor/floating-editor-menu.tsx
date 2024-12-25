@@ -1,4 +1,8 @@
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import { Editor, useEditor } from "@tiptap/react"
@@ -6,9 +10,12 @@ import {
   Bold as BoldIcon,
   Italic as ItalicIcon,
   Minus,
+  Sparkles,
   UnderlineIcon,
 } from "lucide-react"
 import { useEffect, useState } from "react"
+
+import { AICommandsMenu } from "./ai-commands-menu"
 
 export type FloatingMenuPosition = {
   x: number
@@ -54,17 +61,6 @@ function useFloatingMenu(editor: ReturnType<typeof useEditor>) {
 
 export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
   const position = useFloatingMenu(editor)
-  const utils = api.useUtils()
-
-  const handleAISearch = () => {
-    const query =
-      editor?.view.state.doc.textBetween(
-        editor.state.selection.from,
-        editor.state.selection.to,
-      ) || ""
-
-    // utils.script.research.query({ query })
-  }
 
   if (!position.show) return null
 
@@ -77,14 +73,16 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
         transform: "translateX(-50%) translateY(-100%)",
       }}
     >
-      <Button
-        size="sm"
-        variant="ghost"
-        onClick={handleAISearch}
-        className="hover:bg-accent"
-      >
-        ✨ AI Commands
-      </Button>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button size="sm" variant="ghost" className="hover:bg-accent">
+            <Sparkles className="mr-2 h-4 w-4" />
+            AI Commands
+          </Button>
+        </DropdownMenuTrigger>
+        <AICommandsMenu editor={editor} />
+      </DropdownMenu>
+
       <div className="my-auto h-5 w-[1px] bg-border" />
 
       <Button

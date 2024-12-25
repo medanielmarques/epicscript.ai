@@ -1,5 +1,9 @@
 import { env } from "@/env"
-import { EnhancementType, SimplificationStyle } from "@/server/api/routers/ai"
+import {
+  AnalysisType,
+  EnhancementType,
+  SimplificationStyle,
+} from "@/server/api/routers/ai"
 import { OpenAI } from "openai"
 
 const openai = new OpenAI({
@@ -15,6 +19,7 @@ type AskAIParams = {
   text?: string
   type?: keyof typeof EnhancementType
   style?: keyof typeof SimplificationStyle
+  analysisType?: keyof typeof AnalysisType
   userId: string
 }
 
@@ -22,15 +27,25 @@ const getEnhancementPrompt = (
   text: string,
   type: keyof typeof EnhancementType,
   style?: keyof typeof SimplificationStyle,
+  analysisType?: keyof typeof AnalysisType,
 ): string => {
   switch (type) {
     case "SUMMARIZE":
       return `Summarize the following text in a clear and concise way, keeping the main points:\n\n${text}`
     case "SIMPLIFY":
-      const stylePrompt = style ? `Use a ${style.toLowerCase()} tone for` : ""
+      const stylePrompt = style ? `Use a ${style.toLowerCase()} tone to` : ""
       return `${stylePrompt} Simplify the following text, keeping the main message but using more accessible language:\n\n${text}`
     case "MAKE_LONGER":
       return `Expand the following text, adding more details and relevant examples:\n\n${text}`
+    case "ANALYZE":
+      switch (analysisType) {
+        case "MORE_DEPTH":
+          return `Analyze the following text in depth, exploring its nuances, implications, and providing a detailed examination:\n\n${text}`
+        case "OPPOSING_ARGUMENT":
+          return `Present a well-reasoned opposing argument to the following text, considering different perspectives and potential counterpoints:\n\n${text}`
+        default:
+          return text
+      }
     default:
       return text
   }
@@ -41,11 +56,17 @@ export const askAI = async ({
   text,
   type,
   style,
+  analysisType,
   userId,
 }: AskAIParams): Promise<string> => {
   // Limita o tamanho do input
   const finalPrompt = type
-    ? getEnhancementPrompt(text?.slice(0, MAX_INPUT_TOKENS) ?? "", type, style)
+    ? getEnhancementPrompt(
+        text?.slice(0, MAX_INPUT_TOKENS) ?? "",
+        type,
+        style,
+        analysisType,
+      )
     : prompt?.slice(0, MAX_INPUT_TOKENS)
 
   if (!finalPrompt) {

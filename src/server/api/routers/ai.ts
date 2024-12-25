@@ -9,6 +9,7 @@ export const EnhancementType = {
   SUMMARIZE: "summarize",
   SIMPLIFY: "simplify",
   MAKE_LONGER: "make_longer",
+  ANALYZE: "analyze",
 } as const
 
 // Enum para os estilos de simplificação
@@ -18,6 +19,10 @@ export const SimplificationStyle = {
   BOLD: "bold",
   PERSUASIVE: "persuasive",
   EARNEST: "earnest",
+} as const
+
+// Enum para os tipos de análise
+export const AnalysisType = {
   MORE_DEPTH: "more_depth",
   OPPOSING_ARGUMENT: "opposing_argument",
 } as const
@@ -56,6 +61,7 @@ export const aiRouter = createTRPCRouter({
           EnhancementType.SUMMARIZE,
           EnhancementType.SIMPLIFY,
           EnhancementType.MAKE_LONGER,
+          EnhancementType.ANALYZE,
         ]),
         style: z
           .enum([
@@ -64,10 +70,11 @@ export const aiRouter = createTRPCRouter({
             SimplificationStyle.BOLD,
             SimplificationStyle.PERSUASIVE,
             SimplificationStyle.EARNEST,
-            SimplificationStyle.MORE_DEPTH,
-            SimplificationStyle.OPPOSING_ARGUMENT,
           ])
-          .optional(), // Opcional pois só é usado em alguns tipos
+          .optional(), // Opcional pois só é usado com SIMPLIFY
+        analysisType: z
+          .enum([AnalysisType.MORE_DEPTH, AnalysisType.OPPOSING_ARGUMENT])
+          .optional(), // Opcional pois só é usado com ANALYZE
       }),
     )
     .mutation(async ({ ctx, input }) => {
@@ -75,8 +82,9 @@ export const aiRouter = createTRPCRouter({
       try {
         const response = await askAI({
           text: input.text,
-          type: input.type,
-          style: input.style,
+          type: input.type as keyof typeof EnhancementType,
+          style: input.style as keyof typeof SimplificationStyle,
+          analysisType: input.analysisType as keyof typeof AnalysisType,
           userId: ctx.user.id,
         })
 

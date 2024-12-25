@@ -11,7 +11,7 @@ const openai = new OpenAI({
 })
 
 // Constantes para limites de tokens
-const MAX_INPUT_TOKENS = 4000
+const MAX_INPUT_TOKENS = 1000
 const MAX_OUTPUT_TOKENS = 1000
 
 type AskAIParams = {

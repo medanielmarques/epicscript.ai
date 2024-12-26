@@ -1,4 +1,5 @@
 import { env } from "@/env"
+import { askAIMock } from "@/server/api/mocks/ask-ai-mock"
 import {
   AnalysisType,
   EnhancementType,
@@ -59,6 +60,10 @@ export const askAI = async ({
   analysisType,
   userId,
 }: AskAIParams): Promise<string> => {
+  if (env.NODE_ENV === "development" || Boolean(env.IS_E2E_TEST)) {
+    return askAIMock({ prompt, text, type, style, analysisType, userId })
+  }
+
   // Limita o tamanho do input
   const finalPrompt = type
     ? getEnhancementPrompt(

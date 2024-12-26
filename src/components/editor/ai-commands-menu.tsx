@@ -8,6 +8,11 @@ import {
   DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
+import {
+  AnalysisType,
+  EnhancementType,
+  SimplificationStyle,
+} from "@/server/api/routers/ai"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { useState } from "react"
@@ -20,7 +25,7 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
   const [prompt, setPrompt] = useState("")
   const [answer, setAnswer] = useState<string | null>(null)
   const utils = api.useUtils()
-  const { mutate: askAI, isLoading: isAsking } = api.ai.ask.useMutation()
+  const { mutate: askAI, isPending: isPendingAskAI } = api.ai.ask.useMutation()
   const { mutate: enhance } = api.ai.enhance.useMutation()
 
   const handleAsk = () => {
@@ -45,9 +50,9 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
   }
 
   const handleEnhance = (
-    type: string,
-    style?: string,
-    analysisType?: string,
+    type: keyof typeof EnhancementType,
+    style?: keyof typeof SimplificationStyle,
+    analysisType?: keyof typeof AnalysisType,
   ) => {
     if (!editor) return
 
@@ -75,6 +80,7 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
     <DropdownMenuContent className="w-64" align="start">
       <div className="flex flex-col gap-2 p-2">
         <Input
+          data-testid="ai-commands-prompt-input"
           placeholder="Ask anything about the text..."
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
@@ -85,39 +91,58 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
           }}
         />
         <Button
+          data-testid="ai-commands-ask-button"
           size="sm"
           className="w-full"
           onClick={handleAsk}
-          disabled={!prompt || isAsking}
+          disabled={!prompt || isPendingAskAI}
         >
-          {isAsking ? "Thinking..." : "Ask"}
+          {isPendingAskAI ? "Thinking..." : "Ask"}
         </Button>
         {answer && (
-          <div className="mt-2 rounded-md bg-muted p-3 text-sm">{answer}</div>
+          <div
+            data-testid="ai-commands-answer"
+            className="mt-2 rounded-md bg-muted p-3 text-sm"
+          >
+            {answer}
+          </div>
         )}
       </div>
 
       <DropdownMenuSeparator />
 
       <DropdownMenuSub>
-        <DropdownMenuSubTrigger>Simplify</DropdownMenuSubTrigger>
+        <DropdownMenuSubTrigger data-testid="ai-commands-simplify-trigger">
+          Simplify
+        </DropdownMenuSubTrigger>
         <DropdownMenuSubContent>
-          <DropdownMenuItem onClick={() => handleEnhance("simplify", "funny")}>
+          <DropdownMenuItem
+            data-testid="ai-commands-simplify-funny"
+            onClick={() => handleEnhance("SIMPLIFY", "FUNNY")}
+          >
             Funny
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => handleEnhance("simplify", "casual")}>
+          <DropdownMenuItem
+            data-testid="ai-commands-simplify-casual"
+            onClick={() => handleEnhance("SIMPLIFY", "CASUAL")}
+          >
             Casual
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => handleEnhance("simplify", "bold")}>
+          <DropdownMenuItem
+            data-testid="ai-commands-simplify-bold"
+            onClick={() => handleEnhance("SIMPLIFY", "BOLD")}
+          >
             Bold
           </DropdownMenuItem>
           <DropdownMenuItem
-            onClick={() => handleEnhance("simplify", "persuasive")}
+            data-testid="ai-commands-simplify-persuasive"
+            onClick={() => handleEnhance("SIMPLIFY", "PERSUASIVE")}
           >
             Persuasive
           </DropdownMenuItem>
           <DropdownMenuItem
-            onClick={() => handleEnhance("simplify", "earnest")}
+            data-testid="ai-commands-simplify-earnest"
+            onClick={() => handleEnhance("SIMPLIFY", "EARNEST")}
           >
             Earnest
           </DropdownMenuItem>
@@ -125,16 +150,20 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
       </DropdownMenuSub>
 
       <DropdownMenuSub>
-        <DropdownMenuSubTrigger>Analyze</DropdownMenuSubTrigger>
+        <DropdownMenuSubTrigger data-testid="ai-commands-analyze-trigger">
+          Analyze
+        </DropdownMenuSubTrigger>
         <DropdownMenuSubContent>
           <DropdownMenuItem
-            onClick={() => handleEnhance("analyze", undefined, "more_depth")}
+            data-testid="ai-commands-analyze-depth"
+            onClick={() => handleEnhance("ANALYZE", undefined, "MORE_DEPTH")}
           >
             Write with more depth
           </DropdownMenuItem>
           <DropdownMenuItem
+            data-testid="ai-commands-analyze-opposing"
             onClick={() =>
-              handleEnhance("analyze", undefined, "opposing_argument")
+              handleEnhance("ANALYZE", undefined, "OPPOSING_ARGUMENT")
             }
           >
             Write opposing argument
@@ -142,10 +171,16 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
         </DropdownMenuSubContent>
       </DropdownMenuSub>
 
-      <DropdownMenuItem onClick={() => handleEnhance("summarize")}>
+      <DropdownMenuItem
+        data-testid="ai-commands-summarize"
+        onClick={() => handleEnhance("SUMMARIZE")}
+      >
         Summarize
       </DropdownMenuItem>
-      <DropdownMenuItem onClick={() => handleEnhance("make_longer")}>
+      <DropdownMenuItem
+        data-testid="ai-commands-make-longer"
+        onClick={() => handleEnhance("MAKE_LONGER")}
+      >
         Make longer
       </DropdownMenuItem>
     </DropdownMenuContent>

@@ -6,32 +6,32 @@ import { z } from "zod"
 
 // Enum para os tipos de enhancement
 export const EnhancementType = {
-  SUMMARIZE: "summarize",
-  SIMPLIFY: "simplify",
-  MAKE_LONGER: "make_longer",
-  ANALYZE: "analyze",
+  SUMMARIZE: "SUMMARIZE",
+  SIMPLIFY: "SIMPLIFY",
+  MAKE_LONGER: "MAKE_LONGER",
+  ANALYZE: "ANALYZE",
 } as const
 
 // Enum para os estilos de simplificação
 export const SimplificationStyle = {
-  FUNNY: "funny",
-  CASUAL: "casual",
-  BOLD: "bold",
-  PERSUASIVE: "persuasive",
-  EARNEST: "earnest",
+  FUNNY: "FUNNY",
+  CASUAL: "CASUAL",
+  BOLD: "BOLD",
+  PERSUASIVE: "PERSUASIVE",
+  EARNEST: "EARNEST",
 } as const
 
 // Enum para os tipos de análise
 export const AnalysisType = {
-  MORE_DEPTH: "more_depth",
-  OPPOSING_ARGUMENT: "opposing_argument",
+  MORE_DEPTH: "MORE_DEPTH",
+  OPPOSING_ARGUMENT: "OPPOSING_ARGUMENT",
 } as const
 
 export const aiRouter = createTRPCRouter({
   ask: protectedProcedure
     .input(
       z.object({
-        prompt: z.string().min(1).max(4000),
+        prompt: z.string().min(1).max(1000),
       }),
     )
     .mutation(async ({ ctx, input }) => {

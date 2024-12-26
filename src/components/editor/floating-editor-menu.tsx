@@ -1,4 +1,8 @@
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import { Editor, useEditor } from "@tiptap/react"
@@ -6,9 +10,12 @@ import {
   Bold as BoldIcon,
   Italic as ItalicIcon,
   Minus,
+  Sparkles,
   UnderlineIcon,
 } from "lucide-react"
 import { useEffect, useState } from "react"
+
+import { AICommandsMenu } from "./ai-commands-menu"
 
 export type FloatingMenuPosition = {
   x: number
@@ -54,36 +61,42 @@ function useFloatingMenu(editor: ReturnType<typeof useEditor>) {
 
 export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
   const position = useFloatingMenu(editor)
-  const utils = api.useUtils()
-
-  const handleAISearch = () => {
-    const query =
-      editor?.view.state.doc.textBetween(
-        editor.state.selection.from,
-        editor.state.selection.to,
-      ) || ""
-
-    // utils.script.research.query({ query })
-  }
 
   if (!position.show) return null
 
   return (
     <div
-      className="fixed z-50 flex gap-1 rounded-md border border-gray-200 bg-white p-1 shadow-lg"
+      className="fixed z-50 flex gap-1 rounded-md border bg-popover p-1 shadow-lg"
       style={{
         left: `${position.x}px`,
         top: `${position.y}px`,
         transform: "translateX(-50%) translateY(-100%)",
       }}
     >
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            data-testid="ai-commands-trigger"
+            size="sm"
+            variant="ghost"
+            className="hover:bg-accent"
+          >
+            <Sparkles className="mr-2 h-4 w-4" />
+            AI Commands
+          </Button>
+        </DropdownMenuTrigger>
+        <AICommandsMenu editor={editor} />
+      </DropdownMenu>
+
+      <div className="my-auto h-5 w-[1px] bg-border" />
+
       <Button
         size="sm"
         variant="ghost"
         onClick={() => editor?.chain().focus().toggleBold().run()}
         className={cn(
-          "hover:bg-gray-100",
-          editor?.isActive("bold") && "bg-gray-200",
+          "hover:bg-accent",
+          editor?.isActive("bold") && "bg-accent",
         )}
       >
         <BoldIcon className="h-4 w-4" />
@@ -93,8 +106,8 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
         variant="ghost"
         onClick={() => editor?.chain().focus().toggleItalic().run()}
         className={cn(
-          "hover:bg-gray-100",
-          editor?.isActive("italic") && "bg-gray-200",
+          "hover:bg-accent",
+          editor?.isActive("italic") && "bg-accent",
         )}
       >
         <ItalicIcon className="h-4 w-4" />
@@ -104,8 +117,8 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
         variant="ghost"
         onClick={() => editor?.chain().focus().toggleStrike().run()}
         className={cn(
-          "hover:bg-gray-100",
-          editor?.isActive("strike") && "bg-gray-200",
+          "hover:bg-accent",
+          editor?.isActive("strike") && "bg-accent",
         )}
       >
         <Minus className="h-4 w-4" />
@@ -115,20 +128,11 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
         variant="ghost"
         onClick={() => editor?.chain().focus().toggleUnderline().run()}
         className={cn(
-          "hover:bg-gray-100",
-          editor?.isActive("underline") && "bg-gray-200",
+          "hover:bg-accent",
+          editor?.isActive("underline") && "bg-accent",
         )}
       >
         <UnderlineIcon className="h-4 w-4" />
-      </Button>
-      <div className="my-auto h-5 w-[1px] bg-gray-200" />
-      <Button
-        size="sm"
-        variant="ghost"
-        onClick={handleAISearch}
-        className="hover:bg-gray-100"
-      >
-        Ask AI ✨
       </Button>
     </div>
   )

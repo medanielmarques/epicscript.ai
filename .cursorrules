@@ -1,3 +1,8 @@
+# Language
+
+Respostas no composer sempre em português do Brasil.
+Código sempre em inglês. A copy dos elementos também deve ser em inglês.
+
 # About the app
 
 - This app is a script writer and a research assistant for content creators.
@@ -13,6 +18,7 @@
 - If you can't find the answer, ask the user.
 - If you need to do something more complex, ask the user.
 - If you are unsure about something, ask the user.
+- Never modify the original shadcn components under src/components/ui. If you need to change something, call the original component and modify it passing className prop.
 
 # About the user
 

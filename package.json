@@ -64,6 +64,7 @@
     "lucide-react": "^0.408.0",
     "nanoid": "^5.0.7",
     "next": "^14.2.4",
+    "next-themes": "^0.4.4",
     "openai": "^4.72.0",
     "pg": "^8.13.1",
     "posthog-js": "^1.146.0",

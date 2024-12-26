@@ -16,6 +16,8 @@ const RATE_LIMITS = {
   "card.update": { limit: 30, windowInSeconds: 60 },
   "card.delete": { limit: 30, windowInSeconds: 60 },
   "card.regenerate": { limit: 30, windowInSeconds: 60 },
+  "ai.ask": { limit: 10, windowInSeconds: 60 },
+  "ai.enhance": { limit: 10, windowInSeconds: 60 },
 } as const
 
 export async function checkRateLimit(

@@ -43,7 +43,7 @@ function Section({
 }) {
   return (
     <div className="space-y-2">
-      <h4 className="text-sm font-medium text-gray-900">{title}</h4>
+      <h4 className="text-sm font-medium text-foreground">{title}</h4>
       {children}
     </div>
   )
@@ -56,7 +56,7 @@ function List({ items }: { items: string[] }) {
       {items.map((item, i) => (
         <li
           key={i}
-          className="text-sm text-gray-600 before:mr-2 before:text-gray-400 before:content-['•']"
+          className="text-sm text-foreground before:mr-2 before:text-muted-foreground before:content-['•']"
         >
           {item}
         </li>
@@ -102,13 +102,13 @@ export function ResearchCard({
         open={!isCollapsed}
         onOpenChange={(open) => handleCollapseChange(!open)}
       >
-        <div className="border-b">
+        <div className="border-b border-border">
           <div className="relative">
             <CollapsibleTrigger data-testid="research-card-trigger" asChild>
               <div className="group relative flex cursor-pointer items-center p-4 transition-colors hover:bg-muted/50">
                 <div className="flex w-full items-center justify-between gap-4 transition-opacity group-hover:opacity-0">
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate pr-12 font-medium">
+                    <h3 className="truncate pr-12 font-medium text-foreground">
                       {content.context.topic}
                     </h3>
                     <div className="flex items-center gap-2">
@@ -135,7 +135,7 @@ export function ResearchCard({
                     <div className="text-2xl font-bold transition-transform group-hover:animate-[spin_0.5s_ease-in-out]">
                       {isCollapsed ? "+" : "−"}
                     </div>
-                    <span className="text-sm font-bold">
+                    <span className="text-sm font-bold text-foreground">
                       {isCollapsed ? "Click to expand" : "Click to collapse"}
                     </span>
                   </div>
@@ -217,10 +217,10 @@ export function ResearchCard({
                     </Section>
                     <Section title="Quick Facts">
                       {content.essentials.quickFacts.map((fact, i) => (
-                        <div key={i} className="rounded-md bg-gray-50 p-2">
-                          <p className="text-sm">{fact.fact}</p>
+                        <div key={i} className="rounded-md bg-muted p-2">
+                          <p className="text-sm text-foreground">{fact.fact}</p>
                           <div className="mt-1 flex items-center gap-2">
-                            <span className="text-xs text-gray-500">
+                            <span className="text-xs text-muted-foreground">
                               Source: {fact.source}
                             </span>
                             <Badge variant="outline">{fact.confidence}</Badge>
@@ -246,7 +246,9 @@ export function ResearchCard({
                             >
                               {suggestion.priority}
                             </Badge>
-                            <p className="font-medium">{suggestion.topic}</p>
+                            <p className="font-medium text-foreground">
+                              {suggestion.topic}
+                            </p>
                           </div>
                           <div className="flex flex-wrap gap-1">
                             {suggestion.keywords.map((keyword, j) => (
@@ -261,14 +263,14 @@ export function ResearchCard({
 
                     <Section title="Sources">
                       {content.research.sources.map((source, i) => (
-                        <div key={i} className="rounded-md border p-2">
+                        <div key={i} className="rounded-md bg-muted p-2">
                           <div className="flex items-center gap-2">
                             <Badge variant="outline">{source.type}</Badge>
-                            <p className="text-sm font-medium">
+                            <p className="text-sm font-medium text-foreground">
                               {source.title}
                             </p>
                           </div>
-                          <p className="mt-1 text-sm text-gray-600">
+                          <p className="mt-1 text-sm text-muted-foreground">
                             {source.relevance}
                           </p>
                         </div>
@@ -287,21 +289,21 @@ export function ResearchCard({
                     </Section>
                     <Section title="Context">
                       {content.insights.context.historical && (
-                        <div className="rounded-md bg-gray-50 p-2">
-                          <p className="text-xs text-gray-500">
+                        <div className="rounded-md bg-muted p-2">
+                          <p className="text-xs text-muted-foreground">
                             Historical Context
                           </p>
-                          <p className="text-sm">
+                          <p className="text-sm text-foreground">
                             {content.insights.context.historical}
                           </p>
                         </div>
                       )}
                       {content.insights.context.cultural && (
-                        <div className="mt-2 rounded-md bg-gray-50 p-2">
-                          <p className="text-xs text-gray-500">
+                        <div className="mt-2 rounded-md bg-muted p-2">
+                          <p className="text-xs text-muted-foreground">
                             Cultural Context
                           </p>
-                          <p className="text-sm">
+                          <p className="text-sm text-foreground">
                             {content.insights.context.cultural}
                           </p>
                         </div>

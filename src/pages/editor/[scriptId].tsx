@@ -29,7 +29,7 @@ export default function EditorPage() {
   useParagraphAnalysis(editor, scriptId)
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-background">
       <Header editor={editor} />
       <FloatingEditorMenu editor={editor} />
       <div className="flex flex-1">
@@ -37,7 +37,7 @@ export default function EditorPage() {
           <EditorContent
             editor={editor}
             data-testid="editor-content"
-            className="mx-auto min-h-screen max-w-[800px] focus:outline-none prose-pre:whitespace-pre-wrap"
+            className="prose mx-auto min-h-screen max-w-[800px] dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap"
           />
         </div>
 

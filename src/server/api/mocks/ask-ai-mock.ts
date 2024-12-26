@@ -13,7 +13,7 @@ type AskAIMockParams = {
   userId: string
 }
 
-const MOCK_RESPONSES = {
+export const MOCK_RESPONSES = {
   SUMMARIZE:
     "This is a summarized version of your text, highlighting the key points in a concise manner.",
   SIMPLIFY: {

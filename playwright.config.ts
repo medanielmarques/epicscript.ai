@@ -53,9 +53,7 @@ export default defineConfig({
 
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: process.env.CI
-      ? "pnpm build && pnpm start --port 3001"
-      : "pnpm dev --port 3001",
+    command: "pnpm dev --port 3001",
     url: "http://localhost:3001",
     reuseExistingServer: !process.env.CI,
     timeout: 180000,

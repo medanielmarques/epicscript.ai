@@ -24,7 +24,6 @@ type AICommandsMenuProps = {
 export function AICommandsMenu({ editor }: AICommandsMenuProps) {
   const [prompt, setPrompt] = useState("")
   const [answer, setAnswer] = useState<string | null>(null)
-  const utils = api.useUtils()
   const { mutate: askAI, isPending: isPendingAskAI } = api.ai.ask.useMutation()
   const { mutate: enhance } = api.ai.enhance.useMutation()
 

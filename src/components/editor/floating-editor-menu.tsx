@@ -75,7 +75,12 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
     >
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button size="sm" variant="ghost" className="hover:bg-accent">
+          <Button
+            data-testid="ai-commands-trigger"
+            size="sm"
+            variant="ghost"
+            className="hover:bg-accent"
+          >
             <Sparkles className="mr-2 h-4 w-4" />
             AI Commands
           </Button>

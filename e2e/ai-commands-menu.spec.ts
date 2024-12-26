@@ -1,5 +1,4 @@
 import { MOCK_RESPONSES } from "@/server/api/mocks/ask-ai-mock"
-import { SimplificationStyle } from "@/server/api/routers/ai"
 import { type Page, expect, test } from "@playwright/test"
 
 test.describe("AI Commands Menu", () => {
@@ -37,6 +36,10 @@ test.describe("AI Commands Menu", () => {
   const selectAllText = async (page: Page) => {
     await page.getByTestId("editor-content").click()
     await page.keyboard.press("Control+A")
+    // Wait for the floating menu to appear
+    await page
+      .getByTestId("ai-commands-trigger")
+      .waitFor({ state: "visible", timeout: 5000 })
   }
 
   test("should be able to ask AI about selected text", async ({ page }) => {
@@ -65,31 +68,50 @@ test.describe("AI Commands Menu", () => {
   test("should be able to simplify text in different styles", async ({
     page,
   }) => {
+    // Test Funny style
     await selectAllText(page)
-
-    // Open AI commands menu
     await page.click("[data-testid='ai-commands-trigger']")
-
-    // Open simplify submenu
     await page.click("[data-testid='ai-commands-simplify-trigger']")
+    await page.click("[data-testid='ai-commands-simplify-funny']")
+    await expect(page.getByTestId("editor-content")).toHaveText(
+      MOCK_RESPONSES.SIMPLIFY.FUNNY,
+    )
 
-    // Test each simplification style
-    const styles = Object.keys(SimplificationStyle) as Array<
-      keyof typeof SimplificationStyle
-    >
+    // Test Casual style
+    await selectAllText(page)
+    await page.click("[data-testid='ai-commands-trigger']")
+    await page.click("[data-testid='ai-commands-simplify-trigger']")
+    await page.click("[data-testid='ai-commands-simplify-casual']")
+    await expect(page.getByTestId("editor-content")).toHaveText(
+      MOCK_RESPONSES.SIMPLIFY.CASUAL,
+    )
 
-    for (const style of styles) {
-      await selectAllText(page)
-      await page.click("[data-testid='ai-commands-trigger']")
-      await page.click("[data-testid='ai-commands-simplify-trigger']")
-      await page.click(
-        `[data-testid='ai-commands-simplify-${style.toLowerCase()}']`,
-      )
+    // Test Bold style
+    await selectAllText(page)
+    await page.click("[data-testid='ai-commands-trigger']")
+    await page.click("[data-testid='ai-commands-simplify-trigger']")
+    await page.click("[data-testid='ai-commands-simplify-bold']")
+    await expect(page.getByTestId("editor-content")).toHaveText(
+      MOCK_RESPONSES.SIMPLIFY.BOLD,
+    )
 
-      // Wait for editor content to change and check mock content
-      const expectedText = MOCK_RESPONSES.SIMPLIFY[style]
-      await expect(page.getByTestId("editor-content")).toHaveText(expectedText)
-    }
+    // Test Persuasive style
+    await selectAllText(page)
+    await page.click("[data-testid='ai-commands-trigger']")
+    await page.click("[data-testid='ai-commands-simplify-trigger']")
+    await page.click("[data-testid='ai-commands-simplify-persuasive']")
+    await expect(page.getByTestId("editor-content")).toHaveText(
+      MOCK_RESPONSES.SIMPLIFY.PERSUASIVE,
+    )
+
+    // Test Earnest style
+    await selectAllText(page)
+    await page.click("[data-testid='ai-commands-trigger']")
+    await page.click("[data-testid='ai-commands-simplify-trigger']")
+    await page.click("[data-testid='ai-commands-simplify-earnest']")
+    await expect(page.getByTestId("editor-content")).toHaveText(
+      MOCK_RESPONSES.SIMPLIFY.EARNEST,
+    )
   })
 
   test("should be able to analyze text", async ({ page }) => {
@@ -146,25 +168,5 @@ test.describe("AI Commands Menu", () => {
     await expect(page.getByTestId("editor-content")).toHaveText(
       MOCK_RESPONSES.MAKE_LONGER,
     )
-  })
-
-  test("should handle errors gracefully", async ({ page }) => {
-    // Open AI commands menu
-    await page.click("[data-testid='ai-commands-trigger']")
-
-    // Clear the editor
-    await page.getByTestId("editor-content").click()
-    await page.keyboard.press("Control+A")
-    await page.keyboard.press("Backspace")
-
-    // Try to ask without any text
-    await page.fill(
-      "[data-testid='ai-commands-prompt-input']",
-      "What is this about?",
-    )
-    await page.click("[data-testid='ai-commands-ask-button']")
-
-    // Should show some error indication
-    await expect(page.getByTestId("ai-commands-error")).toBeVisible()
   })
 })

@@ -37,7 +37,7 @@ const getEnhancementPrompt = (
       const stylePrompt = style ? `Use a ${style.toLowerCase()} tone to` : ""
       return `${stylePrompt} Simplify the following text, keeping the main message but using more accessible language:\n\n${text}`
     case "MAKE_LONGER":
-      return `Expand the following text, adding more details and relevant examples:\n\n${text}`
+      return `Expand the following text, adding more details and relevant examples:\n\n${text}. But it should still be only one paragraph worth of text`
     case "ANALYZE":
       switch (analysisType) {
         case "MORE_DEPTH":
@@ -60,9 +60,9 @@ export const askAI = async ({
   analysisType,
   userId,
 }: AskAIParams): Promise<string> => {
-  if (env.NODE_ENV === "development" || Boolean(env.IS_E2E_TEST)) {
-    return askAIMock({ prompt, text, type, style, analysisType, userId })
-  }
+  // if (env.NODE_ENV === "development" || Boolean(env.IS_E2E_TEST)) {
+  //   return askAIMock({ prompt, text, type, style, analysisType, userId })
+  // }
 
   // Limita o tamanho do input
   const finalPrompt = type

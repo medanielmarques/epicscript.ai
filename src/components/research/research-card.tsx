@@ -13,15 +13,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { cn } from "@/lib/utils"
 import type { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
 import {
   Bookmark,
-  ChevronDown,
-  ChevronUp,
   Lightbulb,
   Loader2,
   MoreVertical,
+  Pin,
   RotateCw,
   Search,
   Trash2,
@@ -32,6 +32,7 @@ type ResearchCardProps = {
   id: string
   content: ResearchCardContent
   isCollapsed: boolean
+  isPinned?: boolean
 }
 
 function Section({
@@ -69,12 +70,16 @@ export function ResearchCard({
   id,
   content,
   isCollapsed: initialCollapsed,
+  isPinned: initialPinned = false,
 }: ResearchCardProps) {
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
+  const [isPinned, setIsPinned] = useState(initialPinned)
 
   const utils = api.useUtils()
 
-  const { mutate: updateCard } = api.cards.update.useMutation()
+  const { mutate: updateCard } = api.cards.update.useMutation({
+    onSuccess: () => utils.cards.get.invalidate(),
+  })
 
   const { mutate: deleteCard, isPending: isPendingDeleteCard } =
     api.cards.delete.useMutation({
@@ -89,6 +94,11 @@ export function ResearchCard({
   const handleCollapseChange = (collapsed: boolean) => {
     setIsCollapsed(collapsed)
     updateCard({ id, isCollapsed: collapsed })
+  }
+
+  const handlePinChange = () => {
+    setIsPinned(!isPinned)
+    updateCard({ id, isPinned: !isPinned })
   }
 
   return (
@@ -126,6 +136,12 @@ export function ResearchCard({
                       >
                         {content.context.confidence}
                       </Badge>
+                      {isPinned && (
+                        <Badge variant="secondary">
+                          <Pin className="mr-1 h-3 w-3" />
+                          Pinned
+                        </Badge>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -158,6 +174,18 @@ export function ResearchCard({
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="z-50">
+                  <DropdownMenuItem
+                    data-testid="research-card-menu-item-pin"
+                    onClick={handlePinChange}
+                  >
+                    <Pin
+                      className={cn(
+                        "mr-2 h-4 w-4",
+                        isPinned && "fill-foreground",
+                      )}
+                    />
+                    {isPinned ? "Unpin" : "Pin"}
+                  </DropdownMenuItem>
                   <DropdownMenuItem
                     data-testid="research-card-menu-item-regenerate"
                     onClick={() => regenerateCard({ id })}

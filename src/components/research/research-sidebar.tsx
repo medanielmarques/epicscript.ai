@@ -18,6 +18,13 @@ export function ResearchSidebar() {
 
   const { data: cards, isLoading } = api.cards.get.useQuery({ scriptId })
 
+  // Sort cards: pinned first, then by creation date
+  const sortedCards = cards?.sort((a, b) => {
+    if (a.isPinned && !b.isPinned) return -1
+    if (!a.isPinned && b.isPinned) return 1
+    return 0
+  })
+
   return (
     <div
       className={cn(
@@ -53,14 +60,15 @@ export function ResearchSidebar() {
             {/* Show existing cards or empty state */}
             {isLoading ? (
               <ResearchCardSkeleton />
-            ) : cards?.length ? (
-              cards.map((card) => (
+            ) : sortedCards?.length ? (
+              sortedCards.map((card) => (
                 <ResearchCard
                   data-testid={`research-card-${card.id}`}
                   key={card.id}
                   id={card.id}
                   content={card.content as ResearchCardContent}
                   isCollapsed={card.isCollapsed}
+                  isPinned={card.isPinned ?? false}
                 />
               ))
             ) : (

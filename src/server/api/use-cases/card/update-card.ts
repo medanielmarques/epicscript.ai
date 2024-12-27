@@ -4,12 +4,13 @@ import { eq } from "drizzle-orm"
 
 export const updateCard = async (
   id: string,
-  content?: Map<string, any>,
+  content?: Record<string, any>,
   isCollapsed?: boolean,
+  isPinned?: boolean,
 ) => {
   return db
     .update(researchCards)
-    .set({ content, isCollapsed })
+    .set({ content, isCollapsed, isPinned })
     .where(eq(researchCards.id, id))
     .returning()
 }

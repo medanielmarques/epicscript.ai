@@ -37,11 +37,17 @@ export const cardRouter = createTRPCRouter({
         id: z.string(),
         content: z.any().optional(),
         isCollapsed: z.boolean().optional(),
+        isPinned: z.boolean().optional(),
       }),
     )
     .mutation(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "card.update")
-      return updateCard(input.id, input.content, input.isCollapsed)
+      return updateCard(
+        input.id,
+        input.content,
+        input.isCollapsed,
+        input.isPinned,
+      )
     }),
 
   delete: protectedProcedure

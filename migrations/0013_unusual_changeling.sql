@@ -1,0 +1,1 @@
+ALTER TABLE "research_cards" ADD COLUMN "is_pinned" boolean DEFAULT false;

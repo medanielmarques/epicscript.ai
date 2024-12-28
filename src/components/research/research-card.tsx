@@ -26,6 +26,7 @@ import {
   Search,
   Trash2,
 } from "lucide-react"
+import { useSearchParams } from "next/navigation"
 import { useState } from "react"
 
 type ResearchCardProps = {
@@ -33,6 +34,23 @@ type ResearchCardProps = {
   content: ResearchCardContent
   isCollapsed: boolean
   isPinned?: boolean
+}
+
+function highlightText(text: string, searchTerm: string) {
+  if (!searchTerm || !text) return text
+
+  const terms = searchTerm.toLowerCase().split(" ")
+  let highlightedText = text
+
+  terms.forEach((term) => {
+    const regex = new RegExp(`(${term})`, "gi")
+    highlightedText = highlightedText.replace(
+      regex,
+      '<span class="bg-yellow-200 dark:bg-yellow-900">$1</span>',
+    )
+  })
+
+  return highlightedText
 }
 
 function Section({
@@ -50,7 +68,13 @@ function Section({
   )
 }
 
-function List({ items }: { items: string[] }) {
+function List({
+  items,
+  isHtml = false,
+}: {
+  items: string[]
+  isHtml?: boolean
+}) {
   if (!items.length) return null
   return (
     <ul className="space-y-1">
@@ -58,9 +82,10 @@ function List({ items }: { items: string[] }) {
         <li
           key={i}
           className="text-sm text-foreground before:mr-2 before:text-muted-foreground before:content-['•']"
-        >
-          {item}
-        </li>
+          {...(isHtml
+            ? { dangerouslySetInnerHTML: { __html: item } }
+            : { children: item })}
+        />
       ))}
     </ul>
   )
@@ -74,6 +99,8 @@ export function ResearchCard({
 }: ResearchCardProps) {
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
   const [isPinned, setIsPinned] = useState(initialPinned)
+  const searchParams = useSearchParams()
+  const searchTerm = searchParams.get("search") || ""
 
   const utils = api.useUtils()
 
@@ -118,13 +145,25 @@ export function ResearchCard({
               <div className="group relative flex cursor-pointer items-center p-4 transition-colors hover:bg-muted/50">
                 <div className="flex w-full items-center justify-between gap-4 transition-opacity group-hover:opacity-0">
                   <div className="min-w-0 flex-1">
-                    <h3 className="truncate pr-12 font-medium text-foreground">
-                      {content.context.topic}
-                    </h3>
+                    <h3
+                      className="truncate pr-12 font-medium text-foreground"
+                      dangerouslySetInnerHTML={{
+                        __html: highlightText(
+                          content.context.topic,
+                          searchTerm,
+                        ),
+                      }}
+                    />
                     <div className="flex items-center gap-2">
-                      <p className="text-sm text-muted-foreground">
-                        {content.context.type}
-                      </p>
+                      <p
+                        className="text-sm text-muted-foreground"
+                        dangerouslySetInnerHTML={{
+                          __html: highlightText(
+                            content.context.type,
+                            searchTerm,
+                          ),
+                        }}
+                      />
                       <Badge
                         variant={
                           content.context.confidence === "high"
@@ -241,12 +280,22 @@ export function ResearchCard({
                 <TabsContent value="essentials">
                   <div className="space-y-3">
                     <Section title="Key Points">
-                      <List items={content.essentials.keyPoints} />
+                      <List
+                        items={content.essentials.keyPoints.map((point) =>
+                          highlightText(point, searchTerm),
+                        )}
+                        isHtml
+                      />
                     </Section>
                     <Section title="Quick Facts">
                       {content.essentials.quickFacts.map((fact, i) => (
                         <div key={i} className="rounded-md bg-muted p-2">
-                          <p className="text-sm text-foreground">{fact.fact}</p>
+                          <p
+                            className="text-sm text-foreground"
+                            dangerouslySetInnerHTML={{
+                              __html: highlightText(fact.fact, searchTerm),
+                            }}
+                          />
                           <div className="mt-1 flex items-center gap-2">
                             <span className="text-xs text-muted-foreground">
                               Source: {fact.source}
@@ -274,15 +323,25 @@ export function ResearchCard({
                             >
                               {suggestion.priority}
                             </Badge>
-                            <p className="font-medium text-foreground">
-                              {suggestion.topic}
-                            </p>
+                            <p
+                              className="font-medium text-foreground"
+                              dangerouslySetInnerHTML={{
+                                __html: highlightText(
+                                  suggestion.topic,
+                                  searchTerm,
+                                ),
+                              }}
+                            />
                           </div>
                           <div className="flex flex-wrap gap-1">
                             {suggestion.keywords.map((keyword, j) => (
-                              <Badge key={j} variant="secondary">
-                                {keyword}
-                              </Badge>
+                              <Badge
+                                key={j}
+                                variant="secondary"
+                                dangerouslySetInnerHTML={{
+                                  __html: highlightText(keyword, searchTerm),
+                                }}
+                              />
                             ))}
                           </div>
                         </div>
@@ -294,13 +353,22 @@ export function ResearchCard({
                         <div key={i} className="rounded-md bg-muted p-2">
                           <div className="flex items-center gap-2">
                             <Badge variant="outline">{source.type}</Badge>
-                            <p className="text-sm font-medium text-foreground">
-                              {source.title}
-                            </p>
+                            <p
+                              className="text-sm font-medium text-foreground"
+                              dangerouslySetInnerHTML={{
+                                __html: highlightText(source.title, searchTerm),
+                              }}
+                            />
                           </div>
-                          <p className="mt-1 text-sm text-muted-foreground">
-                            {source.relevance}
-                          </p>
+                          <p
+                            className="mt-1 text-sm text-muted-foreground"
+                            dangerouslySetInnerHTML={{
+                              __html: highlightText(
+                                source.relevance,
+                                searchTerm,
+                              ),
+                            }}
+                          />
                         </div>
                       ))}
                     </Section>
@@ -310,10 +378,20 @@ export function ResearchCard({
                 <TabsContent value="insights">
                   <div className="space-y-4">
                     <Section title="Angles">
-                      <List items={content.insights.angles} />
+                      <List
+                        items={content.insights.angles.map((angle) =>
+                          highlightText(angle, searchTerm),
+                        )}
+                        isHtml
+                      />
                     </Section>
                     <Section title="Visual Ideas">
-                      <List items={content.insights.visualIdeas} />
+                      <List
+                        items={content.insights.visualIdeas.map((idea) =>
+                          highlightText(idea, searchTerm),
+                        )}
+                        isHtml
+                      />
                     </Section>
                     <Section title="Context">
                       {content.insights.context.historical && (
@@ -321,9 +399,15 @@ export function ResearchCard({
                           <p className="text-xs text-muted-foreground">
                             Historical Context
                           </p>
-                          <p className="text-sm text-foreground">
-                            {content.insights.context.historical}
-                          </p>
+                          <p
+                            className="text-sm text-foreground"
+                            dangerouslySetInnerHTML={{
+                              __html: highlightText(
+                                content.insights.context.historical,
+                                searchTerm,
+                              ),
+                            }}
+                          />
                         </div>
                       )}
                       {content.insights.context.cultural && (
@@ -331,9 +415,15 @@ export function ResearchCard({
                           <p className="text-xs text-muted-foreground">
                             Cultural Context
                           </p>
-                          <p className="text-sm text-foreground">
-                            {content.insights.context.cultural}
-                          </p>
+                          <p
+                            className="text-sm text-foreground"
+                            dangerouslySetInnerHTML={{
+                              __html: highlightText(
+                                content.insights.context.cultural,
+                                searchTerm,
+                              ),
+                            }}
+                          />
                         </div>
                       )}
                     </Section>

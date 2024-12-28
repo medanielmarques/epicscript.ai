@@ -1,13 +1,22 @@
 import { ResearchCard } from "@/components/research/research-card"
 import { ResearchCardSkeleton } from "@/components/research/research-card-skeleton"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { useSearchCards } from "@/hooks/use-search-cards"
 import { cn } from "@/lib/utils"
 import { useLoadingCardsStore } from "@/stores/loading-cards-store"
-import { ResearchCardContent } from "@/types/research-card"
+import type { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight, Search } from "lucide-react"
 import { useRouter } from "next/router"
 import { useState } from "react"
+
+type Card = {
+  id: string
+  content: ResearchCardContent
+  isCollapsed: boolean
+  isPinned?: boolean
+}
 
 export function ResearchSidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false)
@@ -16,14 +25,47 @@ export function ResearchSidebar() {
   const utils = api.useUtils()
   const loadingCards = useLoadingCardsStore((state) => state.loadingCards)
 
-  const { data: cards, isLoading } = api.cards.get.useQuery({ scriptId })
+  const { data: cards, isLoading } = api.cards.get.useQuery(
+    { scriptId: scriptId ?? "" },
+    {
+      enabled: !!scriptId,
+    },
+  )
 
   // Sort cards: pinned first, then by creation date
-  const sortedCards = cards?.sort((a, b) => {
-    if (a.isPinned && !b.isPinned) return -1
-    if (!a.isPinned && b.isPinned) return 1
-    return 0
-  })
+  const sortedCards: Card[] | undefined = cards
+    ?.map((card) => ({
+      id: card.id,
+      content: card.content as ResearchCardContent,
+      isCollapsed: card.isCollapsed,
+      isPinned: card.isPinned ?? false,
+    }))
+    .sort((a, b) => {
+      if (a.isPinned && !b.isPinned) return -1
+      if (!a.isPinned && b.isPinned) return 1
+      return 0
+    })
+
+  const { searchTerm, setSearchTerm, filteredCards } =
+    useSearchCards(sortedCards)
+
+  // Sync search term with URL
+  const handleSearch = (value: string) => {
+    setSearchTerm(value)
+    const currentQuery = { ...router.query }
+    if (value) {
+      currentQuery.search = value
+    } else {
+      delete currentQuery.search
+    }
+    router.replace({
+      pathname: router.pathname,
+      query: currentQuery,
+    })
+  }
+
+  // Se não tiver scriptId, não renderiza nada
+  if (!scriptId) return null
 
   return (
     <div
@@ -51,6 +93,21 @@ export function ResearchSidebar() {
       {/* Main content - only show when not collapsed */}
       <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>
         <div className="max-h-screen overflow-y-auto p-6 scrollbar-hide">
+          {/* Search input */}
+          <div className="sticky top-0 z-10 mb-4 bg-background pb-2">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                data-testid="research-card-search"
+                type="text"
+                placeholder="Search cards..."
+                value={searchTerm}
+                onChange={(e) => handleSearch(e.target.value)}
+                className="pl-9"
+              />
+            </div>
+          </div>
+
           <div className="flex flex-col gap-4">
             {/* Show loading skeletons */}
             {Array.from({ length: loadingCards }).map((_, i) => (
@@ -60,17 +117,21 @@ export function ResearchSidebar() {
             {/* Show existing cards or empty state */}
             {isLoading ? (
               <ResearchCardSkeleton />
-            ) : sortedCards?.length ? (
-              sortedCards.map((card) => (
+            ) : filteredCards.length ? (
+              filteredCards.map((card) => (
                 <ResearchCard
                   data-testid={`research-card-${card.id}`}
                   key={card.id}
                   id={card.id}
-                  content={card.content as ResearchCardContent}
+                  content={card.content}
                   isCollapsed={card.isCollapsed}
                   isPinned={card.isPinned ?? false}
                 />
               ))
+            ) : searchTerm ? (
+              <div className="rounded-lg border border-gray-200 bg-muted p-4 text-center text-sm text-muted-foreground">
+                No cards found matching your search
+              </div>
             ) : (
               <div className="rounded-lg border border-gray-200 bg-muted p-4 text-center text-sm text-muted-foreground">
                 Start writing your script and cards with information will appear

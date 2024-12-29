@@ -58,6 +58,14 @@ export function Header({ editor }: { editor: Editor | null }) {
             className="rounded-8 mb-2 w-full min-w-[100px] max-w-full grow bg-background px-2 py-1 font-medium text-foreground outline-none"
           />
           <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => router.push("/scripts")}
+              data-testid="back-to-scripts"
+            >
+              My scripts
+            </Button>
             <ExportMenu editor={editor} title={title} />
             <ToggleTheme />
           </div>

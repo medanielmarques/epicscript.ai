@@ -129,11 +129,11 @@ export function ResearchSidebar() {
                 />
               ))
             ) : searchTerm ? (
-              <div className="rounded-lg border border-gray-200 bg-muted p-4 text-center text-sm text-muted-foreground">
+              <div className="rounded-lg border bg-muted p-4 text-center text-sm text-muted-foreground">
                 No cards found matching your search
               </div>
             ) : (
-              <div className="rounded-lg border border-gray-200 bg-muted p-4 text-center text-sm text-muted-foreground">
+              <div className="rounded-lg border bg-muted p-4 text-center text-sm text-muted-foreground">
                 Start writing your script and cards with information will appear
                 here
               </div>

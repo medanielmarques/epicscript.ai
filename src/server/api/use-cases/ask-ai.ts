@@ -60,9 +60,10 @@ export const askAI = async ({
   analysisType,
   userId,
 }: AskAIParams): Promise<string> => {
-  // if (env.NODE_ENV === "development" || Boolean(env.IS_E2E_TEST)) {
-  //   return askAIMock({ prompt, text, type, style, analysisType, userId })
-  // }
+  if (env.NODE_ENV === "development" || Boolean(env.IS_E2E_TEST)) {
+    await new Promise((resolve) => setTimeout(resolve, 2000))
+    return askAIMock({ prompt, text, type, style, analysisType, userId })
+  }
 
   // Limita o tamanho do input
   const finalPrompt = type

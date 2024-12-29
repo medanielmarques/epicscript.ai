@@ -10,6 +10,7 @@ export async function getCards(scriptId: string) {
         id: true,
         content: true,
         isCollapsed: true,
+        isPinned: true,
       },
     })
 

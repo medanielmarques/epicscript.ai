@@ -1,9 +1,34 @@
+import { Mark } from "@tiptap/core"
 import Bold from "@tiptap/extension-bold"
 import Italic from "@tiptap/extension-italic"
 import Strike from "@tiptap/extension-strike"
 import Underline from "@tiptap/extension-underline"
 import { Extension, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
+
+const LoadingMark = Mark.create({
+  name: "loading",
+
+  addAttributes() {
+    return {
+      class: {
+        default: "animate-pulse opacity-50",
+      },
+    }
+  },
+
+  parseHTML() {
+    return [
+      {
+        tag: "span.loading",
+      },
+    ]
+  },
+
+  renderHTML({ HTMLAttributes }) {
+    return ["span", { class: HTMLAttributes.class }, 0]
+  },
+})
 
 export function useScriptEditor(
   initialContent: string = "<p>Start writing</p>",
@@ -19,6 +44,7 @@ export function useScriptEditor(
       Italic,
       Strike,
       Underline,
+      LoadingMark,
     ] as Extension[],
     content: initialContent,
     editorProps: {

@@ -30,10 +30,16 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
   const handleAsk = () => {
     if (!editor) return
 
-    const selectedText = editor.view.state.doc.textBetween(
-      editor.state.selection.from,
-      editor.state.selection.to,
-    )
+    const { from, to } = editor.state.selection
+    const selectedText = editor.view.state.doc.textBetween(from, to)
+
+    // Add loading mark to selected text
+    editor
+      .chain()
+      .focus()
+      .setTextSelection({ from, to })
+      .setMark("loading")
+      .run()
 
     askAI(
       {
@@ -41,8 +47,26 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
       },
       {
         onSuccess: (data) => {
+          // Remove loading mark and update text
+          editor
+            .chain()
+            .focus()
+            .setTextSelection({ from, to })
+            .unsetMark("loading")
+            .insertContent(data.content)
+            .run()
+
           setAnswer(data.content)
           setPrompt("")
+        },
+        onError: () => {
+          // Remove loading mark
+          editor
+            .chain()
+            .focus()
+            .setTextSelection({ from, to })
+            .unsetMark("loading")
+            .run()
         },
       },
     )
@@ -55,10 +79,16 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
   ) => {
     if (!editor) return
 
-    const selectedText = editor.view.state.doc.textBetween(
-      editor.state.selection.from,
-      editor.state.selection.to,
-    )
+    const { from, to } = editor.state.selection
+    const selectedText = editor.view.state.doc.textBetween(from, to)
+
+    // Add loading mark to selected text
+    editor
+      .chain()
+      .focus()
+      .setTextSelection({ from, to })
+      .setMark("loading")
+      .run()
 
     enhance(
       {
@@ -69,7 +99,23 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
       },
       {
         onSuccess: (data) => {
-          editor.chain().focus().insertContent(data.content).run()
+          // Remove loading mark and update text
+          editor
+            .chain()
+            .focus()
+            .setTextSelection({ from, to })
+            .unsetMark("loading")
+            .insertContent(data.content)
+            .run()
+        },
+        onError: () => {
+          // Remove loading mark
+          editor
+            .chain()
+            .focus()
+            .setTextSelection({ from, to })
+            .unsetMark("loading")
+            .run()
         },
       },
     )

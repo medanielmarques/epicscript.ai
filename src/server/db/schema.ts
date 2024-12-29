@@ -26,6 +26,7 @@ export const researchCards = pgTable("research_cards", {
   paragraphId: text("paragraph_id"),
   analyzedParagraph: text("analyzed_paragraph"),
   isCollapsed: boolean("is_collapsed").notNull().default(false),
+  isPinned: boolean("is_pinned").default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

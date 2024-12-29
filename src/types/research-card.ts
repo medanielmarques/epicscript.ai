@@ -30,27 +30,44 @@ type InsightContext = {
 }
 
 export type ResearchCardContent = {
-  context: Context
+  context: {
+    topic: string
+    type: string
+    confidence: "high" | "medium" | "low"
+  }
   essentials: {
     keyPoints: string[]
-    quickFacts: QuickFact[]
+    quickFacts: {
+      fact: string
+      source: string
+      confidence: "high" | "medium" | "low"
+    }[]
   }
   research: {
-    suggestions: ResearchSuggestion[]
-    sources: Source[]
+    suggestions: {
+      topic: string
+      keywords: string[]
+      priority: "high" | "medium" | "low"
+    }[]
+    sources: {
+      type: string
+      title: string
+      relevance: string
+    }[]
   }
   insights: {
     angles: string[]
     visualIdeas: string[]
-    context: InsightContext
+    context: {
+      historical?: string
+      cultural?: string
+    }
   }
 }
 
 export type ResearchCard = {
   id: string
-  scriptId: string
-  paragraphId: string
   content: ResearchCardContent
   isCollapsed: boolean
-  createdAt: Date
+  isPinned: boolean
 }

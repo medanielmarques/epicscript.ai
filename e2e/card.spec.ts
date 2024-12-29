@@ -122,5 +122,59 @@ test.describe("Research Cards", () => {
       ).toBeVisible()
       await expect(page.getByText("Context", { exact: true })).toBeVisible()
     })
+
+    test("can pin and unpin card", async ({ page }) => {
+      // Initially, the card should not show the pinned badge
+      await expect(page.getByText("Pinned")).not.toBeVisible()
+
+      // Pin the card
+      await page.getByTestId("research-card-menu-trigger").click()
+      await page.getByTestId("research-card-menu-item-pin").click()
+
+      // Verify the pinned badge appears
+      await expect(page.getByText("Pinned")).toBeVisible()
+
+      // Unpin the card
+      await page.getByTestId("research-card-menu-trigger").click()
+      await page.getByTestId("research-card-menu-item-pin").click()
+
+      // Verify the pinned badge disappears
+      await expect(page.getByText("Pinned")).not.toBeVisible()
+    })
+
+    test("pinned cards appear at the top of the list", async ({ page }) => {
+      // Create a second card
+      const editor = page.getByTestId("editor-content")
+      const secondText =
+        "This is another long paragraph that will create a second research card. It needs to be more than 150 characters long so I'm making sure it's lengthy enough to pass that threshold and generate a new card automatically."
+      await editor.click()
+      await page.keyboard.type(secondText)
+      await page.keyboard.press("Enter")
+
+      // Wait for both cards to be visible
+      await expect(page.getByTestId("research-card-trigger")).toHaveCount(2)
+
+      // Get the second card's menu and pin it
+      const cards = page.getByTestId("research-card-trigger")
+      const secondCard = cards.nth(1)
+
+      // Click the menu button in the second card
+      await secondCard
+        .locator('xpath=.//*[@data-testid="research-card-menu-trigger"]')
+        .click()
+
+      // Click the pin option
+      await page.getByTestId("research-card-menu-item-pin").click()
+
+      // Wait for reordering and verify the second card is now first
+      await page.waitForTimeout(500) // Wait for reordering animation
+
+      // The pinned card should now be first and show the pinned badge
+      const firstCard = cards.first()
+      await expect(firstCard.getByText("Pinned")).toBeVisible()
+      await expect(
+        firstCard.getByText(secondText.substring(0, 30)),
+      ).toBeVisible()
+    })
   })
 })

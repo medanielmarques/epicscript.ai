@@ -1,6 +1,6 @@
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 export function useSuggestions(editor: Editor | null) {
   const [isVisible, setIsVisible] = useState(false)
@@ -8,6 +8,8 @@ export function useSuggestions(editor: Editor | null) {
   const [currentParagraph, setCurrentParagraph] = useState("")
   const [suggestion, setSuggestion] = useState("")
   const [originalFrom, setOriginalFrom] = useState<number | null>(null)
+  const timeoutRef = useRef<NodeJS.Timeout>()
+  const lastContentRef = useRef("")
 
   const { mutate: generateSuggestion, isPending } =
     api.suggestion.generate.useMutation({
@@ -52,7 +54,7 @@ export function useSuggestions(editor: Editor | null) {
 
     // Position the menu at the end of the text
     const endCoords = editor.view.coordsAtPos(from)
-    setPosition({ x: endCoords.left, y: endCoords.top + 24 }) // Add some padding
+    setPosition({ x: endCoords.left, y: endCoords.top })
     setOriginalFrom(from)
     setIsVisible(true)
 
@@ -67,6 +69,43 @@ export function useSuggestions(editor: Editor | null) {
 
     generateSuggestion({ text: paragraph })
   }, [editor, generateSuggestion])
+
+  useEffect(() => {
+    if (!editor) return
+
+    const updateHandler = () => {
+      const { empty, from } = editor.state.selection
+      if (!empty) return // Don't trigger on text selection
+
+      const node = editor.state.doc.resolve(from).parent
+      if (!node || !node.textContent.trim()) return // Don't trigger on empty paragraphs
+
+      const currentContent = node.textContent
+
+      // Only trigger if content has changed
+      if (currentContent === lastContentRef.current) return
+      lastContentRef.current = currentContent
+
+      // Clear previous timeout
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
+
+      // Set new timeout
+      timeoutRef.current = setTimeout(() => {
+        handleSuggestion()
+      }, 2000)
+    }
+
+    editor.on("update", updateHandler)
+
+    return () => {
+      editor.off("update", updateHandler)
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
+    }
+  }, [editor, handleSuggestion])
 
   const handleAccept = useCallback(() => {
     if (!editor || !suggestion || originalFrom === null) return
@@ -111,7 +150,7 @@ export function useSuggestions(editor: Editor | null) {
     generateSuggestion({ text: currentParagraph })
   }, [currentParagraph, generateSuggestion, handleReject])
 
-  // Handle click outside and Escape key
+  // Handle click outside
   useEffect(() => {
     if (!isVisible) return
 
@@ -122,18 +161,10 @@ export function useSuggestions(editor: Editor | null) {
       }
     }
 
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        handleReject()
-      }
-    }
-
     window.addEventListener("click", handleClickOutside)
-    window.addEventListener("keydown", handleEscape)
 
     return () => {
       window.removeEventListener("click", handleClickOutside)
-      window.removeEventListener("keydown", handleEscape)
     }
   }, [isVisible, handleReject])
 

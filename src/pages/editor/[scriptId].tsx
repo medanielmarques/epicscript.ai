@@ -26,6 +26,7 @@ export default function EditorPage() {
     position,
     handleSuggestion,
     handleAccept,
+    handleReject,
     handleTryAgain,
     suggestion,
   } = useSuggestions(editor)
@@ -45,7 +46,6 @@ export default function EditorPage() {
       // if (e.target.getAttribute("contenteditable") !== "true") return
 
       // Check if the key is a dot
-      console.log(e.key)
       if (e.key === ".") {
         setTimeout(handleSuggestion, 50)
       }
@@ -71,9 +71,9 @@ export default function EditorPage() {
           />
           {isVisible && (
             <SuggestionMenu
-              suggestion={suggestion}
               isLoading={isLoading}
               onAccept={handleAccept}
+              onReject={handleReject}
               onTryAgain={handleTryAgain}
               position={position}
             />

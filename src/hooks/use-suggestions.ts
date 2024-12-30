@@ -1,50 +1,141 @@
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 export function useSuggestions(editor: Editor | null) {
   const [isVisible, setIsVisible] = useState(false)
   const [position, setPosition] = useState({ x: 0, y: 0 })
   const [currentParagraph, setCurrentParagraph] = useState("")
   const [suggestion, setSuggestion] = useState("")
+  const [originalFrom, setOriginalFrom] = useState<number | null>(null)
 
   const { mutate: generateSuggestion, isPending } =
     api.suggestion.generate.useMutation({
       onSuccess: (data) => {
         if (!editor || !data.suggestion) return
+
+        // Remove the loading indicator
+        editor.commands.deleteRange({
+          from: originalFrom!,
+          to: originalFrom! + 1,
+        })
+
+        // Insert the suggestion with a temporary class
+        editor
+          .chain()
+          .focus()
+          .insertContent(data.suggestion, {
+            updateSelection: false,
+          })
+          .setTextSelection({
+            from: originalFrom!,
+            to: originalFrom! + data.suggestion.length,
+          })
+          .setMark("loading", { class: "text-primary/50" })
+          .run()
+
         setSuggestion(data.suggestion)
         setIsVisible(true)
       },
     })
 
   const handleSuggestion = useCallback(() => {
-    console.log("handleSuggestion")
     if (!editor) return
 
     const { from } = editor.state.selection
     const node = editor.state.doc.resolve(from).parent
-    const coords = editor.view.coordsAtPos(from)
 
-    console.log("node", node)
     if (!node) return
 
     const paragraph = node.textContent
-    console.log("paragraph", paragraph)
     setCurrentParagraph(paragraph)
-    setPosition({ x: coords.left, y: coords.top })
+
+    // Position the menu at the end of the text
+    const endCoords = editor.view.coordsAtPos(from)
+    setPosition({ x: endCoords.left, y: endCoords.top + 24 }) // Add some padding
+    setOriginalFrom(from)
+    setIsVisible(true)
+
+    // Insert loading indicator
+    editor
+      .chain()
+      .focus()
+      .insertContent("⌛", { updateSelection: false })
+      .setTextSelection({ from, to: from + 1 })
+      .setMark("loading")
+      .run()
+
     generateSuggestion({ text: paragraph })
   }, [editor, generateSuggestion])
 
   const handleAccept = useCallback(() => {
-    if (!editor || !suggestion) return
-    editor.commands.insertContent(suggestion)
+    if (!editor || !suggestion || originalFrom === null) return
+
+    // Remove the styling but keep the text
+    editor
+      .chain()
+      .focus()
+      .setTextSelection({
+        from: originalFrom,
+        to: originalFrom + suggestion.length,
+      })
+      .unsetMark("loading")
+      .run()
+
     setIsVisible(false)
     setSuggestion("")
-  }, [editor, suggestion])
+    setOriginalFrom(null)
+  }, [editor, suggestion, originalFrom])
+
+  const handleReject = useCallback(() => {
+    if (!editor || !suggestion || originalFrom === null) return
+
+    // Remove the suggestion
+    editor
+      .chain()
+      .focus()
+      .setTextSelection({
+        from: originalFrom,
+        to: originalFrom + suggestion.length,
+      })
+      .deleteSelection()
+      .run()
+
+    setIsVisible(false)
+    setSuggestion("")
+    setOriginalFrom(null)
+  }, [editor, suggestion, originalFrom])
 
   const handleTryAgain = useCallback(() => {
+    handleReject()
     generateSuggestion({ text: currentParagraph })
-  }, [currentParagraph, generateSuggestion])
+  }, [currentParagraph, generateSuggestion, handleReject])
+
+  // Handle click outside and Escape key
+  useEffect(() => {
+    if (!isVisible) return
+
+    const handleClickOutside = (e: MouseEvent) => {
+      const target = e.target as HTMLElement
+      if (!target.closest('[data-suggestion-menu="true"]')) {
+        handleReject()
+      }
+    }
+
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        handleReject()
+      }
+    }
+
+    window.addEventListener("click", handleClickOutside)
+    window.addEventListener("keydown", handleEscape)
+
+    return () => {
+      window.removeEventListener("click", handleClickOutside)
+      window.removeEventListener("keydown", handleEscape)
+    }
+  }, [isVisible, handleReject])
 
   return {
     isVisible,
@@ -53,6 +144,7 @@ export function useSuggestions(editor: Editor | null) {
     suggestion,
     handleSuggestion,
     handleAccept,
+    handleReject,
     handleTryAgain,
   }
 }

@@ -4,17 +4,17 @@ import { Loader2 } from "lucide-react"
 import { useEffect } from "react"
 
 type SuggestionMenuProps = {
-  suggestion: string
   isLoading: boolean
   onAccept: () => void
+  onReject: () => void
   onTryAgain: () => void
   position: { x: number; y: number }
 }
 
 export function SuggestionMenu({
-  suggestion,
   isLoading,
   onAccept,
+  onReject,
   onTryAgain,
   position,
 }: SuggestionMenuProps) {
@@ -24,36 +24,52 @@ export function SuggestionMenu({
         onAccept()
       } else if (e.ctrlKey && e.key === " ") {
         onTryAgain()
+      } else if (e.key === "Escape") {
+        onReject()
       }
     }
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [onAccept, onTryAgain])
-
-  if (!suggestion && !isLoading) return null
+  }, [onAccept, onTryAgain, onReject])
 
   return (
     <Card
-      className="absolute z-50 w-[400px] p-4"
-      style={{ top: position.y + 20, left: position.x }}
+      className="absolute z-50 flex items-center gap-2 p-2"
+      style={{ top: position.y, left: position.x }}
+      data-suggestion-menu="true"
     >
       {isLoading ? (
-        <div className="flex items-center justify-center">
+        <div className="flex items-center gap-2">
           <Loader2 className="h-4 w-4 animate-spin" />
-          <span className="ml-2">Gerando sugestão...</span>
+          <span className="text-sm">Gerando sugestão...</span>
         </div>
       ) : (
-        <div className="space-y-4">
-          <p className="text-sm text-muted-foreground">{suggestion}</p>
-          <div className="flex gap-2">
-            <Button size="sm" onClick={onAccept}>
-              Accept (Enter)
-            </Button>
-            <Button size="sm" variant="outline" onClick={onTryAgain}>
-              Try Again (Ctrl + Space)
-            </Button>
-          </div>
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            variant="ghost"
+            className="h-8 px-2"
+            onClick={onAccept}
+          >
+            Accept (Enter)
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            className="h-8 px-2"
+            onClick={onTryAgain}
+          >
+            Try Again (Ctrl + Space)
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            className="h-8 px-2"
+            onClick={onReject}
+          >
+            Reject (Esc)
+          </Button>
         </div>
       )}
     </Card>

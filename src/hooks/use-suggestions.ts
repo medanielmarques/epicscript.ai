@@ -44,6 +44,7 @@ export function useSuggestions(editor: Editor | null) {
 
   const handleSuggestion = useCallback(() => {
     if (!editor) return
+    if (isVisible || isPending) return
 
     const { from } = editor.state.selection
     const node = editor.state.doc.resolve(from).parent
@@ -57,18 +58,20 @@ export function useSuggestions(editor: Editor | null) {
     const endCoords = editor.view.coordsAtPos(from)
     setPosition({ x: endCoords.left, y: endCoords.top })
     setOriginalFrom(from)
-    setIsVisible(true)
 
     // Insert loading indicator
     editor.chain().focus().setMark("loading").run()
 
     generateSuggestion({ text: paragraph })
-  }, [editor, generateSuggestion])
+  }, [editor, generateSuggestion, isVisible, isPending])
 
   useEffect(() => {
     if (!editor) return
 
     const updateHandler = () => {
+      // Don't trigger if there's already an active suggestion or one is being generated
+      if (isVisible || isPending) return
+
       const { empty, from } = editor.state.selection
       if (!empty) return // Don't trigger on text selection
 
@@ -116,6 +119,10 @@ export function useSuggestions(editor: Editor | null) {
       .unsetMark("loading")
       .run()
 
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
+    }
+
     setIsVisible(false)
     setSuggestion("")
     setOriginalFrom(null)
@@ -134,6 +141,10 @@ export function useSuggestions(editor: Editor | null) {
       })
       .deleteSelection()
       .run()
+
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
+    }
 
     setIsVisible(false)
     setSuggestion("")

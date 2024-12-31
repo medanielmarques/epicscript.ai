@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { ArrowRightIcon } from "lucide-react"
 import { useEffect } from "react"
 
 type SuggestionMenuProps = {
@@ -39,9 +40,19 @@ export function SuggestionMenu({
     <span className="text-sm">Generating suggestion...</span>
   ) : (
     <div className="flex items-center gap-2">
-      <Button size="sm" variant="ghost" className="h-8 px-2" onClick={onAccept}>
-        Accept (→)
+      <Button
+        size="lg"
+        variant="secondary"
+        className="h-8 bg-indigo-600 px-4 text-white hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-700"
+        onClick={onAccept}
+        data-testid="ai-commands-accept"
+      >
+        Accept{" "}
+        <span className="ml-2">
+          <ArrowRightIcon className="h-4 w-4" />
+        </span>
       </Button>
+
       <Button
         size="sm"
         variant="ghost"
@@ -49,9 +60,6 @@ export function SuggestionMenu({
         onClick={onTryAgain}
       >
         Try Again (Ctrl + Space)
-      </Button>
-      <Button size="sm" variant="ghost" className="h-8 px-2" onClick={onReject}>
-        Reject (Esc)
       </Button>
     </div>
   )

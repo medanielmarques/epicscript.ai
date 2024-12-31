@@ -8,7 +8,8 @@ const openai = new OpenAI({
 export async function generateSuggestion(text: string) {
   if (process.env.NODE_ENV === "development") {
     return {
-      suggestion: "This is a test suggestion",
+      suggestion:
+        "This is a test suggestion for a longer paragraph that is more natural and relevant to the current paragraph. It should be longer and more detailed. And it should be a good suggestion for the current paragraph.",
     }
   }
 

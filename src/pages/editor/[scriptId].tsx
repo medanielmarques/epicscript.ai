@@ -24,11 +24,9 @@ export default function EditorPage() {
     isVisible,
     isLoading,
     position,
-    handleSuggestion,
     handleAccept,
     handleReject,
     handleTryAgain,
-    suggestion,
   } = useSuggestions(editor)
 
   useEffect(() => {
@@ -37,7 +35,7 @@ export default function EditorPage() {
     }
   }, [editor, script?.content])
 
-  useAutoSave(editor, scriptId)
+  useAutoSave(editor, scriptId, isVisible)
   useParagraphAnalysis(editor, scriptId)
 
   return (

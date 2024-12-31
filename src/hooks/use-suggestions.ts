@@ -72,9 +72,6 @@ export function useSuggestions(editor: Editor | null) {
     if (!editor) return
 
     const updateHandler = () => {
-      // Don't trigger if there's already an active suggestion or one is being generated
-      if (isVisible || isPending) return
-
       const { empty, from } = editor.state.selection
       if (!empty) return // Don't trigger on text selection
 
@@ -86,6 +83,12 @@ export function useSuggestions(editor: Editor | null) {
       // Only trigger if content has changed
       if (currentContent === lastContentRef.current) return
       lastContentRef.current = currentContent
+
+      // Reject suggestion if user starts typing while suggestion is pending
+      if (isPending || isVisible) {
+        handleReject()
+        return
+      }
 
       // Clear previous timeout
       if (timeoutRef.current) {

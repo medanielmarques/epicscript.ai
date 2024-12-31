@@ -34,6 +34,7 @@ export function useSuggestions(editor: Editor | null) {
             to: originalFrom! + data.suggestion.length,
           })
           .setMark("loading", { class: "text-primary/50" })
+          .setTextSelection(originalFrom!)
           .run()
 
         setSuggestion(data.suggestion)
@@ -59,13 +60,7 @@ export function useSuggestions(editor: Editor | null) {
     setIsVisible(true)
 
     // Insert loading indicator
-    editor
-      .chain()
-      .focus()
-      .insertContent("⌛", { updateSelection: false })
-      .setTextSelection({ from, to: from + 1 })
-      .setMark("loading")
-      .run()
+    editor.chain().focus().setMark("loading").run()
 
     generateSuggestion({ text: paragraph })
   }, [editor, generateSuggestion])

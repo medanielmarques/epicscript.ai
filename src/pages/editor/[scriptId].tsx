@@ -37,24 +37,6 @@ export default function EditorPage() {
     }
   }, [editor, script?.content])
 
-  useEffect(() => {
-    if (!editor) return
-
-    const handleKeyUp = (e: KeyboardEvent) => {
-      // Check if we're in the editor
-      // if (!(e.target instanceof HTMLElement)) return
-      // if (e.target.getAttribute("contenteditable") !== "true") return
-
-      // Check if the key is a dot
-      if (e.key === ".") {
-        setTimeout(handleSuggestion, 50)
-      }
-    }
-
-    window.addEventListener("keyup", handleKeyUp)
-    return () => window.removeEventListener("keyup", handleKeyUp)
-  }, [editor, handleSuggestion])
-
   useAutoSave(editor, scriptId)
   useParagraphAnalysis(editor, scriptId)
 

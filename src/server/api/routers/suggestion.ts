@@ -11,6 +11,12 @@ export const suggestionRouter = createTRPCRouter({
   generate: protectedProcedure
     .input(z.object({ text: z.string() }))
     .mutation(async ({ input }) => {
+      if (process.env.NODE_ENV === "development") {
+        return {
+          suggestion: "This is a test suggestion",
+        }
+      }
+
       const completion = await openai.chat.completions.create({
         model: "gpt-4o-mini-2024-07-18",
         messages: [

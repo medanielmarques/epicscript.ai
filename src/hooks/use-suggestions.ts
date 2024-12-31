@@ -123,6 +123,7 @@ export function useSuggestions(editor: Editor | null) {
         to: originalFrom + suggestion.length,
       })
       .unsetMark("loading")
+      .setTextSelection(originalFrom + suggestion.length)
       .run()
 
     if (timeoutRef.current) {

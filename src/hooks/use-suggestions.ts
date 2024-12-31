@@ -38,6 +38,13 @@ export function useSuggestions(editor: Editor | null) {
           .run()
 
         setSuggestion(data.suggestion)
+
+        // Calculate position after suggestion is inserted
+        const endCoords = editor.view.coordsAtPos(
+          originalFrom! + data.suggestion.length,
+        )
+        setPosition({ x: endCoords.left, y: endCoords.top })
+
         setIsVisible(true)
       },
     })
@@ -53,10 +60,6 @@ export function useSuggestions(editor: Editor | null) {
 
     const paragraph = node.textContent
     setCurrentParagraph(paragraph)
-
-    // Position the menu at the end of the text
-    const endCoords = editor.view.coordsAtPos(from)
-    setPosition({ x: endCoords.left, y: endCoords.top })
     setOriginalFrom(from)
 
     // Insert loading indicator

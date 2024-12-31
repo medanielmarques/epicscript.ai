@@ -24,7 +24,8 @@ export async function checkRateLimit(
   userId: string,
   endpoint: RateLimitedEndpoint,
 ) {
-  if (Boolean(env.IS_E2E_TEST)) return
+  if (Boolean(env.IS_E2E_TEST) || Boolean(env.NODE_ENV === "development"))
+    return
 
   const config = RATE_LIMITS[endpoint]
   if (!config) return

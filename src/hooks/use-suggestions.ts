@@ -1,8 +1,11 @@
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
+import { useRouter } from "next/router"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 export function useSuggestions(editor: Editor | null) {
+  const router = useRouter()
+  const { scriptId } = router.query as { scriptId: string }
   const [isVisible, setIsVisible] = useState(false)
   const [position, setPosition] = useState({ x: 0, y: 0 })
   const [currentParagraph, setCurrentParagraph] = useState("")
@@ -48,6 +51,8 @@ export function useSuggestions(editor: Editor | null) {
         setIsVisible(true)
       },
     })
+
+  const { mutate: updateScript } = api.script.update.useMutation()
 
   const handleSuggestion = useCallback(() => {
     if (!editor) return
@@ -130,10 +135,16 @@ export function useSuggestions(editor: Editor | null) {
       clearTimeout(timeoutRef.current)
     }
 
+    // Update script content
+    updateScript({
+      id: scriptId,
+      content: editor.getJSON() as Record<string, any>,
+    })
+
     setIsVisible(false)
     setSuggestion("")
     setOriginalFrom(null)
-  }, [editor, suggestion, originalFrom])
+  }, [editor, suggestion, originalFrom, updateScript, scriptId])
 
   const handleReject = useCallback(() => {
     if (!editor || !suggestion || originalFrom === null) return

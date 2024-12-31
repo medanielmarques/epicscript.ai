@@ -155,15 +155,6 @@ export function ResearchCard({
                       }}
                     />
                     <div className="flex items-center gap-2">
-                      <p
-                        className="text-sm text-muted-foreground"
-                        dangerouslySetInnerHTML={{
-                          __html: highlightText(
-                            content.context.type,
-                            searchTerm,
-                          ),
-                        }}
-                      />
                       <Badge
                         variant={
                           content.context.confidence === "high"

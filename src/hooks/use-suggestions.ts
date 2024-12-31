@@ -170,9 +170,13 @@ export function useSuggestions(editor: Editor | null) {
   }, [editor, suggestion, originalFrom])
 
   const handleTryAgain = useCallback(() => {
+    if (!editor || originalFrom === null) return
+
+    const currentPosition = originalFrom
     handleReject()
+    setOriginalFrom(currentPosition)
     generateSuggestion({ text: currentParagraph })
-  }, [currentParagraph, generateSuggestion, handleReject])
+  }, [currentParagraph, generateSuggestion, handleReject, editor, originalFrom])
 
   // Handle click outside
   useEffect(() => {

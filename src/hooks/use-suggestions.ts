@@ -161,11 +161,20 @@ export function useSuggestions(editor: Editor | null) {
   const handleReject = useCallback(() => {
     if (!editor || !suggestion || originalFrom === null) return
 
+    // Verifica se estamos dentro dos limites do documento
+    const docLength = editor.state.doc.content.size
+    if (originalFrom >= docLength) {
+      setIsVisible(false)
+      setSuggestion("")
+      setOriginalFrom(null)
+      return
+    }
+
+    // Calcula o fim seguro da seleção
+    const endPosition = Math.min(originalFrom + suggestion.length, docLength)
+
     // Pega o texto atual do editor
-    const text = editor.state.doc.textBetween(
-      originalFrom,
-      originalFrom + suggestion.length,
-    )
+    const text = editor.state.doc.textBetween(originalFrom, endPosition)
 
     // Se o texto encontrado for igual à sugestão, remove
     if (text === suggestion) {
@@ -175,7 +184,7 @@ export function useSuggestions(editor: Editor | null) {
         .unsetMark("loading")
         .setTextSelection({
           from: originalFrom,
-          to: originalFrom + suggestion.length,
+          to: endPosition,
         })
         .deleteSelection()
         .run()

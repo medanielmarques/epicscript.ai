@@ -199,7 +199,7 @@ export function useSuggestions(editor: Editor | null) {
     generateSuggestion({ text: currentParagraph })
   }, [currentParagraph, generateSuggestion, handleReject, editor, originalFrom])
 
-  // Handle click outside
+  // Handle click outside and keyboard events
   useEffect(() => {
     if (!isVisible) return
 
@@ -210,10 +210,20 @@ export function useSuggestions(editor: Editor | null) {
       }
     }
 
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Allow ArrowRight and Ctrl+Space
+      if (e.key === "ArrowRight" || (e.ctrlKey && e.code === "Space")) return
+
+      // Reject on any other key
+      handleReject()
+    }
+
     window.addEventListener("click", handleClickOutside)
+    window.addEventListener("keydown", handleKeyDown)
 
     return () => {
       window.removeEventListener("click", handleClickOutside)
+      window.removeEventListener("keydown", handleKeyDown)
     }
   }, [isVisible, handleReject])
 

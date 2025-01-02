@@ -149,16 +149,25 @@ export function useSuggestions(editor: Editor | null) {
   const handleReject = useCallback(() => {
     if (!editor || !suggestion || originalFrom === null) return
 
-    // Remove the suggestion
-    editor
-      .chain()
-      .focus()
-      .setTextSelection({
-        from: originalFrom,
-        to: originalFrom + suggestion.length,
-      })
-      .deleteSelection()
-      .run()
+    // Pega o texto atual do editor
+    const text = editor.state.doc.textBetween(
+      originalFrom,
+      originalFrom + suggestion.length,
+    )
+
+    // Se o texto encontrado for igual à sugestão, remove
+    if (text === suggestion) {
+      editor
+        .chain()
+        .focus()
+        .unsetMark("loading")
+        .setTextSelection({
+          from: originalFrom,
+          to: originalFrom + suggestion.length,
+        })
+        .deleteSelection()
+        .run()
+    }
 
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current)

@@ -84,6 +84,8 @@ export function useSuggestions(editor: Editor | null) {
       if (!node || !node.textContent.trim()) return // Don't trigger on empty paragraphs
 
       const currentContent = node.textContent
+      const nodeStart = editor.state.doc.resolve(from).start()
+      const cursorPosition = from - nodeStart
 
       // Only trigger if content has changed
       if (currentContent === lastContentRef.current) return
@@ -94,6 +96,16 @@ export function useSuggestions(editor: Editor | null) {
         handleReject()
         return
       }
+
+      // Check if cursor is at the end of a sentence or paragraph
+      const isAtEndOfSentence =
+        cursorPosition === currentContent.length &&
+        (currentContent.endsWith(".") ||
+          currentContent.endsWith("!") ||
+          currentContent.endsWith("?"))
+      const isNewParagraph = currentContent.length === 0
+
+      if (!isAtEndOfSentence && !isNewParagraph) return
 
       // Clear previous timeout
       if (timeoutRef.current) {

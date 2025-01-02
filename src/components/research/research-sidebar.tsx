@@ -94,7 +94,7 @@ export function ResearchSidebar() {
       <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>
         <div className="max-h-screen overflow-y-auto p-6 scrollbar-hide">
           {/* Search input */}
-          <div className="sticky top-0 z-10 mb-4 bg-background pb-2">
+          <div className="top-0 z-10 mb-4 bg-background pb-2">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -129,11 +129,11 @@ export function ResearchSidebar() {
                 />
               ))
             ) : searchTerm ? (
-              <div className="rounded-lg border border-gray-200 bg-muted p-4 text-center text-sm text-muted-foreground">
+              <div className="rounded-lg border bg-muted p-4 text-center text-sm text-muted-foreground">
                 No cards found matching your search
               </div>
             ) : (
-              <div className="rounded-lg border border-gray-200 bg-muted p-4 text-center text-sm text-muted-foreground">
+              <div className="rounded-lg border bg-muted p-4 text-center text-sm text-muted-foreground">
                 Start writing your script and cards with information will appear
                 here
               </div>

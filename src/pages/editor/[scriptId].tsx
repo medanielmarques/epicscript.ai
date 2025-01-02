@@ -1,9 +1,11 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { Header } from "@/components/editor/header"
+import { SuggestionMenu } from "@/components/editor/suggestion-menu"
 import { ResearchSidebar } from "@/components/research/research-sidebar"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
 import { useScriptEditor } from "@/hooks/use-script-editor"
+import { useSuggestions } from "@/hooks/use-suggestions"
 import { api } from "@/utils/api"
 import { EditorContent } from "@tiptap/react"
 import { useRouter } from "next/router"
@@ -18,6 +20,14 @@ export default function EditorPage() {
   })
 
   const editor = useScriptEditor()
+  const {
+    isVisible,
+    isLoading,
+    position,
+    handleAccept,
+    handleReject,
+    handleTryAgain,
+  } = useSuggestions(editor)
 
   useEffect(() => {
     if (editor && script?.content) {
@@ -25,7 +35,7 @@ export default function EditorPage() {
     }
   }, [editor, script?.content])
 
-  useAutoSave(editor, scriptId)
+  useAutoSave(editor, scriptId, isVisible)
   useParagraphAnalysis(editor, scriptId)
 
   return (
@@ -39,6 +49,15 @@ export default function EditorPage() {
             data-testid="editor-content"
             className="prose mx-auto min-h-screen max-w-[800px] dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap"
           />
+          {isVisible && (
+            <SuggestionMenu
+              isLoading={isLoading}
+              onAccept={handleAccept}
+              onReject={handleReject}
+              onTryAgain={handleTryAgain}
+              position={position}
+            />
+          )}
         </div>
 
         <ResearchSidebar />

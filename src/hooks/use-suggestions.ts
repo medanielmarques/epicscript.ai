@@ -212,7 +212,12 @@ export function useSuggestions(editor: Editor | null) {
 
     const handleKeyDown = (e: KeyboardEvent) => {
       // Allow ArrowRight and Ctrl+Space
-      if (e.key === "ArrowRight" || (e.ctrlKey && e.code === "Space")) return
+      if (
+        e.key === "ArrowRight" ||
+        e.ctrlKey ||
+        (e.ctrlKey && e.code === "Space")
+      )
+        return
 
       // Reject on any other key
       handleReject()

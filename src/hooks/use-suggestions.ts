@@ -201,7 +201,7 @@ export function useSuggestions(editor: Editor | null) {
 
   // Handle click outside and keyboard events
   useEffect(() => {
-    if (!isVisible) return
+    if (!editor || !isVisible) return
 
     const handleClickOutside = (e: MouseEvent) => {
       const target = e.target as HTMLElement
@@ -218,14 +218,26 @@ export function useSuggestions(editor: Editor | null) {
       handleReject()
     }
 
+    // Handle Enter directly on the editor element
+    const editorElement = editor.view.dom
+    const handleEditorKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Enter") {
+        e.preventDefault()
+        e.stopPropagation()
+        handleReject()
+      }
+    }
+
     window.addEventListener("click", handleClickOutside)
     window.addEventListener("keydown", handleKeyDown)
+    editorElement.addEventListener("keydown", handleEditorKeyDown, true)
 
     return () => {
       window.removeEventListener("click", handleClickOutside)
       window.removeEventListener("keydown", handleKeyDown)
+      editorElement.removeEventListener("keydown", handleEditorKeyDown, true)
     }
-  }, [isVisible, handleReject])
+  }, [isVisible, handleReject, editor])
 
   return {
     isVisible,

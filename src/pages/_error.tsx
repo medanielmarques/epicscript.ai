@@ -1,16 +1,29 @@
-import {
-  type PageRouterErrorProps,
-  pageRouterCustomErrorHandler,
-} from "@highlight-run/next/ssr"
-import NextError from "next/error"
+import * as Sentry from "@sentry/nextjs"
+import type { NextPageContext } from "next"
+import Error from "next/error"
 
-export default pageRouterCustomErrorHandler(
-  {
-    projectId: process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID,
-    serviceName: "epicscri.pt-server",
-    // ...otherHighlightOptions
-  },
-  /**
-   */
-  (props: PageRouterErrorProps) => <NextError {...props} />,
-)
+type CustomErrorProps = {
+  statusCode?: number
+}
+
+function CustomErrorComponent({ statusCode }: CustomErrorProps) {
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center">
+      <h1 className="mb-4 text-4xl font-bold">
+        {statusCode ? `Error ${statusCode}` : "An error occurred"}
+      </h1>
+      <p className="text-muted-foreground">
+        {statusCode === 404
+          ? "The page you are looking for does not exist."
+          : "Something went wrong. Please try again later."}
+      </p>
+    </div>
+  )
+}
+
+CustomErrorComponent.getInitialProps = async (contextData: NextPageContext) => {
+  await Sentry.captureUnderscoreErrorException(contextData)
+  return Error.getInitialProps(contextData)
+}
+
+export default CustomErrorComponent

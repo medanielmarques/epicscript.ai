@@ -1,27 +1,51 @@
+import { withSentryConfig } from "@sentry/nextjs"
+
 await import("./src/env.js")
 
 /** @type {import("next").NextConfig} */
 const config = {
   reactStrictMode: true,
-  // productionBrowserSourceMaps: true,
-  // webpack: (config, { isServer }) => {
-  //   if (isServer) {
-  //     config.devtool = "source-map"
-  //   }
-  //   return config
-  // },
-
   eslint: {
     ignoreDuringBuilds: true,
   },
   typescript: {
     ignoreBuildErrors: true,
   },
-
   i18n: {
     locales: ["en"],
     defaultLocale: "en",
   },
 }
 
-export default config
+export default withSentryConfig(config, {
+  // For all available options, see:
+  // https://github.com/getsentry/sentry-webpack-plugin#options
+  org: "epicscript",
+  project: "epicscript",
+
+  // Only print logs for uploading source maps in CI
+  silent: !process.env.CI,
+
+  // For all available options, see:
+  // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
+
+  // Upload a larger set of source maps for prettier stack traces (increases build time)
+  widenClientFileUpload: true,
+
+  // Automatically annotate React components to show their full name in breadcrumbs and session replay
+  reactComponentAnnotation: {
+    enabled: true,
+  },
+
+  // Route browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers.
+  tunnelRoute: "/monitoring",
+
+  // Hides source maps from generated client bundles
+  hideSourceMaps: true,
+
+  // Automatically tree-shake Sentry logger statements to reduce bundle size
+  disableLogger: true,
+
+  // Enables automatic instrumentation of Vercel Cron Monitors.
+  automaticVercelMonitors: true,
+})

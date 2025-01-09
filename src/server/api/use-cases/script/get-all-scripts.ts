@@ -17,6 +17,6 @@ export async function getAllScripts(userId: string) {
     }))
   } catch (error) {
     console.error("Error fetching scripts:", error)
-    throw new Error("Failed to fetch scripts")
+    throw error
   }
 }

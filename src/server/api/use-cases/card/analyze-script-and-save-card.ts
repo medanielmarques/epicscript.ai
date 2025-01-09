@@ -5,6 +5,7 @@ import { scriptResponseSchema } from "@/server/api/use-cases/script/types"
 import { db } from "@/server/db"
 import { researchCards } from "@/server/db/schema"
 import { encrypt } from "@/utils/encryption"
+import { TRPCError } from "@trpc/server"
 import crypto from "crypto"
 import { and, eq } from "drizzle-orm"
 
@@ -33,7 +34,10 @@ export async function analyzeScriptAndSaveCard({
   })
 
   if (existingCard) {
-    throw new Error("This paragraph has already been analyzed")
+    throw new TRPCError({
+      code: "CONFLICT",
+      message: "This paragraph has already been analyzed",
+    })
   }
 
   let analysis: any
@@ -58,7 +62,10 @@ export async function analyzeScriptAndSaveCard({
     })
     .catch((error) => {
       console.error("Error saving script analysis:", error)
-      throw new Error("Failed to save script analysis")
+      throw new TRPCError({
+        code: "INTERNAL_SERVER_ERROR",
+        message: "Failed to save script analysis",
+      })
     })
 
   return { success: true }

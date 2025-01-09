@@ -1,6 +1,7 @@
 import { db } from "@/server/db"
 import { scripts } from "@/server/db/schema"
 import { encrypt } from "@/utils/encryption"
+import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
 type UpdateScriptInput = {
@@ -29,6 +30,9 @@ export async function updateScript({ id, title, content }: UpdateScriptInput) {
     return updatedScript
   } catch (error) {
     console.error("Error updating script:", error)
-    throw new Error("Failed to update script")
+    throw new TRPCError({
+      code: "INTERNAL_SERVER_ERROR",
+      message: "Failed to update script",
+    })
   }
 }

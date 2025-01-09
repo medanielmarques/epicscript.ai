@@ -6,29 +6,36 @@ const openai = new OpenAI({
 })
 
 export async function generateSuggestion(text: string) {
-  if (process.env.NODE_ENV === "development") {
-    return {
-      suggestion:
-        "This is a test suggestion for a longer paragraph that is more natural and relevant to the current paragraph. It should be longer and more detailed. And it should be a good suggestion for the current paragraph.",
+  try {
+    if (process.env.NODE_ENV === "development") {
+      return {
+        success: true,
+        suggestion:
+          "This is a test suggestion for a longer paragraph that is more natural and relevant to the current paragraph. It should be longer and more detailed. And it should be a good suggestion for the current paragraph.",
+      }
     }
-  }
 
-  const completion = await openai.chat.completions.create({
-    model: "gpt-4o-mini-2024-07-18",
-    messages: [
-      {
-        role: "system",
-        content:
-          "You are a helpful writing assistant. Given the current paragraph, provide a natural continuation that maintains the same style and context. Keep the suggestion concise and relevant.",
-      },
-      {
-        role: "user",
-        content: `Continue this paragraph naturally: "${text}"`,
-      },
-    ],
-  })
+    const completion = await openai.chat.completions.create({
+      model: "gpt-4o-mini-2024-07-18",
+      messages: [
+        {
+          role: "system",
+          content:
+            "You are a helpful writing assistant. Given the current paragraph, provide a natural continuation that maintains the same style and context. Keep the suggestion concise and relevant.",
+        },
+        {
+          role: "user",
+          content: `Continue this paragraph naturally: "${text}"`,
+        },
+      ],
+    })
 
-  return {
-    suggestion: completion.choices[0]?.message?.content || "",
+    return {
+      success: true,
+      suggestion: completion.choices[0]?.message?.content || "",
+    }
+  } catch (error) {
+    console.error("Error generating suggestion:", error)
+    throw error
   }
 }

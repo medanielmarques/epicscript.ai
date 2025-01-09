@@ -5,6 +5,7 @@ import {
   EnhancementType,
   SimplificationStyle,
 } from "@/server/api/routers/ai"
+import { TRPCError } from "@trpc/server"
 import { OpenAI } from "openai"
 
 const openai = new OpenAI({
@@ -76,7 +77,10 @@ export const askAI = async ({
     : prompt?.slice(0, MAX_INPUT_TOKENS)
 
   if (!finalPrompt) {
-    throw new Error("Invalid prompt")
+    throw new TRPCError({
+      code: "BAD_REQUEST",
+      message: "Invalid prompt",
+    })
   }
 
   try {
@@ -93,6 +97,9 @@ export const askAI = async ({
     )
   } catch (error) {
     console.error("Error calling OpenAI:", error)
-    throw new Error("Error processing your request")
+    throw new TRPCError({
+      code: "INTERNAL_SERVER_ERROR",
+      message: "Error processing your request",
+    })
   }
 }

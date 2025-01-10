@@ -1,4 +1,5 @@
 import { env } from "@/env"
+import * as Sentry from "@sentry/nextjs"
 import { useSupabaseClient } from "@supabase/auth-helpers-react"
 import { useRouter } from "next/router"
 import { type ReactNode, useEffect } from "react"
@@ -46,6 +47,11 @@ export function AuthGuard({ children }: AuthGuardProps) {
       ) {
         void router.push("/")
       }
+
+      Sentry.setUser({
+        id: session?.user.id,
+        email: session?.user.email,
+      })
     })
 
     return () => {

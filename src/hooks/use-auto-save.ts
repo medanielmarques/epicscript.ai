@@ -63,12 +63,5 @@ export function useAutoSave(
       editor.off("update", handleUpdate)
       clearTimeout(typingTimeout)
     }
-  }, [
-    editor,
-    updateScript,
-    scriptId,
-    isSuggestionActive,
-    captureError,
-    addBreadcrumb,
-  ])
+  }, [editor, updateScript, scriptId, isSuggestionActive])
 }

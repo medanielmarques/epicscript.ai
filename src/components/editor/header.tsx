@@ -31,9 +31,14 @@ export function Header({ editor }: { editor: Editor | null }) {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 
-  const { data: script } = api.script.get.useQuery({
-    id: scriptId,
-  })
+  const { data: script } = api.script.get.useQuery(
+    {
+      id: scriptId,
+    },
+    {
+      enabled: !!scriptId,
+    },
+  )
   const { mutate: updateScript } = api.script.update.useMutation()
 
   const [title, setTitle] = useState(script?.title ?? "")

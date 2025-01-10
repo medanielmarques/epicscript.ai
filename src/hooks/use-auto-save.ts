@@ -1,3 +1,4 @@
+import { useSentry } from "@/hooks/use-sentry"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { useEffect, useRef } from "react"
@@ -9,6 +10,7 @@ export function useAutoSave(
 ) {
   const { mutate: updateScript } = api.script.update.useMutation()
   const lastContentRef = useRef("")
+  const { captureError, addBreadcrumb } = useSentry()
 
   useEffect(() => {
     if (!editor) return
@@ -18,17 +20,40 @@ export function useAutoSave(
     const handleUpdate = () => {
       clearTimeout(typingTimeout)
       typingTimeout = setTimeout(() => {
-        // Don't save if there's an active suggestion
-        if (isSuggestionActive) return
+        try {
+          // Don't save if there's an active suggestion
+          if (isSuggestionActive) return
 
-        const content = editor.getJSON()
-        const contentString = JSON.stringify(content)
+          const content = editor.getJSON()
+          const contentString = JSON.stringify(content)
 
-        // Only update if content has changed
-        if (contentString === lastContentRef.current) return
-        lastContentRef.current = contentString
+          // Only update if content has changed
+          if (contentString === lastContentRef.current) return
+          lastContentRef.current = contentString
 
-        updateScript({ id: scriptId, content })
+          addBreadcrumb("Auto-saving script", "auto-save")
+          updateScript(
+            { id: scriptId, content },
+            {
+              onError: (error) => {
+                if (error instanceof Error) {
+                  captureError(error, {
+                    scriptId,
+                    contentLength: contentString.length,
+                    originalError: error,
+                  })
+                }
+              },
+            },
+          )
+        } catch (error) {
+          if (error instanceof Error) {
+            captureError(error, {
+              scriptId,
+              action: "auto-save",
+            })
+          }
+        }
       }, 2000)
     }
 
@@ -38,5 +63,12 @@ export function useAutoSave(
       editor.off("update", handleUpdate)
       clearTimeout(typingTimeout)
     }
-  }, [editor, updateScript, scriptId, isSuggestionActive])
+  }, [
+    editor,
+    updateScript,
+    scriptId,
+    isSuggestionActive,
+    captureError,
+    addBreadcrumb,
+  ])
 }

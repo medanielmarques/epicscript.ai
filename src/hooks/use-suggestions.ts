@@ -1,3 +1,4 @@
+import { useSentry } from "@/hooks/use-sentry"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { useRouter } from "next/router"
@@ -13,46 +14,77 @@ export function useSuggestions(editor: Editor | null) {
   const [originalFrom, setOriginalFrom] = useState<number | null>(null)
   const timeoutRef = useRef<NodeJS.Timeout>()
   const lastContentRef = useRef("")
+  const { captureError, addBreadcrumb } = useSentry()
 
   const { mutate: generateSuggestion, isPending } =
     api.suggestion.generate.useMutation({
       onSuccess: (data) => {
-        if (!editor || !data.suggestion) return
+        try {
+          if (!editor || !data.suggestion) return
 
-        // Remove the loading indicator
-        editor.commands.deleteRange({
-          from: originalFrom!,
-          to: originalFrom! + 1,
-        })
-
-        // Insert the suggestion with a temporary class
-        editor
-          .chain()
-          .focus()
-          .insertContent(data.suggestion, {
-            updateSelection: false,
-          })
-          .setTextSelection({
+          // Remove the loading indicator
+          editor.commands.deleteRange({
             from: originalFrom!,
-            to: originalFrom! + data.suggestion.length,
+            to: originalFrom! + 1,
           })
-          .setMark("loading", { class: "text-primary/50" })
-          .setTextSelection(originalFrom!)
-          .run()
 
-        setSuggestion(data.suggestion)
+          // Insert the suggestion with a temporary class
+          editor
+            .chain()
+            .focus()
+            .insertContent(data.suggestion, {
+              updateSelection: false,
+            })
+            .setTextSelection({
+              from: originalFrom!,
+              to: originalFrom! + data.suggestion.length,
+            })
+            .setMark("loading", { class: "text-primary/50" })
+            .setTextSelection(originalFrom!)
+            .run()
 
-        // Calculate position after suggestion is inserted
-        const endCoords = editor.view.coordsAtPos(
-          originalFrom! + data.suggestion.length,
-        )
-        setPosition({ x: endCoords.left, y: endCoords.top })
+          setSuggestion(data.suggestion)
 
-        setIsVisible(true)
+          // Calculate position after suggestion is inserted
+          const endCoords = editor.view.coordsAtPos(
+            originalFrom! + data.suggestion.length,
+          )
+          setPosition({ x: endCoords.left, y: endCoords.top })
+
+          setIsVisible(true)
+          addBreadcrumb("Generated suggestion", "suggestion")
+        } catch (error) {
+          if (error instanceof Error) {
+            captureError(error, {
+              scriptId,
+              action: "generate-suggestion-success",
+              suggestion: data.suggestion,
+            })
+          }
+        }
+      },
+      onError: (error) => {
+        if (error instanceof Error) {
+          captureError(error, {
+            scriptId,
+            action: "generate-suggestion",
+            originalError: error,
+          })
+        }
       },
     })
 
-  const { mutate: updateScript } = api.script.update.useMutation()
+  const { mutate: updateScript } = api.script.update.useMutation({
+    onError: (error) => {
+      if (error instanceof Error) {
+        captureError(error, {
+          scriptId,
+          action: "update-script",
+          originalError: error,
+        })
+      }
+    },
+  })
 
   const handleSuggestion = useCallback(() => {
     if (!editor) return
@@ -129,84 +161,136 @@ export function useSuggestions(editor: Editor | null) {
   }, [editor, handleSuggestion])
 
   const handleAccept = useCallback(() => {
-    if (!editor || !suggestion || originalFrom === null) return
+    try {
+      if (!editor || !suggestion || originalFrom === null) return
 
-    // Remove the styling but keep the text
-    editor
-      .chain()
-      .focus()
-      .setTextSelection({
-        from: originalFrom,
-        to: originalFrom + suggestion.length,
-      })
-      .unsetMark("loading")
-      .setTextSelection(originalFrom + suggestion.length)
-      .run()
-
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current)
-    }
-
-    // Update script content
-    updateScript({
-      id: scriptId,
-      content: editor.getJSON() as Record<string, any>,
-    })
-
-    setIsVisible(false)
-    setSuggestion("")
-    setOriginalFrom(null)
-  }, [editor, suggestion, originalFrom, updateScript, scriptId])
-
-  const handleReject = useCallback(() => {
-    if (!editor || !suggestion || originalFrom === null) return
-
-    // Verifica se estamos dentro dos limites do documento
-    const docLength = editor.state.doc.content.size
-    if (originalFrom >= docLength) {
-      setIsVisible(false)
-      setSuggestion("")
-      setOriginalFrom(null)
-      return
-    }
-
-    // Calcula o fim seguro da seleção
-    const endPosition = Math.min(originalFrom + suggestion.length, docLength)
-
-    // Pega o texto atual do editor
-    const text = editor.state.doc.textBetween(originalFrom, endPosition)
-
-    // Se o texto encontrado for igual à sugestão, remove
-    if (text === suggestion) {
+      // Remove the styling but keep the text
       editor
         .chain()
         .focus()
-        .unsetMark("loading")
         .setTextSelection({
           from: originalFrom,
-          to: endPosition,
+          to: originalFrom + suggestion.length,
         })
-        .deleteSelection()
+        .unsetMark("loading")
+        .setTextSelection(originalFrom + suggestion.length)
         .run()
-    }
 
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current)
-    }
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
 
-    setIsVisible(false)
-    setSuggestion("")
-    setOriginalFrom(null)
-  }, [editor, suggestion, originalFrom])
+      // Update script content
+      updateScript({
+        id: scriptId,
+        content: editor.getJSON() as Record<string, any>,
+      })
+
+      addBreadcrumb("Accepted suggestion", "suggestion")
+
+      setIsVisible(false)
+      setSuggestion("")
+      setOriginalFrom(null)
+    } catch (error) {
+      if (error instanceof Error) {
+        captureError(error, {
+          scriptId,
+          action: "accept-suggestion",
+          suggestion,
+        })
+      }
+    }
+  }, [
+    editor,
+    suggestion,
+    originalFrom,
+    updateScript,
+    scriptId,
+    addBreadcrumb,
+    captureError,
+  ])
+
+  const handleReject = useCallback(() => {
+    try {
+      if (!editor || !suggestion || originalFrom === null) return
+
+      // Verifica se estamos dentro dos limites do documento
+      const docLength = editor.state.doc.content.size
+      if (originalFrom >= docLength) {
+        setIsVisible(false)
+        setSuggestion("")
+        setOriginalFrom(null)
+        return
+      }
+
+      // Calcula o fim seguro da seleção
+      const endPosition = Math.min(originalFrom + suggestion.length, docLength)
+
+      // Pega o texto atual do editor
+      const text = editor.state.doc.textBetween(originalFrom, endPosition)
+
+      // Se o texto encontrado for igual à sugestão, remove
+      if (text === suggestion) {
+        editor
+          .chain()
+          .focus()
+          .unsetMark("loading")
+          .setTextSelection({
+            from: originalFrom,
+            to: endPosition,
+          })
+          .deleteSelection()
+          .run()
+      }
+
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
+
+      addBreadcrumb("Rejected suggestion", "suggestion")
+
+      setIsVisible(false)
+      setSuggestion("")
+      setOriginalFrom(null)
+    } catch (error) {
+      if (error instanceof Error) {
+        captureError(error, {
+          scriptId,
+          action: "reject-suggestion",
+          suggestion,
+        })
+      }
+    }
+  }, [editor, suggestion, originalFrom, addBreadcrumb, captureError, scriptId])
 
   const handleTryAgain = useCallback(() => {
-    if (!editor || originalFrom === null) return
+    try {
+      if (!editor || originalFrom === null) return
 
-    const currentPosition = originalFrom
-    handleReject()
-    setOriginalFrom(currentPosition)
-    generateSuggestion({ text: currentParagraph })
-  }, [currentParagraph, generateSuggestion, handleReject, editor, originalFrom])
+      const currentPosition = originalFrom
+      handleReject()
+      setOriginalFrom(currentPosition)
+      generateSuggestion({ text: currentParagraph })
+      addBreadcrumb("Trying suggestion again", "suggestion")
+    } catch (error) {
+      if (error instanceof Error) {
+        captureError(error, {
+          scriptId,
+          action: "try-again-suggestion",
+          currentParagraph,
+        })
+      }
+    }
+  }, [
+    currentParagraph,
+    generateSuggestion,
+    handleReject,
+    editor,
+    originalFrom,
+    addBreadcrumb,
+    captureError,
+    scriptId,
+  ])
 
   // Handle click outside and keyboard events
   useEffect(() => {

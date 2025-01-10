@@ -8,9 +8,14 @@ export const updateCard = async (
   isCollapsed?: boolean,
   isPinned?: boolean,
 ) => {
-  return db
-    .update(researchCards)
-    .set({ content, isCollapsed, isPinned })
-    .where(eq(researchCards.id, id))
-    .returning()
+  try {
+    return await db
+      .update(researchCards)
+      .set({ content, isCollapsed, isPinned })
+      .where(eq(researchCards.id, id))
+      .returning()
+  } catch (error) {
+    console.error("Error updating card:", error)
+    throw error
+  }
 }

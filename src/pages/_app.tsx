@@ -1,14 +1,15 @@
 import { AuthGuard } from "@/components/auth/auth-guard"
+import { ErrorBoundary } from "@/components/error-boundary"
 import { ThemeProvider } from "@/components/ui/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import "@/styles/globals.css"
 import { api } from "@/utils/api"
 import { supabase } from "@/utils/supabase"
 import { HighlightInit } from "@highlight-run/next/client"
-import { SessionContextProvider } from "@supabase/auth-helpers-react"
+import { Session, SessionContextProvider } from "@supabase/auth-helpers-react"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
-import { type AppType } from "next/app"
+import { type AppProps } from "next/app"
 import { Inter } from "next/font/google"
 import Head from "next/head"
 import posthog from "posthog-js"
@@ -35,13 +36,13 @@ if (readyToTrackAnalyticsInProd) {
 const title =
   process.env.NODE_ENV === "development" ? "EpicScript (dev)" : "EpicScript"
 
-type AppPropsWithSession = AppType & {
+interface CustomAppProps extends AppProps {
   pageProps: {
     initialSession?: unknown
   }
 }
 
-const MyApp: AppPropsWithSession = ({ Component, pageProps }) => {
+const MyApp = ({ Component, pageProps }: CustomAppProps) => {
   return (
     <>
       <Head>
@@ -64,16 +65,18 @@ const MyApp: AppPropsWithSession = ({ Component, pageProps }) => {
 
         <PostHogProvider>
           <SessionContextProvider
-            initialSession={pageProps.initialSession}
+            initialSession={pageProps.initialSession as Session | null}
             supabaseClient={supabase}
           >
-            <AuthGuard>
-              <ThemeProvider attribute="class" defaultTheme="system">
-                <Component {...pageProps} />
-                <Analytics />
-                <SpeedInsights />
-              </ThemeProvider>
-            </AuthGuard>
+            <ErrorBoundary>
+              <AuthGuard>
+                <ThemeProvider attribute="class" defaultTheme="system">
+                  <Component {...pageProps} />
+                  <Analytics />
+                  <SpeedInsights />
+                </ThemeProvider>
+              </AuthGuard>
+            </ErrorBoundary>
           </SessionContextProvider>
         </PostHogProvider>
       </main>

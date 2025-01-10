@@ -13,18 +13,17 @@ export async function createCard({
   content: Record<string, any>
   analyzedParagraph: string
 }) {
-  await db
-    .insert(researchCards)
-    .values({
+  try {
+    await db.insert(researchCards).values({
       userId,
       scriptId,
       content,
       analyzedParagraph: encrypt(analyzedParagraph),
     })
-    .catch((error) => {
-      console.error("Error creating card:", error)
-      throw new Error("Failed to create card")
-    })
 
-  return { success: true }
+    return { success: true }
+  } catch (error) {
+    console.error("Error creating card:", error)
+    throw error
+  }
 }

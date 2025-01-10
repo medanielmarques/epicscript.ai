@@ -9,6 +9,7 @@
 import { env } from "@/env"
 import { db } from "@/server/db"
 import { getUserFromContext } from "@/utils/serverUser"
+import * as Sentry from "@sentry/nextjs"
 import { type User } from "@supabase/supabase-js"
 import { TRPCError, initTRPC } from "@trpc/server"
 import { type CreateNextContextOptions } from "@trpc/server/adapters/next"
@@ -79,6 +80,11 @@ export const createTRPCContext = async (_opts: CreateNextContextOptions) => {
 const t = initTRPC.context<typeof createTRPCContext>().create({
   transformer: superjson,
   errorFormatter({ shape, error }) {
+    // Send to Sentry if it's not a validation error
+    if (!(error.cause instanceof ZodError)) {
+      Sentry.captureException(error)
+    }
+
     return {
       ...shape,
       data: {

@@ -3,8 +3,13 @@ import { researchCards } from "@/server/db/schema"
 import { eq } from "drizzle-orm"
 
 export const deleteCard = async (id: string) => {
-  return await db
-    .delete(researchCards)
-    .where(eq(researchCards.id, id))
-    .returning()
+  try {
+    return await db
+      .delete(researchCards)
+      .where(eq(researchCards.id, id))
+      .returning()
+  } catch (error) {
+    console.error("Error deleting card:", error)
+    throw error
+  }
 }

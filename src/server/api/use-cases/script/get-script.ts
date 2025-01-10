@@ -1,6 +1,7 @@
 import { db } from "@/server/db"
 import { scripts } from "@/server/db/schema"
 import { decrypt } from "@/utils/encryption"
+import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
 export async function getScript(id: string) {
@@ -10,7 +11,10 @@ export async function getScript(id: string) {
     })
 
     if (!script) {
-      throw new Error("Script not found")
+      throw new TRPCError({
+        code: "NOT_FOUND",
+        message: `Failed to fetch script -> scriptId: "${id}" not found`,
+      })
     }
 
     return {
@@ -22,6 +26,6 @@ export async function getScript(id: string) {
     }
   } catch (error) {
     console.error("Error fetching script:", error)
-    throw new Error("Failed to fetch script")
+    throw error
   }
 }

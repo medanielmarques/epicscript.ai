@@ -145,7 +145,7 @@ export function ResearchSidebar() {
       {/* Collapsed state - show minimal UI */}
       {isCollapsed && (
         <div className="fixed inset-y-0 right-0 flex w-16 items-center justify-center">
-          <span className="rotate-90 text-sm font-medium text-gray-500">
+          <span className="rotate-90 text-sm font-medium text-gray-500 dark:text-gray-400">
             Research
           </span>
         </div>

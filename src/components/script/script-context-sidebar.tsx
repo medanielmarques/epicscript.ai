@@ -40,7 +40,7 @@ export function ScriptContextSidebar() {
   return (
     <div
       className={cn(
-        "relative flex flex-col border-r border-gray-200 bg-background transition-all duration-300",
+        "relative flex flex-col border-r border-gray-200 bg-gray-50 transition-all duration-300",
         isCollapsed ? "w-16" : "w-full md:w-96",
       )}
     >
@@ -67,14 +67,14 @@ export function ScriptContextSidebar() {
           <div className="mb-6">
             <label
               htmlFor="instructions"
-              className="mb-2 block text-sm font-medium text-foreground"
+              className="mb-2 block text-base font-semibold text-gray-900"
             >
               Script Instructions
             </label>
             <Textarea
               id="instructions"
               placeholder="Add general instructions about your script..."
-              className="min-h-[100px] resize-none"
+              className="min-h-[100px] resize-none bg-white"
               value={instructions}
               onChange={handleTextChange}
             />
@@ -82,20 +82,22 @@ export function ScriptContextSidebar() {
 
           {/* Categories section */}
           <div>
-            <h3 className="mb-4 text-sm font-medium text-foreground">
-              Category
+            <h3 className="mb-4 text-base font-semibold text-gray-900">
+              Categories
             </h3>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-3">
               {SCRIPT_CATEGORIES.map((cat) => (
                 <Card
                   key={cat.id}
                   className={cn(
-                    "flex cursor-pointer items-center justify-between p-3 transition-colors hover:bg-muted/50",
-                    category === cat.id && "border-primary bg-primary/10",
+                    "flex cursor-pointer items-center justify-between bg-white p-2 transition-colors hover:bg-gray-50",
+                    category === cat.id && "border-gray-500 bg-gray-100",
                   )}
                   onClick={() => handleCategoryChange(cat.id as ScriptCategory)}
                 >
-                  <span className="text-sm">{cat.label}</span>
+                  <span className="text-sm font-medium text-gray-700">
+                    {cat.label}
+                  </span>
                   {/* <span className="text-sm text-muted-foreground">
                     {cat.count}
                   </span> */}

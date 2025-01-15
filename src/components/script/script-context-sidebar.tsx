@@ -1,0 +1,119 @@
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Textarea } from "@/components/ui/textarea"
+import { useScriptContext } from "@/hooks/use-script-context"
+import { cn } from "@/lib/utils"
+import type { ScriptCategory } from "@/types/script"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import { useRouter } from "next/router"
+import { type ChangeEvent, useState } from "react"
+
+const SCRIPT_CATEGORIES = [
+  { id: "storytelling", label: "Storytelling", count: 0 },
+  { id: "educational", label: "Educational", count: 0 },
+  { id: "tutorial", label: "Tutorial", count: 0 },
+  { id: "review", label: "Review", count: 0 },
+  { id: "news", label: "News/Commentary", count: 0 },
+  { id: "entertainment", label: "Entertainment", count: 0 },
+  { id: "interview", label: "Interview", count: 0 },
+  { id: "documentary", label: "Documentary", count: 0 },
+  { id: "vlog", label: "Vlog", count: 0 },
+  { id: "product-demo", label: "Product Demo", count: 0 },
+] as const
+
+export function ScriptContextSidebar() {
+  const [isCollapsed, setIsCollapsed] = useState(false)
+  const router = useRouter()
+  const { scriptId } = router.query as { scriptId: string }
+
+  const {
+    instructions,
+    category,
+    handleInstructionsChange,
+    handleCategoryChange,
+  } = useScriptContext(scriptId)
+
+  const handleTextChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
+    handleInstructionsChange(e.target.value)
+  }
+
+  return (
+    <div
+      className={cn(
+        "relative flex flex-col border-r border-gray-200 bg-background transition-all duration-300",
+        isCollapsed ? "w-16" : "w-full md:w-96",
+      )}
+    >
+      {/* Collapse button - positioned in the middle */}
+      <div className="fixed inset-y-0 flex w-16 items-center">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="z-20 -mr-4 h-8 w-8 transform rounded-full border bg-background shadow-sm"
+          onClick={() => setIsCollapsed(!isCollapsed)}
+        >
+          {isCollapsed ? (
+            <ChevronRight className="h-4 w-4" />
+          ) : (
+            <ChevronLeft className="h-4 w-4" />
+          )}
+        </Button>
+      </div>
+
+      {/* Main content - only show when not collapsed */}
+      <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>
+        <div className="max-h-screen overflow-y-auto p-6 scrollbar-hide">
+          {/* Instructions textarea */}
+          <div className="mb-6">
+            <label
+              htmlFor="instructions"
+              className="mb-2 block text-sm font-medium text-foreground"
+            >
+              Script Instructions
+            </label>
+            <Textarea
+              id="instructions"
+              placeholder="Add general instructions about your script..."
+              className="min-h-[100px] resize-none"
+              value={instructions}
+              onChange={handleTextChange}
+            />
+          </div>
+
+          {/* Categories section */}
+          <div>
+            <h3 className="mb-4 text-sm font-medium text-foreground">
+              Category
+            </h3>
+            <div className="grid grid-cols-2 gap-2">
+              {SCRIPT_CATEGORIES.map((cat) => (
+                <Card
+                  key={cat.id}
+                  className={cn(
+                    "flex cursor-pointer items-center justify-between p-3 transition-colors hover:bg-muted/50",
+                    category === cat.id && "border-primary bg-primary/10",
+                  )}
+                  onClick={() => handleCategoryChange(cat.id as ScriptCategory)}
+                >
+                  <span className="text-sm">{cat.label}</span>
+                  {/* <span className="text-sm text-muted-foreground">
+                    {cat.count}
+                  </span> */}
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Collapsed state - show minimal UI */}
+      {isCollapsed && (
+        <div className="fixed inset-y-0 left-0 flex w-16 items-center justify-center">
+          <span className="rotate-90 text-sm font-medium text-gray-500">
+            Context
+          </span>
+        </div>
+      )}
+    </div>
+  )
+}

@@ -2,6 +2,7 @@ import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { Header } from "@/components/editor/header"
 import { SuggestionMenu } from "@/components/editor/suggestion-menu"
 import { ResearchSidebar } from "@/components/research/research-sidebar"
+import { ScriptContextSidebar } from "@/components/script/script-context-sidebar"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
 import { useScriptEditor } from "@/hooks/use-script-editor"
@@ -48,6 +49,7 @@ export default function EditorPage() {
       <Header editor={editor} />
       <FloatingEditorMenu editor={editor} />
       <div className="flex flex-1">
+        <ScriptContextSidebar />
         <div className="flex-1">
           <EditorContent
             editor={editor}

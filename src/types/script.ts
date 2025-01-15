@@ -6,3 +6,15 @@ export type Script = InferInsertModel<typeof scripts>
 
 // Tipo específico para o input do createScript
 export type CreateScriptInput = Pick<Script, "userId" | "title" | "content">
+
+export type ScriptCategory =
+  | "storytelling"
+  | "educational"
+  | "tutorial"
+  | "review"
+  | "news"
+  | "entertainment"
+  | "interview"
+  | "documentary"
+  | "vlog"
+  | "product-demo"

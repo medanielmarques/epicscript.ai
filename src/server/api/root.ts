@@ -1,6 +1,7 @@
 import { aiRouter } from "@/server/api/routers/ai"
 import { cardRouter } from "@/server/api/routers/card"
 import { scriptRouter } from "@/server/api/routers/script"
+import { scriptContextRouter } from "@/server/api/routers/script-context"
 import { suggestionRouter } from "@/server/api/routers/suggestion"
 import { waitlistRouter } from "@/server/api/routers/waitlist"
 import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc"
@@ -16,6 +17,7 @@ export const appRouter = createTRPCRouter({
   waitlist: waitlistRouter,
   ai: aiRouter,
   suggestion: suggestionRouter,
+  scriptContext: scriptContextRouter,
 })
 
 // export type definition of API

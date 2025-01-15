@@ -78,10 +78,12 @@ export function ScriptContextSidebar() {
               value={instructions}
               onChange={handleTextChange}
             />
+
+            <Button>Create</Button>
           </div>
 
           {/* Categories section */}
-          <div>
+          {/* <div>
             <h3 className="mb-4 text-base font-semibold text-gray-900">
               Categories
             </h3>
@@ -98,13 +100,13 @@ export function ScriptContextSidebar() {
                   <span className="text-sm font-medium text-gray-700">
                     {cat.label}
                   </span>
-                  {/* <span className="text-sm text-muted-foreground">
+                  <span className="text-sm text-muted-foreground">
                     {cat.count}
-                  </span> */}
+                  </span>
                 </Card>
               ))}
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
 

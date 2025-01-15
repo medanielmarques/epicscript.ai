@@ -42,4 +42,15 @@ export const rateLimits = pgTable("rate_limits", {
   timestamp: timestamp("timestamp").defaultNow().notNull(),
 })
 
+export const scriptContext = pgTable("script_context", {
+  id: text("id").primaryKey().$default(nanoid()),
+  scriptId: text("script_id")
+    .notNull()
+    .references(() => scripts.id, { onDelete: "cascade" }),
+  instructions: text("instructions"),
+  category: text("category"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+})
+
 // export type Card = typeof cards.$inferSelect

@@ -99,6 +99,13 @@
       "when": 1735268222668,
       "tag": "0013_unusual_changeling",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1736800622666,
+      "tag": "0014_simple_scourge",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,20 @@ import { scriptContext, scriptQuestions } from "@/server/db/schema"
 import type { WritingStyle } from "@/types/script"
 import { eq } from "drizzle-orm"
 
+// Mock data for local development
+const MOCK_RESPONSE = `Based on the provided context and questions, here's a comprehensive summary for your script:
+
+The content appears to be focused on [topic/theme], targeting [specific audience]. Key points to be addressed include:
+
+1. Main message: [Clear description of the core message]
+2. Structure: [Brief outline of how the content will flow]
+3. Tone and style: [Description of the intended voice and approach]
+4. Key elements: [List of must-include components]
+
+The writing style will be [style description], ensuring the content resonates with the target audience while maintaining engagement and clarity. Special attention will be paid to [specific requirements/preferences mentioned].
+
+This summary provides a solid foundation for developing a script that effectively communicates your message while meeting your content objectives.`
+
 type GenerateSummaryParams = {
   scriptId: string
 }
@@ -49,13 +63,16 @@ Generate a concise but detailed summary that captures:
 
 Keep the summary focused and actionable for script writing.`
 
-  const completion = await openai.chat.completions.create({
-    messages: [{ role: "user", content: prompt }],
-    model: "gpt-4o-mini-2024-07-18",
-    temperature: 0.7,
-  })
+  const completion =
+    process.env.NODE_ENV === "development"
+      ? { choices: [{ message: { content: MOCK_RESPONSE } }] }
+      : await openai.chat.completions.create({
+          messages: [{ role: "user", content: prompt }],
+          model: "gpt-4o-mini-2024-07-18",
+          temperature: 0.7,
+        })
 
-  const summary = completion.choices[0].message.content
+  const summary = completion.choices[0]?.message?.content || ""
 
   if (!summary) {
     throw new Error("Failed to generate summary")

@@ -1,8 +1,7 @@
+import { generateQuestion } from "@/server/api/use-cases/script-context/generate-question"
 import { db } from "@/server/db"
 import { scriptQuestions } from "@/server/db/schema"
 import { eq } from "drizzle-orm"
-
-import { generateQuestion } from "./generate-question"
 
 type DeleteAndRegenerateQuestionParams = {
   questionId: string

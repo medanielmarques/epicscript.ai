@@ -4,6 +4,11 @@ import { scriptQuestions } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
+// Mock data for local development
+const MOCK_RESPONSE = `TITLE: Target Audience Analysis
+QUESTION: Who is your primary target audience for this content, and what are their main pain points or interests?
+SUGGESTIONS: Demographics,Pain points,Interests,Engagement habits,Content preferences`
+
 type GenerateQuestionParams = {
   scriptId: string
   previousAnswers?: { question: string; answer: string }[]
@@ -43,13 +48,16 @@ TITLE: [title]
 QUESTION: [question]
 SUGGESTIONS: [suggestion1],[suggestion2],[suggestion3]`
 
-  const completion = await openai.chat.completions.create({
-    messages: [{ role: "user", content: prompt }],
-    model: "gpt-4o-mini-2024-07-18",
-    temperature: 0.7,
-  })
+  const completion =
+    process.env.NODE_ENV === "development"
+      ? { choices: [{ message: { content: MOCK_RESPONSE } }] }
+      : await openai.chat.completions.create({
+          messages: [{ role: "user", content: prompt }],
+          model: "gpt-4o-mini-2024-07-18",
+          temperature: 0.7,
+        })
 
-  const response = completion.choices[0].message.content
+  const response = completion.choices[0]?.message?.content || ""
 
   if (!response) {
     throw new TRPCError({

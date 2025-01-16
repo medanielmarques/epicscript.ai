@@ -34,7 +34,7 @@ export type ScriptQuestion = {
   title: string
   question: string
   answer?: string | null
-  suggestions?: string[]
+  suggestions: string[] | null
   createdAt: Date
-  updatedAt: Date
+  updatedAt: Date | null
 }

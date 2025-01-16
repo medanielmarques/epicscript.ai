@@ -25,13 +25,22 @@ export function ScriptQuestions({
 
   const utils = api.useUtils()
 
-  const { data: questions = [], isLoading } =
+  const { data: rawQuestions = [], isLoading } =
     api.scriptContext.getQuestions.useQuery(
       { scriptId },
       {
         enabled: Boolean(scriptId),
       },
     )
+
+  const questions = React.useMemo(() => {
+    return rawQuestions.map((q) => ({
+      ...q,
+      suggestions: q.suggestions
+        ? (JSON.parse(q.suggestions as string) as string[])
+        : null,
+    }))
+  }, [rawQuestions])
 
   const { mutate: updateContext } = api.scriptContext.update.useMutation()
   const { mutate: generateQuestion, isPending: isGeneratingQuestion } =

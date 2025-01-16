@@ -1,43 +1,50 @@
 import { db } from "@/server/db"
 import { scriptContext } from "@/server/db/schema"
+import type { WritingStyle } from "@/types/script"
 import { eq } from "drizzle-orm"
+
+type UpdateScriptContextParams = {
+  scriptId: string
+  instructions?: string
+  category?: string
+  writingStyle?: WritingStyle
+}
 
 export async function updateScriptContext({
   scriptId,
   instructions,
   category,
-}: {
-  scriptId: string
-  instructions?: string
-  category?: string
-}) {
-  try {
-    const existingContext = await db.query.scriptContext.findFirst({
-      where: eq(scriptContext.scriptId, scriptId),
-    })
+  writingStyle,
+}: UpdateScriptContextParams) {
+  const [context] = await db
+    .select()
+    .from(scriptContext)
+    .where(eq(scriptContext.scriptId, scriptId))
 
-    if (existingContext) {
-      return await db
-        .update(scriptContext)
-        .set({
-          instructions,
-          category,
-          updatedAt: new Date(),
-        })
-        .where(eq(scriptContext.id, existingContext.id))
-        .returning()
-    }
-
-    return await db
+  if (!context) {
+    const [newContext] = await db
       .insert(scriptContext)
       .values({
         scriptId,
         instructions,
         category,
+        writingStyle,
       })
       .returning()
-  } catch (error) {
-    console.error("Error updating script context:", error)
-    throw error
+
+    return newContext
   }
+
+  const [updatedContext] = await db
+    .update(scriptContext)
+    .set({
+      instructions: instructions ?? context.instructions,
+      category: category ?? context.category,
+      writingStyle: writingStyle ?? context.writingStyle,
+      updatedAt: new Date(),
+    })
+    .where(eq(scriptContext.scriptId, scriptId))
+    .returning()
+
+  return updatedContext
 }

@@ -18,3 +18,23 @@ export type ScriptCategory =
   | "documentary"
   | "vlog"
   | "product-demo"
+
+export type WritingStyle =
+  | "Educational"
+  | "Storytelling"
+  | "Tutorial"
+  | "Conversational"
+  | "Entertaining"
+  | "Professional"
+
+export type ScriptQuestion = {
+  id: string
+  scriptId: string
+  order: string
+  title: string
+  question: string
+  answer?: string | null
+  suggestions?: string[]
+  createdAt: Date
+  updatedAt: Date
+}

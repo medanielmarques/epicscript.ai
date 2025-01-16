@@ -8,6 +8,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useRouter } from "next/router"
 import { type ChangeEvent, useState } from "react"
 
+import { ScriptQuestions } from "./script-questions"
+
 const SCRIPT_CATEGORIES = [
   { id: "storytelling", label: "Storytelling", count: 0 },
   { id: "educational", label: "Educational", count: 0 },
@@ -23,6 +25,7 @@ const SCRIPT_CATEGORIES = [
 
 export function ScriptContextSidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false)
+  const [showQuestions, setShowQuestions] = useState(false)
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 
@@ -35,6 +38,15 @@ export function ScriptContextSidebar() {
 
   const handleTextChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     handleInstructionsChange(e.target.value)
+  }
+
+  const handleCreateClick = () => {
+    if (!instructions) return
+    setShowQuestions(true)
+  }
+
+  const handleQuestionsComplete = () => {
+    setShowQuestions(false)
   }
 
   return (
@@ -63,50 +75,67 @@ export function ScriptContextSidebar() {
       {/* Main content - only show when not collapsed */}
       <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>
         <div className="max-h-screen overflow-y-auto p-6 scrollbar-hide">
-          {/* Instructions textarea */}
-          <div className="mb-6">
-            <label
-              htmlFor="instructions"
-              className="mb-2 block text-base font-semibold text-gray-900"
-            >
-              Script Instructions
-            </label>
-            <Textarea
-              id="instructions"
-              placeholder="Add general instructions about your script..."
-              className="min-h-[100px] resize-none bg-white"
-              value={instructions}
-              onChange={handleTextChange}
-            />
-
-            <Button>Create</Button>
-          </div>
-
-          {/* Categories section */}
-          {/* <div>
-            <h3 className="mb-4 text-base font-semibold text-gray-900">
-              Categories
-            </h3>
-            <div className="grid grid-cols-2 gap-3">
-              {SCRIPT_CATEGORIES.map((cat) => (
-                <Card
-                  key={cat.id}
-                  className={cn(
-                    "flex cursor-pointer items-center justify-between bg-white p-2 transition-colors hover:bg-gray-50",
-                    category === cat.id && "border-gray-500 bg-gray-100",
-                  )}
-                  onClick={() => handleCategoryChange(cat.id as ScriptCategory)}
+          {!showQuestions ? (
+            <>
+              {/* Instructions textarea */}
+              <div className="mb-6">
+                <label
+                  htmlFor="instructions"
+                  className="mb-2 block text-base font-semibold text-gray-900"
                 >
-                  <span className="text-sm font-medium text-gray-700">
-                    {cat.label}
-                  </span>
-                  <span className="text-sm text-muted-foreground">
-                    {cat.count}
-                  </span>
-                </Card>
-              ))}
-            </div>
-          </div> */}
+                  Script Instructions
+                </label>
+                <Textarea
+                  id="instructions"
+                  placeholder="Add general instructions about your script..."
+                  className="min-h-[100px] resize-none bg-white"
+                  value={instructions}
+                  onChange={handleTextChange}
+                />
+
+                <Button
+                  className="mt-4 w-full"
+                  onClick={handleCreateClick}
+                  disabled={!instructions}
+                  data-testid="create-script-button"
+                >
+                  Create
+                </Button>
+              </div>
+
+              {/* Categories section */}
+              {/* <div>
+                <h3 className="mb-4 text-base font-semibold text-gray-900">
+                  Categories
+                </h3>
+                <div className="grid grid-cols-2 gap-3">
+                  {SCRIPT_CATEGORIES.map((cat) => (
+                    <Card
+                      key={cat.id}
+                      className={cn(
+                        "flex cursor-pointer items-center justify-between bg-white p-2 transition-colors hover:bg-gray-50",
+                        category === cat.id && "border-gray-500 bg-gray-100",
+                      )}
+                      onClick={() => handleCategoryChange(cat.id as ScriptCategory)}
+                    >
+                      <span className="text-sm font-medium text-gray-700">
+                        {cat.label}
+                      </span>
+                      <span className="text-sm text-muted-foreground">
+                        {cat.count}
+                      </span>
+                    </Card>
+                  ))}
+                </div>
+              </div> */}
+            </>
+          ) : (
+            <ScriptQuestions
+              scriptId={scriptId}
+              instructions={instructions}
+              onComplete={handleQuestionsComplete}
+            />
+          )}
         </div>
       </div>
 

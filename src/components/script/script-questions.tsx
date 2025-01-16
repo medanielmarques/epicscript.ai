@@ -1,0 +1,185 @@
+import { Button } from "@/components/ui/button"
+import type { ScriptQuestion, WritingStyle } from "@/types/script"
+import { api } from "@/utils/api"
+import { Loader2 } from "lucide-react"
+import * as React from "react"
+
+import { QuestionCard } from "./question-card"
+import { WritingStyleSelect } from "./writing-style-select"
+
+type ScriptQuestionsProps = {
+  scriptId: string
+  instructions?: string
+  onComplete: () => void
+  className?: string
+}
+
+export function ScriptQuestions({
+  scriptId,
+  instructions,
+  onComplete,
+  className,
+}: ScriptQuestionsProps) {
+  const [writingStyle, setWritingStyle] = React.useState<WritingStyle>()
+  const [isGeneratingSummary, setIsGeneratingSummary] = React.useState(false)
+
+  const utils = api.useUtils()
+
+  const { data: questions = [], isLoading } =
+    api.scriptContext.getQuestions.useQuery(
+      { scriptId },
+      {
+        enabled: Boolean(scriptId),
+      },
+    )
+
+  const { mutate: updateContext } = api.scriptContext.update.useMutation()
+  const { mutate: generateQuestion, isPending: isGeneratingQuestion } =
+    api.scriptContext.generateQuestion.useMutation({
+      onSuccess: () => {
+        utils.scriptContext.getQuestions.invalidate({ scriptId })
+      },
+    })
+  const { mutate: updateAnswer } =
+    api.scriptContext.updateQuestionAnswer.useMutation()
+  const { mutate: deleteAndRegenerate } =
+    api.scriptContext.deleteAndRegenerateQuestion.useMutation({
+      onSuccess: () => {
+        utils.scriptContext.getQuestions.invalidate({ scriptId })
+      },
+    })
+  const { mutate: generateSummary } =
+    api.scriptContext.generateSummary.useMutation({
+      onSuccess: () => {
+        onComplete()
+      },
+    })
+
+  React.useEffect(() => {
+    if (writingStyle) {
+      updateContext({
+        scriptId,
+        writingStyle,
+      })
+    }
+  }, [writingStyle, scriptId, updateContext])
+
+  React.useEffect(() => {
+    if (scriptId && questions.length === 0 && !isLoading) {
+      generateQuestion({
+        scriptId,
+        instructions,
+      })
+    }
+  }, [scriptId, questions.length, isLoading, generateQuestion, instructions])
+
+  const handleAnswerChange = React.useCallback(
+    (questionId: string, answer: string) => {
+      updateAnswer({
+        questionId,
+        answer,
+      })
+    },
+    [updateAnswer],
+  )
+
+  const handleDelete = React.useCallback(
+    (questionId: string) => {
+      deleteAndRegenerate({
+        questionId,
+        scriptId,
+        instructions,
+      })
+    },
+    [deleteAndRegenerate, scriptId, instructions],
+  )
+
+  const handleNext = React.useCallback(
+    (currentIndex: number) => {
+      if (currentIndex === questions.length - 1) {
+        setIsGeneratingSummary(true)
+        generateSummary({
+          scriptId,
+        })
+        return
+      }
+
+      if (currentIndex === questions.length - 2) {
+        generateQuestion({
+          scriptId,
+          instructions,
+        })
+      }
+    },
+    [
+      questions.length,
+      generateQuestion,
+      scriptId,
+      instructions,
+      generateSummary,
+    ],
+  )
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center p-8">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    )
+  }
+
+  return (
+    <div className={className}>
+      <div className="mb-6">
+        <WritingStyleSelect
+          value={writingStyle}
+          onValueChange={setWritingStyle}
+          className="w-full"
+        />
+      </div>
+
+      <div className="space-y-4">
+        {questions.map((question: ScriptQuestion, index: number) => (
+          <QuestionCard
+            key={question.id}
+            question={question}
+            onAnswerChange={(answer) => handleAnswerChange(question.id, answer)}
+            onDelete={() => handleDelete(question.id)}
+            onNext={() => handleNext(index)}
+            isLast={index === questions.length - 1}
+          />
+        ))}
+      </div>
+
+      {questions.length === 4 && (
+        <Button
+          className="mt-6 w-full"
+          onClick={() => {
+            setIsGeneratingSummary(true)
+            generateSummary({
+              scriptId,
+            })
+          }}
+          disabled={isGeneratingSummary}
+          data-testid="generate-summary-button"
+        >
+          {isGeneratingSummary ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Generating Summary...
+            </>
+          ) : (
+            "Generate Summary"
+          )}
+        </Button>
+      )}
+
+      {isGeneratingQuestion && (
+        <div className="mt-4 flex items-center justify-center">
+          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          <span>Generating next question...</span>
+        </div>
+      )}
+    </div>
+  )
+}

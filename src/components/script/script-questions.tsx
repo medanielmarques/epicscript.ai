@@ -155,7 +155,7 @@ export function ScriptQuestions({
 
   return (
     <div className={className}>
-      <div className="mb-6">
+      <div className="mb-4">
         <WritingStyleSelect
           value={writingStyle}
           onValueChange={setWritingStyle}
@@ -163,7 +163,7 @@ export function ScriptQuestions({
         />
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-2">
         {questions.map((question: ScriptQuestion, index: number) => (
           <QuestionCard
             key={question.id}

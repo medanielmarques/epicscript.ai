@@ -74,7 +74,7 @@ export function ScriptContextSidebar() {
 
       {/* Main content - only show when not collapsed */}
       <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>
-        <div className="max-h-screen overflow-y-auto p-6 scrollbar-hide">
+        <div className="max-h-screen overflow-y-auto p-4 scrollbar-hide">
           {!showQuestions ? (
             <>
               {/* Instructions textarea */}

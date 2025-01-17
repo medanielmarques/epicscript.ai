@@ -39,7 +39,7 @@ export function QuestionCard({
   return (
     <Card className={cn("w-full", className)} data-testid="question-card">
       <CardHeader
-        className="flex cursor-pointer flex-row items-center justify-between"
+        className="flex cursor-pointer flex-row items-center justify-between px-4 py-3"
         onClick={() => setIsExpanded(!isExpanded)}
       >
         <div className="flex items-center gap-2">
@@ -54,34 +54,43 @@ export function QuestionCard({
             <Circle className="h-5 w-5 text-gray-300" />
           )}
 
-          <h3 className="text-lg font-semibold">{question.title}</h3>
+          <h3
+            className={cn(
+              "font-semibold",
+              question.answer ? "text-gray-700" : "text-gray-500",
+            )}
+          >
+            {question.title}
+          </h3>
         </div>
-        <Button variant="ghost" size="icon">
+        <div className="text-gray-500 hover:bg-transparent hover:text-gray-500">
           {isExpanded ? <ChevronUp /> : <ChevronDown />}
-        </Button>
+        </div>
       </CardHeader>
 
       {isExpanded && (
         <>
           <CardContent className="space-y-4">
-            <p className="text-gray-700">{question.question}</p>
-            <Textarea
-              value={question.answer || ""}
-              onChange={(e) => onAnswerChange(e.target.value)}
-              onBlur={onAnswerBlur}
-              className="min-h-[100px] resize-none"
-              data-testid="question-answer-input"
-            />
-            <div className="flex flex-wrap gap-2">
+            <div className="space-y-2">
+              <p className="text-sm text-gray-800">{question.question}</p>
+              <Textarea
+                value={question.answer || ""}
+                onChange={(e) => onAnswerChange(e.target.value)}
+                onBlur={onAnswerBlur}
+                className="min-h-20 rounded-lg"
+                data-testid="question-answer-input"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
               {question.suggestions?.map((suggestion, index) => (
                 <Badge
                   key={index}
                   variant="secondary"
-                  className="cursor-pointer hover:bg-secondary/80"
+                  className="h-9 cursor-pointer rounded-lg bg-indigo-50 text-sm font-medium text-indigo-700 hover:bg-indigo-100"
                   onClick={() => {
                     const currentAnswer = question.answer || ""
                     const newAnswer = currentAnswer
-                      ? `${currentAnswer} ${suggestion}`
+                      ? `${currentAnswer}, ${suggestion}`
                       : suggestion
                     onAnswerChange(newAnswer)
                   }}

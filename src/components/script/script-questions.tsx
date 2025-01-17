@@ -22,6 +22,9 @@ export function ScriptQuestions({
 }: ScriptQuestionsProps) {
   const [writingStyle, setWritingStyle] = React.useState<WritingStyle>()
   const [isGeneratingSummary, setIsGeneratingSummary] = React.useState(false)
+  const [localAnswers, setLocalAnswers] = React.useState<
+    Record<string, string>
+  >({})
 
   const utils = api.useUtils()
 
@@ -36,11 +39,10 @@ export function ScriptQuestions({
   const questions = React.useMemo(() => {
     return rawQuestions.map((q) => ({
       ...q,
-      suggestions: q.suggestions
-        ? (JSON.parse(q.suggestions as string) as string[])
-        : null,
+      answer: localAnswers[q.id] ?? q.answer,
+      suggestions: q.suggestions as string[] | null,
     }))
-  }, [rawQuestions])
+  }, [rawQuestions, localAnswers])
 
   const { mutate: updateContext } = api.scriptContext.update.useMutation()
   const { mutate: generateQuestion, isPending: isGeneratingQuestion } =
@@ -50,7 +52,11 @@ export function ScriptQuestions({
       },
     })
   const { mutate: updateAnswer } =
-    api.scriptContext.updateQuestionAnswer.useMutation()
+    api.scriptContext.updateQuestionAnswer.useMutation({
+      onSuccess: () => {
+        utils.scriptContext.getQuestions.invalidate({ scriptId })
+      },
+    })
   const { mutate: deleteAndRegenerate } =
     api.scriptContext.deleteAndRegenerateQuestion.useMutation({
       onSuccess: () => {
@@ -84,12 +90,22 @@ export function ScriptQuestions({
 
   const handleAnswerChange = React.useCallback(
     (questionId: string, answer: string) => {
-      updateAnswer({
-        questionId,
-        answer,
-      })
+      setLocalAnswers((prev) => ({ ...prev, [questionId]: answer }))
     },
-    [updateAnswer],
+    [],
+  )
+
+  const handleAnswerBlur = React.useCallback(
+    (questionId: string) => {
+      const answer = localAnswers[questionId]
+      if (answer !== undefined) {
+        updateAnswer({
+          questionId,
+          answer,
+        })
+      }
+    },
+    [localAnswers, updateAnswer],
   )
 
   const handleDelete = React.useCallback(
@@ -143,7 +159,7 @@ export function ScriptQuestions({
         <WritingStyleSelect
           value={writingStyle}
           onValueChange={setWritingStyle}
-          className="w-full"
+          className="w-1/2"
         />
       </div>
 
@@ -153,8 +169,10 @@ export function ScriptQuestions({
             key={question.id}
             question={question}
             onAnswerChange={(answer) => handleAnswerChange(question.id, answer)}
+            onAnswerBlur={() => handleAnswerBlur(question.id)}
             onDelete={() => handleDelete(question.id)}
             onNext={() => handleNext(index)}
+            isFirst={index === 0}
             isLast={index === questions.length - 1}
           />
         ))}

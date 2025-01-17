@@ -83,11 +83,11 @@ export function ScriptContextSidebar() {
                   htmlFor="instructions"
                   className="mb-2 block text-base font-semibold text-gray-900"
                 >
-                  Script Instructions
+                  What are you writing today?
                 </label>
                 <Textarea
                   id="instructions"
-                  placeholder="Add general instructions about your script..."
+                  placeholder="Write a script for a video about the history of the internet"
                   className="min-h-[100px] resize-none bg-white"
                   value={instructions}
                   onChange={handleTextChange}

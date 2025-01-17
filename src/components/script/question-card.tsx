@@ -54,14 +54,23 @@ export function QuestionCard({
             <Circle className="h-5 w-5 text-gray-300" />
           )}
 
-          <h3
-            className={cn(
-              "font-semibold",
-              question.answer ? "text-gray-700" : "text-gray-500",
+          <div className="flex flex-col">
+            <h3
+              className={cn(
+                "font-semibold",
+                question.answer ? "text-gray-700" : "text-gray-500",
+              )}
+            >
+              {question.title}
+            </h3>
+
+            {question.answer && !isExpanded && (
+              <p className="mt-1 text-sm text-gray-500">
+                {question.answer.slice(0, 30)}
+                {question.answer.length > 30 ? "..." : ""}
+              </p>
             )}
-          >
-            {question.title}
-          </h3>
+          </div>
         </div>
         <div className="text-gray-500 hover:bg-transparent hover:text-gray-500">
           {isExpanded ? <ChevronUp /> : <ChevronDown />}

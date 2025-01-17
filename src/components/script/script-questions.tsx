@@ -159,7 +159,7 @@ export function ScriptQuestions({
         <WritingStyleSelect
           value={writingStyle}
           onValueChange={setWritingStyle}
-          className="w-1/2"
+          className="w-2/3"
         />
       </div>
 

@@ -30,7 +30,7 @@ export function WritingStyleSelect({
   return (
     <Select value={value} onValueChange={onValueChange}>
       <SelectTrigger className={className} data-testid="writing-style-select">
-        <SelectValue placeholder="✍️ Writing style" />
+        <SelectValue placeholder={`✍️ Writing Style: ${value ?? "Default"}`} />
       </SelectTrigger>
       <SelectContent>
         {WRITING_STYLES.map((style) => (

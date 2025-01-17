@@ -39,41 +39,46 @@ export function QuestionCard({
   return (
     <Card className={cn("w-full", className)} data-testid="question-card">
       <CardHeader
-        className="flex cursor-pointer flex-row items-center justify-between px-4 py-3"
+        className="flex cursor-pointer px-4 py-3"
         onClick={() => setIsExpanded(!isExpanded)}
       >
-        <div className="flex items-center gap-2">
-          {question.answer ? (
-            <CheckCircle2
-              className={cn(
-                "h-5 w-5",
-                question.answer ? "text-green-500" : "text-gray-300",
+        <div className="flex flex-col">
+          <div className="flex flex-row items-center justify-between gap-2">
+            <div className="flex flex-row items-center gap-2">
+              {question.answer ? (
+                <CheckCircle2
+                  className={cn(
+                    "h-5 w-5",
+                    question.answer ? "text-green-500" : "text-gray-300",
+                  )}
+                />
+              ) : (
+                <Circle className="h-5 w-5 text-gray-300" />
               )}
-            />
-          ) : (
-            <Circle className="h-5 w-5 text-gray-300" />
-          )}
 
-          <div className="flex flex-col">
-            <h3
-              className={cn(
-                "font-semibold",
-                question.answer ? "text-gray-700" : "text-gray-500",
-              )}
-            >
-              {question.title}
-            </h3>
+              <h3
+                className={cn(
+                  "font-semibold",
+                  question.answer ? "text-gray-700" : "text-gray-500",
+                )}
+              >
+                {question.title}
+              </h3>
+            </div>
 
-            {question.answer && !isExpanded && (
+            <div className="text-gray-500 hover:bg-transparent hover:text-gray-500">
+              {isExpanded ? <ChevronUp /> : <ChevronDown />}
+            </div>
+          </div>
+
+          {question.answer && !isExpanded && (
+            <div className="ml-7">
               <p className="mt-1 text-sm text-gray-500">
                 {question.answer.slice(0, 30)}
                 {question.answer.length > 30 ? "..." : ""}
               </p>
-            )}
-          </div>
-        </div>
-        <div className="text-gray-500 hover:bg-transparent hover:text-gray-500">
-          {isExpanded ? <ChevronUp /> : <ChevronDown />}
+            </div>
+          )}
         </div>
       </CardHeader>
 

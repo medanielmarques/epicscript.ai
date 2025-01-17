@@ -11,7 +11,7 @@ import {
   Circle,
   Trash2,
 } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 type QuestionCardProps = {
   question: ScriptQuestion
@@ -35,6 +35,13 @@ export function QuestionCard({
   className,
 }: QuestionCardProps) {
   const [isExpanded, setIsExpanded] = useState(true)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+
+  useEffect(() => {
+    if (isExpanded && textareaRef.current) {
+      textareaRef.current.focus()
+    }
+  }, [isExpanded])
 
   return (
     <Card className={cn("w-full", className)} data-testid="question-card">
@@ -88,6 +95,7 @@ export function QuestionCard({
             <div className="space-y-2">
               <p className="text-sm text-gray-800">{question.question}</p>
               <Textarea
+                ref={textareaRef}
                 value={question.answer || ""}
                 onChange={(e) => onAnswerChange(e.target.value)}
                 onBlur={onAnswerBlur}

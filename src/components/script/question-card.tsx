@@ -1,6 +1,11 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import type { ScriptQuestion } from "@/types/script"
@@ -11,7 +16,7 @@ import {
   Circle,
   Trash2,
 } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 
 type QuestionCardProps = {
   question: ScriptQuestion
@@ -48,52 +53,51 @@ export function QuestionCard({
 
   return (
     <Card className={cn("w-full", className)} data-testid="question-card">
-      <CardHeader
-        className="flex cursor-pointer px-4 py-3"
-        onClick={() => onToggleExpand(!isExpanded)}
-      >
-        <div className="flex flex-col">
-          <div className="flex flex-row items-center justify-between gap-2">
-            <div className="flex flex-row items-center gap-2">
-              {question.answer ? (
-                <CheckCircle2
-                  className={cn(
-                    "h-5 w-5",
-                    question.answer ? "text-green-500" : "text-gray-300",
+      <Collapsible open={isExpanded} onOpenChange={onToggleExpand}>
+        <CollapsibleTrigger asChild>
+          <CardHeader className="flex cursor-pointer px-4 py-3">
+            <div className="flex flex-col">
+              <div className="flex flex-row items-center justify-between gap-2">
+                <div className="flex flex-row items-center gap-2">
+                  {question.answer ? (
+                    <CheckCircle2
+                      className={cn(
+                        "h-5 w-5",
+                        question.answer ? "text-green-500" : "text-gray-300",
+                      )}
+                    />
+                  ) : (
+                    <Circle className="h-5 w-5 text-gray-300" />
                   )}
-                />
-              ) : (
-                <Circle className="h-5 w-5 text-gray-300" />
+
+                  <h3
+                    className={cn(
+                      "font-semibold",
+                      question.answer ? "text-gray-700" : "text-gray-500",
+                    )}
+                  >
+                    {question.title}
+                  </h3>
+                </div>
+
+                <div className="text-gray-500 hover:bg-transparent hover:text-gray-500">
+                  {isExpanded ? <ChevronUp /> : <ChevronDown />}
+                </div>
+              </div>
+
+              {question.answer && !isExpanded && (
+                <div className="ml-7">
+                  <p className="mt-1 text-sm text-gray-500">
+                    {question.answer.slice(0, 30)}
+                    {question.answer.length > 30 ? "..." : ""}
+                  </p>
+                </div>
               )}
-
-              <h3
-                className={cn(
-                  "font-semibold",
-                  question.answer ? "text-gray-700" : "text-gray-500",
-                )}
-              >
-                {question.title}
-              </h3>
             </div>
+          </CardHeader>
+        </CollapsibleTrigger>
 
-            <div className="text-gray-500 hover:bg-transparent hover:text-gray-500">
-              {isExpanded ? <ChevronUp /> : <ChevronDown />}
-            </div>
-          </div>
-
-          {question.answer && !isExpanded && (
-            <div className="ml-7">
-              <p className="mt-1 text-sm text-gray-500">
-                {question.answer.slice(0, 30)}
-                {question.answer.length > 30 ? "..." : ""}
-              </p>
-            </div>
-          )}
-        </div>
-      </CardHeader>
-
-      {isExpanded && (
-        <>
+        <CollapsibleContent>
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <p className="text-sm text-gray-800">{question.question}</p>
@@ -129,7 +133,6 @@ export function QuestionCard({
 
           <CardFooter className="flex justify-between">
             <Button
-              // TODO: Add generate summary logic
               onClick={isLast ? () => {} : onNext}
               size="sm"
               className="w-32 bg-gray-700 font-semibold hover:bg-gray-800"
@@ -150,8 +153,8 @@ export function QuestionCard({
               </Button>
             )}
           </CardFooter>
-        </>
-      )}
+        </CollapsibleContent>
+      </Collapsible>
     </Card>
   )
 }

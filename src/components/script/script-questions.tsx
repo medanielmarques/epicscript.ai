@@ -97,12 +97,6 @@ export function ScriptQuestions({
     }
   }, [scriptId, questions.length, isLoading, generateQuestion, instructions])
 
-  React.useEffect(() => {
-    if (questions.length > 0 && !expandedQuestionId) {
-      setExpandedQuestionId(questions[0].id)
-    }
-  }, [questions, expandedQuestionId])
-
   const handleAnswerChange = React.useCallback(
     (questionId: string, answer: string) => {
       setLocalAnswers((prev) => ({ ...prev, [questionId]: answer }))
@@ -146,11 +140,6 @@ export function ScriptQuestions({
 
       if (hasLessThanFourQuestions) {
         generateQuestion({ scriptId, instructions })
-      }
-
-      const nextQuestion = questions[currentIndex + 1]
-      if (nextQuestion) {
-        setExpandedQuestionId(nextQuestion.id)
       }
     },
     [

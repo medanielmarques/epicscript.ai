@@ -6,22 +6,17 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import type { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
 import {
   Bookmark,
+  ChevronDown,
   Lightbulb,
   Loader2,
-  MoreVertical,
   Pin,
+  PinOff,
   RotateCw,
   Search,
   Trash2,
@@ -142,9 +137,25 @@ export function ResearchCard({
         <div className="border-b border-border">
           <div className="relative">
             <CollapsibleTrigger data-testid="research-card-trigger" asChild>
-              <div className="group relative flex cursor-pointer items-center p-4 transition-colors hover:bg-muted/50">
-                <div className="flex w-full items-center justify-between gap-4 transition-opacity group-hover:opacity-0">
-                  <div className="min-w-0 flex-1">
+              <div className="flex cursor-pointer flex-col gap-2 p-3 transition-colors">
+                <div className="flex w-full items-center justify-between gap-4">
+                  <div className="flex min-w-0 flex-1 items-center justify-between">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-5 w-5 p-0 text-muted-foreground hover:bg-transparent"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        handlePinChange()
+                      }}
+                    >
+                      {isPinned ? (
+                        <PinOff className="h-[14px] w-[14px]" />
+                      ) : (
+                        <Pin className="h-[14px] w-[14px]" />
+                      )}
+                    </Button>
+
                     <h3
                       className="truncate pr-12 font-medium text-foreground"
                       dangerouslySetInnerHTML={{
@@ -154,86 +165,36 @@ export function ResearchCard({
                         ),
                       }}
                     />
+
                     <div className="flex items-center gap-2">
-                      <Badge
-                        variant={
-                          content.context.confidence === "high"
-                            ? "default"
-                            : content.context.confidence === "medium"
-                              ? "secondary"
-                              : "outline"
-                        }
-                      >
-                        {content.context.confidence}
-                      </Badge>
-                      {isPinned && (
-                        <Badge variant="secondary">
-                          <Pin className="mr-1 h-3 w-3" />
-                          Pinned
-                        </Badge>
-                      )}
+                      <ChevronDown className="h-4 w-4" />
                     </div>
                   </div>
                 </div>
 
-                <div className="absolute inset-0 right-12 z-10 hidden items-center justify-center group-hover:flex">
-                  <div className="flex items-center gap-2">
-                    <div className="text-2xl font-bold transition-transform group-hover:animate-[spin_0.5s_ease-in-out]">
-                      {isCollapsed ? "+" : "−"}
-                    </div>
-                    <span className="text-sm font-bold text-foreground">
-                      {isCollapsed ? "Click to expand" : "Click to collapse"}
-                    </span>
+                {!isCollapsed && (
+                  <div className="flex items-center gap-3">
+                    <Button
+                      variant="ghost"
+                      className="flex items-center gap-1"
+                      onClick={() => regenerateCard({ id })}
+                    >
+                      <RotateCw className="h-3 w-3" />
+                      <span className="text-xs text-gray-600">Regenerate</span>
+                    </Button>
+
+                    <Button
+                      variant="ghost"
+                      className="flex items-center gap-1"
+                      onClick={() => deleteCard({ id })}
+                    >
+                      <Trash2 className="h-3 w-3" />
+                      <span className="text-xs text-gray-600">Delete</span>
+                    </Button>
                   </div>
-                </div>
+                )}
               </div>
             </CollapsibleTrigger>
-
-            <div className="absolute right-4 top-4 z-50">
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  data-testid="research-card-menu-trigger"
-                  asChild
-                >
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <MoreVertical className="h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="z-50">
-                  <DropdownMenuItem
-                    data-testid="research-card-menu-item-pin"
-                    onClick={handlePinChange}
-                  >
-                    <Pin
-                      className={cn(
-                        "mr-2 h-4 w-4",
-                        isPinned && "fill-foreground",
-                      )}
-                    />
-                    {isPinned ? "Unpin" : "Pin"}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    data-testid="research-card-menu-item-regenerate"
-                    onClick={() => regenerateCard({ id })}
-                  >
-                    <RotateCw className="mr-2 h-4 w-4" />
-                    Regenerate
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    data-testid="research-card-menu-item-delete"
-                    onClick={() => deleteCard({ id })}
-                    className="text-destructive focus:bg-destructive/10 focus:text-destructive"
-                  >
-                    <Trash2 className="mr-2 h-4 w-4" />
-                    Delete
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
           </div>
         </div>
 

@@ -137,9 +137,9 @@ export function ResearchCard({
         <div className="border-b border-border">
           <div className="relative">
             <CollapsibleTrigger data-testid="research-card-trigger" asChild>
-              <div className="flex cursor-pointer flex-col gap-2 p-3 transition-colors">
+              <div className="flex cursor-pointer flex-col gap-3 px-4 py-3 transition-colors">
                 <div className="flex w-full items-center justify-between gap-4">
-                  <div className="flex min-w-0 flex-1 items-center justify-between">
+                  <div className="flex min-w-0 items-center justify-between gap-2">
                     <Button
                       variant="ghost"
                       size="icon"
@@ -173,24 +173,22 @@ export function ResearchCard({
                 </div>
 
                 {!isCollapsed && (
-                  <div className="flex items-center gap-3">
-                    <Button
-                      variant="ghost"
-                      className="flex items-center gap-1"
+                  <div className="ml-1 flex items-center gap-4">
+                    <div
+                      className="flex items-center gap-1 text-gray-600 hover:text-gray-900"
                       onClick={() => regenerateCard({ id })}
                     >
                       <RotateCw className="h-3 w-3" />
-                      <span className="text-xs text-gray-600">Regenerate</span>
-                    </Button>
+                      <span className="text-xs">Regenerate</span>
+                    </div>
 
-                    <Button
-                      variant="ghost"
-                      className="flex items-center gap-1"
+                    <div
+                      className="flex items-center gap-1 text-gray-600 hover:text-red-500"
                       onClick={() => deleteCard({ id })}
                     >
                       <Trash2 className="h-3 w-3" />
-                      <span className="text-xs text-gray-600">Delete</span>
-                    </Button>
+                      <span className="text-xs">Delete</span>
+                    </div>
                   </div>
                 )}
               </div>

@@ -44,25 +44,31 @@ export function ScriptQuestions({
     }))
   }, [rawQuestions, localAnswers])
 
+  const hasLessThanFourQuestions = questions.length < 4
+
   const { mutate: updateContext } = api.scriptContext.update.useMutation()
+
   const { mutate: generateQuestion, isPending: isGeneratingQuestion } =
     api.scriptContext.generateQuestion.useMutation({
       onSuccess: () => {
         utils.scriptContext.getQuestions.invalidate({ scriptId })
       },
     })
+
   const { mutate: updateAnswer } =
     api.scriptContext.updateQuestionAnswer.useMutation({
       onSuccess: () => {
         utils.scriptContext.getQuestions.invalidate({ scriptId })
       },
     })
+
   const { mutate: deleteAndRegenerate } =
     api.scriptContext.deleteAndRegenerateQuestion.useMutation({
       onSuccess: () => {
         utils.scriptContext.getQuestions.invalidate({ scriptId })
       },
     })
+
   const { mutate: generateSummary } =
     api.scriptContext.generateSummary.useMutation({
       onSuccess: () => {
@@ -121,19 +127,16 @@ export function ScriptQuestions({
 
   const handleNext = React.useCallback(
     (currentIndex: number) => {
-      if (currentIndex === questions.length - 1) {
+      const isLastQuestion = currentIndex === questions.length - 1
+
+      if (isLastQuestion && !hasLessThanFourQuestions) {
         setIsGeneratingSummary(true)
-        generateSummary({
-          scriptId,
-        })
+        generateSummary({ scriptId })
         return
       }
 
-      if (currentIndex === questions.length - 2) {
-        generateQuestion({
-          scriptId,
-          instructions,
-        })
+      if (hasLessThanFourQuestions) {
+        generateQuestion({ scriptId, instructions })
       }
     },
     [
@@ -164,7 +167,7 @@ export function ScriptQuestions({
       </div>
 
       <div className="space-y-2">
-        {questions.map((question: ScriptQuestion, index: number) => (
+        {questions.map((question, index) => (
           <QuestionCard
             key={question.id}
             question={question}
@@ -173,7 +176,7 @@ export function ScriptQuestions({
             onDelete={() => handleDelete(question.id)}
             onNext={() => handleNext(index)}
             isFirst={index === 0}
-            isLast={index === questions.length - 1}
+            isLast={!hasLessThanFourQuestions && index === questions.length - 1}
           />
         ))}
       </div>

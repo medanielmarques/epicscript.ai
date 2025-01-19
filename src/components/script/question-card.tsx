@@ -125,25 +125,25 @@ export function QuestionCard({
           </CardContent>
 
           <CardFooter className="flex justify-between">
+            <Button
+              // TODO: Add generate summary logic
+              onClick={isLast ? () => {} : onNext}
+              size="sm"
+              className="w-32 bg-gray-700 font-semibold hover:bg-gray-800"
+              data-testid="next-question-button"
+            >
+              {isLast ? "Generate" : "Next"}
+            </Button>
+
             {!isFirst && (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={onDelete}
-                className="text-red-500 hover:bg-red-50 hover:text-red-600"
+                className=""
                 data-testid="delete-question-button"
               >
-                <Trash2 className="mr-2 h-4 w-4" />
-                Delete
-              </Button>
-            )}
-            {!isLast && (
-              <Button
-                onClick={onNext}
-                size="sm"
-                data-testid="next-question-button"
-              >
-                Next
+                <Trash2 className="h-4 w-4" />
               </Button>
             )}
           </CardFooter>

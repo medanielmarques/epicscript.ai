@@ -22,6 +22,9 @@ export function ScriptQuestions({
 }: ScriptQuestionsProps) {
   const [writingStyle, setWritingStyle] = React.useState<WritingStyle>()
   const [isGeneratingSummary, setIsGeneratingSummary] = React.useState(false)
+  const [expandedQuestionId, setExpandedQuestionId] = React.useState<
+    string | null
+  >(null)
   const [localAnswers, setLocalAnswers] = React.useState<
     Record<string, string>
   >({})
@@ -94,6 +97,12 @@ export function ScriptQuestions({
     }
   }, [scriptId, questions.length, isLoading, generateQuestion, instructions])
 
+  React.useEffect(() => {
+    if (questions.length > 0 && !expandedQuestionId) {
+      setExpandedQuestionId(questions[0].id)
+    }
+  }, [questions, expandedQuestionId])
+
   const handleAnswerChange = React.useCallback(
     (questionId: string, answer: string) => {
       setLocalAnswers((prev) => ({ ...prev, [questionId]: answer }))
@@ -138,13 +147,19 @@ export function ScriptQuestions({
       if (hasLessThanFourQuestions) {
         generateQuestion({ scriptId, instructions })
       }
+
+      const nextQuestion = questions[currentIndex + 1]
+      if (nextQuestion) {
+        setExpandedQuestionId(nextQuestion.id)
+      }
     },
     [
-      questions.length,
+      questions,
       generateQuestion,
       scriptId,
       instructions,
       generateSummary,
+      hasLessThanFourQuestions,
     ],
   )
 
@@ -177,6 +192,10 @@ export function ScriptQuestions({
             onNext={() => handleNext(index)}
             isFirst={index === 0}
             isLast={!hasLessThanFourQuestions && index === questions.length - 1}
+            isExpanded={expandedQuestionId === question.id}
+            onToggleExpand={(expanded) => {
+              setExpandedQuestionId(expanded ? question.id : null)
+            }}
           />
         ))}
       </div>

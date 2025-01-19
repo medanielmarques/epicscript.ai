@@ -21,6 +21,8 @@ type QuestionCardProps = {
   onNext: () => void
   isLast: boolean
   isFirst: boolean
+  isExpanded: boolean
+  onToggleExpand: (expanded: boolean) => void
   className?: string
 }
 
@@ -32,9 +34,10 @@ export function QuestionCard({
   onNext,
   isLast,
   isFirst,
+  isExpanded,
+  onToggleExpand,
   className,
 }: QuestionCardProps) {
-  const [isExpanded, setIsExpanded] = useState(true)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
   useEffect(() => {
@@ -47,7 +50,7 @@ export function QuestionCard({
     <Card className={cn("w-full", className)} data-testid="question-card">
       <CardHeader
         className="flex cursor-pointer px-4 py-3"
-        onClick={() => setIsExpanded(!isExpanded)}
+        onClick={() => onToggleExpand(!isExpanded)}
       >
         <div className="flex flex-col">
           <div className="flex flex-row items-center justify-between gap-2">

@@ -191,12 +191,10 @@ export function ScriptQuestions({
 
       {questions.length === 4 && (
         <Button
-          className="mt-6 w-full"
+          className="mt-6 w-full font-semibold"
           onClick={() => {
             setIsGeneratingSummary(true)
-            generateSummary({
-              scriptId,
-            })
+            generateSummary({ scriptId })
           }}
           disabled={isGeneratingSummary}
           data-testid="generate-summary-button"
@@ -204,10 +202,10 @@ export function ScriptQuestions({
           {isGeneratingSummary ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Generating Summary...
+              Creating script...
             </>
           ) : (
-            "Generate Summary"
+            "Create your script"
           )}
         </Button>
       )}

@@ -81,7 +81,11 @@ export function QuestionCard({
                 </div>
 
                 <div className="text-gray-500 hover:bg-transparent hover:text-gray-500">
-                  {isExpanded ? <ChevronUp /> : <ChevronDown />}
+                  {isExpanded ? (
+                    <ChevronUp className="h-4 w-4" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4" />
+                  )}
                 </div>
               </div>
 
@@ -115,7 +119,7 @@ export function QuestionCard({
                 <Badge
                   key={index}
                   variant="secondary"
-                  className="h-9 cursor-pointer rounded-lg bg-indigo-50 text-sm font-medium text-indigo-700 hover:bg-indigo-100"
+                  className="h-9 cursor-pointer rounded-lg bg-gray-100 text-sm font-medium text-gray-800 hover:bg-gray-200"
                   onClick={() => {
                     const currentAnswer = question.answer || ""
                     const newAnswer = currentAnswer
@@ -135,7 +139,7 @@ export function QuestionCard({
             <Button
               onClick={isLast ? () => {} : onNext}
               size="sm"
-              className="w-32 bg-gray-700 font-semibold hover:bg-gray-800"
+              className="w-32 font-semibold"
               data-testid="next-question-button"
             >
               {isLast ? "Generate" : "Next"}

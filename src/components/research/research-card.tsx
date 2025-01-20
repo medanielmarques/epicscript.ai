@@ -7,7 +7,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { cn } from "@/lib/utils"
+import { useResearchCards } from "@/contexts/research-cards-context"
 import type { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
 import {
@@ -92,8 +92,8 @@ export function ResearchCard({
   isCollapsed: initialCollapsed,
   isPinned: initialPinned = false,
 }: ResearchCardProps) {
-  const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
   const [isPinned, setIsPinned] = useState(initialPinned)
+  const { expandedCardId, setExpandedCardId } = useResearchCards()
   const searchParams = useSearchParams()
   const searchTerm = searchParams.get("search") || ""
 
@@ -114,9 +114,11 @@ export function ResearchCard({
     })
 
   const handleCollapseChange = (collapsed: boolean) => {
-    setIsCollapsed(collapsed)
+    setExpandedCardId(collapsed ? null : id)
     updateCard({ id, isCollapsed: collapsed })
   }
+
+  const isExpanded = expandedCardId === id
 
   const handlePinChange = () => {
     setIsPinned(!isPinned)
@@ -131,48 +133,50 @@ export function ResearchCard({
         </div>
       )}
       <Collapsible
-        open={!isCollapsed}
+        open={isExpanded}
         onOpenChange={(open) => handleCollapseChange(!open)}
       >
         <div className="border-b border-border">
           <div className="relative">
             <CollapsibleTrigger data-testid="research-card-trigger" asChild>
               <div className="flex cursor-pointer flex-col gap-3 px-4 py-3 transition-colors">
-                <div className="flex w-full items-center justify-between gap-4">
-                  <div className="flex min-w-0 items-center justify-between gap-2">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-5 w-5 p-0 text-muted-foreground hover:bg-transparent"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        handlePinChange()
-                      }}
-                    >
-                      {isPinned ? (
-                        <PinOff className="h-[14px] w-[14px]" />
-                      ) : (
-                        <Pin className="h-[14px] w-[14px]" />
-                      )}
-                    </Button>
+                <div className="flex w-full items-center gap-4">
+                  <div className="flex w-full items-center justify-between">
+                    <div className="flex min-w-0 items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-5 w-5 p-0 text-muted-foreground hover:bg-transparent"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          handlePinChange()
+                        }}
+                      >
+                        {isPinned ? (
+                          <PinOff className="h-[14px] w-[14px]" />
+                        ) : (
+                          <Pin className="h-[14px] w-[14px]" />
+                        )}
+                      </Button>
 
-                    <h3
-                      className="truncate pr-12 font-medium text-foreground"
-                      dangerouslySetInnerHTML={{
-                        __html: highlightText(
-                          content.context.topic,
-                          searchTerm,
-                        ),
-                      }}
-                    />
+                      <h3
+                        className="truncate text-sm font-medium text-foreground"
+                        dangerouslySetInnerHTML={{
+                          __html: highlightText(
+                            content.context.topic,
+                            searchTerm,
+                          ),
+                        }}
+                      />
+                    </div>
 
-                    <div className="flex items-center gap-2">
+                    <div>
                       <ChevronDown className="h-4 w-4" />
                     </div>
                   </div>
                 </div>
 
-                {!isCollapsed && (
+                {isExpanded && (
                   <div className="ml-1 flex items-center gap-4">
                     <div
                       className="flex items-center gap-1 text-gray-600 hover:text-gray-900"

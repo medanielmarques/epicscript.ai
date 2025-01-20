@@ -2,6 +2,7 @@ import { ResearchCard } from "@/components/research/research-card"
 import { ResearchCardSkeleton } from "@/components/research/research-card-skeleton"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { ResearchCardsProvider } from "@/contexts/research-cards-context"
 import { useSearchCards } from "@/hooks/use-search-cards"
 import { cn } from "@/lib/utils"
 import { useLoadingCardsStore } from "@/stores/loading-cards-store"
@@ -118,16 +119,18 @@ export function ResearchSidebar() {
             {isLoading ? (
               <ResearchCardSkeleton />
             ) : filteredCards.length ? (
-              filteredCards.map((card) => (
-                <ResearchCard
-                  data-testid={`research-card-${card.id}`}
-                  key={card.id}
-                  id={card.id}
-                  content={card.content}
-                  isCollapsed={card.isCollapsed}
-                  isPinned={card.isPinned ?? false}
-                />
-              ))
+              <ResearchCardsProvider>
+                {filteredCards.map((card) => (
+                  <ResearchCard
+                    data-testid={`research-card-${card.id}`}
+                    key={card.id}
+                    id={card.id}
+                    content={card.content}
+                    isCollapsed={card.isCollapsed}
+                    isPinned={card.isPinned ?? false}
+                  />
+                ))}
+              </ResearchCardsProvider>
             ) : searchTerm ? (
               <div className="rounded-lg border bg-muted p-4 text-center text-sm text-muted-foreground">
                 No cards found matching your search

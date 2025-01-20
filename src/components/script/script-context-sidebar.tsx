@@ -94,12 +94,12 @@ export function ScriptContextSidebar() {
                 />
 
                 <Button
-                  className="mt-4 w-full"
+                  className="mt-4 w-44 font-semibold"
                   onClick={handleCreateClick}
                   disabled={!instructions}
                   data-testid="create-script-button"
                 >
-                  Create
+                  Create your script
                 </Button>
               </div>
 

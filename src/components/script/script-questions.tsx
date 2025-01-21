@@ -9,14 +9,12 @@ import * as React from "react"
 type ScriptQuestionsProps = {
   scriptId: string
   instructions: string
-  onComplete: () => void
   className?: string
 }
 
 export function ScriptQuestions({
   scriptId,
   instructions,
-  onComplete,
   className,
 }: ScriptQuestionsProps) {
   const [writingStyle, setWritingStyle] = React.useState<WritingStyle>()
@@ -72,11 +70,7 @@ export function ScriptQuestions({
     })
 
   const { mutate: generateScriptFromAnswers } =
-    api.scriptContext.generateScriptFromAnswers.useMutation({
-      onSuccess: () => {
-        onComplete()
-      },
-    })
+    api.scriptContext.generateScriptFromAnswers.useMutation()
 
   React.useEffect(() => {
     if (writingStyle) {
@@ -211,7 +205,7 @@ export function ScriptQuestions({
               })),
             })
           }}
-          disabled={isGeneratingSummary}
+          disabled={questions.some((q) => !q.answer) || isGeneratingSummary}
           data-testid="generate-summary-button"
         >
           {isGeneratingSummary ? (

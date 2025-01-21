@@ -1,6 +1,6 @@
 import { openai } from "@/server/api/llm/openai"
 import { db } from "@/server/db"
-import { scriptContext, scripts } from "@/server/db/schema"
+import { scriptContext } from "@/server/db/schema"
 import { WritingStyle } from "@/types/script"
 import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
@@ -49,21 +49,10 @@ export async function generateScriptFromAnswers({
   if (process.env.NODE_ENV === "development") {
     await db
       .update(scriptContext)
-      .set({
-        summary: mockResponse.summary,
-        updatedAt: new Date(),
-      })
+      .set({ summary: mockResponse.summary })
       .where(eq(scriptContext.scriptId, scriptId))
 
-    await db
-      .update(scripts)
-      .set({
-        content: JSON.stringify(mockResponse.script),
-        updatedAt: new Date(),
-      })
-      .where(eq(scripts.id, scriptId))
-
-    return mockResponse
+    return mockResponse.script
   }
 
   try {
@@ -127,14 +116,6 @@ The writing style should be ${writingStyle}, and the content should be optimized
         updatedAt: new Date(),
       })
       .where(eq(scriptContext.scriptId, scriptId))
-
-    await db
-      .update(scripts)
-      .set({
-        content: JSON.stringify(result.script),
-        updatedAt: new Date(),
-      })
-      .where(eq(scripts.id, scriptId))
 
     return result.script
   } catch (error) {

@@ -21,11 +21,10 @@ const SCRIPT_CATEGORIES = [
   { id: "documentary", label: "Documentary", count: 0 },
   { id: "vlog", label: "Vlog", count: 0 },
   { id: "product-demo", label: "Product Demo", count: 0 },
-] as const
+]
 
 export function ScriptContextSidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false)
-  const [showQuestions, setShowQuestions] = useState(false)
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 
@@ -42,11 +41,7 @@ export function ScriptContextSidebar() {
 
   const handleCreateClick = () => {
     if (!instructions) return
-    setShowQuestions(true)
-  }
-
-  const handleQuestionsComplete = () => {
-    setShowQuestions(false)
+    router.push(`/editor/${scriptId}?showQuestions=true`)
   }
 
   return (
@@ -75,7 +70,7 @@ export function ScriptContextSidebar() {
       {/* Main content - only show when not collapsed */}
       <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>
         <div className="max-h-screen overflow-y-auto p-4 scrollbar-hide">
-          {!showQuestions ? (
+          {router.query.showQuestions !== "true" ? (
             <>
               {/* Instructions textarea */}
               <div className="mb-6">
@@ -116,7 +111,9 @@ export function ScriptContextSidebar() {
                         "flex cursor-pointer items-center justify-between bg-white p-2 transition-colors hover:bg-gray-50",
                         category === cat.id && "border-gray-500 bg-gray-100",
                       )}
-                      onClick={() => handleCategoryChange(cat.id as ScriptCategory)}
+                      onClick={() =>
+                        handleCategoryChange(cat.id as ScriptCategory)
+                      }
                     >
                       <span className="text-sm font-medium text-gray-700">
                         {cat.label}
@@ -130,11 +127,7 @@ export function ScriptContextSidebar() {
               </div> */}
             </>
           ) : (
-            <ScriptQuestions
-              scriptId={scriptId}
-              instructions={instructions}
-              onComplete={handleQuestionsComplete}
-            />
+            <ScriptQuestions scriptId={scriptId} instructions={instructions} />
           )}
         </div>
       </div>

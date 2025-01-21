@@ -202,10 +202,10 @@ export function ScriptQuestions({
           {isGeneratingSummary ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Creating script...
+              Generating your script...
             </>
           ) : (
-            "Create your script"
+            "Generate script"
           )}
         </Button>
       )}

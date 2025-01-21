@@ -1,15 +1,14 @@
+import { QuestionCard } from "@/components/script/question-card"
+import { WritingStyleSelect } from "@/components/script/writing-style-select"
 import { Button } from "@/components/ui/button"
 import type { ScriptQuestion, WritingStyle } from "@/types/script"
 import { api } from "@/utils/api"
 import { Loader2 } from "lucide-react"
 import * as React from "react"
 
-import { QuestionCard } from "./question-card"
-import { WritingStyleSelect } from "./writing-style-select"
-
 type ScriptQuestionsProps = {
   scriptId: string
-  instructions?: string
+  instructions: string
   onComplete: () => void
   className?: string
 }
@@ -72,8 +71,8 @@ export function ScriptQuestions({
       },
     })
 
-  const { mutate: generateSummary } =
-    api.scriptContext.generateSummary.useMutation({
+  const { mutate: generateScriptFromAnswers } =
+    api.scriptContext.generateScriptFromAnswers.useMutation({
       onSuccess: () => {
         onComplete()
       },
@@ -134,7 +133,15 @@ export function ScriptQuestions({
 
       if (isLastQuestion && !hasLessThanFourQuestions) {
         setIsGeneratingSummary(true)
-        generateSummary({ scriptId })
+        generateScriptFromAnswers({
+          scriptId,
+          instructions,
+          writingStyle: writingStyle ?? "Professional",
+          questionsAndAnswers: questions.map((q) => ({
+            question: q.question,
+            answer: q.answer ?? "",
+          })),
+        })
         return
       }
 
@@ -147,7 +154,7 @@ export function ScriptQuestions({
       generateQuestion,
       scriptId,
       instructions,
-      generateSummary,
+      generateScriptFromAnswers,
       hasLessThanFourQuestions,
     ],
   )
@@ -194,7 +201,15 @@ export function ScriptQuestions({
           className="mt-6 w-full font-semibold"
           onClick={() => {
             setIsGeneratingSummary(true)
-            generateSummary({ scriptId })
+            generateScriptFromAnswers({
+              scriptId,
+              instructions,
+              writingStyle: writingStyle ?? "Professional",
+              questionsAndAnswers: questions.map((q) => ({
+                question: q.question,
+                answer: q.answer ?? "",
+              })),
+            })
           }}
           disabled={isGeneratingSummary}
           data-testid="generate-summary-button"

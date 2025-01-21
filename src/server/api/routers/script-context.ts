@@ -1,7 +1,8 @@
+import { checkRateLimit } from "@/server/api/middleware/rate-limit"
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
 import { deleteAndRegenerateQuestion } from "@/server/api/use-cases/script-context/delete-and-regenerate-question"
 import { generateQuestion } from "@/server/api/use-cases/script-context/generate-question"
-import { generateSummary } from "@/server/api/use-cases/script-context/generate-summary"
+import { generateScriptFromAnswers } from "@/server/api/use-cases/script-context/generate-script-from-answers"
 import { getQuestions } from "@/server/api/use-cases/script-context/get-questions"
 import { getScriptContext } from "@/server/api/use-cases/script-context/get-script-context"
 import { updateQuestionAnswer } from "@/server/api/use-cases/script-context/update-question-answer"
@@ -16,7 +17,7 @@ export const scriptContextRouter = createTRPCRouter({
       }),
     )
     .query(async ({ input }) => {
-      return getScriptContext(input.scriptId)
+      return getScriptContext(input)
     }),
 
   getQuestions: protectedProcedure
@@ -26,7 +27,7 @@ export const scriptContextRouter = createTRPCRouter({
       }),
     )
     .query(async ({ input }) => {
-      return getQuestions(input.scriptId)
+      return getQuestions(input)
     }),
 
   update: protectedProcedure
@@ -48,12 +49,7 @@ export const scriptContextRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ input }) => {
-      return updateScriptContext({
-        scriptId: input.scriptId,
-        instructions: input.instructions,
-        category: input.category,
-        writingStyle: input.writingStyle,
-      })
+      return updateScriptContext(input)
     }),
 
   generateQuestion: protectedProcedure
@@ -64,10 +60,7 @@ export const scriptContextRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ input }) => {
-      return generateQuestion({
-        scriptId: input.scriptId,
-        instructions: input.instructions,
-      })
+      return generateQuestion(input)
     }),
 
   updateQuestionAnswer: protectedProcedure
@@ -78,10 +71,7 @@ export const scriptContextRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ input }) => {
-      return updateQuestionAnswer({
-        questionId: input.questionId,
-        answer: input.answer,
-      })
+      return updateQuestionAnswer(input)
     }),
 
   deleteAndRegenerateQuestion: protectedProcedure
@@ -93,22 +83,36 @@ export const scriptContextRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ input }) => {
-      return deleteAndRegenerateQuestion({
-        questionId: input.questionId,
-        scriptId: input.scriptId,
-        instructions: input.instructions,
-      })
+      return deleteAndRegenerateQuestion(input)
     }),
 
-  generateSummary: protectedProcedure
+  generateScriptFromAnswers: protectedProcedure
     .input(
       z.object({
         scriptId: z.string(),
+        questionsAndAnswers: z.array(
+          z.object({
+            question: z.string(),
+            answer: z.string(),
+          }),
+        ),
+        writingStyle: z.enum([
+          "Educational",
+          "Storytelling",
+          "Tutorial",
+          "Conversational",
+          "Entertaining",
+          "Professional",
+        ]),
+        instructions: z.string(),
       }),
     )
-    .mutation(async ({ input }) => {
-      return generateSummary({
-        scriptId: input.scriptId,
-      })
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(
+        ctx.user.id,
+        "scriptContext.generateScriptFromAnswers",
+      )
+
+      return generateScriptFromAnswers(input)
     }),
 })

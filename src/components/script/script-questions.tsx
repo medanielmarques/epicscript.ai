@@ -68,8 +68,26 @@ export function ScriptQuestions({
       },
     })
 
+  const { mutate: updateScript } = api.script.update.useMutation()
+
   const { mutate: generateScriptFromAnswers } =
-    api.scriptContext.generateScriptFromAnswers.useMutation()
+    api.scriptContext.generateScriptFromAnswers.useMutation({
+      onSuccess: (script) => {
+        updateScript({
+          id: scriptId,
+          content: {
+            type: "doc",
+            content: script.paragraphs.map((paragraph) => ({
+              type: "paragraph",
+              content: [{ type: "text", text: paragraph }],
+            })),
+          },
+        })
+      },
+      onSettled() {
+        utils.script.get.invalidate({ id: scriptId })
+      },
+    })
 
   const { writingStyle, handleChangeWritingStyle } = useScriptContext(scriptId)
 

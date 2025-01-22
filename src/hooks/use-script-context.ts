@@ -1,4 +1,4 @@
-import type { ScriptCategory } from "@/types/script"
+import type { ScriptCategory, WritingStyle } from "@/types/script"
 import { api } from "@/utils/api"
 import { useEffect, useState } from "react"
 
@@ -6,6 +6,7 @@ export function useScriptContext(scriptId: string) {
   const [instructions, setInstructions] = useState("")
   const [category, setCategory] = useState<ScriptCategory | null>(null)
   const [isDirty, setIsDirty] = useState(false)
+  const [writingStyle, setWritingStyle] = useState<WritingStyle | null>(null)
 
   const utils = api.useUtils()
 
@@ -29,6 +30,7 @@ export function useScriptContext(scriptId: string) {
     if (context) {
       setInstructions(context.instructions ?? "")
       setCategory(context.category as ScriptCategory)
+      setWritingStyle(context.writingStyle as WritingStyle)
     }
   }, [context])
 
@@ -42,6 +44,11 @@ export function useScriptContext(scriptId: string) {
     setIsDirty(true)
   }
 
+  const handleChangeWritingStyle = (value: WritingStyle) => {
+    setWritingStyle(value)
+    setIsDirty(true)
+  }
+
   useEffect(() => {
     if (isDirty) {
       const timeout = setTimeout(() => {
@@ -49,17 +56,20 @@ export function useScriptContext(scriptId: string) {
           scriptId,
           instructions,
           category: category ?? undefined,
+          writingStyle: writingStyle ?? undefined,
         })
       }, 1000)
 
       return () => clearTimeout(timeout)
     }
-  }, [instructions, category, isDirty, scriptId, updateContext])
+  }, [instructions, category, writingStyle, isDirty, scriptId, updateContext])
 
   return {
     instructions,
     category,
+    writingStyle,
     handleInstructionsChange,
     handleCategoryChange,
+    handleChangeWritingStyle,
   }
 }

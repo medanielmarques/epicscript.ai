@@ -1,6 +1,7 @@
 import { QuestionCard } from "@/components/script/question-card"
 import { WritingStyleSelect } from "@/components/script/writing-style-select"
 import { Button } from "@/components/ui/button"
+import { useScriptContext } from "@/hooks/use-script-context"
 import type { ScriptQuestion, WritingStyle } from "@/types/script"
 import { api } from "@/utils/api"
 import { Loader2 } from "lucide-react"
@@ -17,7 +18,6 @@ export function ScriptQuestions({
   instructions,
   className,
 }: ScriptQuestionsProps) {
-  const [writingStyle, setWritingStyle] = React.useState<WritingStyle>()
   const [isGeneratingSummary, setIsGeneratingSummary] = React.useState(false)
   const [expandedQuestionId, setExpandedQuestionId] = React.useState<
     string | null
@@ -72,14 +72,7 @@ export function ScriptQuestions({
   const { mutate: generateScriptFromAnswers } =
     api.scriptContext.generateScriptFromAnswers.useMutation()
 
-  React.useEffect(() => {
-    if (writingStyle) {
-      updateContext({
-        scriptId,
-        writingStyle,
-      })
-    }
-  }, [writingStyle, scriptId, updateContext])
+  const { writingStyle, handleChangeWritingStyle } = useScriptContext(scriptId)
 
   React.useEffect(() => {
     if (scriptId && questions.length === 0 && !isLoading) {
@@ -165,8 +158,8 @@ export function ScriptQuestions({
     <div className={className}>
       <div className="mb-4">
         <WritingStyleSelect
-          value={writingStyle}
-          onValueChange={setWritingStyle}
+          value={writingStyle ?? undefined}
+          onValueChange={handleChangeWritingStyle}
           className="w-2/3"
         />
       </div>

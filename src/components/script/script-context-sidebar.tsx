@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { useScriptContext } from "@/hooks/use-script-context"
 import { cn } from "@/lib/utils"
 import type { ScriptCategory } from "@/types/script"
+import { Editor } from "@tiptap/react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useRouter } from "next/router"
 import { type ChangeEvent, useState } from "react"
@@ -23,7 +24,11 @@ const SCRIPT_CATEGORIES = [
   { id: "product-demo", label: "Product Demo", count: 0 },
 ]
 
-export function ScriptContextSidebar() {
+type ScriptContextSidebarProps = {
+  editor: Editor | null
+}
+
+export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
@@ -127,7 +132,11 @@ export function ScriptContextSidebar() {
               </div> */}
             </>
           ) : (
-            <ScriptQuestions scriptId={scriptId} instructions={instructions} />
+            <ScriptQuestions
+              scriptId={scriptId}
+              instructions={instructions}
+              editor={editor}
+            />
           )}
         </div>
       </div>

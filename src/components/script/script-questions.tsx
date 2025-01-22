@@ -3,6 +3,7 @@ import { WritingStyleSelect } from "@/components/script/writing-style-select"
 import { Button } from "@/components/ui/button"
 import { useScriptContext } from "@/hooks/use-script-context"
 import { api } from "@/utils/api"
+import { Editor } from "@tiptap/react"
 import { ChevronLeft, Loader2 } from "lucide-react"
 import { useRouter } from "next/router"
 import * as React from "react"
@@ -11,12 +12,14 @@ type ScriptQuestionsProps = {
   scriptId: string
   instructions: string
   className?: string
+  editor: Editor | null
 }
 
 export function ScriptQuestions({
   scriptId,
   instructions,
   className,
+  editor,
 }: ScriptQuestionsProps) {
   const [isGeneratingSummary, setIsGeneratingSummary] = React.useState(false)
   const [expandedQuestionId, setExpandedQuestionId] = React.useState<
@@ -73,19 +76,27 @@ export function ScriptQuestions({
   const { mutate: generateScriptFromAnswers } =
     api.scriptContext.generateScriptFromAnswers.useMutation({
       onSuccess: (script) => {
-        updateScript({
-          id: scriptId,
-          content: {
-            type: "doc",
-            content: script.paragraphs.map((paragraph) => ({
-              type: "paragraph",
-              content: [{ type: "text", text: paragraph }],
-            })),
-          },
+        if (!editor) return
+
+        // Move to the end of the document
+        editor.commands.setTextSelection(editor.state.doc.content.size)
+
+        // Add a blank line
+        editor.commands.insertContent({
+          type: "paragraph",
+          content: [{ type: "text", text: "" }],
+        })
+
+        // Add the new content
+        script.paragraphs.forEach((paragraph) => {
+          editor.commands.insertContent({
+            type: "paragraph",
+            content: [{ type: "text", text: paragraph }],
+          })
         })
       },
       onSettled() {
-        utils.script.get.invalidate({ id: scriptId })
+        setIsGeneratingSummary(false)
       },
     })
 

@@ -3,7 +3,8 @@ import { WritingStyleSelect } from "@/components/script/writing-style-select"
 import { Button } from "@/components/ui/button"
 import { useScriptContext } from "@/hooks/use-script-context"
 import { api } from "@/utils/api"
-import { Loader2 } from "lucide-react"
+import { ChevronLeft, Loader2 } from "lucide-react"
+import { useRouter } from "next/router"
 import * as React from "react"
 
 type ScriptQuestionsProps = {
@@ -25,6 +26,7 @@ export function ScriptQuestions({
     Record<string, string>
   >({})
 
+  const router = useRouter()
   const utils = api.useUtils()
 
   const { data: rawQuestions = [], isLoading } =
@@ -111,7 +113,11 @@ export function ScriptQuestions({
     [deleteAndRegenerate, scriptId, instructions],
   )
 
-  const handleNextQuestion = () => generateQuestion({ scriptId, instructions })
+  const handleNextQuestion = () => {
+    if (questions.find((q) => q.answer) && questions.length < 4) {
+      generateQuestion({ scriptId, instructions })
+    }
+  }
 
   if (isLoading) {
     return (
@@ -123,7 +129,17 @@ export function ScriptQuestions({
 
   return (
     <div className={className}>
-      <div className="mb-4">
+      <Button
+        variant="ghost"
+        size="default"
+        className="mb-1 flex items-center gap-1 pl-0"
+        onClick={() => router.back()}
+      >
+        <ChevronLeft className="h-4 w-4" />
+        Back
+      </Button>
+
+      <div className="mb-4 flex items-center">
         <WritingStyleSelect
           value={writingStyle ?? undefined}
           onValueChange={handleChangeWritingStyle}

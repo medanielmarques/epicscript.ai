@@ -146,6 +146,7 @@ export function QuestionCard({
                 onClick={onNext}
                 size="sm"
                 className="w-32 font-semibold"
+                disabled={!question.answer}
                 data-testid="next-question-button"
               >
                 Next

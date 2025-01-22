@@ -52,7 +52,7 @@ export function ScriptContextSidebar() {
       )}
     >
       {/* Collapse button - positioned in the middle */}
-      <div className="fixed inset-y-0 flex w-16 items-center">
+      {/* <div className="fixed inset-y-0 flex w-16 items-center">
         <Button
           variant="ghost"
           size="icon"
@@ -65,7 +65,7 @@ export function ScriptContextSidebar() {
             <ChevronLeft className="h-4 w-4" />
           )}
         </Button>
-      </div>
+      </div> */}
 
       {/* Main content - only show when not collapsed */}
       <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>

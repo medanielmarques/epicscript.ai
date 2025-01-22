@@ -135,22 +135,28 @@ export function QuestionCard({
             </div>
           </CardContent>
 
-          <CardFooter className="flex justify-between">
-            <Button
-              onClick={isLast ? () => {} : onNext}
-              size="sm"
-              className="w-32 font-semibold"
-              data-testid="next-question-button"
-            >
-              {isLast ? "Generate" : "Next"}
-            </Button>
+          <CardFooter
+            className={cn(
+              "flex justify-between",
+              isLast ? "justify-end" : "justify-between",
+            )}
+          >
+            {!isLast && (
+              <Button
+                onClick={onNext}
+                size="sm"
+                className="w-32 font-semibold"
+                data-testid="next-question-button"
+              >
+                Next
+              </Button>
+            )}
 
             {!isFirst && (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={onDelete}
-                className=""
                 data-testid="delete-question-button"
               >
                 <Trash2 className="h-4 w-4" />

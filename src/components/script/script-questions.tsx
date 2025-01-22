@@ -2,7 +2,6 @@ import { QuestionCard } from "@/components/script/question-card"
 import { WritingStyleSelect } from "@/components/script/writing-style-select"
 import { Button } from "@/components/ui/button"
 import { useScriptContext } from "@/hooks/use-script-context"
-import type { ScriptQuestion, WritingStyle } from "@/types/script"
 import { api } from "@/utils/api"
 import { Loader2 } from "lucide-react"
 import * as React from "react"
@@ -45,8 +44,6 @@ export function ScriptQuestions({
   }, [rawQuestions, localAnswers])
 
   const hasLessThanFourQuestions = questions.length < 4
-
-  const { mutate: updateContext } = api.scriptContext.update.useMutation()
 
   const { mutate: generateQuestion, isPending: isGeneratingQuestion } =
     api.scriptContext.generateQuestion.useMutation({
@@ -114,37 +111,7 @@ export function ScriptQuestions({
     [deleteAndRegenerate, scriptId, instructions],
   )
 
-  const handleNext = React.useCallback(
-    (currentIndex: number) => {
-      const isLastQuestion = currentIndex === questions.length - 1
-
-      if (isLastQuestion && !hasLessThanFourQuestions) {
-        setIsGeneratingSummary(true)
-        generateScriptFromAnswers({
-          scriptId,
-          instructions,
-          writingStyle: writingStyle ?? "Professional",
-          questionsAndAnswers: questions.map((q) => ({
-            question: q.question,
-            answer: q.answer ?? "",
-          })),
-        })
-        return
-      }
-
-      if (hasLessThanFourQuestions) {
-        generateQuestion({ scriptId, instructions })
-      }
-    },
-    [
-      questions,
-      generateQuestion,
-      scriptId,
-      instructions,
-      generateScriptFromAnswers,
-      hasLessThanFourQuestions,
-    ],
-  )
+  const handleNextQuestion = () => generateQuestion({ scriptId, instructions })
 
   if (isLoading) {
     return (
@@ -172,7 +139,7 @@ export function ScriptQuestions({
             onAnswerChange={(answer) => handleAnswerChange(question.id, answer)}
             onAnswerBlur={() => handleAnswerBlur(question.id)}
             onDelete={() => handleDelete(question.id)}
-            onNext={() => handleNext(index)}
+            onNext={handleNextQuestion}
             isFirst={index === 0}
             isLast={!hasLessThanFourQuestions && index === questions.length - 1}
             isExpanded={expandedQuestionId === question.id}

@@ -9,23 +9,15 @@ import {
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import type { ScriptQuestion } from "@/types/script"
-import {
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  Circle,
-  Trash2,
-} from "lucide-react"
+import { CheckCircle2, ChevronDown, ChevronUp, Circle } from "lucide-react"
 import { useEffect, useRef } from "react"
 
 type QuestionCardProps = {
   question: ScriptQuestion
   onAnswerChange: (answer: string) => void
   onAnswerBlur: () => void
-  onDelete: () => void
   onNext: () => void
   isLast: boolean
-  isFirst: boolean
   isExpanded: boolean
   onToggleExpand: (expanded: boolean) => void
   className?: string
@@ -35,10 +27,8 @@ export function QuestionCard({
   question,
   onAnswerChange,
   onAnswerBlur,
-  onDelete,
   onNext,
   isLast,
-  isFirst,
   isExpanded,
   onToggleExpand,
   className,
@@ -135,13 +125,8 @@ export function QuestionCard({
             </div>
           </CardContent>
 
-          <CardFooter
-            className={cn(
-              "flex justify-between",
-              isLast ? "justify-end" : "justify-between",
-            )}
-          >
-            {!isLast && (
+          {!isLast && (
+            <CardFooter>
               <Button
                 onClick={onNext}
                 size="sm"
@@ -151,19 +136,8 @@ export function QuestionCard({
               >
                 Next
               </Button>
-            )}
-
-            {!isFirst && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={onDelete}
-                data-testid="delete-question-button"
-              >
-                <Trash2 className="h-4 w-4" />
-              </Button>
-            )}
-          </CardFooter>
+            </CardFooter>
+          )}
         </CollapsibleContent>
       </Collapsible>
     </Card>

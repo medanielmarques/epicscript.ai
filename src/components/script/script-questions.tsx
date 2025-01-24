@@ -64,15 +64,6 @@ export function ScriptQuestions({
       },
     })
 
-  const { mutate: deleteAndRegenerate } =
-    api.scriptContext.deleteAndRegenerateQuestion.useMutation({
-      onSuccess: () => {
-        utils.scriptContext.getQuestions.invalidate({ scriptId })
-      },
-    })
-
-  const { mutate: updateScript } = api.script.update.useMutation()
-
   const { mutate: generateScriptFromAnswers } =
     api.scriptContext.generateScriptFromAnswers.useMutation({
       onSuccess: (script) => {
@@ -120,17 +111,6 @@ export function ScriptQuestions({
       }
     },
     [localAnswers, updateAnswer],
-  )
-
-  const handleDelete = React.useCallback(
-    (questionId: string) => {
-      deleteAndRegenerate({
-        questionId,
-        scriptId,
-        instructions,
-      })
-    },
-    [deleteAndRegenerate, scriptId, instructions],
   )
 
   const handleNextQuestion = () => {
@@ -181,9 +161,7 @@ export function ScriptQuestions({
             question={question}
             onAnswerChange={(answer) => handleAnswerChange(question.id, answer)}
             onAnswerBlur={() => handleAnswerBlur(question.id)}
-            onDelete={() => handleDelete(question.id)}
             onNext={handleNextQuestion}
-            isFirst={index === 0}
             isLast={!hasLessThanFourQuestions && index === questions.length - 1}
             isExpanded={expandedQuestionId === question.id}
             onToggleExpand={(expanded) => {

@@ -1,6 +1,5 @@
 import { checkRateLimit } from "@/server/api/middleware/rate-limit"
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
-import { deleteAndRegenerateQuestion } from "@/server/api/use-cases/script-context/delete-and-regenerate-question"
 import { generateQuestion } from "@/server/api/use-cases/script-context/generate-question"
 import { generateScriptFromAnswers } from "@/server/api/use-cases/script-context/generate-script-from-answers"
 import { getQuestions } from "@/server/api/use-cases/script-context/get-questions"
@@ -78,18 +77,6 @@ export const scriptContextRouter = createTRPCRouter({
     )
     .mutation(async ({ input }) => {
       return updateQuestionAnswer(input)
-    }),
-
-  deleteAndRegenerateQuestion: protectedProcedure
-    .input(
-      z.object({
-        questionId: z.string(),
-        scriptId: z.string(),
-        instructions: z.string().optional(),
-      }),
-    )
-    .mutation(async ({ input }) => {
-      return deleteAndRegenerateQuestion(input)
     }),
 
   generateScriptFromAnswers: protectedProcedure

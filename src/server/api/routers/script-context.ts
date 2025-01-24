@@ -57,6 +57,12 @@ export const scriptContextRouter = createTRPCRouter({
       z.object({
         scriptId: z.string(),
         instructions: z.string().optional(),
+        previousAnswers: z.array(
+          z.object({
+            question: z.string(),
+            answer: z.string(),
+          }),
+        ),
       }),
     )
     .mutation(async ({ input }) => {

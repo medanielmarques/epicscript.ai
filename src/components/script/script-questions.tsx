@@ -102,15 +102,6 @@ export function ScriptQuestions({
 
   const { writingStyle, handleChangeWritingStyle } = useScriptContext(scriptId)
 
-  React.useEffect(() => {
-    if (scriptId && questions.length === 0 && !isLoading) {
-      generateQuestion({
-        scriptId,
-        instructions,
-      })
-    }
-  }, [scriptId, questions.length, isLoading, generateQuestion, instructions])
-
   const handleAnswerChange = React.useCallback(
     (questionId: string, answer: string) => {
       setLocalAnswers((prev) => ({ ...prev, [questionId]: answer }))
@@ -144,7 +135,14 @@ export function ScriptQuestions({
 
   const handleNextQuestion = () => {
     if (questions.find((q) => q.answer) && questions.length < 4) {
-      generateQuestion({ scriptId, instructions })
+      generateQuestion({
+        scriptId,
+        instructions,
+        previousAnswers: questions.map((q) => ({
+          question: q.question,
+          answer: q.answer ?? "",
+        })),
+      })
     }
   }
 

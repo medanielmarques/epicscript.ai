@@ -1,8 +1,7 @@
 import { checkRateLimit } from "@/server/api/middleware/rate-limit"
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
-import { generateQuestion } from "@/server/api/use-cases/script-context/generate-question"
 import { generateScriptFromAnswers } from "@/server/api/use-cases/script-context/generate-script-from-answers"
-import { getQuestions } from "@/server/api/use-cases/script-context/get-questions"
+import { getAnswers } from "@/server/api/use-cases/script-context/get-answers"
 import { getScriptContext } from "@/server/api/use-cases/script-context/get-script-context"
 import { updateQuestionAnswer } from "@/server/api/use-cases/script-context/update-question-answer"
 import { updateScriptContext } from "@/server/api/use-cases/script-context/update-script-context"
@@ -19,16 +18,6 @@ export const scriptContextRouter = createTRPCRouter({
       return getScriptContext(input)
     }),
 
-  getQuestions: protectedProcedure
-    .input(
-      z.object({
-        scriptId: z.string(),
-      }),
-    )
-    .query(async ({ input }) => {
-      return getQuestions(input)
-    }),
-
   update: protectedProcedure
     .input(
       z.object({
@@ -43,7 +32,7 @@ export const scriptContextRouter = createTRPCRouter({
             "Conversational",
             "Entertaining",
             "Professional",
-          ] as const)
+          ])
           .optional(),
       }),
     )
@@ -51,22 +40,9 @@ export const scriptContextRouter = createTRPCRouter({
       return updateScriptContext(input)
     }),
 
-  generateQuestion: protectedProcedure
-    .input(
-      z.object({
-        scriptId: z.string(),
-        instructions: z.string().optional(),
-        previousAnswers: z.array(
-          z.object({
-            question: z.string(),
-            answer: z.string(),
-          }),
-        ),
-      }),
-    )
-    .mutation(async ({ input }) => {
-      return generateQuestion(input)
-    }),
+  getAnswers: protectedProcedure
+    .input(z.object({ scriptId: z.string() }))
+    .query(async ({ input }) => getAnswers(input)),
 
   updateQuestionAnswer: protectedProcedure
     .input(

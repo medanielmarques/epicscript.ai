@@ -1,0 +1,1 @@
+ALTER TABLE "script_context_answers" ALTER COLUMN "answer" SET NOT NULL;

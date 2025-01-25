@@ -1,4 +1,11 @@
-import { boolean, json, pgTable, text, timestamp } from "drizzle-orm/pg-core"
+import {
+  boolean,
+  integer,
+  json,
+  pgTable,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core"
 import { customAlphabet } from "nanoid"
 
 const alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -52,19 +59,20 @@ export const scriptContext = pgTable("script_context", {
   writingStyle: text("writing_style"),
   summary: text("summary"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
 })
 
-export const scriptQuestions = pgTable("script_questions", {
+export const scriptContextAnswers = pgTable("script_context_answers", {
   id: text("id").primaryKey().$default(nanoid()),
   scriptId: text("script_id")
     .notNull()
     .references(() => scripts.id),
-  order: text("order").notNull(),
-  title: text("title").notNull(),
-  question: text("question").notNull(),
-  answer: text("answer"),
-  suggestions: json("suggestions"),
+  questionNumber: integer("question_number").notNull(),
+  answer: text("answer").notNull(),
   createdAt: timestamp("created_at").notNull().defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
 })

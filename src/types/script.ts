@@ -28,13 +28,7 @@ export type WritingStyle =
   | "Professional"
 
 export type ScriptQuestion = {
-  id: string
-  scriptId: string
-  order: string
   title: string
   question: string
-  answer?: string | null
   suggestions: string[] | null
-  createdAt: Date
-  updatedAt: Date | null
 }

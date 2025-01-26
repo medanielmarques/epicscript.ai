@@ -1,5 +1,17 @@
-type ScriptContextQuestion = {
-  category: string
+type ScriptCategory =
+  | "Storytelling"
+  | "Educational"
+  | "Tutorial"
+  | "Review"
+  | "News Commentary"
+  | "Entertainment"
+  | "Interview"
+  | "Documentary"
+  | "Vlog"
+  | "Product Demo"
+
+type ScriptCategoryQuestion = {
+  category: ScriptCategory
   questions: {
     title: string
     question: string
@@ -7,7 +19,7 @@ type ScriptContextQuestion = {
   }[]
 }
 
-export const scriptCategoryQuestions: ScriptContextQuestion[] = [
+export const scriptCategoryQuestions: ScriptCategoryQuestion[] = [
   {
     category: "Storytelling",
     questions: [

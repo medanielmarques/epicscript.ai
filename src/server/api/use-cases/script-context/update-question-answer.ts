@@ -12,21 +12,22 @@ export async function updateQuestionAnswer({
   questionNumber,
   answer,
 }: UpdateQuestionAnswerParams) {
-  const [updatedQuestion] = await db
-    .insert(scriptContextAnswers)
-    .values({
-      scriptId,
-      questionNumber,
-      answer,
-    })
-    .onConflictDoUpdate({
-      target: [
-        scriptContextAnswers.scriptId,
-        scriptContextAnswers.questionNumber,
-      ],
-      set: { answer },
-    })
-    .returning()
-
-  return updatedQuestion
+  try {
+    await db
+      .insert(scriptContextAnswers)
+      .values({
+        scriptId,
+        questionNumber,
+        answer,
+      })
+      .onConflictDoUpdate({
+        target: [
+          scriptContextAnswers.scriptId,
+          scriptContextAnswers.questionNumber,
+        ],
+        set: { answer },
+      })
+  } catch (error) {
+    throw error
+  }
 }

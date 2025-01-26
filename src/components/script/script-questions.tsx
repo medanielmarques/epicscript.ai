@@ -1,12 +1,13 @@
 import { QuestionCard } from "@/components/script/question-card"
 import { WritingStyleSelect } from "@/components/script/writing-style-select"
 import { Button } from "@/components/ui/button"
+import { scriptCategoryQuestions } from "@/data/script-category-questions"
 import { useScriptContext } from "@/hooks/use-script-context"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { ChevronLeft, Loader2 } from "lucide-react"
 import { useRouter } from "next/router"
-import * as React from "react"
+import React, { useState } from "react"
 
 type ScriptQuestionsProps = {
   scriptId: string
@@ -21,46 +22,24 @@ export function ScriptQuestions({
   className,
   editor,
 }: ScriptQuestionsProps) {
-  const [isGeneratingSummary, setIsGeneratingSummary] = React.useState(false)
-  const [expandedQuestionId, setExpandedQuestionId] = React.useState<
-    string | null
-  >(null)
-  const [localAnswers, setLocalAnswers] = React.useState<
-    Record<string, string>
-  >({})
-
   const router = useRouter()
   const utils = api.useUtils()
 
-  const { data: rawQuestions = [], isLoading } =
-    api.scriptContext.getQuestions.useQuery(
-      { scriptId },
-      {
-        enabled: Boolean(scriptId),
-      },
-    )
+  const [isGeneratingSummary, setIsGeneratingSummary] = useState(false)
+  const [expandedQuestionId, setExpandedQuestionId] = useState<string | null>()
+  const [localAnswers, setLocalAnswers] = useState<Record<string, string>>({})
 
-  const questions = React.useMemo(() => {
-    return rawQuestions.map((q) => ({
-      ...q,
-      answer: localAnswers[q.id] ?? q.answer,
-      suggestions: q.suggestions as string[] | null,
-    }))
-  }, [rawQuestions, localAnswers])
+  const scriptCategory = scriptCategoryQuestions.find(
+    (s) => s.category === "Storytelling",
+  )
 
-  const hasLessThanFourQuestions = questions.length < 4
-
-  const { mutate: generateQuestion, isPending: isGeneratingQuestion } =
-    api.scriptContext.generateQuestion.useMutation({
-      onSuccess: () => {
-        utils.scriptContext.getQuestions.invalidate({ scriptId })
-      },
-    })
+  const { data: answers, isLoading: isLoadingAnswers } =
+    api.scriptContext.getAnswers.useQuery({ scriptId })
 
   const { mutate: updateAnswer } =
     api.scriptContext.updateQuestionAnswer.useMutation({
       onSuccess: () => {
-        utils.scriptContext.getQuestions.invalidate({ scriptId })
+        utils.scriptContext.getAnswers.invalidate({ scriptId })
       },
     })
 
@@ -93,45 +72,37 @@ export function ScriptQuestions({
 
   const { writingStyle, handleChangeWritingStyle } = useScriptContext(scriptId)
 
-  const handleAnswerChange = React.useCallback(
-    (questionId: string, answer: string) => {
-      setLocalAnswers((prev) => ({ ...prev, [questionId]: answer }))
-    },
-    [],
-  )
-
-  const handleAnswerBlur = React.useCallback(
-    (questionId: string) => {
-      const answer = localAnswers[questionId]
-      if (answer !== undefined) {
-        updateAnswer({
-          questionId,
-          answer,
-        })
-      }
-    },
-    [localAnswers, updateAnswer],
-  )
-
-  const handleNextQuestion = () => {
-    if (questions.find((q) => q.answer) && questions.length < 4) {
-      generateQuestion({
-        scriptId,
-        instructions,
-        previousAnswers: questions.map((q) => ({
-          question: q.question,
-          answer: q.answer ?? "",
-        })),
-      })
-    }
+  const handleAnswerChange = (questionNumber: number, answer: string) => {
+    setLocalAnswers((prev) => ({ ...prev, [questionNumber]: answer }))
   }
 
-  if (isLoading) {
+  const handleNextQuestion = (questionNumber: number) => {
+    const answer = localAnswers[questionNumber]
+    console.log(answer)
+    console.log(questionNumber)
+    console.log(localAnswers)
+
+    updateAnswer({ scriptId, questionNumber, answer: answer ?? "" })
+  }
+
+  if (isLoadingAnswers) {
     return (
       <div className="flex items-center justify-center p-8">
         <Loader2 className="h-8 w-8 animate-spin" />
       </div>
     )
+  }
+
+  const shouldShowQuestionCard = (questionNumber: number) => {
+    // If there are no answers, show the first question
+    if (questionNumber === 1) return true
+
+    // Check if there's an answer for the previous question
+    if (
+      answers?.find((answer) => answer.questionNumber - 1 === questionNumber)
+    ) {
+      return true
+    }
   }
 
   return (
@@ -155,23 +126,33 @@ export function ScriptQuestions({
       </div>
 
       <div className="space-y-2">
-        {questions.map((question, index) => (
-          <QuestionCard
-            key={question.id}
-            question={question}
-            onAnswerChange={(answer) => handleAnswerChange(question.id, answer)}
-            onAnswerBlur={() => handleAnswerBlur(question.id)}
-            onNext={handleNextQuestion}
-            isLast={!hasLessThanFourQuestions && index === questions.length - 1}
-            isExpanded={expandedQuestionId === question.id}
-            onToggleExpand={(expanded) => {
-              setExpandedQuestionId(expanded ? question.id : null)
-            }}
-          />
-        ))}
+        {scriptCategory?.questions.map((question, index) => {
+          const questionNumber = index + 1
+
+          if (shouldShowQuestionCard(questionNumber)) {
+            return (
+              <QuestionCard
+                key={question.question}
+                question={question}
+                answer={localAnswers?.[questionNumber]}
+                onAnswerChange={(answer) =>
+                  handleAnswerChange(questionNumber, answer)
+                }
+                onNext={() => handleNextQuestion(questionNumber)}
+                isLast={index === 3}
+                isExpanded={expandedQuestionId === question.question}
+                onToggleExpand={(expanded) => {
+                  setExpandedQuestionId(expanded ? question.question : null)
+                }}
+              />
+            )
+          }
+
+          return null
+        })}
       </div>
 
-      {questions.length === 4 && (
+      {scriptCategory?.questions.length === 4 && (
         <Button
           className="mt-6 w-full font-semibold"
           onClick={() => {
@@ -180,13 +161,17 @@ export function ScriptQuestions({
               scriptId,
               instructions,
               writingStyle: writingStyle ?? "Professional",
-              questionsAndAnswers: questions.map((q) => ({
+              questionsAndAnswers: scriptCategory.questions.map((q, index) => ({
                 question: q.question,
-                answer: q.answer ?? "",
+                answer: answers?.[index + 1]?.answer ?? "",
               })),
             })
           }}
-          disabled={questions.some((q) => !q.answer) || isGeneratingSummary}
+          disabled={
+            scriptCategory.questions.some(
+              (q, index) => !answers?.[index + 1]?.answer,
+            ) || isGeneratingSummary
+          }
           data-testid="generate-summary-button"
         >
           {isGeneratingSummary ? (
@@ -198,13 +183,6 @@ export function ScriptQuestions({
             "Generate script"
           )}
         </Button>
-      )}
-
-      {isGeneratingQuestion && (
-        <div className="mt-4 flex items-center justify-center">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          <span>Generating next question...</span>
-        </div>
       )}
     </div>
   )

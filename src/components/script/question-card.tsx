@@ -14,8 +14,8 @@ import { useEffect, useRef } from "react"
 
 type QuestionCardProps = {
   question: ScriptQuestion
+  answer?: string
   onAnswerChange: (answer: string) => void
-  onAnswerBlur: () => void
   onNext: () => void
   isLast: boolean
   isExpanded: boolean
@@ -25,8 +25,8 @@ type QuestionCardProps = {
 
 export function QuestionCard({
   question,
+  answer,
   onAnswerChange,
-  onAnswerBlur,
   onNext,
   isLast,
   isExpanded,
@@ -49,11 +49,11 @@ export function QuestionCard({
             <div className="flex flex-col">
               <div className="flex flex-row items-center justify-between gap-2">
                 <div className="flex flex-row items-center gap-2">
-                  {question.answer ? (
+                  {answer ? (
                     <CheckCircle2
                       className={cn(
                         "h-5 w-5",
-                        question.answer ? "text-green-500" : "text-gray-300",
+                        answer ? "text-green-500" : "text-gray-300",
                       )}
                     />
                   ) : (
@@ -63,7 +63,7 @@ export function QuestionCard({
                   <h3
                     className={cn(
                       "font-semibold",
-                      question.answer ? "text-gray-700" : "text-gray-500",
+                      answer ? "text-gray-700" : "text-gray-500",
                     )}
                   >
                     {question.title}
@@ -79,11 +79,11 @@ export function QuestionCard({
                 </div>
               </div>
 
-              {question.answer && !isExpanded && (
+              {answer && !isExpanded && (
                 <div className="ml-7">
                   <p className="mt-1 text-sm text-gray-500">
-                    {question.answer.slice(0, 30)}
-                    {question.answer.length > 30 ? "..." : ""}
+                    {answer.slice(0, 30)}
+                    {answer.length > 30 ? "..." : ""}
                   </p>
                 </div>
               )}
@@ -97,9 +97,8 @@ export function QuestionCard({
               <p className="text-sm text-gray-800">{question.question}</p>
               <Textarea
                 ref={textareaRef}
-                value={question.answer || ""}
+                value={answer || ""}
                 onChange={(e) => onAnswerChange(e.target.value)}
-                onBlur={onAnswerBlur}
                 className="min-h-20 rounded-lg"
                 data-testid="question-answer-input"
               />
@@ -111,7 +110,7 @@ export function QuestionCard({
                   variant="secondary"
                   className="h-9 cursor-pointer rounded-lg bg-gray-100 text-sm font-medium text-gray-800 hover:bg-gray-200"
                   onClick={() => {
-                    const currentAnswer = question.answer || ""
+                    const currentAnswer = answer || ""
                     const newAnswer = currentAnswer
                       ? `${currentAnswer}, ${suggestion}`
                       : suggestion
@@ -131,7 +130,7 @@ export function QuestionCard({
                 onClick={onNext}
                 size="sm"
                 className="w-32 font-semibold"
-                disabled={!question.answer}
+                disabled={!answer}
                 data-testid="next-question-button"
               >
                 Next

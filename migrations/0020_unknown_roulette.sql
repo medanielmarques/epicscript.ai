@@ -1,0 +1,1 @@
+ALTER TABLE "script_context_answers" ADD CONSTRAINT "script_context_answers_script_id_question_number_unique" UNIQUE("script_id","question_number");

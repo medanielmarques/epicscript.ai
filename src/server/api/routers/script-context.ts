@@ -47,7 +47,8 @@ export const scriptContextRouter = createTRPCRouter({
   updateQuestionAnswer: protectedProcedure
     .input(
       z.object({
-        questionId: z.string(),
+        scriptId: z.string(),
+        questionNumber: z.number(),
         answer: z.string(),
       }),
     )

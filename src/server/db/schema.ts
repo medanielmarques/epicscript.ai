@@ -5,6 +5,7 @@ import {
   pgTable,
   text,
   timestamp,
+  unique,
 } from "drizzle-orm/pg-core"
 import { customAlphabet } from "nanoid"
 
@@ -64,15 +65,26 @@ export const scriptContext = pgTable("script_context", {
     .$onUpdate(() => new Date()),
 })
 
-export const scriptContextAnswers = pgTable("script_context_answers", {
-  id: text("id").primaryKey().$default(nanoid()),
-  scriptId: text("script_id")
-    .notNull()
-    .references(() => scripts.id),
-  questionNumber: integer("question_number").notNull(),
-  answer: text("answer").notNull(),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-})
+export const scriptContextAnswers = pgTable(
+  "script_context_answers",
+  {
+    id: text("id").primaryKey().$default(nanoid()),
+    scriptId: text("script_id")
+      .notNull()
+      .references(() => scripts.id),
+    questionNumber: integer("question_number").notNull(),
+    answer: text("answer").notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => {
+    return {
+      scriptIdQuestionNumberUnique: unique().on(
+        table.scriptId,
+        table.questionNumber,
+      ),
+    }
+  },
+)

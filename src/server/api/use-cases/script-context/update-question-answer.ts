@@ -1,23 +1,31 @@
 import { db } from "@/server/db"
-import { scriptQuestions } from "@/server/db/schema"
-import { eq } from "drizzle-orm"
+import { scriptContextAnswers } from "@/server/db/schema"
 
 type UpdateQuestionAnswerParams = {
-  questionId: string
+  scriptId: string
+  questionNumber: number
   answer: string
 }
 
 export async function updateQuestionAnswer({
-  questionId,
+  scriptId,
+  questionNumber,
   answer,
 }: UpdateQuestionAnswerParams) {
   const [updatedQuestion] = await db
-    .update(scriptQuestions)
-    .set({
+    .insert(scriptContextAnswers)
+    .values({
+      scriptId,
+      questionNumber,
       answer,
-      updatedAt: new Date(),
     })
-    .where(eq(scriptQuestions.id, questionId))
+    .onConflictDoUpdate({
+      target: [
+        scriptContextAnswers.scriptId,
+        scriptContextAnswers.questionNumber,
+      ],
+      set: { answer },
+    })
     .returning()
 
   return updatedQuestion

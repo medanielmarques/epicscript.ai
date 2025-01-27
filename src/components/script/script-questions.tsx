@@ -99,15 +99,9 @@ export function ScriptQuestions({
       updateAnswer({ scriptId, questionNumber, answer })
     }
 
-    setExpandedQuestionId(questionNumber + 1)
-  }
-
-  if (isLoadingAnswers) {
-    return (
-      <div className="flex items-center justify-center p-8">
-        <Loader2 className="h-8 w-8 animate-spin" />
-      </div>
-    )
+    if (questionNumber !== 4) {
+      setExpandedQuestionId(questionNumber + 1)
+    }
   }
 
   const shouldShowQuestionCard = (questionNumber: number) => {
@@ -133,6 +127,14 @@ export function ScriptQuestions({
           answer: localAnswers[index + 1] ?? "",
         })) ?? [],
     })
+  }
+
+  if (isLoadingAnswers) {
+    return (
+      <div className="flex items-center justify-center p-8">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    )
   }
 
   return (

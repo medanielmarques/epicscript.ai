@@ -67,7 +67,9 @@ export default function EditorPage() {
           )}
         </div>
 
-        <ResearchSidebar />
+        <ResearchSidebar
+          isRightSidebarCollapsed={script?.isRightSidebarCollapsed ?? false}
+        />
       </div>
     </div>
   )

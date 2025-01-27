@@ -8,23 +8,23 @@ export type Script = InferInsertModel<typeof scripts>
 export type CreateScriptInput = Pick<Script, "userId" | "title" | "content">
 
 export type ScriptCategory =
-  | "storytelling"
-  | "educational"
-  | "tutorial"
-  | "review"
-  | "news"
-  | "entertainment"
-  | "interview"
-  | "documentary"
-  | "vlog"
-  | "product-demo"
+  | "Storytelling"
+  | "Educational"
+  | "Tutorial"
+  | "Review"
+  | "News Commentary"
+  | "Entertainment"
+  | "Interview"
+  | "Documentary"
+  | "Vlog"
+  | "Product Demo"
 
 export type WritingStyle =
-  | "Educational"
-  | "Storytelling"
-  | "Tutorial"
-  | "Conversational"
-  | "Entertaining"
+  | "Casual"
+  | "Engaging"
+  | "Humorous"
+  | "Authoritative"
+  | "Empathetic"
   | "Professional"
 
 export type ScriptQuestion = {

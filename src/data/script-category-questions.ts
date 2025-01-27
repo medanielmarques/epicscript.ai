@@ -1,14 +1,4 @@
-type ScriptCategory =
-  | "Storytelling"
-  | "Educational"
-  | "Tutorial"
-  | "Review"
-  | "News Commentary"
-  | "Entertainment"
-  | "Interview"
-  | "Documentary"
-  | "Vlog"
-  | "Product Demo"
+import { ScriptCategory } from "@/types/script"
 
 type ScriptCategoryQuestion = {
   category: ScriptCategory

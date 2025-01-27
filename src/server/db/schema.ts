@@ -17,6 +17,8 @@ export const scripts = pgTable("scripts", {
   userId: text("user_id").notNull(),
   title: text("title"),
   content: json("content"),
+  isLeftSidebarCollapsed: boolean("is_left_sidebar_collapsed").default(false),
+  isRightSidebarCollapsed: boolean("is_right_sidebar_collapsed").default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

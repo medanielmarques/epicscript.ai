@@ -28,7 +28,7 @@ export function ScriptQuestions({
   const router = useRouter()
   const utils = api.useUtils()
 
-  const [expandedQuestionId, setExpandedQuestionId] = useState<string | null>()
+  const [expandedQuestionId, setExpandedQuestionId] = useState(0)
   const [localAnswers, setLocalAnswers] = useState<Record<number, string>>({})
 
   const scriptCategory = scriptCategoryQuestions.find(
@@ -92,6 +92,7 @@ export function ScriptQuestions({
   const handleNextQuestion = (questionNumber: number) => {
     const answer = localAnswers[questionNumber]
     updateAnswer({ scriptId, questionNumber, answer: answer ?? "" })
+    setExpandedQuestionId(questionNumber + 1)
   }
 
   if (isLoadingAnswers) {
@@ -168,9 +169,9 @@ export function ScriptQuestions({
                     : () => handleNextQuestion(questionNumber)
                 }
                 isLast={isLastQuestion}
-                isExpanded={expandedQuestionId === question.question}
+                isExpanded={expandedQuestionId === questionNumber}
                 onToggleExpand={(expanded) => {
-                  setExpandedQuestionId(expanded ? question.question : null)
+                  setExpandedQuestionId(expanded ? questionNumber : 0)
                 }}
               />
             )

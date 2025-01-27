@@ -4,6 +4,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { useScriptContext } from "@/hooks/use-script-context"
 import { cn } from "@/lib/utils"
 import type { ScriptCategory } from "@/types/script"
+import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useRouter } from "next/router"
@@ -33,19 +34,20 @@ export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 
-  const {
-    instructions,
-    category,
-    handleInstructionsChange,
-    handleCategoryChange,
-  } = useScriptContext(scriptId)
+  const { instructions, category, handleInstructionsChange } =
+    useScriptContext(scriptId)
+
+  const { mutate: suggestScriptCategory } =
+    api.scriptContext.suggestScriptCategory.useMutation()
 
   const handleTextChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     handleInstructionsChange(e.target.value)
   }
 
-  const handleCreateClick = () => {
+  const handleCreateScriptClick = () => {
     if (!instructions) return
+
+    suggestScriptCategory({ scriptId, instructions })
     router.push(`/editor/${scriptId}?showQuestions=true`)
   }
 
@@ -56,6 +58,7 @@ export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
         isCollapsed ? "w-16" : "w-full md:w-96",
       )}
     >
+      {/* BOTÃO DE COLAPSE SIDEBAR */}
       {/* Collapse button - positioned in the middle */}
       {/* <div className="fixed inset-y-0 flex w-16 items-center">
         <Button
@@ -95,7 +98,7 @@ export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
 
                 <Button
                   className="mt-4 w-44 font-semibold"
-                  onClick={handleCreateClick}
+                  onClick={handleCreateScriptClick}
                   disabled={!instructions}
                   data-testid="create-script-button"
                 >
@@ -135,6 +138,7 @@ export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
             <ScriptQuestions
               scriptId={scriptId}
               instructions={instructions}
+              category={category ?? "Storytelling"}
               editor={editor}
             />
           )}

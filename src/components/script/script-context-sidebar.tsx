@@ -54,7 +54,7 @@ export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
   return (
     <div
       className={cn(
-        "relative flex flex-col border-r border-gray-200 bg-gray-50 transition-all duration-300",
+        "relative flex flex-col border-r border-gray-200 bg-gray-50 transition-all duration-300 dark:bg-background",
         isCollapsed ? "w-16" : "w-full md:w-96",
       )}
     >

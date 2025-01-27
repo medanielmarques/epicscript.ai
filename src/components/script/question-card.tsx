@@ -65,7 +65,9 @@ export function QuestionCard({
                   <h3
                     className={cn(
                       "font-semibold",
-                      answer ? "text-gray-700" : "text-gray-500",
+                      answer
+                        ? "text-gray-700 dark:text-gray-200"
+                        : "text-gray-500 dark:text-gray-400",
                     )}
                   >
                     {question.title}
@@ -74,16 +76,16 @@ export function QuestionCard({
 
                 <div className="text-gray-500 hover:bg-transparent hover:text-gray-500">
                   {isExpanded ? (
-                    <ChevronUp className="h-4 w-4" />
+                    <ChevronUp className="h-4 w-4 text-gray-400" />
                   ) : (
-                    <ChevronDown className="h-4 w-4" />
+                    <ChevronDown className="h-4 w-4 text-gray-400" />
                   )}
                 </div>
               </div>
 
               {answer && !isExpanded && (
                 <div className="ml-7">
-                  <p className="mt-1 text-sm text-gray-500">
+                  <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
                     {answer.slice(0, 30)}
                     {answer.length > 30 ? "..." : ""}
                   </p>
@@ -96,7 +98,9 @@ export function QuestionCard({
         <CollapsibleContent>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <p className="text-sm text-gray-800">{question.question}</p>
+              <p className="text-sm text-gray-800 dark:text-gray-200">
+                {question.question}
+              </p>
               <Textarea
                 ref={textareaRef}
                 value={answer || ""}

@@ -90,8 +90,15 @@ export function ScriptQuestions({
   }
 
   const handleNextQuestion = (questionNumber: number) => {
-    const answer = localAnswers[questionNumber]
-    updateAnswer({ scriptId, questionNumber, answer: answer ?? "" })
+    const answer = localAnswers[questionNumber] ?? ""
+    const existingAnswer =
+      answers?.find((a) => a.questionNumber === questionNumber)?.answer ?? ""
+
+    // Only update if the answer is different
+    if (answer !== existingAnswer) {
+      updateAnswer({ scriptId, questionNumber, answer })
+    }
+
     setExpandedQuestionId(questionNumber + 1)
   }
 

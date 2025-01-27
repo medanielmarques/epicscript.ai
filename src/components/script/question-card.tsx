@@ -17,6 +17,7 @@ type QuestionCardProps = {
   answer?: string
   onAnswerChange: (answer: string) => void
   onNext: () => void
+  onLastQuestionBlur: () => void
   isLast: boolean
   isExpanded: boolean
   onToggleExpand: (expanded: boolean) => void
@@ -28,6 +29,7 @@ export function QuestionCard({
   answer,
   onAnswerChange,
   onNext,
+  onLastQuestionBlur,
   isLast,
   isExpanded,
   onToggleExpand,
@@ -99,6 +101,7 @@ export function QuestionCard({
                 ref={textareaRef}
                 value={answer || ""}
                 onChange={(e) => onAnswerChange(e.target.value)}
+                onBlur={isLast ? onLastQuestionBlur : undefined}
                 className="min-h-20 rounded-lg"
                 data-testid="question-answer-input"
               />
@@ -124,19 +127,17 @@ export function QuestionCard({
             </div>
           </CardContent>
 
-          {!isLast && (
-            <CardFooter>
-              <Button
-                onClick={onNext}
-                size="sm"
-                className="w-32 font-semibold"
-                disabled={!answer}
-                data-testid="next-question-button"
-              >
-                Next
-              </Button>
-            </CardFooter>
-          )}
+          <CardFooter>
+            <Button
+              onClick={onNext}
+              size="sm"
+              className="w-32 font-semibold"
+              disabled={!answer}
+              data-testid="next-question-button"
+            >
+              {isLast ? "Generate" : "Next"}
+            </Button>
+          </CardFooter>
         </CollapsibleContent>
       </Collapsible>
     </Card>

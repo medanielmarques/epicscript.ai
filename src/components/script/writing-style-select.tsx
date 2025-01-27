@@ -8,12 +8,12 @@ import {
 import type { WritingStyle } from "@/types/script"
 
 const WRITING_STYLES: { value: WritingStyle; label: string }[] = [
-  { value: "Educational", label: "Educational" },
-  { value: "Storytelling", label: "Storytelling" },
-  { value: "Tutorial", label: "Tutorial" },
-  { value: "Conversational", label: "Conversational" },
-  { value: "Entertaining", label: "Entertaining" },
+  { value: "Casual", label: "Casual" },
   { value: "Professional", label: "Professional" },
+  { value: "Engaging", label: "Engaging" },
+  { value: "Humorous", label: "Humorous" },
+  { value: "Authoritative", label: "Authoritative" },
+  { value: "Empathetic", label: "Empathetic" },
 ]
 
 type WritingStyleSelectProps = {

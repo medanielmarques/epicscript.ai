@@ -90,12 +90,15 @@ export function ResearchSidebar({
         isSidebarCollapsed ? "w-16" : "w-full md:w-96",
       )}
     >
-      {/* Collapse button - positioned in the middle */}
-      <div className="fixed inset-y-0 flex w-16 items-center">
+      {/* Collapse button - fixed position */}
+      <div
+        className="fixed top-1/2 z-50 -translate-y-1/2"
+        style={{ right: isSidebarCollapsed ? "3rem" : "23rem" }}
+      >
         <Button
           variant="ghost"
           size="icon"
-          className="z-20 -ml-4 h-8 w-8 transform rounded-full border bg-background shadow-sm"
+          className="h-8 w-8 rounded-full border bg-background shadow-md hover:bg-gray-100"
           onClick={handleCollapseSidebar}
         >
           {isSidebarCollapsed ? (

@@ -17,7 +17,7 @@ const WRITING_STYLES: { value: WritingStyle; label: string }[] = [
 ]
 
 type WritingStyleSelectProps = {
-  value?: WritingStyle
+  value: WritingStyle | "Default"
   onValueChange: (value: WritingStyle) => void
   className?: string
 }
@@ -30,7 +30,7 @@ export function WritingStyleSelect({
   return (
     <Select value={value} onValueChange={onValueChange}>
       <SelectTrigger className={className} data-testid="writing-style-select">
-        <SelectValue placeholder={`✍️ Writing Style: ${value ?? "Default"}`} />
+        <SelectValue>✍️ Writing Style: {value}</SelectValue>
       </SelectTrigger>
       <SelectContent>
         {WRITING_STYLES.map((style) => (

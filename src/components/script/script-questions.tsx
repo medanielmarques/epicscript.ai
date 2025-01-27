@@ -149,9 +149,9 @@ export function ScriptQuestions({
 
       <div className="mb-4 flex items-center">
         <WritingStyleSelect
-          value={writingStyle ?? undefined}
+          value={writingStyle ?? "Default"}
           onValueChange={handleChangeWritingStyle}
-          className="w-2/3"
+          className="w-64"
         />
       </div>
 

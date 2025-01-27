@@ -8,7 +8,7 @@ import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useRouter } from "next/router"
-import { type ChangeEvent, useState } from "react"
+import { type ChangeEvent, useEffect, useState } from "react"
 
 import { ScriptQuestions } from "./script-questions"
 
@@ -27,10 +27,16 @@ const SCRIPT_CATEGORIES = [
 
 type ScriptContextSidebarProps = {
   editor: Editor | null
+  isLeftSidebarCollapsed: boolean
 }
 
-export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
-  const [isCollapsed, setIsCollapsed] = useState(false)
+export function ScriptContextSidebar({
+  editor,
+  isLeftSidebarCollapsed,
+}: ScriptContextSidebarProps) {
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(
+    isLeftSidebarCollapsed,
+  )
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 
@@ -39,6 +45,12 @@ export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
 
   const { mutate: suggestScriptCategory } =
     api.scriptContext.suggestScriptCategory.useMutation()
+
+  const { mutate: updateScript } = api.script.update.useMutation()
+
+  useEffect(() => {
+    setIsSidebarCollapsed(isLeftSidebarCollapsed)
+  }, [isLeftSidebarCollapsed])
 
   const handleTextChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     handleInstructionsChange(e.target.value)
@@ -51,32 +63,38 @@ export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
     router.push(`/editor/${scriptId}?showQuestions=true`)
   }
 
+  const handleCollapseSidebar = () => {
+    const isCollapsed = !isSidebarCollapsed
+    setIsSidebarCollapsed(isCollapsed)
+    updateScript({ id: scriptId, isLeftSidebarCollapsed: isCollapsed })
+  }
+
   return (
     <div
       className={cn(
         "relative flex flex-col border-r border-gray-200 bg-gray-50 transition-all duration-300 dark:bg-background",
-        isCollapsed ? "w-16" : "w-full md:w-96",
+        isSidebarCollapsed ? "w-16" : "w-full md:w-96",
       )}
     >
       {/* BOTÃO DE COLAPSE SIDEBAR */}
       {/* Collapse button - positioned in the middle */}
-      {/* <div className="fixed inset-y-0 flex w-16 items-center">
+      <div className="fixed inset-y-0 flex w-16 items-center">
         <Button
           variant="ghost"
           size="icon"
           className="z-20 -mr-4 h-8 w-8 transform rounded-full border bg-background shadow-sm"
-          onClick={() => setIsCollapsed(!isCollapsed)}
+          onClick={handleCollapseSidebar}
         >
-          {isCollapsed ? (
+          {isSidebarCollapsed ? (
             <ChevronRight className="h-4 w-4" />
           ) : (
             <ChevronLeft className="h-4 w-4" />
           )}
         </Button>
-      </div> */}
+      </div>
 
       {/* Main content - only show when not collapsed */}
-      <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>
+      <div className={cn("flex-1", isSidebarCollapsed ? "hidden" : "block")}>
         <div className="max-h-screen overflow-y-auto p-4 scrollbar-hide">
           {router.query.showQuestions !== "true" ? (
             <>
@@ -146,7 +164,7 @@ export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
       </div>
 
       {/* Collapsed state - show minimal UI */}
-      {isCollapsed && (
+      {isSidebarCollapsed && (
         <div className="fixed inset-y-0 left-0 flex w-16 items-center justify-center">
           <span className="rotate-90 text-sm font-medium text-gray-500">
             Context

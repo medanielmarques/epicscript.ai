@@ -49,7 +49,11 @@ export default function EditorPage() {
       <Header editor={editor} />
       <FloatingEditorMenu editor={editor} />
       <div className="flex flex-1">
-        <ScriptContextSidebar editor={editor} />
+        <ScriptContextSidebar
+          editor={editor}
+          isLeftSidebarCollapsed={script?.isLeftSidebarCollapsed ?? false}
+        />
+
         <div className="flex-1">
           <EditorContent
             editor={editor}

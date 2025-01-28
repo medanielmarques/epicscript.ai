@@ -72,7 +72,7 @@ export function ScriptContextSidebar({
   return (
     <div
       className={cn(
-        "relative flex flex-col border-r border-gray-200 bg-gray-50 transition-all duration-300 dark:bg-background",
+        "relative flex flex-col border-r border-gray-200 bg-gray-50 transition-all duration-300 dark:border-gray-600 dark:bg-background",
         isSidebarCollapsed ? "w-16" : "w-full md:w-96",
       )}
     >
@@ -168,7 +168,7 @@ export function ScriptContextSidebar({
       {/* Collapsed state - show minimal UI */}
       {isSidebarCollapsed && (
         <div className="fixed inset-y-0 left-0 flex w-16 items-center justify-center">
-          <span className="rotate-90 text-sm font-medium text-gray-500">
+          <span className="rotate-90 text-sm font-medium text-gray-500 dark:text-gray-400">
             Context
           </span>
         </div>

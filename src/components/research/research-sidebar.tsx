@@ -86,7 +86,7 @@ export function ResearchSidebar({
   return (
     <div
       className={cn(
-        "relative flex flex-col border-l border-gray-200 bg-background transition-all duration-300",
+        "relative flex flex-col border-l border-gray-200 bg-background transition-all duration-300 dark:border-gray-600 dark:bg-background",
         isSidebarCollapsed ? "w-16" : "w-full md:w-96",
       )}
     >
@@ -98,7 +98,7 @@ export function ResearchSidebar({
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8 rounded-full border bg-background shadow-md hover:bg-gray-100"
+          className="h-8 w-8 rounded-full border bg-background shadow-md hover:bg-gray-100 dark:hover:bg-gray-800"
           onClick={handleCollapseSidebar}
         >
           {isSidebarCollapsed ? (

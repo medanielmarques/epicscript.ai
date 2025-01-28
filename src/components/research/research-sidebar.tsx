@@ -33,6 +33,7 @@ export function ResearchSidebar({
     { scriptId: scriptId ?? "" },
     {
       enabled: !!scriptId,
+      refetchOnWindowFocus: false,
     },
   )
 

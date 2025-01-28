@@ -36,7 +36,12 @@ export function ScriptQuestions({
   )
 
   const { data: answers, isLoading: isLoadingAnswers } =
-    api.scriptContext.getAnswers.useQuery({ scriptId })
+    api.scriptContext.getAnswers.useQuery(
+      { scriptId },
+      {
+        refetchOnWindowFocus: false,
+      },
+    )
 
   const { mutate: updateAnswer } =
     api.scriptContext.updateQuestionAnswer.useMutation({

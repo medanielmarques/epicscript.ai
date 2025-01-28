@@ -22,6 +22,7 @@ export default function EditorPage() {
     },
     {
       enabled: !!scriptId,
+      refetchOnWindowFocus: false,
     },
   )
 
@@ -46,7 +47,7 @@ export default function EditorPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <Header editor={editor} />
+      <Header editor={editor} script={script} />
       <FloatingEditorMenu editor={editor} />
       <div className="flex flex-1">
         <ScriptContextSidebar

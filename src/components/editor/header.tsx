@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/select"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { cn } from "@/lib/utils"
+import { Script } from "@/types/script"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import {
@@ -27,18 +28,14 @@ import {
 import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
 
-export function Header({ editor }: { editor: Editor | null }) {
+export function Header({
+  editor,
+  script,
+}: {
+  editor: Editor | null
+  script: Script | null | undefined
+}) {
   const router = useRouter()
-  const { scriptId } = router.query as { scriptId: string }
-
-  const { data: script } = api.script.get.useQuery(
-    {
-      id: scriptId,
-    },
-    {
-      enabled: !!scriptId,
-    },
-  )
   const { mutate: updateScript } = api.script.update.useMutation()
 
   const [title, setTitle] = useState(script?.title ?? "")
@@ -58,7 +55,7 @@ export function Header({ editor }: { editor: Editor | null }) {
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            onBlur={() => updateScript({ id: scriptId, title })}
+            onBlur={() => updateScript({ id: script?.id ?? "", title })}
             placeholder="Document title"
             className="rounded-8 mb-2 w-full min-w-[100px] max-w-full grow bg-background px-2 py-1 font-medium text-foreground outline-none"
           />

@@ -16,6 +16,7 @@ export function useScriptContext(scriptId: string) {
     },
     {
       enabled: !!scriptId,
+      refetchOnWindowFocus: false,
     },
   )
 

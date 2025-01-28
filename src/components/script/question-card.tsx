@@ -115,7 +115,7 @@ export function QuestionCard({
                 <Badge
                   key={index}
                   variant="secondary"
-                  className="h-9 cursor-pointer rounded-lg bg-gray-100 text-sm font-medium text-gray-800 hover:bg-gray-200"
+                  className="h-9 cursor-pointer rounded-lg bg-gray-100 text-sm font-medium text-gray-800 hover:bg-gray-200 hover:text-gray-800 dark:bg-zinc-600 dark:text-gray-200 dark:hover:bg-zinc-700 dark:hover:text-gray-200"
                   onClick={() => {
                     const currentAnswer = answer || ""
                     const newAnswer = currentAnswer

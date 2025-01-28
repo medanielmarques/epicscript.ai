@@ -52,20 +52,29 @@ export const rateLimits = pgTable("rate_limits", {
   timestamp: timestamp("timestamp").defaultNow().notNull(),
 })
 
-export const scriptContext = pgTable("script_context", {
-  id: text("id").primaryKey().$default(nanoid()),
-  scriptId: text("script_id")
-    .notNull()
-    .references(() => scripts.id),
-  instructions: text("instructions"),
-  category: text("category"),
-  writingStyle: text("writing_style"),
-  summary: text("summary"),
-  createdAt: timestamp("created_at").notNull().defaultNow(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-})
+export const scriptContext = pgTable(
+  "script_context",
+  {
+    id: text("id").primaryKey().$default(nanoid()),
+    scriptId: text("script_id")
+      .notNull()
+      .references(() => scripts.id),
+    userId: text("user_id"),
+    instructions: text("instructions"),
+    category: text("category"),
+    writingStyle: text("writing_style"),
+    summary: text("summary"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => {
+    return {
+      scriptIdUnique: unique().on(table.scriptId),
+    }
+  },
+)
 
 export const scriptContextAnswers = pgTable(
   "script_context_answers",
@@ -74,6 +83,7 @@ export const scriptContextAnswers = pgTable(
     scriptId: text("script_id")
       .notNull()
       .references(() => scripts.id),
+    userId: text("user_id"),
     questionNumber: integer("question_number").notNull(),
     answer: text("answer").notNull(),
     createdAt: timestamp("created_at").notNull().defaultNow(),

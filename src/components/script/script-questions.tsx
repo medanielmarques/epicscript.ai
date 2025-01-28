@@ -60,19 +60,45 @@ export function ScriptQuestions({
             content: [{ type: "text", text: " " }],
           },
           {
-            updateSelection: false,
+            updateSelection: true,
+          },
+        )
+
+        // Move to the end and add the separator text
+        editor.commands.setTextSelection(editor.state.doc.content.size)
+        editor.commands.insertContent(
+          {
+            type: "paragraph",
+            content: [{ type: "text", text: "// Generated script" }],
+          },
+          {
+            updateSelection: true,
+          },
+        )
+
+        // Move to the end and add a blank line after the separator
+        editor.commands.setTextSelection(editor.state.doc.content.size)
+        editor.commands.insertContent(
+          {
+            type: "paragraph",
+            content: [{ type: "text", text: " " }],
+          },
+          {
+            updateSelection: true,
           },
         )
 
         // Add the new content
         script.paragraphs.forEach((paragraph) => {
+          // Move to the end before each paragraph
+          editor.commands.setTextSelection(editor.state.doc.content.size)
           editor.commands.insertContent(
             {
               type: "paragraph",
               content: [{ type: "text", text: paragraph }],
             },
             {
-              updateSelection: false,
+              updateSelection: true,
             },
           )
         })

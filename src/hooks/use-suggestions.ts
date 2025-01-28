@@ -108,7 +108,16 @@ export function useSuggestions(editor: Editor | null) {
   useEffect(() => {
     if (!editor) return
 
-    const updateHandler = () => {
+    const updateHandler = ({ transaction }: { transaction: any }) => {
+      // Se a mudança foi causada por uma inserção/colagem de texto, não dispara a sugestão
+      if (
+        transaction.getMeta("paste") ||
+        transaction.getMeta("uiEvent") === "paste" ||
+        transaction.getMeta("input.type") === "insertText"
+      ) {
+        return
+      }
+
       const { empty, from } = editor.state.selection
       if (!empty) return // Don't trigger on text selection
 

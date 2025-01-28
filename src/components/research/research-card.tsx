@@ -179,7 +179,7 @@ export function ResearchCard({
                 {isExpanded && (
                   <div className="ml-1 flex items-center gap-4">
                     <div
-                      className="flex items-center gap-1 text-gray-600 hover:text-gray-900"
+                      className="flex items-center gap-1 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
                       onClick={() => regenerateCard({ id })}
                     >
                       <RotateCw className="h-3 w-3" />
@@ -187,7 +187,7 @@ export function ResearchCard({
                     </div>
 
                     <div
-                      className="flex items-center gap-1 text-gray-600 hover:text-red-500"
+                      className="flex items-center gap-1 text-gray-600 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-500"
                       onClick={() => deleteCard({ id })}
                     >
                       <Trash2 className="h-3 w-3" />

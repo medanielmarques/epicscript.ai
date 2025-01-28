@@ -15,7 +15,8 @@ export const scriptContextRouter = createTRPCRouter({
         scriptId: z.string(),
       }),
     )
-    .query(async ({ input }) => {
+    .query(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "scriptContext.get")
       return getScriptContext(input)
     }),
 
@@ -37,13 +38,17 @@ export const scriptContextRouter = createTRPCRouter({
           .optional(),
       }),
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "scriptContext.update")
       return updateScriptContext(input)
     }),
 
   getAnswers: protectedProcedure
     .input(z.object({ scriptId: z.string() }))
-    .query(async ({ input }) => getAnswers(input)),
+    .query(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "scriptContext.getAnswers")
+      return getAnswers(input)
+    }),
 
   updateQuestionAnswer: protectedProcedure
     .input(
@@ -53,7 +58,8 @@ export const scriptContextRouter = createTRPCRouter({
         answer: z.string(),
       }),
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "scriptContext.updateQuestionAnswer")
       return updateQuestionAnswer(input)
     }),
 
@@ -89,7 +95,8 @@ export const scriptContextRouter = createTRPCRouter({
 
   suggestScriptCategory: protectedProcedure
     .input(z.object({ scriptId: z.string(), instructions: z.string() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "scriptContext.suggestScriptCategory")
       return suggestScriptCategory(input)
     }),
 })

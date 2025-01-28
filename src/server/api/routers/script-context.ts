@@ -40,7 +40,7 @@ export const scriptContextRouter = createTRPCRouter({
     )
     .mutation(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "scriptContext.update")
-      return updateScriptContext(input)
+      return updateScriptContext({ ...input, userId: ctx.user.id })
     }),
 
   getAnswers: protectedProcedure
@@ -60,7 +60,7 @@ export const scriptContextRouter = createTRPCRouter({
     )
     .mutation(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "scriptContext.updateQuestionAnswer")
-      return updateQuestionAnswer(input)
+      return updateQuestionAnswer({ ...input, userId: ctx.user.id })
     }),
 
   generateScriptFromAnswers: protectedProcedure

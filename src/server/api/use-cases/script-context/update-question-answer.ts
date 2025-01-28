@@ -3,12 +3,14 @@ import { scriptContextAnswers } from "@/server/db/schema"
 
 type UpdateQuestionAnswerParams = {
   scriptId: string
+  userId: string
   questionNumber: number
   answer: string
 }
 
 export async function updateQuestionAnswer({
   scriptId,
+  userId,
   questionNumber,
   answer,
 }: UpdateQuestionAnswerParams) {
@@ -17,6 +19,7 @@ export async function updateQuestionAnswer({
       .insert(scriptContextAnswers)
       .values({
         scriptId,
+        userId,
         questionNumber,
         answer,
       })

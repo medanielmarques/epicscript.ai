@@ -104,14 +104,14 @@ export function ScriptContextSidebar({
               <div className="mb-6">
                 <label
                   htmlFor="instructions"
-                  className="mb-2 block text-base font-semibold text-gray-900"
+                  className="mb-2 block text-base font-semibold text-gray-900 dark:text-gray-100"
                 >
                   What are you writing today?
                 </label>
                 <Textarea
                   id="instructions"
                   placeholder="Write a script for a video about the history of the internet"
-                  className="min-h-[100px] resize-none bg-white"
+                  className="min-h-[100px] resize-none bg-white dark:bg-background"
                   value={instructions}
                   onChange={handleTextChange}
                 />

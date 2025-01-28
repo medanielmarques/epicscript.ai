@@ -54,18 +54,32 @@ export function ScriptQuestions({
         editor.commands.setTextSelection(editor.state.doc.content.size)
 
         // Add a blank line
-        editor.commands.insertContent({
-          type: "paragraph",
-          content: [{ type: "text", text: "" }],
-        })
+        editor.commands.insertContent(
+          {
+            type: "paragraph",
+            content: [{ type: "text", text: "" }],
+          },
+          {
+            updateSelection: false,
+          },
+        )
 
         // Add the new content
         script.paragraphs.forEach((paragraph) => {
-          editor.commands.insertContent({
-            type: "paragraph",
-            content: [{ type: "text", text: paragraph }],
-          })
+          editor.commands.insertContent(
+            {
+              type: "paragraph",
+              content: [{ type: "text", text: paragraph }],
+            },
+            {
+              updateSelection: false,
+            },
+          )
         })
+
+        // Dispatch a custom event to notify the suggestions hook
+        const event = new CustomEvent("scriptGenerated")
+        window.dispatchEvent(event)
       },
     })
 

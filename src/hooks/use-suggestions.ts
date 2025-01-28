@@ -12,6 +12,7 @@ export function useSuggestions(editor: Editor | null) {
   const [currentParagraph, setCurrentParagraph] = useState("")
   const [suggestion, setSuggestion] = useState("")
   const [originalFrom, setOriginalFrom] = useState<number | null>(null)
+  const [isGeneratingScript, setIsGeneratingScript] = useState(false)
   const timeoutRef = useRef<NodeJS.Timeout>()
   const lastContentRef = useRef("")
   const { captureError, addBreadcrumb } = useSentry()
@@ -88,7 +89,7 @@ export function useSuggestions(editor: Editor | null) {
 
   const handleSuggestion = useCallback(() => {
     if (!editor) return
-    if (isVisible || isPending) return
+    if (isVisible || isPending || isGeneratingScript) return
 
     const { from } = editor.state.selection
     const node = editor.state.doc.resolve(from).parent
@@ -103,7 +104,7 @@ export function useSuggestions(editor: Editor | null) {
     editor.chain().focus().setMark("loading").run()
 
     generateSuggestion({ text: paragraph })
-  }, [editor, generateSuggestion, isVisible, isPending])
+  }, [editor, generateSuggestion, isVisible, isPending, isGeneratingScript])
 
   useEffect(() => {
     if (!editor) return
@@ -161,8 +162,20 @@ export function useSuggestions(editor: Editor | null) {
 
     editor.on("update", updateHandler)
 
+    // Listen for script generation events
+    const handleScriptGenerated = () => {
+      setIsGeneratingScript(true)
+      // Reset after a delay to allow the script to be fully inserted
+      setTimeout(() => {
+        setIsGeneratingScript(false)
+      }, 5000) // 5 seconds should be enough for the script to be inserted
+    }
+
+    window.addEventListener("scriptGenerated", handleScriptGenerated)
+
     return () => {
       editor.off("update", updateHandler)
+      window.removeEventListener("scriptGenerated", handleScriptGenerated)
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current)
       }

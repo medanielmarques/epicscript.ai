@@ -58,6 +58,7 @@ export function useScriptEditor(
     parseOptions: {
       preserveWhitespace: "full",
     },
+    immediatelyRender: false,
   })
 
   return editor

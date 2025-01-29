@@ -15,6 +15,10 @@ export async function updateQuestionAnswer({
   answer,
 }: UpdateQuestionAnswerParams) {
   try {
+    if (process.env.NODE_ENV === "development") {
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+    }
+
     await db
       .insert(scriptContextAnswers)
       .values({

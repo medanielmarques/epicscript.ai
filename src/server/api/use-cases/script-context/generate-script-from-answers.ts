@@ -47,6 +47,8 @@ export async function generateScriptFromAnswers({
   instructions,
 }: GenerateScriptInput) {
   if (process.env.NODE_ENV === "development") {
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+
     await db
       .update(scriptContext)
       .set({ summary: mockResponse.summary })

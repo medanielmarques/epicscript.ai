@@ -9,7 +9,13 @@ import {
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import type { ScriptQuestion } from "@/types/script"
-import { CheckCircle2, ChevronDown, ChevronUp, Circle } from "lucide-react"
+import {
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Circle,
+  Loader2,
+} from "lucide-react"
 import { useEffect, useRef } from "react"
 
 type QuestionCardProps = {
@@ -20,6 +26,7 @@ type QuestionCardProps = {
   onLastQuestionBlur: () => void
   isLast: boolean
   isExpanded: boolean
+  isLoading: boolean
   onToggleExpand: (expanded: boolean) => void
   className?: string
 }
@@ -32,6 +39,7 @@ export function QuestionCard({
   onLastQuestionBlur,
   isLast,
   isExpanded,
+  isLoading,
   onToggleExpand,
   className,
 }: QuestionCardProps) {
@@ -136,10 +144,16 @@ export function QuestionCard({
               onClick={onNext}
               size="sm"
               className="w-32 font-semibold"
-              disabled={!answer}
+              disabled={!answer || isLoading}
               data-testid="next-question-button"
             >
-              {isLast ? "Generate" : "Next"}
+              {isLoading ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : isLast ? (
+                "Generate"
+              ) : (
+                "Next"
+              )}
             </Button>
           </CardFooter>
         </CollapsibleContent>

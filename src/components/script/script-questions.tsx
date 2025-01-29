@@ -43,14 +43,14 @@ export function ScriptQuestions({
       },
     )
 
-  const { mutate: updateAnswer } =
+  const { mutate: updateAnswer, isPending: isUpdatingAnswer } =
     api.scriptContext.updateQuestionAnswer.useMutation({
       onSuccess: () => {
         utils.scriptContext.getAnswers.invalidate({ scriptId })
       },
     })
 
-  const { mutate: generateScriptFromAnswers } =
+  const { mutate: generateScriptFromAnswers, isPending: isGeneratingScript } =
     api.scriptContext.generateScriptFromAnswers.useMutation({
       onSuccess: (script) => {
         if (!editor) return
@@ -74,19 +74,7 @@ export function ScriptQuestions({
         editor.commands.insertContent(
           {
             type: "paragraph",
-            content: [{ type: "text", text: "// Generated script" }],
-          },
-          {
-            updateSelection: true,
-          },
-        )
-
-        // Move to the end and add a blank line after the separator
-        editor.commands.setTextSelection(editor.state.doc.content.size)
-        editor.commands.insertContent(
-          {
-            type: "paragraph",
-            content: [{ type: "text", text: " " }],
+            content: [{ type: "text", text: "Generated script 👇👇" }],
           },
           {
             updateSelection: true,
@@ -141,7 +129,17 @@ export function ScriptQuestions({
 
     // Only update if the answer is different
     if (answer !== existingAnswer) {
-      updateAnswer({ scriptId, questionNumber, answer })
+      updateAnswer(
+        { scriptId, questionNumber, answer },
+        {
+          onSuccess: () => {
+            if (questionNumber !== 4) {
+              setExpandedQuestionId(questionNumber + 1)
+            }
+          },
+        },
+      )
+      return
     }
 
     if (questionNumber !== 4) {
@@ -227,6 +225,10 @@ export function ScriptQuestions({
                 onToggleExpand={(expanded) => {
                   setExpandedQuestionId(expanded ? questionNumber : 0)
                 }}
+                isLoading={
+                  isGeneratingScript ||
+                  (isLastQuestion ? false : isUpdatingAnswer)
+                }
               />
             )
           }

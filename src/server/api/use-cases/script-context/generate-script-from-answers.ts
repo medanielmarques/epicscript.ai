@@ -46,7 +46,7 @@ export async function generateScriptFromAnswers({
   writingStyle,
   instructions,
 }: GenerateScriptInput) {
-  if (process.env.NODE_ENV !== "development") {
+  if (process.env.NODE_ENV === "development") {
     await new Promise((resolve) => setTimeout(resolve, 1000))
 
     await db

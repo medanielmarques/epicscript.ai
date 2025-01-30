@@ -46,7 +46,7 @@ export async function generateScriptFromAnswers({
   writingStyle,
   instructions,
 }: GenerateScriptInput) {
-  if (process.env.NODE_ENV === "development") {
+  if (process.env.NODE_ENV !== "development") {
     await new Promise((resolve) => setTimeout(resolve, 1000))
 
     await db
@@ -90,7 +90,7 @@ The writing style should be ${writingStyle}, and the content should be optimized
         {
           role: "system",
           content:
-            "You are a content creator and script writer. You will help write scripts for videos.",
+            "You are a content creator and script writer. You will help write scripts for videos. You MUST respond with a valid JSON object following the exact structure provided. Do not include any explanations, markdown formatting, or additional text outside the JSON object.",
         },
         {
           role: "user",
@@ -98,6 +98,7 @@ The writing style should be ${writingStyle}, and the content should be optimized
         },
       ],
       response_format: { type: "json_object" },
+      temperature: 0.7,
     })
 
     const content = response.choices[0]?.message?.content
@@ -105,23 +106,46 @@ The writing style should be ${writingStyle}, and the content should be optimized
     if (!content) {
       throw new TRPCError({
         code: "INTERNAL_SERVER_ERROR",
-        message: "Failed to generate script",
+        message: "Failed to generate script - No content returned from OpenAI",
       })
     }
 
-    const result = JSON.parse(content) as GenerateScriptResponse
+    try {
+      const result = JSON.parse(content) as GenerateScriptResponse
 
-    await db
-      .update(scriptContext)
-      .set({
-        summary: result.summary,
-        updatedAt: new Date(),
+      // Validate the response structure
+      if (
+        !result.summary ||
+        !result.script ||
+        !result.script.title ||
+        !Array.isArray(result.script.paragraphs)
+      ) {
+        console.error("Invalid response structure:", result)
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Failed to generate script - Invalid response structure",
+        })
+      }
+
+      await db
+        .update(scriptContext)
+        .set({
+          summary: result.summary,
+          updatedAt: new Date(),
+        })
+        .where(eq(scriptContext.scriptId, scriptId))
+
+      return result.script
+    } catch (parseError) {
+      console.error("Failed to parse OpenAI response:", content)
+      console.error("Parse error:", parseError)
+      throw new TRPCError({
+        code: "INTERNAL_SERVER_ERROR",
+        message: "Failed to generate script - Invalid JSON response",
       })
-      .where(eq(scriptContext.scriptId, scriptId))
-
-    return result.script
+    }
   } catch (error) {
-    console.error(error)
+    console.error("Error in generateScriptFromAnswers:", error)
     throw error
   }
 }

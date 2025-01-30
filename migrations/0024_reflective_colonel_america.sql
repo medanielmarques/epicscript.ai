@@ -1,0 +1,2 @@
+ALTER TABLE "script_context" DROP CONSTRAINT "script_context_script_id_user_id_unique";--> statement-breakpoint
+ALTER TABLE "script_context" ADD CONSTRAINT "script_context_script_id_unique" UNIQUE("script_id");

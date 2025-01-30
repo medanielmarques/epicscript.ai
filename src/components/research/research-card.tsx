@@ -6,22 +6,17 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { cn } from "@/lib/utils"
+import { useResearchCards } from "@/contexts/research-cards-context"
 import type { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
 import {
   Bookmark,
+  ChevronDown,
   Lightbulb,
   Loader2,
-  MoreVertical,
   Pin,
+  PinOff,
   RotateCw,
   Search,
   Trash2,
@@ -97,8 +92,8 @@ export function ResearchCard({
   isCollapsed: initialCollapsed,
   isPinned: initialPinned = false,
 }: ResearchCardProps) {
-  const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
   const [isPinned, setIsPinned] = useState(initialPinned)
+  const { expandedCardId, setExpandedCardId } = useResearchCards()
   const searchParams = useSearchParams()
   const searchTerm = searchParams.get("search") || ""
 
@@ -119,9 +114,11 @@ export function ResearchCard({
     })
 
   const handleCollapseChange = (collapsed: boolean) => {
-    setIsCollapsed(collapsed)
+    setExpandedCardId(collapsed ? null : id)
     updateCard({ id, isCollapsed: collapsed })
   }
+
+  const isExpanded = expandedCardId === id
 
   const handlePinChange = () => {
     setIsPinned(!isPinned)
@@ -136,104 +133,70 @@ export function ResearchCard({
         </div>
       )}
       <Collapsible
-        open={!isCollapsed}
+        open={isExpanded}
         onOpenChange={(open) => handleCollapseChange(!open)}
       >
         <div className="border-b border-border">
           <div className="relative">
             <CollapsibleTrigger data-testid="research-card-trigger" asChild>
-              <div className="group relative flex cursor-pointer items-center p-4 transition-colors hover:bg-muted/50">
-                <div className="flex w-full items-center justify-between gap-4 transition-opacity group-hover:opacity-0">
-                  <div className="min-w-0 flex-1">
-                    <h3
-                      className="truncate pr-12 font-medium text-foreground"
-                      dangerouslySetInnerHTML={{
-                        __html: highlightText(
-                          content.context.topic,
-                          searchTerm,
-                        ),
-                      }}
-                    />
-                    <div className="flex items-center gap-2">
-                      <Badge
-                        variant={
-                          content.context.confidence === "high"
-                            ? "default"
-                            : content.context.confidence === "medium"
-                              ? "secondary"
-                              : "outline"
-                        }
+              <div className="flex cursor-pointer flex-col gap-3 px-4 py-3 transition-colors">
+                <div className="flex w-full items-center gap-4">
+                  <div className="flex w-full items-center justify-between">
+                    <div className="flex min-w-0 items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-5 w-5 p-0 text-muted-foreground hover:bg-transparent"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          handlePinChange()
+                        }}
                       >
-                        {content.context.confidence}
-                      </Badge>
-                      {isPinned && (
-                        <Badge variant="secondary">
-                          <Pin className="mr-1 h-3 w-3" />
-                          Pinned
-                        </Badge>
-                      )}
+                        {isPinned ? (
+                          <PinOff className="h-[14px] w-[14px]" />
+                        ) : (
+                          <Pin className="h-[14px] w-[14px]" />
+                        )}
+                      </Button>
+
+                      <h3
+                        className="truncate text-sm font-medium text-foreground"
+                        dangerouslySetInnerHTML={{
+                          __html: highlightText(
+                            content.context.topic,
+                            searchTerm,
+                          ),
+                        }}
+                      />
+                    </div>
+
+                    <div>
+                      <ChevronDown className="h-4 w-4" />
                     </div>
                   </div>
                 </div>
 
-                <div className="absolute inset-0 right-12 z-10 hidden items-center justify-center group-hover:flex">
-                  <div className="flex items-center gap-2">
-                    <div className="text-2xl font-bold transition-transform group-hover:animate-[spin_0.5s_ease-in-out]">
-                      {isCollapsed ? "+" : "−"}
+                {isExpanded && (
+                  <div className="ml-1 flex items-center gap-4">
+                    <div
+                      className="flex items-center gap-1 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
+                      onClick={() => regenerateCard({ id })}
+                    >
+                      <RotateCw className="h-3 w-3" />
+                      <span className="text-xs">Regenerate</span>
                     </div>
-                    <span className="text-sm font-bold text-foreground">
-                      {isCollapsed ? "Click to expand" : "Click to collapse"}
-                    </span>
+
+                    <div
+                      className="flex items-center gap-1 text-gray-600 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-500"
+                      onClick={() => deleteCard({ id })}
+                    >
+                      <Trash2 className="h-3 w-3" />
+                      <span className="text-xs">Delete</span>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </CollapsibleTrigger>
-
-            <div className="absolute right-4 top-4 z-50">
-              <DropdownMenu>
-                <DropdownMenuTrigger
-                  data-testid="research-card-menu-trigger"
-                  asChild
-                >
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <MoreVertical className="h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="z-50">
-                  <DropdownMenuItem
-                    data-testid="research-card-menu-item-pin"
-                    onClick={handlePinChange}
-                  >
-                    <Pin
-                      className={cn(
-                        "mr-2 h-4 w-4",
-                        isPinned && "fill-foreground",
-                      )}
-                    />
-                    {isPinned ? "Unpin" : "Pin"}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    data-testid="research-card-menu-item-regenerate"
-                    onClick={() => regenerateCard({ id })}
-                  >
-                    <RotateCw className="mr-2 h-4 w-4" />
-                    Regenerate
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    data-testid="research-card-menu-item-delete"
-                    onClick={() => deleteCard({ id })}
-                    className="text-destructive focus:bg-destructive/10 focus:text-destructive"
-                  >
-                    <Trash2 className="mr-2 h-4 w-4" />
-                    Delete
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
           </div>
         </div>
 

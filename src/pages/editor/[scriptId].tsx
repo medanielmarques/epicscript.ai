@@ -2,6 +2,7 @@ import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { Header } from "@/components/editor/header"
 import { SuggestionMenu } from "@/components/editor/suggestion-menu"
 import { ResearchSidebar } from "@/components/research/research-sidebar"
+import { ScriptContextSidebar } from "@/components/script/script-context-sidebar"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
 import { useScriptEditor } from "@/hooks/use-script-editor"
@@ -21,6 +22,7 @@ export default function EditorPage() {
     },
     {
       enabled: !!scriptId,
+      refetchOnWindowFocus: false,
     },
   )
 
@@ -45,9 +47,14 @@ export default function EditorPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <Header editor={editor} />
+      <Header editor={editor} script={script} />
       <FloatingEditorMenu editor={editor} />
       <div className="flex flex-1">
+        <ScriptContextSidebar
+          editor={editor}
+          isLeftSidebarCollapsed={script?.isLeftSidebarCollapsed ?? false}
+        />
+
         <div className="flex-1">
           <EditorContent
             editor={editor}
@@ -65,7 +72,9 @@ export default function EditorPage() {
           )}
         </div>
 
-        <ResearchSidebar />
+        <ResearchSidebar
+          isRightSidebarCollapsed={script?.isRightSidebarCollapsed ?? false}
+        />
       </div>
     </div>
   )

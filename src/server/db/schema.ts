@@ -1,4 +1,12 @@
-import { boolean, json, pgTable, text, timestamp } from "drizzle-orm/pg-core"
+import {
+  boolean,
+  integer,
+  json,
+  pgTable,
+  text,
+  timestamp,
+  unique,
+} from "drizzle-orm/pg-core"
 import { customAlphabet } from "nanoid"
 
 const alphabet = "abcdefghijklmnopqrstuvwxyz"
@@ -9,6 +17,8 @@ export const scripts = pgTable("scripts", {
   userId: text("user_id").notNull(),
   title: text("title"),
   content: json("content"),
+  isLeftSidebarCollapsed: boolean("is_left_sidebar_collapsed").default(false),
+  isRightSidebarCollapsed: boolean("is_right_sidebar_collapsed").default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()
@@ -42,4 +52,51 @@ export const rateLimits = pgTable("rate_limits", {
   timestamp: timestamp("timestamp").defaultNow().notNull(),
 })
 
-// export type Card = typeof cards.$inferSelect
+export const scriptContext = pgTable(
+  "script_context",
+  {
+    id: text("id").primaryKey().$default(nanoid()),
+    scriptId: text("script_id")
+      .notNull()
+      .references(() => scripts.id),
+    userId: text("user_id"),
+    instructions: text("instructions"),
+    category: text("category"),
+    writingStyle: text("writing_style"),
+    summary: text("summary"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => {
+    return {
+      scriptIdUnique: unique().on(table.scriptId),
+    }
+  },
+)
+
+export const scriptContextAnswers = pgTable(
+  "script_context_answers",
+  {
+    id: text("id").primaryKey().$default(nanoid()),
+    scriptId: text("script_id")
+      .notNull()
+      .references(() => scripts.id),
+    userId: text("user_id"),
+    questionNumber: integer("question_number").notNull(),
+    answer: text("answer").notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => {
+    return {
+      scriptIdQuestionNumberUnique: unique().on(
+        table.scriptId,
+        table.questionNumber,
+      ),
+    }
+  },
+)

@@ -18,7 +18,7 @@ export async function getCards(scriptId: string) {
     if (!cards || cards.length === 0) {
       throw new TRPCError({
         code: "NOT_FOUND",
-        message: `Failed to fetch cardsw -> scriptId: "${scriptId}" not found`,
+        message: `Failed to fetch cards -> scriptId: "${scriptId}" not found`,
       })
     }
 

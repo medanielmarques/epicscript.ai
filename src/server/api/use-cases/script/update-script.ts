@@ -8,9 +8,17 @@ type UpdateScriptInput = {
   id: string
   title?: string
   content?: Record<string, any>
+  isLeftSidebarCollapsed?: boolean
+  isRightSidebarCollapsed?: boolean
 }
 
-export async function updateScript({ id, title, content }: UpdateScriptInput) {
+export async function updateScript({
+  id,
+  title,
+  content,
+  isLeftSidebarCollapsed,
+  isRightSidebarCollapsed,
+}: UpdateScriptInput) {
   try {
     const updateData: Record<string, any> = {}
 
@@ -20,6 +28,14 @@ export async function updateScript({ id, title, content }: UpdateScriptInput) {
 
     if (content) {
       updateData.content = encrypt(JSON.stringify(content))
+    }
+
+    if (isLeftSidebarCollapsed !== undefined) {
+      updateData.isLeftSidebarCollapsed = isLeftSidebarCollapsed
+    }
+
+    if (isRightSidebarCollapsed !== undefined) {
+      updateData.isRightSidebarCollapsed = isRightSidebarCollapsed
     }
 
     const updatedScript = await db

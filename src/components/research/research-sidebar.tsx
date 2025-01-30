@@ -2,6 +2,7 @@ import { ResearchCard } from "@/components/research/research-card"
 import { ResearchCardSkeleton } from "@/components/research/research-card-skeleton"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { ResearchCardsProvider } from "@/contexts/research-cards-context"
 import { useSearchCards } from "@/hooks/use-search-cards"
 import { cn } from "@/lib/utils"
 import { useLoadingCardsStore } from "@/stores/loading-cards-store"
@@ -9,7 +10,7 @@ import type { ResearchCardContent } from "@/types/research-card"
 import { api } from "@/utils/api"
 import { ChevronLeft, ChevronRight, Search } from "lucide-react"
 import { useRouter } from "next/router"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 type Card = {
   id: string
@@ -18,19 +19,29 @@ type Card = {
   isPinned?: boolean
 }
 
-export function ResearchSidebar() {
-  const [isCollapsed, setIsCollapsed] = useState(false)
+export function ResearchSidebar({
+  isRightSidebarCollapsed,
+}: {
+  isRightSidebarCollapsed: boolean
+}) {
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false)
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
-  const utils = api.useUtils()
   const loadingCards = useLoadingCardsStore((state) => state.loadingCards)
 
   const { data: cards, isLoading } = api.cards.get.useQuery(
     { scriptId: scriptId ?? "" },
     {
       enabled: !!scriptId,
+      refetchOnWindowFocus: false,
     },
   )
+
+  const { mutate: updateScript } = api.script.update.useMutation()
+
+  useEffect(() => {
+    setIsSidebarCollapsed(isRightSidebarCollapsed)
+  }, [isRightSidebarCollapsed])
 
   // Sort cards: pinned first, then by creation date
   const sortedCards: Card[] | undefined = cards
@@ -64,25 +75,34 @@ export function ResearchSidebar() {
     })
   }
 
+  const handleCollapseSidebar = () => {
+    const isCollapsed = !isSidebarCollapsed
+    setIsSidebarCollapsed(isCollapsed)
+    updateScript({ id: scriptId, isRightSidebarCollapsed: isCollapsed })
+  }
+
   // Se não tiver scriptId, não renderiza nada
   if (!scriptId) return null
 
   return (
     <div
       className={cn(
-        "relative flex flex-col border-l border-gray-200 bg-background transition-all duration-300",
-        isCollapsed ? "w-16" : "w-full md:w-96",
+        "relative flex flex-col border-l border-gray-200 bg-background transition-all duration-300 dark:border-gray-600 dark:bg-background",
+        isSidebarCollapsed ? "w-16" : "w-full md:w-96",
       )}
     >
-      {/* Collapse button - positioned in the middle */}
-      <div className="fixed inset-y-0 flex w-16 items-center">
+      {/* Collapse button - fixed position */}
+      <div
+        className="fixed top-1/2 z-50 -translate-y-1/2"
+        style={{ right: isSidebarCollapsed ? "3rem" : "23rem" }}
+      >
         <Button
           variant="ghost"
           size="icon"
-          className="z-20 -ml-4 h-8 w-8 transform rounded-full border bg-background shadow-sm"
-          onClick={() => setIsCollapsed(!isCollapsed)}
+          className="h-8 w-8 rounded-full border bg-background shadow-md hover:bg-gray-100 dark:hover:bg-gray-800"
+          onClick={handleCollapseSidebar}
         >
-          {isCollapsed ? (
+          {isSidebarCollapsed ? (
             <ChevronLeft className="h-4 w-4" />
           ) : (
             <ChevronRight className="h-4 w-4" />
@@ -91,7 +111,7 @@ export function ResearchSidebar() {
       </div>
 
       {/* Main content - only show when not collapsed */}
-      <div className={cn("flex-1", isCollapsed ? "hidden" : "block")}>
+      <div className={cn("flex-1", isSidebarCollapsed ? "hidden" : "block")}>
         <div className="max-h-screen overflow-y-auto p-6 scrollbar-hide">
           {/* Search input */}
           <div className="top-0 z-10 mb-4 bg-background pb-2">
@@ -118,16 +138,18 @@ export function ResearchSidebar() {
             {isLoading ? (
               <ResearchCardSkeleton />
             ) : filteredCards.length ? (
-              filteredCards.map((card) => (
-                <ResearchCard
-                  data-testid={`research-card-${card.id}`}
-                  key={card.id}
-                  id={card.id}
-                  content={card.content}
-                  isCollapsed={card.isCollapsed}
-                  isPinned={card.isPinned ?? false}
-                />
-              ))
+              <ResearchCardsProvider>
+                {filteredCards.map((card) => (
+                  <ResearchCard
+                    data-testid={`research-card-${card.id}`}
+                    key={card.id}
+                    id={card.id}
+                    content={card.content}
+                    isCollapsed={card.isCollapsed}
+                    isPinned={card.isPinned ?? false}
+                  />
+                ))}
+              </ResearchCardsProvider>
             ) : searchTerm ? (
               <div className="rounded-lg border bg-muted p-4 text-center text-sm text-muted-foreground">
                 No cards found matching your search
@@ -143,9 +165,9 @@ export function ResearchSidebar() {
       </div>
 
       {/* Collapsed state - show minimal UI */}
-      {isCollapsed && (
+      {isSidebarCollapsed && (
         <div className="fixed inset-y-0 right-0 flex w-16 items-center justify-center">
-          <span className="rotate-90 text-sm font-medium text-gray-500">
+          <span className="rotate-90 text-sm font-medium text-gray-500 dark:text-gray-400">
             Research
           </span>
         </div>

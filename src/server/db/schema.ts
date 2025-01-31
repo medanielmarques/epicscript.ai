@@ -35,12 +35,29 @@ export const folders = pgTable("folders", {
   deletedAt: timestamp("deleted_at"),
 })
 
+export const scriptFolders = pgTable(
+  "script_folders",
+  {
+    scriptId: text("script_id")
+      .notNull()
+      .references(() => scripts.id, { onDelete: "cascade" }),
+    folderId: text("folder_id")
+      .notNull()
+      .references(() => folders.id),
+  },
+  (table) => {
+    return {
+      pk: unique().on(table.scriptId, table.folderId),
+    }
+  },
+)
+
 export const scriptTags = pgTable(
   "script_tags",
   {
     scriptId: text("script_id")
       .notNull()
-      .references(() => scripts.id),
+      .references(() => scripts.id, { onDelete: "cascade" }),
     tag: text("tag").notNull(),
   },
   (table) => {
@@ -70,7 +87,7 @@ export const researchCards = pgTable("research_cards", {
   userId: text("user_id").notNull(),
   scriptId: text("script_id")
     .notNull()
-    .references(() => scripts.id),
+    .references(() => scripts.id, { onDelete: "cascade" }),
   content: json("content").notNull(),
   paragraphId: text("paragraph_id"),
   analyzedParagraph: text("analyzed_paragraph"),
@@ -97,7 +114,7 @@ export const scriptContext = pgTable(
     id: text("id").primaryKey().$default(nanoid()),
     scriptId: text("script_id")
       .notNull()
-      .references(() => scripts.id),
+      .references(() => scripts.id, { onDelete: "cascade" }),
     userId: text("user_id"),
     instructions: text("instructions"),
     category: text("category"),
@@ -121,7 +138,7 @@ export const scriptContextAnswers = pgTable(
     id: text("id").primaryKey().$default(nanoid()),
     scriptId: text("script_id")
       .notNull()
-      .references(() => scripts.id),
+      .references(() => scripts.id, { onDelete: "cascade" }),
     userId: text("user_id"),
     questionNumber: integer("question_number").notNull(),
     answer: text("answer").notNull(),

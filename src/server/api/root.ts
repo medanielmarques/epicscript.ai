@@ -1,5 +1,6 @@
 import { aiRouter } from "@/server/api/routers/ai"
 import { cardRouter } from "@/server/api/routers/card"
+import { foldersRouter } from "@/server/api/routers/folders"
 import { scriptRouter } from "@/server/api/routers/script"
 import { scriptContextRouter } from "@/server/api/routers/script-context"
 import { suggestionRouter } from "@/server/api/routers/suggestion"
@@ -18,6 +19,7 @@ export const appRouter = createTRPCRouter({
   ai: aiRouter,
   suggestion: suggestionRouter,
   scriptContext: scriptContextRouter,
+  folders: foldersRouter,
 })
 
 // export type definition of API

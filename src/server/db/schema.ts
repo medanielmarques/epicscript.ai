@@ -38,9 +38,9 @@ export const folders = pgTable("folders", {
 export const scriptFolders = pgTable(
   "script_folders",
   {
-    scriptId: text("script_id")
-      .notNull()
-      .references(() => scripts.id, { onDelete: "cascade" }),
+    scriptId: text("script_id").references(() => scripts.id, {
+      onDelete: "cascade",
+    }),
     folderId: text("folder_id")
       .notNull()
       .references(() => folders.id),

@@ -35,6 +35,7 @@
     "@t3-oss/env-nextjs": "^0.10.1",
     "@tailwindcss/typography": "^0.5.15",
     "@tanstack/react-query": "^5.50.0",
+    "@tanstack/react-table": "^8.20.6",
     "@tiptap/extension-bold": "^2.10.3",
     "@tiptap/extension-bullet-list": "^2.9.1",
     "@tiptap/extension-document": "^2.9.1",

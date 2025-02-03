@@ -9,6 +9,7 @@ type FolderContent = {
   name: string | null
   status: string | null
   updatedAt: Date | null
+  parentId?: string | null
 }
 
 export async function getFolderContent({
@@ -17,6 +18,16 @@ export async function getFolderContent({
   folderId: string
 }): Promise<FolderContent[]> {
   try {
+    // Primeiro, busca a pasta atual para pegar o parentId
+    const currentFolder =
+      folderId !== "root"
+        ? await db
+            .select({ parentId: folders.parentId })
+            .from(folders)
+            .where(eq(folders.id, folderId))
+            .then((rows) => rows[0])
+        : null
+
     const scriptsInFolder = await db
       .select({
         itemType: sql<"script">`'script'`.as("item_type"),
@@ -38,6 +49,7 @@ export async function getFolderContent({
         name: folders.name,
         status: sql<null>`null`.as("status"),
         updatedAt: folders.updatedAt,
+        parentId: folders.parentId,
       })
       .from(folders)
       .where(and(eq(folders.parentId, folderId), isNull(folders.deletedAt)))
@@ -51,6 +63,18 @@ export async function getFolderContent({
       if (!a.updatedAt || !b.updatedAt) return 0
       return b.updatedAt.getTime() - a.updatedAt.getTime()
     })
+
+    // Se estiver em uma pasta, adiciona a informação do parentId no primeiro item
+    if (currentFolder) {
+      allContent.unshift({
+        itemType: "folder",
+        id: folderId,
+        name: "Current Folder",
+        status: null,
+        updatedAt: null,
+        parentId: currentFolder.parentId,
+      })
+    }
 
     return allContent
   } catch (error) {

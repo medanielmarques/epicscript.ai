@@ -23,6 +23,16 @@ export const scriptStatusEnum = pgEnum("script_status", [
   "published",
 ])
 
+export const users = pgTable("users", {
+  id: text("id").primaryKey(),
+  email: text("email").notNull(),
+  rootFolderId: text("root_folder_id").references(() => folders.id),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
 export const folders = pgTable("folders", {
   id: text("id").primaryKey().$default(nanoid()),
   userId: text("user_id").notNull(),

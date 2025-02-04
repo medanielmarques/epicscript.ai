@@ -130,7 +130,7 @@ export default function ScriptsFoldersPage() {
     }
   }
 
-  const filteredContent = folderContent?.filter((item) =>
+  const filteredContent = folderContent?.items?.filter((item) =>
     item.name?.toLowerCase().includes(search.toLowerCase()),
   )
 
@@ -143,7 +143,7 @@ export default function ScriptsFoldersPage() {
       const folderContent = await utils.folders.getFolderContent.fetch({
         folderId: currentId,
       })
-      const currentFolder = folderContent[0] // O primeiro item é sempre a pasta atual
+      const currentFolder = folderContent.currentFolder
 
       if (currentFolder?.parentId) {
         path.unshift({
@@ -172,16 +172,32 @@ export default function ScriptsFoldersPage() {
       <Header />
       <main className="container mx-auto">
         <div className="mb-6 mt-4">
-          <Breadcrumb className="mb-4">
+          <Breadcrumb className="mb-4 flex items-center gap-1">
             <BreadcrumbItem className="text-sm">
-              <BreadcrumbLink href="/scripts">Home</BreadcrumbLink>
+              <BreadcrumbLink
+                href="/scripts/folder/root"
+                className={
+                  folderId === "root" ? "font-bold" : "text-muted-foreground"
+                }
+              >
+                Home
+              </BreadcrumbLink>
             </BreadcrumbItem>
 
-            {breadcrumbs.map((item) => (
-              <BreadcrumbItem className="text-sm" key={item.id}>
-                <ChevronRight className="h-4 w-4" />
-
-                <BreadcrumbLink href={`/scripts/folder/${item.id}`}>
+            {breadcrumbs.map((item, index) => (
+              <BreadcrumbItem
+                className="flex items-center text-sm"
+                key={item.id}
+              >
+                <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                <BreadcrumbLink
+                  href={`/scripts/folder/${item.id}`}
+                  className={
+                    index === breadcrumbs.length - 1
+                      ? "font-bold"
+                      : "text-muted-foreground"
+                  }
+                >
                   {item.name}
                 </BreadcrumbLink>
               </BreadcrumbItem>

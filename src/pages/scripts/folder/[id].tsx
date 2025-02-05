@@ -48,6 +48,12 @@ export default function ScriptsFoldersPage() {
     onSuccess: (script) => router.push(`/editor/${script.id}`),
   })
 
+  const updateScriptMutation = api.script.update.useMutation({
+    onSuccess: () => {
+      void utils.folders.getFolderContent.invalidate()
+    },
+  })
+
   const createFolderMutation = api.folders.create.useMutation({
     onSuccess: () => {
       void utils.folders.getFolderContent.invalidate()
@@ -92,7 +98,7 @@ export default function ScriptsFoldersPage() {
     })
   }
 
-  const handleRename = async (
+  const handleRename = (
     id: string,
     type: "folder" | "script",
     currentName: string,
@@ -101,12 +107,12 @@ export default function ScriptsFoldersPage() {
     if (!newName) return
 
     if (type === "folder") {
-      await updateFolderMutation.mutateAsync({
+      updateFolderMutation.mutate({
         id,
         name: newName,
       })
     } else {
-      await api.script.update.mutateAsync({
+      updateScriptMutation.mutate({
         id,
         title: newName,
       })
@@ -136,20 +142,35 @@ export default function ScriptsFoldersPage() {
     const path: BreadcrumbItem[] = []
     let currentId = currentFolderId
 
-    while (currentId && currentId !== "root") {
-      const folderContent = await utils.folders.getFolderContent.fetch({
-        folderId: currentId,
-      })
-      const currentFolder = folderContent.currentFolder
+    // Primeiro, busca a pasta atual
+    const folderContent = await utils.folders.getFolderContent.fetch({
+      folderId: currentId,
+    })
+    const currentFolder = folderContent.currentFolder
 
-      if (currentFolder?.parentId) {
-        path.unshift({
-          id: currentFolder.id,
-          name: currentFolder.name ?? "",
+    if (currentFolder) {
+      // Adiciona a pasta atual
+      path.unshift({
+        id: currentFolder.id,
+        name: currentFolder.name ?? "",
+      })
+
+      // Busca os pais recursivamente
+      let parentId = currentFolder.parentId
+      while (parentId && parentId !== "home") {
+        const parentContent = await utils.folders.getFolderContent.fetch({
+          folderId: parentId,
         })
-        currentId = currentFolder.parentId
-      } else {
-        currentId = "root"
+        const parentFolder = parentContent.currentFolder
+
+        if (!parentFolder) break
+
+        path.unshift({
+          id: parentFolder.id,
+          name: parentFolder.name ?? "",
+        })
+
+        parentId = parentFolder.parentId
       }
     }
 
@@ -157,7 +178,7 @@ export default function ScriptsFoldersPage() {
   }
 
   useEffect(() => {
-    if (folderId && folderId !== "root") {
+    if (folderId && folderId !== "home") {
       void fetchFolderPath(folderId)
     } else {
       setBreadcrumbs([])
@@ -172,9 +193,9 @@ export default function ScriptsFoldersPage() {
           <Breadcrumb className="mb-4 flex items-center gap-1">
             <BreadcrumbItem className="text-sm">
               <BreadcrumbLink
-                href="/scripts/folder/root"
+                href="/scripts/folder/home"
                 className={
-                  folderId === "root" ? "font-bold" : "text-muted-foreground"
+                  folderId === "home" ? "font-bold" : "text-muted-foreground"
                 }
               >
                 Home

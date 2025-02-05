@@ -9,10 +9,13 @@ import { z } from "zod"
 
 export const scriptRouter = createTRPCRouter({
   create: protectedProcedure
-    .input(z.object({ title: z.string().optional() }))
+    .input(z.object({ title: z.string().optional(), folderId: z.string() }))
     .mutation(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "script.create")
-      return createScript({ userId: ctx.user.id, title: input.title })
+      return createScript({
+        userId: ctx.user.id,
+        ...input,
+      })
     }),
 
   update: protectedProcedure

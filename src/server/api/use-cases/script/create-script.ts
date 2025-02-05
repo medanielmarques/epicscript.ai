@@ -1,13 +1,21 @@
 import { db } from "@/server/db"
-import { scripts } from "@/server/db/schema"
+import { scriptFolders, scripts } from "@/server/db/schema"
 import { CreateScriptInput } from "@/types/script"
 import { encrypt } from "@/utils/encryption"
 import { TRPCError } from "@trpc/server"
 
-export async function createScript({ userId, title }: CreateScriptInput) {
+type CreateScriptInputWithFolderId = CreateScriptInput & {
+  folderId: string
+}
+
+export async function createScript({
+  userId,
+  title,
+  folderId,
+}: CreateScriptInputWithFolderId) {
   const encryptedTitle = encrypt(title ?? "")
 
-  const result = await db
+  const script = await db
     .insert(scripts)
     .values({
       userId,
@@ -22,5 +30,10 @@ export async function createScript({ userId, title }: CreateScriptInput) {
       })
     })
 
-  return { success: true, id: result[0]?.id }
+  await db.insert(scriptFolders).values({
+    scriptId: script[0]?.id,
+    folderId: folderId === "home" ? null : folderId,
+  })
+
+  return { success: true, id: script[0]?.id }
 }

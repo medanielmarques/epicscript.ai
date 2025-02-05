@@ -7,6 +7,13 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import {
   Table,
   TableBody,
   TableCell,
@@ -14,6 +21,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import {
   ChevronRight,
@@ -78,6 +86,12 @@ export default function ScriptsFoldersPage() {
     },
   })
 
+  const updateScriptStatusMutation = api.script.update.useMutation({
+    onSuccess: () => {
+      void utils.folders.getFolderContent.invalidate()
+    },
+  })
+
   const utils = api.useContext()
 
   const handleScriptClick = (scriptId: string) => {
@@ -131,6 +145,13 @@ export default function ScriptsFoldersPage() {
         id,
       })
     }
+  }
+
+  const handleStatusChange = (scriptId: string, status: string) => {
+    updateScriptStatusMutation.mutate({
+      id: scriptId,
+      status,
+    })
   }
 
   const filteredContent = folderContent?.items?.filter((item) =>
@@ -193,10 +214,11 @@ export default function ScriptsFoldersPage() {
           <Breadcrumb className="mb-4 flex items-center gap-1">
             <BreadcrumbItem className="text-sm">
               <BreadcrumbLink
-                href="/scripts/folder/home"
-                className={
-                  folderId === "home" ? "font-bold" : "text-muted-foreground"
-                }
+                onClick={() => router.push("/scripts/folder/home")}
+                className={cn(
+                  "cursor-pointer",
+                  folderId === "home" ? "font-bold" : "text-muted-foreground",
+                )}
               >
                 Home
               </BreadcrumbLink>
@@ -207,14 +229,15 @@ export default function ScriptsFoldersPage() {
                 className="flex items-center text-sm"
                 key={item.id}
               >
-                <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                <ChevronRight className="h-3 w-3 text-muted-foreground" />
                 <BreadcrumbLink
-                  href={`/scripts/folder/${item.id}`}
-                  className={
+                  onClick={() => router.push(`/scripts/folder/${item.id}`)}
+                  className={cn(
+                    "cursor-pointer",
                     index === breadcrumbs.length - 1
                       ? "font-bold"
-                      : "text-muted-foreground"
-                  }
+                      : "text-muted-foreground",
+                  )}
                 >
                   {item.name}
                 </BreadcrumbLink>
@@ -296,8 +319,77 @@ export default function ScriptsFoldersPage() {
                       </div>
                     </TableCell>
 
-                    <TableCell className="capitalize">
-                      {item.status ?? "-"}
+                    <TableCell>
+                      {item.itemType === "script" ? (
+                        <Select
+                          defaultValue={item.status ?? "draft"}
+                          onValueChange={(value) =>
+                            handleStatusChange(item.id, value)
+                          }
+                        >
+                          <SelectTrigger
+                            className={cn(
+                              "w-[130px] border-none bg-secondary/50 text-sm font-medium",
+                              {
+                                "bg-secondary/20 text-muted-foreground":
+                                  item.status === "draft",
+                                "bg-blue-500/10 text-blue-600":
+                                  item.status === "reviewed",
+                                "bg-green-500/10 text-green-600":
+                                  item.status === "finished",
+                                "bg-purple-500/10 text-purple-600":
+                                  item.status === "recorded",
+                                "bg-orange-500/10 text-orange-600":
+                                  item.status === "edited",
+                                "bg-teal-500/10 text-teal-600":
+                                  item.status === "published",
+                              },
+                            )}
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem
+                              value="draft"
+                              className="text-muted-foreground"
+                            >
+                              Draft
+                            </SelectItem>
+                            <SelectItem
+                              value="reviewed"
+                              className="text-blue-600"
+                            >
+                              Reviewed
+                            </SelectItem>
+                            <SelectItem
+                              value="finished"
+                              className="text-green-600"
+                            >
+                              Finished
+                            </SelectItem>
+                            <SelectItem
+                              value="recorded"
+                              className="text-purple-600"
+                            >
+                              Recorded
+                            </SelectItem>
+                            <SelectItem
+                              value="edited"
+                              className="text-orange-600"
+                            >
+                              Edited
+                            </SelectItem>
+                            <SelectItem
+                              value="published"
+                              className="text-teal-600"
+                            >
+                              Published
+                            </SelectItem>
+                          </SelectContent>
+                        </Select>
+                      ) : (
+                        "-"
+                      )}
                     </TableCell>
 
                     <TableCell>

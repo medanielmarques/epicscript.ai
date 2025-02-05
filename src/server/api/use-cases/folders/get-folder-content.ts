@@ -91,10 +91,7 @@ export async function getFolderContent({
       name: script.name ? decrypt(script.name) : null,
     }))
 
-    const allContent = [...decryptedScripts, ...subfolders].sort((a, b) => {
-      if (!a.updatedAt || !b.updatedAt) return 0
-      return b.updatedAt.getTime() - a.updatedAt.getTime()
-    })
+    const allContent = [...subfolders, ...decryptedScripts]
 
     return {
       items: allContent,

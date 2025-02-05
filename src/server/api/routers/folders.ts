@@ -2,6 +2,7 @@ import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
 import { createFolder } from "@/server/api/use-cases/folders/create-folder"
 import { deleteFolder } from "@/server/api/use-cases/folders/delete-folder"
 import { getFolderContent } from "@/server/api/use-cases/folders/get-folder-content"
+import { getRootFolder } from "@/server/api/use-cases/folders/get-root-folder"
 import { updateFolder } from "@/server/api/use-cases/folders/update-folder"
 import { z } from "zod"
 
@@ -25,6 +26,10 @@ export const foldersRouter = createTRPCRouter({
     .query(async ({ input }) => {
       return getFolderContent(input)
     }),
+
+  getRootFolder: protectedProcedure.query(async ({ ctx }) => {
+    return getRootFolder({ userId: ctx.user.id })
+  }),
 
   update: protectedProcedure
     .input(

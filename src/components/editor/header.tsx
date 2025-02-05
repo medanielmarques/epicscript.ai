@@ -63,7 +63,7 @@ export function Header({
             <Button
               variant="outline"
               size="sm"
-              onClick={() => router.push("/scripts")}
+              onClick={() => router.push("/scripts/folder/home")}
               data-testid="back-to-scripts"
             >
               My scripts

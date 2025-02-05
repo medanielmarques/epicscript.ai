@@ -38,6 +38,7 @@ export const folders = pgTable("folders", {
   userId: text("user_id").notNull(),
   name: text("name").notNull(),
   parentId: text("parent_id").references((): PgColumn => folders.id),
+  isRoot: boolean("is_root").default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

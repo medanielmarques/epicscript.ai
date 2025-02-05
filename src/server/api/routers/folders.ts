@@ -22,8 +22,11 @@ export const foldersRouter = createTRPCRouter({
 
   getFolderContent: protectedProcedure
     .input(z.object({ folderId: z.string() }))
-    .query(async ({ input }) => {
-      return getFolderContent(input)
+    .query(async ({ input, ctx }) => {
+      return getFolderContent({
+        userId: ctx.user.id,
+        ...input,
+      })
     }),
 
   update: protectedProcedure

@@ -12,21 +12,40 @@ type FolderContent = {
   parentId?: string | null
 }
 
+type GetFolderContentResponse = {
+  items: FolderContent[]
+  currentFolder:
+    | {
+        id: string
+        name: string | null
+        parentId: string | null
+      }
+    | null
+    | undefined
+}
+
 export async function getFolderContent({
   folderId,
+  userId,
 }: {
   folderId: string
-}): Promise<FolderContent[]> {
+  userId: string
+}): Promise<GetFolderContentResponse> {
   try {
-    // Primeiro, busca a pasta atual para pegar o parentId
-    const currentFolder =
-      folderId !== "root"
-        ? await db
-            .select({ parentId: folders.parentId })
-            .from(folders)
-            .where(eq(folders.id, folderId))
-            .then((rows) => rows[0])
-        : null
+    const isHomeFolder = folderId === "home"
+
+    // Primeiro, busca a pasta atual para pegar o parentId e nome, pra compor o breadcrumb
+    const currentFolder = !isHomeFolder
+      ? await db
+          .select({
+            id: folders.id,
+            name: folders.name,
+            parentId: folders.parentId,
+          })
+          .from(folders)
+          .where(and(eq(folders.userId, userId), eq(folders.id, folderId)))
+          .then((rows) => rows[0])
+      : null
 
     const scriptsInFolder = await db
       .select({
@@ -39,7 +58,12 @@ export async function getFolderContent({
       .from(scriptFolders)
       .innerJoin(scripts, eq(scripts.id, scriptFolders.scriptId))
       .where(
-        and(eq(scriptFolders.folderId, folderId), isNull(scripts.deletedAt)),
+        and(
+          isHomeFolder
+            ? isNull(scriptFolders.folderId)
+            : eq(scriptFolders.folderId, folderId),
+          isNull(scripts.deletedAt),
+        ),
       )
 
     const subfolders = await db
@@ -52,7 +76,15 @@ export async function getFolderContent({
         parentId: folders.parentId,
       })
       .from(folders)
-      .where(and(eq(folders.parentId, folderId), isNull(folders.deletedAt)))
+      .where(
+        and(
+          eq(folders.userId, userId),
+          isHomeFolder
+            ? isNull(folders.parentId)
+            : eq(folders.parentId, folderId),
+          isNull(folders.deletedAt),
+        ),
+      )
 
     const decryptedScripts = scriptsInFolder.map((script) => ({
       ...script,
@@ -64,19 +96,10 @@ export async function getFolderContent({
       return b.updatedAt.getTime() - a.updatedAt.getTime()
     })
 
-    // Se estiver em uma pasta, adiciona a informação do parentId no primeiro item
-    if (currentFolder) {
-      allContent.unshift({
-        itemType: "folder",
-        id: folderId,
-        name: "Current Folder",
-        status: null,
-        updatedAt: null,
-        parentId: currentFolder.parentId,
-      })
+    return {
+      items: allContent,
+      currentFolder,
     }
-
-    return allContent
   } catch (error) {
     console.error("Error getting folder content:", error)
     throw error

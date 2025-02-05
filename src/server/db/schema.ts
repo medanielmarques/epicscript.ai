@@ -26,7 +26,6 @@ export const scriptStatusEnum = pgEnum("script_status", [
 export const users = pgTable("users", {
   id: text("id").primaryKey(),
   email: text("email").notNull(),
-  rootFolderId: text("root_folder_id").references(() => folders.id),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()
@@ -38,7 +37,6 @@ export const folders = pgTable("folders", {
   userId: text("user_id").notNull(),
   name: text("name").notNull(),
   parentId: text("parent_id").references((): PgColumn => folders.id),
-  isRoot: boolean("is_root").default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

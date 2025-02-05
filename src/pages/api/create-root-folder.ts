@@ -1,3 +1,4 @@
+import { env } from "@/env"
 import { db } from "@/server/db"
 import { folders } from "@/server/db/schema"
 import { supabaseAdmin } from "@/utils/supabase-admin"
@@ -9,6 +10,14 @@ export default async function handler(
   res: NextApiResponse,
 ) {
   console.log("create-root-folder", req.body)
+
+  await fetch(env.DISCORD_WEBHOOK_URL_WAITLIST, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ content: req.body }),
+  })
 
   const { userId } = req.body.record
 

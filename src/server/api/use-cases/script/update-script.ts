@@ -10,6 +10,7 @@ type UpdateScriptInput = {
   content?: Record<string, any>
   isLeftSidebarCollapsed?: boolean
   isRightSidebarCollapsed?: boolean
+  status?: string
 }
 
 export async function updateScript({
@@ -18,6 +19,7 @@ export async function updateScript({
   content,
   isLeftSidebarCollapsed,
   isRightSidebarCollapsed,
+  status,
 }: UpdateScriptInput) {
   try {
     const updateData: Record<string, any> = {}
@@ -36,6 +38,10 @@ export async function updateScript({
 
     if (isRightSidebarCollapsed !== undefined) {
       updateData.isRightSidebarCollapsed = isRightSidebarCollapsed
+    }
+
+    if (status) {
+      updateData.status = status
     }
 
     const updatedScript = await db

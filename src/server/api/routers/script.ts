@@ -26,6 +26,7 @@ export const scriptRouter = createTRPCRouter({
         content: z.record(z.any()).optional(),
         isLeftSidebarCollapsed: z.boolean().optional(),
         isRightSidebarCollapsed: z.boolean().optional(),
+        status: z.string().optional(),
       }),
     )
     .mutation(async ({ input, ctx }) => {

@@ -17,6 +17,8 @@ export const env = createEnv({
 
     DISCORD_WEBHOOK_URL_WAITLIST: z.string(),
 
+    SUPABASE_SERVICE_ROLE_KEY: z.string(),
+
     IS_E2E_TEST: z.preprocess(
       (str) => str === "true",
       z.boolean().default(false),
@@ -50,6 +52,8 @@ export const env = createEnv({
     ENCRYPTION_KEY: process.env.ENCRYPTION_KEY,
 
     DISCORD_WEBHOOK_URL_WAITLIST: process.env.DISCORD_WEBHOOK_URL_WAITLIST,
+
+    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
 
     NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,

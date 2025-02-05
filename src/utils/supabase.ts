@@ -10,18 +10,6 @@ function getBaseUrl() {
   return process.env.NEXT_PUBLIC_BASE_URL || `https://${process.env.VERCEL_URL}`
 }
 
-// Does this also create the user if they don't exist?
-// Criar pasta raiz ao criar usuário
-// const rootFolder = await db.insert(folders).values({
-//   id: nanoid(),
-//   name: "Root",
-//   userId: user.id,
-//   parentId: null
-// })
-
-// await db.update(users)
-//   .set({ rootFolderId: rootFolder.id })
-//   .where(eq(users.id, user.id))
 export async function signInWithMagicLink(email: string) {
   const baseUrl = getBaseUrl()
 

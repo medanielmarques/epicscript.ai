@@ -50,9 +50,7 @@ export const scriptFolders = pgTable(
     scriptId: text("script_id").references(() => scripts.id, {
       onDelete: "cascade",
     }),
-    folderId: text("folder_id")
-      .notNull()
-      .references(() => folders.id),
+    folderId: text("folder_id").references(() => folders.id),
   },
   (table) => {
     return {

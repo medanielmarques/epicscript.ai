@@ -33,19 +33,15 @@ type BreadcrumbItem = {
 
 export default function ScriptsFoldersPage() {
   const router = useRouter()
-  const folderId =
-    (router.query.folderId as string) || (router.query.id as string)
+  const folderId = (router.query.id as string) ?? "home"
+
   const [search, setSearch] = useState("")
   const [breadcrumbs, setBreadcrumbs] = useState<BreadcrumbItem[]>([])
 
   const { data: folderContent, isLoading } =
     api.folders.getFolderContent.useQuery(
-      {
-        folderId: folderId ?? "root",
-      },
-      {
-        refetchOnWindowFocus: false,
-      },
+      { folderId },
+      { refetchOnWindowFocus: false },
     )
 
   const createScriptMutation = api.script.create.useMutation({
@@ -85,6 +81,7 @@ export default function ScriptsFoldersPage() {
   const handleCreateScript = () => {
     createScriptMutation.mutate({
       title: "New Script",
+      folderId,
     })
   }
 

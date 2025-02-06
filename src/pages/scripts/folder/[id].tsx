@@ -1,4 +1,5 @@
 import { Header } from "@/components/my-scripts/header"
+import { ScriptsTable } from "@/components/my-scripts/scripts-table"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -46,11 +47,14 @@ export default function ScriptsFoldersPage() {
   const [search, setSearch] = useState("")
   const [breadcrumbs, setBreadcrumbs] = useState<BreadcrumbItem[]>([])
 
-  const { data: folderContent, isLoading } =
-    api.folders.getFolderContent.useQuery(
-      { folderId },
-      { refetchOnWindowFocus: false },
-    )
+  const {
+    data: folderContent,
+    isLoading,
+    refetch: refetchFolderContent,
+  } = api.folders.getFolderContent.useQuery(
+    { folderId },
+    { refetchOnWindowFocus: false },
+  )
 
   const createScriptMutation = api.script.create.useMutation({
     onSuccess: (script) => router.push(`/editor/${script.id}`),
@@ -58,37 +62,37 @@ export default function ScriptsFoldersPage() {
 
   const updateScriptMutation = api.script.update.useMutation({
     onSuccess: () => {
-      void utils.folders.getFolderContent.invalidate()
+      void refetchFolderContent()
     },
   })
 
   const createFolderMutation = api.folders.create.useMutation({
     onSuccess: () => {
-      void utils.folders.getFolderContent.invalidate()
+      void refetchFolderContent()
     },
   })
 
   const updateFolderMutation = api.folders.update.useMutation({
     onSuccess: () => {
-      void utils.folders.getFolderContent.invalidate()
+      void refetchFolderContent()
     },
   })
 
   const deleteFolderMutation = api.folders.delete.useMutation({
     onSuccess: () => {
-      void utils.folders.getFolderContent.invalidate()
+      void refetchFolderContent()
     },
   })
 
   const deleteScriptMutation = api.script.delete.useMutation({
     onSuccess: () => {
-      void utils.folders.getFolderContent.invalidate()
+      void refetchFolderContent()
     },
   })
 
   const updateScriptStatusMutation = api.script.update.useMutation({
     onSuccess: () => {
-      void utils.folders.getFolderContent.invalidate()
+      void refetchFolderContent()
     },
   })
 
@@ -288,139 +292,10 @@ export default function ScriptsFoldersPage() {
             </p>
           </div>
         ) : (
-          <div className="rounded-md border">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Last Modified</TableHead>
-                  <TableHead className="w-[100px]"></TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredContent.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell
-                      className="cursor-pointer font-medium"
-                      onClick={() =>
-                        item.itemType === "script"
-                          ? handleScriptClick(item.id)
-                          : router.push(`/scripts/folder/${item.id}`)
-                      }
-                    >
-                      <div className="flex items-center gap-4">
-                        {item.itemType === "folder" ? (
-                          <Folder className="size-[14px]" />
-                        ) : (
-                          <NotebookPen className="size-[14px]" />
-                        )}
-                        {item.name}
-                      </div>
-                    </TableCell>
-
-                    <TableCell>
-                      {item.itemType === "script" ? (
-                        <Select
-                          defaultValue={item.status ?? "draft"}
-                          onValueChange={(value) =>
-                            handleStatusChange(item.id, value)
-                          }
-                        >
-                          <SelectTrigger
-                            className={cn(
-                              "w-[130px] border-none bg-secondary/50 text-sm font-medium",
-                              {
-                                "bg-secondary/20 text-muted-foreground":
-                                  item.status === "draft",
-                                "bg-blue-500/10 text-blue-600":
-                                  item.status === "reviewed",
-                                "bg-green-500/10 text-green-600":
-                                  item.status === "finished",
-                                "bg-purple-500/10 text-purple-600":
-                                  item.status === "recorded",
-                                "bg-orange-500/10 text-orange-600":
-                                  item.status === "edited",
-                                "bg-teal-500/10 text-teal-600":
-                                  item.status === "published",
-                              },
-                            )}
-                          >
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem
-                              value="draft"
-                              className="text-muted-foreground"
-                            >
-                              Draft
-                            </SelectItem>
-                            <SelectItem
-                              value="reviewed"
-                              className="text-blue-600"
-                            >
-                              Reviewed
-                            </SelectItem>
-                            <SelectItem
-                              value="finished"
-                              className="text-green-600"
-                            >
-                              Finished
-                            </SelectItem>
-                            <SelectItem
-                              value="recorded"
-                              className="text-purple-600"
-                            >
-                              Recorded
-                            </SelectItem>
-                            <SelectItem
-                              value="edited"
-                              className="text-orange-600"
-                            >
-                              Edited
-                            </SelectItem>
-                            <SelectItem
-                              value="published"
-                              className="text-teal-600"
-                            >
-                              Published
-                            </SelectItem>
-                          </SelectContent>
-                        </Select>
-                      ) : (
-                        "-"
-                      )}
-                    </TableCell>
-
-                    <TableCell>
-                      {item.updatedAt
-                        ? new Date(item.updatedAt).toLocaleDateString()
-                        : "-"}
-                    </TableCell>
-
-                    <TableCell className="flex items-center gap-2">
-                      <Button
-                        variant="ghost"
-                        className="h-8 w-8 p-0"
-                        onClick={() =>
-                          handleRename(item.id, item.itemType, item.name ?? "")
-                        }
-                      >
-                        <Edit className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        className="h-8 w-8 p-0 hover:text-red-500"
-                        onClick={() => handleDelete(item.id, item.itemType)}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
+          <ScriptsTable
+            items={filteredContent}
+            onRefresh={refetchFolderContent}
+          />
         )}
       </main>
     </div>

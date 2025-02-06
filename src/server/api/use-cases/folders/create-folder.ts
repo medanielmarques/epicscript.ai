@@ -14,7 +14,7 @@ export async function createFolder({
     await db.insert(folders).values({
       userId,
       name,
-      parentId,
+      parentId: parentId === "home" ? null : parentId,
     })
 
     return { success: true }

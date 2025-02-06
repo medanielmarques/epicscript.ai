@@ -11,6 +11,8 @@ const RATE_LIMITS = {
   "script.getAll": { limit: 20, windowInSeconds: 60 },
   "script.get": { limit: 10, windowInSeconds: 60 },
   "script.update": { limit: 30, windowInSeconds: 60 },
+  "script.delete": { limit: 30, windowInSeconds: 60 },
+  "script.changeParentFolder": { limit: 30, windowInSeconds: 60 },
 
   "scriptContext.generateScriptFromAnswers": { limit: 5, windowInSeconds: 60 },
   "scriptContext.get": { limit: 30, windowInSeconds: 60 },

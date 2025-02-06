@@ -1,12 +1,18 @@
 import { db } from "@/server/db"
 import { scripts } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
-import { eq } from "drizzle-orm"
+import { and, eq } from "drizzle-orm"
 
-export async function deleteScript(id: string) {
+export async function deleteScript({
+  userId,
+  id,
+}: {
+  userId: string
+  id: string
+}) {
   await db
     .delete(scripts)
-    .where(eq(scripts.id, id))
+    .where(and(eq(scripts.userId, userId), eq(scripts.id, id)))
     .catch((error) => {
       console.error("Error deleting script:", error)
       throw new TRPCError({

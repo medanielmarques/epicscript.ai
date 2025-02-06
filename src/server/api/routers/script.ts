@@ -1,5 +1,6 @@
 import { checkRateLimit } from "@/server/api/middleware/rate-limit"
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
+import { changeScriptParentFolder } from "@/server/api/use-cases/script/change-script-parent-folder"
 import { createScript } from "@/server/api/use-cases/script/create-script"
 import { deleteScript } from "@/server/api/use-cases/script/delete-script"
 import { getAllScripts } from "@/server/api/use-cases/script/get-all-scripts"
@@ -49,7 +50,19 @@ export const scriptRouter = createTRPCRouter({
   delete: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ input, ctx }) => {
-      // await checkRateLimit(ctx.user.id, "script.delete")
-      return deleteScript(input.id)
+      await checkRateLimit(ctx.user.id, "script.delete")
+      return deleteScript({ userId: ctx.user.id, ...input })
+    }),
+
+  changeParentFolder: protectedProcedure
+    .input(
+      z.object({
+        scriptId: z.string(),
+        folderId: z.string().nullable(),
+      }),
+    )
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "script.changeParentFolder")
+      return changeScriptParentFolder(input)
     }),
 })

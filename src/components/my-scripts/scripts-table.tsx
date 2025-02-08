@@ -182,12 +182,13 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                             ref={provided.innerRef}
                             {...provided.draggableProps}
                             {...provided.dragHandleProps}
+                            className={cn(
+                              snapshot.isDragging &&
+                                "flex items-center justify-between",
+                            )}
                           >
                             <TableCell
-                              className={cn(
-                                "cursor-pointer font-medium",
-                                snapshot.isDragging && "w-[200px]",
-                              )}
+                              className="cursor-pointer font-medium"
                               onClick={() =>
                                 item.itemType === "script"
                                   ? handleScriptClick(item.id)
@@ -203,12 +204,11 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                                       className={cn(
                                         "flex items-center gap-4",
                                         snapshot.isDraggingOver &&
-                                          "rounded-md bg-secondary/50 p-2",
+                                          "rounded-md bg-secondary/50",
                                       )}
                                     >
                                       <Folder className="size-[14px]" />
                                       {item.name}
-                                      {/* {provided.placeholder} */}
                                     </div>
                                   )}
                                 </Droppable>
@@ -220,11 +220,7 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                               )}
                             </TableCell>
 
-                            <TableCell
-                              className={cn(
-                                snapshot.isDragging && "w-[200px]", // ajuste esse valor de acordo com a largura da sua tabela
-                              )}
-                            >
+                            <TableCell>
                               {item.itemType === "script" ? (
                                 <Select
                                   defaultValue={item.status ?? "draft"}
@@ -297,11 +293,7 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                               )}
                             </TableCell>
 
-                            <TableCell
-                              className={cn(
-                                snapshot.isDragging && "w-[200px]", // ajuste esse valor de acordo com a largura da sua tabela
-                              )}
-                            >
+                            <TableCell>
                               {item.updatedAt
                                 ? new Date(item.updatedAt).toLocaleDateString(
                                     navigator.language,
@@ -314,34 +306,31 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                                 : "-"}
                             </TableCell>
 
-                            <TableCell
-                              className={cn(
-                                "flex items-center gap-2",
-                                snapshot.isDragging && "w-[200px]", // ajuste esse valor de acordo com a largura da sua tabela
-                              )}
-                            >
-                              <Button
-                                variant="ghost"
-                                className="h-8 w-8 p-0"
-                                onClick={() =>
-                                  handleRename(
-                                    item.id,
-                                    item.itemType,
-                                    item.name ?? "",
-                                  )
-                                }
-                              >
-                                <Edit className="h-4 w-4" />
-                              </Button>
-                              <Button
-                                variant="ghost"
-                                className="h-8 w-8 p-0 hover:text-red-500"
-                                onClick={() =>
-                                  handleDelete(item.id, item.itemType)
-                                }
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </Button>
+                            <TableCell>
+                              <div className="flex items-center gap-2">
+                                <Button
+                                  variant="ghost"
+                                  className="h-8 w-8 p-0"
+                                  onClick={() =>
+                                    handleRename(
+                                      item.id,
+                                      item.itemType,
+                                      item.name ?? "",
+                                    )
+                                  }
+                                >
+                                  <Edit className="h-4 w-4" />
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  className="h-8 w-8 p-0 hover:text-red-500"
+                                  onClick={() =>
+                                    handleDelete(item.id, item.itemType)
+                                  }
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              </div>
                             </TableCell>
                           </TableRow>
                         )}
@@ -354,8 +343,6 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
             </div>
           )}
         </Droppable>
-
-        <div className="h-10" />
       </DragDropContext>
     </>
   )

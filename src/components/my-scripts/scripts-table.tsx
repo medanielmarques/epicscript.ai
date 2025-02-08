@@ -187,38 +187,39 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                                 "flex items-center justify-between",
                             )}
                           >
-                            <TableCell
-                              className="cursor-pointer font-medium"
-                              onClick={() =>
-                                item.itemType === "script"
-                                  ? handleScriptClick(item.id)
-                                  : router.push(`/scripts/folder/${item.id}`)
-                              }
-                            >
-                              {item.itemType === "folder" ? (
-                                <Droppable droppableId={item.id}>
-                                  {(provided, snapshot) => (
-                                    <div
-                                      ref={provided.innerRef}
-                                      {...provided.droppableProps}
-                                      className={cn(
-                                        "flex items-center gap-4",
-                                        snapshot.isDraggingOver &&
-                                          "rounded-md bg-secondary/50",
-                                      )}
-                                    >
+                            {item.itemType === "folder" ? (
+                              <Droppable droppableId={item.id}>
+                                {(provided, snapshot) => (
+                                  <TableCell
+                                    ref={provided.innerRef}
+                                    {...provided.droppableProps}
+                                    className={cn(
+                                      "cursor-pointer font-medium",
+                                      snapshot.isDraggingOver && "bg-gray-100",
+                                    )}
+                                    onClick={() =>
+                                      item.itemType === "script"
+                                        ? handleScriptClick(item.id)
+                                        : router.push(
+                                            `/scripts/folder/${item.id}`,
+                                          )
+                                    }
+                                  >
+                                    <div className="flex items-center gap-4">
                                       <Folder className="size-[14px]" />
                                       {item.name}
                                     </div>
-                                  )}
-                                </Droppable>
-                              ) : (
+                                  </TableCell>
+                                )}
+                              </Droppable>
+                            ) : (
+                              <TableCell>
                                 <div className="flex items-center gap-4">
                                   <NotebookPen className="size-[14px]" />
                                   {item.name}
                                 </div>
-                              )}
-                            </TableCell>
+                              </TableCell>
+                            )}
 
                             <TableCell>
                               {item.itemType === "script" ? (

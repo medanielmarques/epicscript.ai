@@ -158,8 +158,11 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
     <>
       <DragDropContext onDragEnd={handleDragEnd}>
         <Droppable droppableId={folderId} mode="standard" isDropDisabled>
-          {(provided) => (
-            <div ref={provided.innerRef} {...provided.droppableProps}>
+          {(droppableProvided, droppableSnapshot) => (
+            <div
+              ref={droppableProvided.innerRef}
+              {...droppableProvided.droppableProps}
+            >
               <div className="rounded-md border">
                 <Table>
                   <TableHeader>
@@ -184,19 +187,21 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                             {...provided.dragHandleProps}
                             className={cn(
                               snapshot.isDragging &&
-                                "flex items-center justify-between",
+                                "!h-16 !max-h-16 items-center justify-between",
+                              droppableSnapshot.isDraggingOver &&
+                                "!h-16 !max-h-16",
                             )}
                           >
                             {item.itemType === "folder" ? (
                               <Droppable droppableId={item.id}>
-                                {(provided, snapshot) => (
+                                {(droppableProvided, droppableSnapshot) => (
                                   <TableCell
-                                    ref={provided.innerRef}
-                                    {...provided.droppableProps}
+                                    ref={droppableProvided.innerRef}
+                                    {...droppableProvided.droppableProps}
                                     className={cn(
-                                      "cursor-pointer font-medium",
-                                      snapshot.isDraggingOver &&
-                                        "h-10 bg-gray-100 dark:bg-neutral-800",
+                                      "!h-16 !max-h-16 cursor-pointer font-medium",
+                                      droppableSnapshot.isDraggingOver &&
+                                        "!h-16 !max-h-16 bg-gray-100 dark:bg-neutral-800",
                                     )}
                                     onClick={() =>
                                       item.itemType === "script"
@@ -206,6 +211,7 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                                           )
                                     }
                                   >
+                                    {droppableProvided.placeholder}
                                     <div className="flex items-center gap-4">
                                       <Folder className="size-[14px]" />
                                       {item.name}
@@ -338,7 +344,7 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                         )}
                       </Draggable>
                     ))}
-                    {/* {provided.placeholder} */}
+                    {droppableProvided.placeholder}
                   </TableBody>
                 </Table>
               </div>

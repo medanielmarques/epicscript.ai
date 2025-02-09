@@ -80,7 +80,7 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
     onSuccess: () => onRefresh(),
   })
 
-  const handleItemClick = (id: string, type: "folder" | "script") => {
+  const handleItemClick = (id: string, type: ItemType) => {
     if (type === "script") {
       router.push(`/editor/${id}`)
     } else {
@@ -88,10 +88,7 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
     }
   }
 
-  const handleRename = (id: string, type: ItemType, currentName: string) => {
-    const newName = window.prompt("Enter new name", currentName)
-    if (!newName) return
-
+  const handleRename = (id: string, type: ItemType, newName: string) => {
     if (type === "folder") {
       updateFolderMutation.mutate({ id, name: newName })
     } else {
@@ -100,8 +97,6 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
   }
 
   const handleDelete = async (id: string, type: ItemType) => {
-    if (!window.confirm("Are you sure you want to delete this item?")) return
-
     if (type === "folder") {
       await deleteFolderMutation.mutateAsync({ id })
     } else {
@@ -255,54 +250,77 @@ function ActionButtons({
   onRename: (id: string, type: ItemType, name: string) => void
   onDelete: (id: string, type: ItemType) => void
 }) {
-  const [isEditing, setIsEditing] = useState(false)
-  const [newName, setNewName] = useState(item.name ?? "")
+  const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false)
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
+  const [newName, setNewName] = useState(item.name ?? "")
 
   const handleRename = () => {
     if (newName.trim()) {
       onRename(item.id, item.itemType, newName)
+      setIsRenameDialogOpen(false)
     }
-    setIsEditing(false)
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") {
       handleRename()
-    } else if (e.key === "Escape") {
-      setIsEditing(false)
-      setNewName(item.name ?? "")
     }
   }
 
   return (
     <TableCell>
       <div className="flex items-center gap-2">
-        {isEditing ? (
-          <div className="flex items-center gap-2">
-            <Input
-              value={newName}
-              onChange={(e) => setNewName(e.target.value)}
-              onKeyDown={handleKeyDown}
-              onBlur={handleRename}
-              autoFocus
-              className="h-8 w-[200px]"
-              data-testid="rename-input"
-            />
-          </div>
-        ) : (
-          <Button
-            variant="ghost"
-            className="h-8 w-8 p-0"
-            onClick={() => {
-              setNewName(item.name ?? "")
-              setIsEditing(true)
-            }}
-            data-testid="rename-button"
-          >
-            <Edit className="h-4 w-4" />
-          </Button>
-        )}
+        <Dialog open={isRenameDialogOpen} onOpenChange={setIsRenameDialogOpen}>
+          <DialogTrigger asChild>
+            <Button
+              variant="ghost"
+              className="h-8 w-8 p-0"
+              onClick={() => setNewName(item.name ?? "")}
+              data-testid="rename-button"
+            >
+              <Edit className="h-4 w-4" />
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>
+                Rename {item.itemType === "folder" ? "folder" : "script"}
+              </DialogTitle>
+              <DialogDescription>
+                Enter a new name for this {item.itemType}.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="py-4">
+              <Input
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+                onKeyDown={handleKeyDown}
+                autoFocus
+                placeholder={
+                  item.itemType === "folder" ? "Folder name" : "Script name"
+                }
+                data-testid="rename-input"
+              />
+            </div>
+            <DialogFooter>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setNewName(item.name ?? "")
+                  setIsRenameDialogOpen(false)
+                }}
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={handleRename}
+                data-testid="confirm-rename-button"
+              >
+                Rename
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
 
         <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
           <DialogTrigger asChild>
@@ -316,11 +334,11 @@ function ActionButtons({
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Você tem certeza?</DialogTitle>
+              <DialogTitle>Are you sure?</DialogTitle>
               <DialogDescription>
                 {item.itemType === "folder"
-                  ? "Esta pasta e todo seu conteúdo serão excluídos permanentemente."
-                  : "Este script será excluído permanentemente."}
+                  ? "This folder and all its contents will be permanently deleted."
+                  : "This script will be permanently deleted."}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
@@ -328,7 +346,7 @@ function ActionButtons({
                 variant="ghost"
                 onClick={() => setIsDeleteDialogOpen(false)}
               >
-                Cancelar
+                Cancel
               </Button>
               <Button
                 variant="destructive"
@@ -338,7 +356,7 @@ function ActionButtons({
                 }}
                 data-testid="confirm-delete-button"
               >
-                Excluir
+                Delete
               </Button>
             </DialogFooter>
           </DialogContent>

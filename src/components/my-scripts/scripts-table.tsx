@@ -157,7 +157,7 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
   return (
     <>
       <DragDropContext onDragEnd={handleDragEnd}>
-        <Droppable droppableId={folderId} mode="standard">
+        <Droppable droppableId={folderId} mode="standard" isDropDisabled>
           {(provided) => (
             <div ref={provided.innerRef} {...provided.droppableProps}>
               <div className="rounded-md border">
@@ -195,7 +195,8 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                                     {...provided.droppableProps}
                                     className={cn(
                                       "cursor-pointer font-medium",
-                                      snapshot.isDraggingOver && "bg-gray-100",
+                                      snapshot.isDraggingOver &&
+                                        "h-10 bg-gray-100 dark:bg-neutral-800",
                                     )}
                                     onClick={() =>
                                       item.itemType === "script"
@@ -337,7 +338,7 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                         )}
                       </Draggable>
                     ))}
-                    {provided.placeholder}
+                    {/* {provided.placeholder} */}
                   </TableBody>
                 </Table>
               </div>

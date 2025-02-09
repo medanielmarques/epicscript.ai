@@ -114,18 +114,29 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
     const item = items.find((item) => item.id === draggableId)
     if (!item) return
 
-    // Commented out as per original code
-    // if (item.itemType === "script") {
-    //   changeScriptParentFolderMutation.mutate({
-    //     scriptId: draggableId,
-    //     folderId: destinationFolderId,
-    //   })
-    // } else {
-    //   changeFolderParentFolderMutation.mutate({
-    //     folderId: draggableId,
-    //     parentFolderId: destinationFolderId,
-    //   })
-    // }
+    const destinationItem = items.find(
+      (item) => item.id === destinationFolderId,
+    )
+    if (
+      destinationFolderId &&
+      (destinationItem?.itemType === "script" ||
+        draggableId === destinationFolderId)
+    )
+      return
+
+    if (item.itemType === "script") {
+      changeScriptParentFolderMutation.mutate({
+        scriptId: draggableId,
+        folderId: destinationFolderId,
+      })
+    } else {
+      if (destinationFolderId && destinationItem?.itemType === "folder") {
+        changeFolderParentFolderMutation.mutate({
+          folderId: draggableId,
+          parentFolderId: destinationFolderId,
+        })
+      }
+    }
   }
 
   return (

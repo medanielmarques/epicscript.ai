@@ -1,5 +1,15 @@
 import { Button } from "@/components/ui/button"
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -19,6 +29,7 @@ import { api } from "@/utils/api"
 import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd"
 import { Edit, Folder, NotebookPen, Trash2 } from "lucide-react"
 import { useRouter } from "next/router"
+import { useState } from "react"
 
 type ItemType = "folder" | "script"
 
@@ -244,23 +255,94 @@ function ActionButtons({
   onRename: (id: string, type: ItemType, name: string) => void
   onDelete: (id: string, type: ItemType) => void
 }) {
+  const [isEditing, setIsEditing] = useState(false)
+  const [newName, setNewName] = useState(item.name ?? "")
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
+
+  const handleRename = () => {
+    if (newName.trim()) {
+      onRename(item.id, item.itemType, newName)
+    }
+    setIsEditing(false)
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") {
+      handleRename()
+    } else if (e.key === "Escape") {
+      setIsEditing(false)
+      setNewName(item.name ?? "")
+    }
+  }
+
   return (
     <TableCell>
       <div className="flex items-center gap-2">
-        <Button
-          variant="ghost"
-          className="h-8 w-8 p-0"
-          onClick={() => onRename(item.id, item.itemType, item.name ?? "")}
-        >
-          <Edit className="h-4 w-4" />
-        </Button>
-        <Button
-          variant="ghost"
-          className="h-8 w-8 p-0 hover:text-red-500"
-          onClick={() => onDelete(item.id, item.itemType)}
-        >
-          <Trash2 className="h-4 w-4" />
-        </Button>
+        {isEditing ? (
+          <div className="flex items-center gap-2">
+            <Input
+              value={newName}
+              onChange={(e) => setNewName(e.target.value)}
+              onKeyDown={handleKeyDown}
+              onBlur={handleRename}
+              autoFocus
+              className="h-8 w-[200px]"
+              data-testid="rename-input"
+            />
+          </div>
+        ) : (
+          <Button
+            variant="ghost"
+            className="h-8 w-8 p-0"
+            onClick={() => {
+              setNewName(item.name ?? "")
+              setIsEditing(true)
+            }}
+            data-testid="rename-button"
+          >
+            <Edit className="h-4 w-4" />
+          </Button>
+        )}
+
+        <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+          <DialogTrigger asChild>
+            <Button
+              variant="ghost"
+              className="h-8 w-8 p-0 hover:text-red-500"
+              data-testid="delete-button"
+            >
+              <Trash2 className="h-4 w-4" />
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Você tem certeza?</DialogTitle>
+              <DialogDescription>
+                {item.itemType === "folder"
+                  ? "Esta pasta e todo seu conteúdo serão excluídos permanentemente."
+                  : "Este script será excluído permanentemente."}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button
+                variant="ghost"
+                onClick={() => setIsDeleteDialogOpen(false)}
+              >
+                Cancelar
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={() => {
+                  onDelete(item.id, item.itemType)
+                  setIsDeleteDialogOpen(false)
+                }}
+                data-testid="confirm-delete-button"
+              >
+                Excluir
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
     </TableCell>
   )

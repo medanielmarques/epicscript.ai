@@ -202,37 +202,58 @@ function StatusCell({
         onValueChange={(value) => onStatusChange(item.id, value)}
       >
         <SelectTrigger
-          className={cn(
-            "w-[130px] border-none bg-secondary/50 text-sm font-medium",
-            {
-              "bg-gray-500/10 text-gray-600": item.status === "draft",
-              "bg-blue-500/10 text-blue-600": item.status === "reviewed",
-              "bg-green-500/10 text-green-600": item.status === "finished",
-              "bg-purple-500/10 text-purple-600": item.status === "recorded",
-              "bg-orange-500/10 text-orange-600": item.status === "edited",
-              "bg-teal-500/10 text-teal-600": item.status === "published",
-            },
-          )}
+          className={cn("w-[130px] border-none text-sm font-medium", {
+            "bg-gray-500/10 text-gray-600 dark:bg-gray-500/20 dark:text-gray-400":
+              item.status === "draft",
+            "bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400":
+              item.status === "reviewed",
+            "bg-green-500/10 text-green-600 dark:bg-green-500/20 dark:text-green-400":
+              item.status === "finished",
+            "bg-purple-500/10 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400":
+              item.status === "recorded",
+            "bg-orange-500/10 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400":
+              item.status === "edited",
+            "bg-teal-500/10 text-teal-600 dark:bg-teal-500/20 dark:text-teal-400":
+              item.status === "published",
+          })}
         >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="draft" className="text-muted-foreground">
+          <SelectItem
+            value="draft"
+            className="text-gray-600 dark:text-gray-400"
+          >
             Draft
           </SelectItem>
-          <SelectItem value="reviewed" className="text-blue-600">
+          <SelectItem
+            value="reviewed"
+            className="text-blue-600 dark:text-blue-400"
+          >
             Reviewed
           </SelectItem>
-          <SelectItem value="finished" className="text-green-600">
+          <SelectItem
+            value="finished"
+            className="text-green-600 dark:text-green-400"
+          >
             Finished
           </SelectItem>
-          <SelectItem value="recorded" className="text-purple-600">
+          <SelectItem
+            value="recorded"
+            className="text-purple-600 dark:text-purple-400"
+          >
             Recorded
           </SelectItem>
-          <SelectItem value="edited" className="text-orange-600">
+          <SelectItem
+            value="edited"
+            className="text-orange-600 dark:text-orange-400"
+          >
             Edited
           </SelectItem>
-          <SelectItem value="published" className="text-teal-600">
+          <SelectItem
+            value="published"
+            className="text-teal-600 dark:text-teal-400"
+          >
             Published
           </SelectItem>
         </SelectContent>
@@ -274,7 +295,7 @@ function ActionButtons({
           <DialogTrigger asChild>
             <Button
               variant="ghost"
-              className="h-8 w-8 p-0"
+              className="h-8 w-8 p-0 hover:bg-secondary"
               onClick={() => setNewName(item.name ?? "")}
               data-testid="rename-button"
             >
@@ -326,7 +347,7 @@ function ActionButtons({
           <DialogTrigger asChild>
             <Button
               variant="ghost"
-              className="h-8 w-8 p-0 hover:text-red-500"
+              className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/20"
               data-testid="delete-button"
             >
               <Trash2 className="h-4 w-4" />

@@ -32,8 +32,6 @@ export const env = createEnv({
     NEXT_PUBLIC_SUPABASE_URL: z.string(),
     NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string(),
 
-    NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID: z.string(),
-
     NEXT_PUBLIC_IS_E2E_TEST: z.preprocess(
       (str) => str === "true",
       z.boolean().default(false),
@@ -60,9 +58,6 @@ export const env = createEnv({
 
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-
-    NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID:
-      process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID,
 
     IS_E2E_TEST: process.env.IS_E2E_TEST,
     NEXT_PUBLIC_IS_E2E_TEST: process.env.NEXT_PUBLIC_IS_E2E_TEST,

@@ -1,3 +1,4 @@
+import { checkRateLimit } from "@/server/api/middleware/rate-limit"
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
 import { changeFolderParentFolder } from "@/server/api/use-cases/folders/change-folder-parent-folder"
 import { createFolder } from "@/server/api/use-cases/folders/create-folder"
@@ -15,6 +16,7 @@ export const foldersRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ ctx, input }) => {
+      await checkRateLimit(ctx.user.id, "folder.create")
       return createFolder({
         ...input,
         userId: ctx.user.id,
@@ -24,6 +26,7 @@ export const foldersRouter = createTRPCRouter({
   getFolderContent: protectedProcedure
     .input(z.object({ folderId: z.string() }))
     .query(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "folder.getFolderContent")
       return getFolderContent({
         userId: ctx.user.id,
         ...input,
@@ -38,19 +41,22 @@ export const foldersRouter = createTRPCRouter({
         parentId: z.string().optional(),
       }),
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "folder.update")
       return updateFolder(input)
     }),
 
   delete: protectedProcedure
     .input(z.object({ id: z.string() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "folder.delete")
       return deleteFolder(input)
     }),
 
   changeParentFolder: protectedProcedure
     .input(z.object({ folderId: z.string(), parentFolderId: z.string() }))
     .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "folder.changeParentFolder")
       return changeFolderParentFolder({
         userId: ctx.user.id,
         ...input,

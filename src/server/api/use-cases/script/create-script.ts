@@ -33,6 +33,7 @@ export async function createScript({
   await db.insert(scriptFolders).values({
     scriptId: script[0]?.id,
     folderId: folderId === "home" ? null : folderId,
+    userId,
   })
 
   return { success: true, id: script[0]?.id }

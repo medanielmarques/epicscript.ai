@@ -274,10 +274,7 @@ export default function ScriptsFoldersPage() {
           </div>
         ) : !filteredContent?.length ? (
           <div className="py-12 text-center">
-            <p className="text-muted-foreground">
-              Create your first script!
-              {/* TODO: Add a button to create a new script or folder here */}
-            </p>
+            <p className="text-muted-foreground">Create your first script!</p>
           </div>
         ) : (
           <ScriptsTable

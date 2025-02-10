@@ -70,43 +70,11 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
       onSuccess: () => onRefresh(),
     })
 
-  const updateFolderMutation = api.folders.update.useMutation({
-    onSuccess: () => onRefresh(),
-  })
-
-  const updateScriptMutation = api.script.update.useMutation({
-    onSuccess: () => onRefresh(),
-  })
-
-  const deleteFolderMutation = api.folders.delete.useMutation({
-    onSuccess: () => onRefresh(),
-  })
-
-  const deleteScriptMutation = api.script.delete.useMutation({
-    onSuccess: () => onRefresh(),
-  })
-
   const handleItemClick = (id: string, type: ItemType) => {
     if (type === "script") {
       router.push(`/editor/${id}`)
     } else {
       router.push(`/scripts/folder/${id}`)
-    }
-  }
-
-  const handleRename = (id: string, type: ItemType, newName: string) => {
-    if (type === "folder") {
-      updateFolderMutation.mutate({ id, name: newName })
-    } else {
-      updateScriptMutation.mutate({ id, title: newName })
-    }
-  }
-
-  const handleDelete = async (id: string, type: ItemType) => {
-    if (type === "folder") {
-      await deleteFolderMutation.mutateAsync({ id })
-    } else {
-      await deleteScriptMutation.mutateAsync({ id })
     }
   }
 
@@ -176,8 +144,6 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                       item={item}
                       index={index}
                       onStatusChange={handleStatusChange}
-                      onRename={handleRename}
-                      onDelete={handleDelete}
                       onItemClick={handleItemClick}
                     />
                   ))}
@@ -189,6 +155,81 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
         )}
       </Droppable>
     </DragDropContext>
+  )
+}
+
+function TableRowItem({
+  item,
+  index,
+  onStatusChange,
+  onItemClick,
+}: {
+  item: Item
+  index: number
+  onStatusChange: (id: string, status: string) => void
+  onItemClick: (id: string, type: ItemType) => void
+}) {
+  return (
+    <Draggable key={item.id} draggableId={item.id} index={index}>
+      {(provided, snapshot) => (
+        <TableRow
+          ref={provided.innerRef}
+          {...provided.draggableProps}
+          {...provided.dragHandleProps}
+          className={cn(
+            snapshot.isDragging &&
+              "!h-16 !max-h-16 items-center justify-between",
+          )}
+        >
+          {item.itemType === "folder" ? (
+            <Droppable droppableId={item.id}>
+              {(droppableProvided, droppableSnapshot) => (
+                <TableCell
+                  ref={droppableProvided.innerRef}
+                  {...droppableProvided.droppableProps}
+                  className={cn(
+                    "!h-16 !max-h-16 cursor-pointer font-medium",
+                    droppableSnapshot.isDraggingOver &&
+                      "!h-16 !max-h-16 bg-gray-100 dark:bg-neutral-800",
+                  )}
+                  onClick={() => onItemClick(item.id, item.itemType)}
+                >
+                  {droppableProvided.placeholder}
+                  <div className="flex items-center gap-4">
+                    <Folder className="size-[14px]" />
+                    {item.name}
+                  </div>
+                </TableCell>
+              )}
+            </Droppable>
+          ) : (
+            <TableCell onClick={() => onItemClick(item.id, item.itemType)}>
+              <div className="flex items-center gap-4">
+                <NotebookPen className="size-[14px]" />
+                {item.name}
+              </div>
+            </TableCell>
+          )}
+
+          <StatusCell item={item} onStatusChange={onStatusChange} />
+
+          <TableCell>
+            {item.updatedAt
+              ? new Date(item.updatedAt).toLocaleDateString(
+                  navigator.language,
+                  {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  },
+                )
+              : "-"}
+          </TableCell>
+
+          <ActionButtons item={item} />
+        </TableRow>
+      )}
+    </Draggable>
   )
 }
 
@@ -268,45 +309,82 @@ function StatusCell({
   )
 }
 
-function ActionButtons({
-  item,
-  onRename,
-  onDelete,
-}: {
-  item: Item
-  onRename: (id: string, type: ItemType, name: string) => void
-  onDelete: (id: string, type: ItemType) => void
-}) {
+function ActionButtons({ item }: { item: Item }) {
+  const utils = api.useUtils()
+
+  function invalidateFolderContent() {
+    utils.folders.getFolderContent.invalidate()
+  }
+
+  const updateFolderMutation = api.folders.update.useMutation({
+    onSuccess: () => {
+      invalidateFolderContent()
+      setIsRenameDialogOpen(false)
+    },
+  })
+
+  const updateScriptMutation = api.script.update.useMutation({
+    onSuccess: () => {
+      invalidateFolderContent()
+      setIsRenameDialogOpen(false)
+    },
+  })
+
+  const deleteFolderMutation = api.folders.delete.useMutation({
+    onSuccess: () => invalidateFolderContent(),
+  })
+
+  const deleteScriptMutation = api.script.delete.useMutation({
+    onSuccess: () => invalidateFolderContent(),
+  })
+
   const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false)
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
   const [newName, setNewName] = useState(item.name ?? "")
+  const isLoadingRename =
+    updateFolderMutation.isPending || updateScriptMutation.isPending
+  const isLoadingDelete =
+    deleteFolderMutation.isPending || deleteScriptMutation.isPending
 
   const handleRename = () => {
-    if (newName.trim()) {
-      onRename(item.id, item.itemType, newName)
-      setIsRenameDialogOpen(false)
+    if (!newName) return
+
+    if (item.itemType === "folder") {
+      updateFolderMutation.mutate({ id: item.id, name: newName })
+    } else {
+      updateScriptMutation.mutate({ id: item.id, title: newName })
+    }
+  }
+
+  const handleDelete = () => {
+    if (item.itemType === "folder") {
+      deleteFolderMutation.mutate({ id: item.id })
+    } else {
+      deleteScriptMutation.mutate({ id: item.id })
     }
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") {
-      handleRename()
-    }
+    if (e.key === "Enter") handleRename()
   }
 
   return (
     <TableCell>
       <div className="flex items-center gap-2">
         <Dialog open={isRenameDialogOpen} onOpenChange={setIsRenameDialogOpen}>
-          <TooltipProvider delayDuration={0}>
+          <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
                 <DialogTrigger asChild>
                   <Button
                     variant="ghost"
-                    className="h-8 w-8 p-0 hover:bg-secondary"
-                    onClick={() => setNewName(item.name ?? "")}
-                    data-testid="rename-button"
+                    size="icon"
+                    onClick={() => {
+                      setNewName(item.name ?? "")
+                      setIsRenameDialogOpen(true)
+                    }}
+                    className="h-8 w-8"
+                    disabled={isLoadingRename}
                   >
                     <Edit className="h-4 w-4" />
                   </Button>
@@ -336,6 +414,7 @@ function ActionButtons({
                   item.itemType === "folder" ? "Folder name" : "Script name"
                 }
                 data-testid="rename-input"
+                disabled={isLoadingRename}
               />
             </div>
             <DialogFooter>
@@ -345,14 +424,21 @@ function ActionButtons({
                   setNewName(item.name ?? "")
                   setIsRenameDialogOpen(false)
                 }}
+                disabled={isLoadingRename}
               >
                 Cancel
               </Button>
               <Button
-                onClick={handleRename}
+                onClick={() => void handleRename()}
                 data-testid="confirm-rename-button"
+                disabled={isLoadingRename}
+                className="w-20"
               >
-                Rename
+                {isLoadingRename ? (
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                ) : (
+                  "Rename"
+                )}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -395,97 +481,21 @@ function ActionButtons({
               </Button>
               <Button
                 variant="destructive"
-                onClick={() => {
-                  onDelete(item.id, item.itemType)
-                  setIsDeleteDialogOpen(false)
-                }}
+                onClick={handleDelete}
+                className="w-20"
                 data-testid="confirm-delete-button"
+                disabled={isLoadingDelete}
               >
-                Delete
+                {isLoadingDelete ? (
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                ) : (
+                  "Delete"
+                )}
               </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
       </div>
     </TableCell>
-  )
-}
-
-function TableRowItem({
-  item,
-  index,
-  onStatusChange,
-  onRename,
-  onDelete,
-  onItemClick,
-}: {
-  item: Item
-  index: number
-  onStatusChange: (id: string, status: string) => void
-  onRename: (id: string, type: ItemType, name: string) => void
-  onDelete: (id: string, type: ItemType) => void
-  onItemClick: (id: string, type: ItemType) => void
-}) {
-  return (
-    <Draggable key={item.id} draggableId={item.id} index={index}>
-      {(provided, snapshot) => (
-        <TableRow
-          ref={provided.innerRef}
-          {...provided.draggableProps}
-          {...provided.dragHandleProps}
-          className={cn(
-            snapshot.isDragging &&
-              "!h-16 !max-h-16 items-center justify-between",
-          )}
-        >
-          {item.itemType === "folder" ? (
-            <Droppable droppableId={item.id}>
-              {(droppableProvided, droppableSnapshot) => (
-                <TableCell
-                  ref={droppableProvided.innerRef}
-                  {...droppableProvided.droppableProps}
-                  className={cn(
-                    "!h-16 !max-h-16 cursor-pointer font-medium",
-                    droppableSnapshot.isDraggingOver &&
-                      "!h-16 !max-h-16 bg-gray-100 dark:bg-neutral-800",
-                  )}
-                  onClick={() => onItemClick(item.id, item.itemType)}
-                >
-                  {droppableProvided.placeholder}
-                  <div className="flex items-center gap-4">
-                    <Folder className="size-[14px]" />
-                    {item.name}
-                  </div>
-                </TableCell>
-              )}
-            </Droppable>
-          ) : (
-            <TableCell onClick={() => onItemClick(item.id, item.itemType)}>
-              <div className="flex items-center gap-4">
-                <NotebookPen className="size-[14px]" />
-                {item.name}
-              </div>
-            </TableCell>
-          )}
-
-          <StatusCell item={item} onStatusChange={onStatusChange} />
-
-          <TableCell>
-            {item.updatedAt
-              ? new Date(item.updatedAt).toLocaleDateString(
-                  navigator.language,
-                  {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  },
-                )
-              : "-"}
-          </TableCell>
-
-          <ActionButtons item={item} onRename={onRename} onDelete={onDelete} />
-        </TableRow>
-      )}
-    </Draggable>
   )
 }

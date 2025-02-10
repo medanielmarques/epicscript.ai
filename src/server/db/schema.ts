@@ -51,6 +51,12 @@ export const scriptFolders = pgTable(
       onDelete: "cascade",
     }),
     folderId: text("folder_id").references(() => folders.id),
+    userId: text("user_id").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+    deletedAt: timestamp("deleted_at"),
   },
   (table) => {
     return {

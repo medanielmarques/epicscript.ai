@@ -1,3 +1,4 @@
+import { env } from "@/env"
 import { db } from "@/server/db"
 import { folders } from "@/server/db/schema"
 
@@ -10,6 +11,10 @@ export async function createFolder({
   name: string
   parentId?: string | undefined
 }) {
+  if (env.NODE_ENV === "development") {
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+  }
+
   try {
     await db.insert(folders).values({
       userId,

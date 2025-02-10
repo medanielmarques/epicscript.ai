@@ -1,3 +1,4 @@
+import { env } from "@/env"
 import { db } from "@/server/db"
 import { scripts } from "@/server/db/schema"
 import { encrypt } from "@/utils/encryption"
@@ -22,6 +23,10 @@ export async function updateScript({
   status,
 }: UpdateScriptInput) {
   try {
+    if (env.NODE_ENV === "development") {
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+    }
+
     const updateData: Record<string, any> = {}
 
     if (title) {

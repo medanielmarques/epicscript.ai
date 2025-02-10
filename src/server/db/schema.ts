@@ -59,21 +59,6 @@ export const scriptFolders = pgTable(
   },
 )
 
-export const scriptTags = pgTable(
-  "script_tags",
-  {
-    scriptId: text("script_id")
-      .notNull()
-      .references(() => scripts.id, { onDelete: "cascade" }),
-    tag: text("tag").notNull(),
-  },
-  (table) => {
-    return {
-      pk: unique().on(table.scriptId, table.tag),
-    }
-  },
-)
-
 export const scripts = pgTable("scripts", {
   id: text("id").primaryKey().$default(nanoid()),
   userId: text("user_id").notNull(),

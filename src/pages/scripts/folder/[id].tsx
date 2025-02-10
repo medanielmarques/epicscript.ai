@@ -7,31 +7,9 @@ import {
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
-import {
-  ChevronRight,
-  Edit,
-  Folder,
-  NotebookPen,
-  PlusCircle,
-  Trash2,
-} from "lucide-react"
+import { ChevronRight, Folder, Loader2, PlusCircle } from "lucide-react"
 import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
 
@@ -264,16 +242,26 @@ export default function ScriptsFoldersPage() {
                 variant="outline"
                 onClick={handleCreateFolder}
                 className="flex items-center gap-2"
+                disabled={createFolderMutation.isPending}
               >
-                <Folder className="h-5 w-5" />
+                {createFolderMutation.isPending ? (
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                ) : (
+                  <Folder className={cn("h-5 w-5")} />
+                )}
                 New Folder
               </Button>
               <Button
                 data-testid="create-script-button"
                 onClick={handleCreateScript}
                 className="flex items-center gap-2"
+                disabled={createScriptMutation.isPending}
               >
-                <PlusCircle className="h-5 w-5" />
+                {createScriptMutation.isPending ? (
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                ) : (
+                  <PlusCircle className={cn("h-5 w-5")} />
+                )}
                 New Script
               </Button>
             </div>

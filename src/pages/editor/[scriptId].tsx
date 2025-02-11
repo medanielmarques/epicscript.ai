@@ -1,4 +1,5 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
+import { FloatingInput } from "@/components/editor/floating-input"
 import { Header } from "@/components/editor/header"
 import { SuggestionMenu } from "@/components/editor/suggestion-menu"
 import { ResearchSidebar } from "@/components/research/research-sidebar"
@@ -91,6 +92,7 @@ export default function EditorPage() {
           isRightSidebarCollapsed={script?.isRightSidebarCollapsed ?? false}
         />
       </div>
+      <FloatingInput />
     </div>
   )
 }

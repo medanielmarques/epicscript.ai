@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 import {
   Bot,
+  Check,
   ChevronDown,
   Mic,
   Pencil,
@@ -73,7 +74,7 @@ export function FloatingInput() {
           <Button
             variant="ghost"
             size="sm"
-            className="flex h-10 items-center gap-2 rounded-full border px-3 text-xs font-medium text-muted-foreground hover:bg-muted"
+            className="flex h-10 items-center gap-2 rounded-full border px-3 text-sm font-medium text-muted-foreground hover:bg-muted"
           >
             <div className="flex items-center gap-1.5">
               {selectedMode.icon}
@@ -94,18 +95,25 @@ export function FloatingInput() {
                 key={mode.id}
                 variant="ghost"
                 className={cn(
-                  "flex h-auto items-start justify-start gap-2 px-2 py-1.5 text-left",
+                  "flex h-auto items-center justify-between gap-2 px-2 py-1.5 text-left",
                   selectedMode.id === mode.id && "bg-muted",
                 )}
                 onClick={() => setSelectedMode(mode)}
               >
-                <div className="mt-0.5">{mode.icon}</div>
-                <div className="flex flex-col items-start gap-1">
-                  <span className="text-sm font-medium">{mode.name}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {mode.description}
-                  </span>
+                <div className="flex items-center gap-2">
+                  {mode.icon}
+                  <div className="flex flex-col">
+                    <span className="text-sm font-medium leading-none">
+                      {mode.name}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {mode.description}
+                    </span>
+                  </div>
                 </div>
+                {selectedMode.id === mode.id && (
+                  <Check className="h-4 w-4 shrink-0 text-primary" />
+                )}
               </Button>
             ))}
           </div>

@@ -468,7 +468,7 @@ function ActionButtons({ item }: { item: Item }) {
               <DialogTitle>Are you sure?</DialogTitle>
               <DialogDescription>
                 {item.itemType === "folder"
-                  ? "This folder and all its contents will be permanently deleted."
+                  ? "This folder and all its content (scripts and subfolders) will be permanently deleted."
                   : "This script will be permanently deleted."}
               </DialogDescription>
             </DialogHeader>

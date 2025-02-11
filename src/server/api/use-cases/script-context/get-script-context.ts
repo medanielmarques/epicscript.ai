@@ -8,7 +8,7 @@ export async function getScriptContext({ scriptId }: { scriptId: string }) {
       where: eq(scriptContext.scriptId, scriptId),
     })
 
-    return context
+    return context ?? null
   } catch (error) {
     console.error("Error getting script context:", error)
     throw error

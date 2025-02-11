@@ -1,34 +1,120 @@
 import { Button } from "@/components/ui/button"
-import { Switch } from "@/components/ui/switch"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
-import { Mic } from "lucide-react"
+import {
+  Bot,
+  ChevronDown,
+  Mic,
+  Pencil,
+  Search,
+  Sparkles,
+  Type,
+} from "lucide-react"
 import { useState } from "react"
 
+type Mode = {
+  id: string
+  name: string
+  description: string
+  icon: React.ReactNode
+  placeholder: string
+}
+
+const modes: Mode[] = [
+  {
+    id: "research",
+    name: "Research",
+    description: "Research about a specific topic",
+    icon: <Search className="h-4 w-4" />,
+    placeholder: "Research about a topic for your script...",
+  },
+  {
+    id: "ask",
+    name: "Ask",
+    description: "Ask questions about your script",
+    icon: <Bot className="h-4 w-4" />,
+    placeholder: "Ask anything about your script...",
+  },
+  {
+    id: "continue",
+    name: "Continue",
+    description: "Continue writing your script",
+    icon: <Type className="h-4 w-4" />,
+    placeholder: "Continue writing from here...",
+  },
+  {
+    id: "improve",
+    name: "Improve",
+    description: "Improve a section of your script",
+    icon: <Sparkles className="h-4 w-4" />,
+    placeholder: "Describe how you want to improve the script...",
+  },
+  {
+    id: "rewrite",
+    name: "Rewrite",
+    description: "Rewrite a section of your script",
+    icon: <Pencil className="h-4 w-4" />,
+    placeholder: "Describe how you want to rewrite the section...",
+  },
+]
+
 export function FloatingInput() {
-  const [mode, setMode] = useState<"ask" | "write">("ask")
+  const [selectedMode, setSelectedMode] = useState<Mode>(modes[0])
 
   return (
     <div className="fixed bottom-6 left-1/2 z-50 flex w-full max-w-[600px] -translate-x-1/2 items-center gap-2 rounded-full border bg-background px-4 py-1 shadow-lg">
-      <div className="flex items-center gap-2">
-        <Switch
-          checked={mode === "write"}
-          onCheckedChange={(checked) => setMode(checked ? "write" : "ask")}
-          className="data-[state=checked]:bg-primary"
-          data-testid="mode-toggle"
-        />
-        <span className="text-xs font-medium text-muted-foreground">
-          {mode === "ask" ? "Ask" : "Write"}
-        </span>
-      </div>
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium text-muted-foreground hover:bg-muted"
+          >
+            <div className="flex items-center gap-1.5">
+              {selectedMode.icon}
+              {selectedMode.name}
+            </div>
+            <ChevronDown className="h-3 w-3" />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent
+          className="w-[280px] p-2"
+          align="start"
+          side="top"
+          sideOffset={20}
+        >
+          <div className="flex flex-col gap-1">
+            {modes.map((mode) => (
+              <Button
+                key={mode.id}
+                variant="ghost"
+                className={cn(
+                  "flex h-auto items-start justify-start gap-2 px-2 py-1.5 text-left",
+                  selectedMode.id === mode.id && "bg-muted",
+                )}
+                onClick={() => setSelectedMode(mode)}
+              >
+                <div className="mt-0.5">{mode.icon}</div>
+                <div className="flex flex-col items-start gap-1">
+                  <span className="text-sm font-medium">{mode.name}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {mode.description}
+                  </span>
+                </div>
+              </Button>
+            ))}
+          </div>
+        </PopoverContent>
+      </Popover>
 
       <Textarea
         className="flex h-14 min-h-0 flex-1 resize-none items-center border-0 bg-transparent pt-4 leading-none focus-visible:ring-0 focus-visible:ring-offset-0 md:text-base"
-        placeholder={
-          mode === "ask"
-            ? "Ask something about the script"
-            : "Write what you want to add"
-        }
+        placeholder={selectedMode.placeholder}
         data-testid="floating-input"
         rows={1}
       />

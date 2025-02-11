@@ -16,21 +16,27 @@ export default function EditorPage() {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 
-  const { data: script, isLoading } = api.script.get.useQuery(
+  const {
+    data: script,
+    isLoading,
+    error,
+  } = api.script.get.useQuery(
     {
       id: scriptId,
     },
     {
       enabled: !!scriptId,
       refetchOnWindowFocus: false,
+      retry: false, // Não tentar novamente em caso de erro
     },
   )
 
   useEffect(() => {
-    if (!isLoading && !script) {
+    if (error) {
+      console.log("Redirecting to home because script not found")
       router.replace("/scripts/folder/home")
     }
-  }, [script, isLoading, router])
+  }, [script, isLoading, router, scriptId, error])
 
   const editor = useScriptEditor()
   const {

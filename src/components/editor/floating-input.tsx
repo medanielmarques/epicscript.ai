@@ -67,13 +67,13 @@ export function FloatingInput() {
   const [selectedMode, setSelectedMode] = useState<Mode>(modes[0])
 
   return (
-    <div className="fixed bottom-6 left-1/2 z-50 flex w-full max-w-[600px] -translate-x-1/2 items-center gap-2 rounded-full border bg-background px-4 py-1 shadow-lg">
+    <div className="fixed bottom-6 left-1/2 z-50 flex w-full max-w-3xl -translate-x-1/2 items-center gap-2 rounded-full border bg-background px-4 py-1 shadow-lg">
       <Popover>
         <PopoverTrigger asChild>
           <Button
             variant="ghost"
             size="sm"
-            className="flex h-8 items-center gap-2 rounded-full px-3 text-xs font-medium text-muted-foreground hover:bg-muted"
+            className="flex h-10 items-center gap-2 rounded-full border px-3 text-xs font-medium text-muted-foreground hover:bg-muted"
           >
             <div className="flex items-center gap-1.5">
               {selectedMode.icon}

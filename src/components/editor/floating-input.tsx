@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button"
+import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
+import { cn } from "@/lib/utils"
 import { Mic } from "lucide-react"
 import { useState } from "react"
 
@@ -8,15 +10,18 @@ export function FloatingInput() {
 
   return (
     <div className="fixed bottom-6 left-1/2 z-50 flex w-full max-w-[600px] -translate-x-1/2 items-center gap-2 rounded-full border bg-background px-4 py-1 shadow-lg">
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => setMode(mode === "ask" ? "write" : "ask")}
-        className="h-8 shrink-0 rounded-full px-3 text-sm font-medium text-muted-foreground hover:bg-transparent hover:text-primary"
-        data-testid="mode-toggle"
-      >
-        {mode === "ask" ? "Ask" : "Write"}
-      </Button>
+      <div className="flex items-center gap-2">
+        <Switch
+          checked={mode === "write"}
+          onCheckedChange={(checked) => setMode(checked ? "write" : "ask")}
+          className="data-[state=checked]:bg-primary"
+          data-testid="mode-toggle"
+        />
+        <span className="text-xs font-medium text-muted-foreground">
+          {mode === "ask" ? "Ask" : "Write"}
+        </span>
+      </div>
+
       <Textarea
         className="flex h-14 min-h-0 flex-1 resize-none items-center border-0 bg-transparent pt-4 leading-none focus-visible:ring-0 focus-visible:ring-offset-0 md:text-base"
         placeholder={
@@ -27,6 +32,7 @@ export function FloatingInput() {
         data-testid="floating-input"
         rows={1}
       />
+
       <Button
         variant="ghost"
         size="icon"

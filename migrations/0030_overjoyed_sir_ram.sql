@@ -1,0 +1,1 @@
+ALTER TABLE "folders" ADD COLUMN "is_root" boolean DEFAULT false;

@@ -1,6 +1,8 @@
 import { checkRateLimit } from "@/server/api/middleware/rate-limit"
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
+import { changeScriptParentFolder } from "@/server/api/use-cases/script/change-script-parent-folder"
 import { createScript } from "@/server/api/use-cases/script/create-script"
+import { deleteScript } from "@/server/api/use-cases/script/delete-script"
 import { getAllScripts } from "@/server/api/use-cases/script/get-all-scripts"
 import { getScript } from "@/server/api/use-cases/script/get-script"
 import { updateScript } from "@/server/api/use-cases/script/update-script"
@@ -8,10 +10,13 @@ import { z } from "zod"
 
 export const scriptRouter = createTRPCRouter({
   create: protectedProcedure
-    .input(z.object({ title: z.string().optional() }))
+    .input(z.object({ title: z.string().optional(), folderId: z.string() }))
     .mutation(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "script.create")
-      return createScript({ userId: ctx.user.id, title: input.title })
+      return createScript({
+        userId: ctx.user.id,
+        ...input,
+      })
     }),
 
   update: protectedProcedure
@@ -22,6 +27,7 @@ export const scriptRouter = createTRPCRouter({
         content: z.record(z.any()).optional(),
         isLeftSidebarCollapsed: z.boolean().optional(),
         isRightSidebarCollapsed: z.boolean().optional(),
+        status: z.string().optional(),
       }),
     )
     .mutation(async ({ input, ctx }) => {
@@ -40,4 +46,23 @@ export const scriptRouter = createTRPCRouter({
     await checkRateLimit(ctx.user.id, "script.getAll")
     return getAllScripts(ctx.user.id)
   }),
+
+  delete: protectedProcedure
+    .input(z.object({ id: z.string() }))
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "script.delete")
+      return deleteScript({ userId: ctx.user.id, ...input })
+    }),
+
+  changeParentFolder: protectedProcedure
+    .input(
+      z.object({
+        scriptId: z.string(),
+        folderId: z.string().nullable(),
+      }),
+    )
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "script.changeParentFolder")
+      return changeScriptParentFolder(input)
+    }),
 })

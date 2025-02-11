@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster"
 import "@/styles/globals.css"
 import { api } from "@/utils/api"
 import { supabase } from "@/utils/supabase"
-import { HighlightInit } from "@highlight-run/next/client"
 import { Session, SessionContextProvider } from "@supabase/auth-helpers-react"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -50,19 +49,6 @@ const MyApp = ({ Component, pageProps }: CustomAppProps) => {
       </Head>
 
       <main className={inter.className}>
-        {isProduction && (
-          <HighlightInit
-            projectId={process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID}
-            serviceName="epicscri.pt-client"
-            tracingOrigins
-            networkRecording={{
-              enabled: true,
-              recordHeadersAndBody: true,
-              urlBlocklist: [],
-            }}
-          />
-        )}
-
         <PostHogProvider>
           <SessionContextProvider
             initialSession={pageProps.initialSession as Session | null}

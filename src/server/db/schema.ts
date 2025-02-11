@@ -2,21 +2,75 @@ import {
   boolean,
   integer,
   json,
+  pgEnum,
   pgTable,
   text,
   timestamp,
   unique,
 } from "drizzle-orm/pg-core"
+import type { PgColumn } from "drizzle-orm/pg-core"
 import { customAlphabet } from "nanoid"
 
 const alphabet = "abcdefghijklmnopqrstuvwxyz"
 const nanoid = (defaultLength = 12) => customAlphabet(alphabet, defaultLength)
+
+export const scriptStatusEnum = pgEnum("script_status", [
+  "draft",
+  "reviewed",
+  "finished",
+  "recorded",
+  "edited",
+  "published",
+])
+
+export const users = pgTable("users", {
+  id: text("id").primaryKey(),
+  email: text("email").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+export const folders = pgTable("folders", {
+  id: text("id").primaryKey().$default(nanoid()),
+  userId: text("user_id").notNull(),
+  name: text("name").notNull(),
+  parentId: text("parent_id").references((): PgColumn => folders.id),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+  deletedAt: timestamp("deleted_at"),
+})
+
+export const scriptFolders = pgTable(
+  "script_folders",
+  {
+    scriptId: text("script_id").references(() => scripts.id, {
+      onDelete: "cascade",
+    }),
+    folderId: text("folder_id").references(() => folders.id),
+    userId: text("user_id").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+    deletedAt: timestamp("deleted_at"),
+  },
+  (table) => {
+    return {
+      pk: unique().on(table.scriptId, table.folderId),
+    }
+  },
+)
 
 export const scripts = pgTable("scripts", {
   id: text("id").primaryKey().$default(nanoid()),
   userId: text("user_id").notNull(),
   title: text("title"),
   content: json("content"),
+  status: scriptStatusEnum("status").default("draft"),
   isLeftSidebarCollapsed: boolean("is_left_sidebar_collapsed").default(false),
   isRightSidebarCollapsed: boolean("is_right_sidebar_collapsed").default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -31,7 +85,7 @@ export const researchCards = pgTable("research_cards", {
   userId: text("user_id").notNull(),
   scriptId: text("script_id")
     .notNull()
-    .references(() => scripts.id),
+    .references(() => scripts.id, { onDelete: "cascade" }),
   content: json("content").notNull(),
   paragraphId: text("paragraph_id"),
   analyzedParagraph: text("analyzed_paragraph"),
@@ -58,7 +112,7 @@ export const scriptContext = pgTable(
     id: text("id").primaryKey().$default(nanoid()),
     scriptId: text("script_id")
       .notNull()
-      .references(() => scripts.id),
+      .references(() => scripts.id, { onDelete: "cascade" }),
     userId: text("user_id"),
     instructions: text("instructions"),
     category: text("category"),
@@ -82,7 +136,7 @@ export const scriptContextAnswers = pgTable(
     id: text("id").primaryKey().$default(nanoid()),
     scriptId: text("script_id")
       .notNull()
-      .references(() => scripts.id),
+      .references(() => scripts.id, { onDelete: "cascade" }),
     userId: text("user_id"),
     questionNumber: integer("question_number").notNull(),
     answer: text("answer").notNull(),

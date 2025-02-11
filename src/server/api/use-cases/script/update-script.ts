@@ -1,3 +1,4 @@
+import { env } from "@/env"
 import { db } from "@/server/db"
 import { scripts } from "@/server/db/schema"
 import { encrypt } from "@/utils/encryption"
@@ -10,6 +11,7 @@ type UpdateScriptInput = {
   content?: Record<string, any>
   isLeftSidebarCollapsed?: boolean
   isRightSidebarCollapsed?: boolean
+  status?: string
 }
 
 export async function updateScript({
@@ -18,8 +20,13 @@ export async function updateScript({
   content,
   isLeftSidebarCollapsed,
   isRightSidebarCollapsed,
+  status,
 }: UpdateScriptInput) {
   try {
+    if (env.NODE_ENV === "development") {
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+    }
+
     const updateData: Record<string, any> = {}
 
     if (title) {
@@ -36,6 +43,10 @@ export async function updateScript({
 
     if (isRightSidebarCollapsed !== undefined) {
       updateData.isRightSidebarCollapsed = isRightSidebarCollapsed
+    }
+
+    if (status) {
+      updateData.status = status
     }
 
     const updatedScript = await db

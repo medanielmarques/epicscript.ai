@@ -7,10 +7,12 @@ import { and, eq, gt, sql } from "drizzle-orm"
 type RateLimitedEndpoint = keyof typeof RATE_LIMITS
 
 const RATE_LIMITS = {
-  "script.create": { limit: 5, windowInSeconds: 60 },
+  "script.create": { limit: 10, windowInSeconds: 60 },
   "script.getAll": { limit: 20, windowInSeconds: 60 },
   "script.get": { limit: 10, windowInSeconds: 60 },
   "script.update": { limit: 30, windowInSeconds: 60 },
+  "script.delete": { limit: 30, windowInSeconds: 60 },
+  "script.changeParentFolder": { limit: 30, windowInSeconds: 60 },
 
   "scriptContext.generateScriptFromAnswers": { limit: 5, windowInSeconds: 60 },
   "scriptContext.get": { limit: 30, windowInSeconds: 60 },
@@ -18,6 +20,12 @@ const RATE_LIMITS = {
   "scriptContext.getAnswers": { limit: 15, windowInSeconds: 60 },
   "scriptContext.updateQuestionAnswer": { limit: 30, windowInSeconds: 60 },
   "scriptContext.suggestScriptCategory": { limit: 10, windowInSeconds: 60 },
+
+  "folder.create": { limit: 30, windowInSeconds: 60 },
+  "folder.getFolderContent": { limit: 30, windowInSeconds: 60 },
+  "folder.update": { limit: 30, windowInSeconds: 60 },
+  "folder.delete": { limit: 30, windowInSeconds: 60 },
+  "folder.changeParentFolder": { limit: 30, windowInSeconds: 60 },
 
   "card.analyzeScriptAndSaveCard": { limit: 15, windowInSeconds: 60 },
   "card.get": { limit: 25, windowInSeconds: 60 },

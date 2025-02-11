@@ -1,0 +1,1 @@
+ALTER TABLE "script_folders" ALTER COLUMN "script_id" DROP NOT NULL;

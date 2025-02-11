@@ -17,6 +17,8 @@ export const env = createEnv({
 
     DISCORD_WEBHOOK_URL_WAITLIST: z.string(),
 
+    SUPABASE_SERVICE_ROLE_KEY: z.string(),
+
     IS_E2E_TEST: z.preprocess(
       (str) => str === "true",
       z.boolean().default(false),
@@ -29,8 +31,6 @@ export const env = createEnv({
 
     NEXT_PUBLIC_SUPABASE_URL: z.string(),
     NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string(),
-
-    NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID: z.string(),
 
     NEXT_PUBLIC_IS_E2E_TEST: z.preprocess(
       (str) => str === "true",
@@ -51,14 +51,13 @@ export const env = createEnv({
 
     DISCORD_WEBHOOK_URL_WAITLIST: process.env.DISCORD_WEBHOOK_URL_WAITLIST,
 
+    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
+
     NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
 
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-
-    NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID:
-      process.env.NEXT_PUBLIC_HIGHLIGHT_PROJECT_ID,
 
     IS_E2E_TEST: process.env.IS_E2E_TEST,
     NEXT_PUBLIC_IS_E2E_TEST: process.env.NEXT_PUBLIC_IS_E2E_TEST,

@@ -16,7 +16,7 @@ export default function EditorPage() {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 
-  const { data: script } = api.script.get.useQuery(
+  const { data: script, isLoading } = api.script.get.useQuery(
     {
       id: scriptId,
     },
@@ -26,10 +26,16 @@ export default function EditorPage() {
     },
   )
 
+  useEffect(() => {
+    if (!isLoading && !script) {
+      router.replace("/scripts/folder/home")
+    }
+  }, [script, isLoading, router])
+
   const editor = useScriptEditor()
   const {
     isVisible,
-    isLoading,
+    isLoading: isSuggestionsLoading,
     position,
     handleAccept,
     handleReject,
@@ -44,6 +50,9 @@ export default function EditorPage() {
 
   useAutoSave(editor, scriptId, isVisible)
   useParagraphAnalysis(editor, scriptId)
+
+  // Don't render anything while loading or if script doesn't exist
+  if (isLoading || !script) return null
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -63,7 +72,7 @@ export default function EditorPage() {
           />
           {isVisible && (
             <SuggestionMenu
-              isLoading={isLoading}
+              isLoading={isSuggestionsLoading}
               onAccept={handleAccept}
               onReject={handleReject}
               onTryAgain={handleTryAgain}

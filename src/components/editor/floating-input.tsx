@@ -96,14 +96,25 @@ export function FloatingInput() {
                 variant="ghost"
                 className={cn(
                   "flex h-auto items-center justify-between gap-2 px-2 py-1.5 text-left",
-                  selectedMode.id === mode.id && "bg-muted",
+                  // selectedMode.id === mode.id && "bg-muted",
                 )}
                 onClick={() => setSelectedMode(mode)}
               >
                 <div className="flex items-center gap-2">
-                  {mode.icon}
+                  <div
+                    className={cn(
+                      selectedMode.id === mode.id && "text-sky-500",
+                    )}
+                  >
+                    {mode.icon}
+                  </div>
                   <div className="flex flex-col">
-                    <span className="text-sm font-medium leading-none">
+                    <span
+                      className={cn(
+                        "text-sm font-medium leading-none",
+                        selectedMode.id === mode.id && "text-sky-500",
+                      )}
+                    >
                       {mode.name}
                     </span>
                     <span className="text-xs text-muted-foreground">
@@ -112,7 +123,7 @@ export function FloatingInput() {
                   </div>
                 </div>
                 {selectedMode.id === mode.id && (
-                  <Check className="h-4 w-4 shrink-0 text-primary" />
+                  <Check className="h-4 w-4 shrink-0 text-sky-500" />
                 )}
               </Button>
             ))}

@@ -112,7 +112,7 @@ export function Header({
               }
             }}
           >
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-[180px] border-none">
               <SelectValue placeholder="Select style" />
             </SelectTrigger>
             <SelectContent>
@@ -169,30 +169,42 @@ export function Header({
             variant="ghost"
             size="sm"
             onClick={() => editor?.chain().focus().toggleBold().run()}
-            className={cn(editor?.isActive("bold") && "bg-gray-100")}
+            className={cn(
+              editor?.isActive("bold") && "bg-gray-100 dark:bg-gray-700",
+            )}
           >
             <Bold className="h-4 w-4" />
           </Button>
+
           <Button
             variant="ghost"
             size="sm"
             onClick={() => editor?.chain().focus().toggleItalic().run()}
-            className={cn(editor?.isActive("italic") && "bg-gray-100")}
+            className={cn(
+              editor?.isActive("italic") && "bg-gray-100 dark:bg-gray-700",
+            )}
           >
             <Italic className="h-4 w-4" />
           </Button>
+
           <Button
             variant="ghost"
             size="sm"
             onClick={() => editor?.chain().focus().toggleUnderline().run()}
-            className={cn(editor?.isActive("underline") && "bg-gray-100")}
+            className={cn(
+              editor?.isActive("underline") && "bg-gray-100 dark:bg-gray-700",
+            )}
           >
             <UnderlineIcon className="h-4 w-4" />
           </Button>
+
           <Button
             variant="ghost"
             size="sm"
-            onClick={() => editor?.chain().focus().setHorizontalRule().run()}
+            onClick={() => editor?.chain().focus().toggleStrike().run()}
+            className={cn(
+              editor?.isActive("strike") && "bg-gray-100 dark:bg-gray-700",
+            )}
           >
             <Minus className="h-4 w-4" />
           </Button>

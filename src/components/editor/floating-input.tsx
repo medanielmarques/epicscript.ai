@@ -6,6 +6,12 @@ import {
 } from "@/components/ui/popover"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Textarea } from "@/components/ui/textarea"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import {
   Bot,
@@ -208,14 +214,23 @@ export function FloatingInput() {
           }}
         />
 
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-9 w-9 shrink-0 hover:rounded-2xl"
-          data-testid="mic-button"
-        >
-          <Mic className="h-6 w-6 text-gray-500 dark:text-gray-300" />
-        </Button>
+        <TooltipProvider delayDuration={0}>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-9 w-9 shrink-0 cursor-not-allowed rounded-2xl"
+                data-testid="mic-button"
+              >
+                <Mic className="h-6 w-6 text-gray-300 dark:text-gray-500" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p>Coming soon</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
       </div>
     </div>
   )

@@ -49,7 +49,7 @@ const TABS: Tab[] = [
 
 type RightSidebarProps = {
   initialCollapsed: boolean
-  editor: Editor
+  editor: Editor | null
 }
 
 export function RightSidebar({ initialCollapsed, editor }: RightSidebarProps) {
@@ -74,6 +74,7 @@ export function RightSidebar({ initialCollapsed, editor }: RightSidebarProps) {
             variant="ghost"
             size="icon"
             onClick={() => setIsCollapsed(!isCollapsed)}
+            className="rounded-full"
           >
             {isCollapsed ? (
               <ChevronsLeft className="size-5" />
@@ -87,32 +88,38 @@ export function RightSidebar({ initialCollapsed, editor }: RightSidebarProps) {
             <div className="h-px w-full bg-gray-200 dark:bg-gray-800" />
           )}
 
-          {TABS.map((tab) => (
-            <TooltipProvider delayDuration={0}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size={isCollapsed ? "icon" : "default"}
-                    onClick={() => handleTabClick(tab.id)}
-                    className={cn(
-                      "flex items-center gap-2",
-                      isCollapsed && "flex-col",
-                    )}
-                  >
-                    {tab.icon}
-                    {!isCollapsed && tab.name}
-                  </Button>
-                </TooltipTrigger>
+          <div
+            className={cn("flex items-center gap-2", isCollapsed && "flex-col")}
+          >
+            {TABS.map((tab) => (
+              <TooltipProvider delayDuration={100} key={tab.id}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size={isCollapsed ? "icon" : "default"}
+                      onClick={() => handleTabClick(tab.id)}
+                      className={cn(
+                        "flex h-9 items-center gap-2 rounded-full",
+                        !isCollapsed &&
+                          activeTab === tab.id &&
+                          "bg-gray-200 py-0 font-medium text-black hover:bg-gray-200 hover:text-black",
+                      )}
+                    >
+                      {tab.icon}
+                      {!isCollapsed && tab.name}
+                    </Button>
+                  </TooltipTrigger>
 
-                {isCollapsed && (
-                  <TooltipContent side="left">
-                    <p>{tab.tooltipText}</p>
-                  </TooltipContent>
-                )}
-              </Tooltip>
-            </TooltipProvider>
-          ))}
+                  {isCollapsed && (
+                    <TooltipContent side="left">
+                      <p>{tab.tooltipText}</p>
+                    </TooltipContent>
+                  )}
+                </Tooltip>
+              </TooltipProvider>
+            ))}
+          </div>
         </div>
 
         {!isCollapsed && getSidebarComponent(activeTab, editor)}
@@ -121,7 +128,7 @@ export function RightSidebar({ initialCollapsed, editor }: RightSidebarProps) {
   )
 }
 
-function getSidebarComponent(activeTab: Tab["id"], editor: Editor) {
+function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
   switch (activeTab) {
     case "research":
       return <ResearchSidebar isRightSidebarCollapsed={false} />

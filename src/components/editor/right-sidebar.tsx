@@ -1,5 +1,6 @@
 import { ProductionSidebar } from "@/components/editor/production-sidebar"
 import { ResearchSidebar } from "@/components/research/research-sidebar"
+import { ScriptContextSidebar } from "@/components/script/script-context-sidebar"
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -7,6 +8,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { cn } from "@/lib/utils"
+import { Editor } from "@tiptap/react"
 import {
   BookOpen,
   Camera,
@@ -20,80 +23,113 @@ type Tab = {
   id: "research" | "production" | "context"
   name: string
   icon: React.ReactNode
-  tooltip: string
+  tooltipText: string
 }
 
 const TABS: Tab[] = [
   {
     id: "research",
     name: "Research",
+    tooltipText: "Research about topics",
     icon: <Search className="size-5" />,
-    tooltip: "Research about topics",
   },
   {
     id: "context",
     name: "Context",
+    tooltipText: "Context about the script",
     icon: <BookOpen className="size-5" />,
-    tooltip: "Context about the script",
   },
   {
     id: "production",
     name: "Production",
+    tooltipText: "Production notes",
     icon: <Camera className="size-5" />,
-    tooltip: "Production notes",
   },
 ]
 
 type RightSidebarProps = {
-  isCollapsed: boolean
+  initialCollapsed: boolean
+  editor: Editor
 }
 
-export function RightSidebar({ isCollapsed }: RightSidebarProps) {
+export function RightSidebar({ initialCollapsed, editor }: RightSidebarProps) {
   const [activeTab, setActiveTab] = useState<Tab["id"]>("research")
+  const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
+
+  function handleTabClick(tabId: Tab["id"]) {
+    setActiveTab(tabId)
+    setIsCollapsed(false)
+  }
 
   return (
     <div className="sticky flex">
-      <div className="flex flex-col items-center gap-2 border-l bg-background p-2">
-        <Button
-          variant="ghost"
-          size="icon"
-          // onClick={handleCollapseSidebar}
+      <div className={cn("flex-col border-l", isCollapsed && "flex")}>
+        <div
+          className={cn(
+            "flex items-center gap-2 bg-background p-2",
+            isCollapsed && "flex flex-col items-center gap-2 bg-background p-2",
+          )}
         >
-          {isCollapsed ? (
-            <ChevronsLeft className="size-5" />
-          ) : (
-            <ChevronsRight className="size-5" />
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsCollapsed(!isCollapsed)}
+          >
+            {isCollapsed ? (
+              <ChevronsLeft className="size-5" />
+            ) : (
+              <ChevronsRight className="size-5" />
+            )}
+          </Button>
+
+          {/* separator */}
+          {isCollapsed && (
+            <div className="h-px w-full bg-gray-200 dark:bg-gray-800" />
           )}
-        </Button>
 
-        {/* separator */}
-        <div className="h-px w-full bg-gray-200 dark:bg-gray-800" />
+          {TABS.map((tab) => (
+            <TooltipProvider delayDuration={0}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size={isCollapsed ? "icon" : "default"}
+                    onClick={() => handleTabClick(tab.id)}
+                    className={cn(
+                      "flex items-center gap-2",
+                      isCollapsed && "flex-col",
+                    )}
+                  >
+                    {tab.icon}
+                    {!isCollapsed && tab.name}
+                  </Button>
+                </TooltipTrigger>
 
-        {TABS.map((tab) => (
-          <TooltipProvider delayDuration={0}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  {tab.icon}
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="left">
-                <p>{tab.tooltip}</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        ))}
+                {isCollapsed && (
+                  <TooltipContent side="left">
+                    <p>{tab.tooltipText}</p>
+                  </TooltipContent>
+                )}
+              </Tooltip>
+            </TooltipProvider>
+          ))}
+        </div>
+
+        {!isCollapsed && getSidebarComponent(activeTab, editor)}
       </div>
-
-      {!isCollapsed && (
-        <>
-          {activeTab === "research" ? (
-            <ResearchSidebar isRightSidebarCollapsed={false} />
-          ) : (
-            <ProductionSidebar isCollapsed={false} />
-          )}
-        </>
-      )}
     </div>
   )
+}
+
+function getSidebarComponent(activeTab: Tab["id"], editor: Editor) {
+  switch (activeTab) {
+    case "research":
+      return <ResearchSidebar isRightSidebarCollapsed={false} />
+    case "production":
+      return <ProductionSidebar isCollapsed={false} />
+    case "context":
+      return (
+        <ScriptContextSidebar isLeftSidebarCollapsed={false} editor={editor} />
+      )
+  }
 }

@@ -27,13 +27,12 @@ export default function EditorPage() {
     {
       enabled: !!scriptId,
       refetchOnWindowFocus: false,
-      retry: false, // Não tentar novamente em caso de erro
+      retry: false,
     },
   )
 
   useEffect(() => {
     if (error) {
-      console.log("Redirecting to home because script not found")
       router.replace("/scripts/folder/home")
     }
   }, [script, isLoading, router, scriptId, error])
@@ -82,7 +81,10 @@ export default function EditorPage() {
           )}
         </div>
 
-        <RightSidebar isCollapsed={script?.isRightSidebarCollapsed ?? false} />
+        <RightSidebar
+          initialCollapsed={script?.isRightSidebarCollapsed ?? false}
+          editor={editor}
+        />
       </div>
       <FloatingInput />
     </div>

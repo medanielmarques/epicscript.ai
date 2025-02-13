@@ -87,29 +87,10 @@ export function ResearchSidebar({
   return (
     <div
       className={cn(
-        "relative flex flex-col border-l border-gray-200 bg-background transition-all duration-300 dark:border-gray-600 dark:bg-background",
+        "relative flex flex-col bg-background transition-all duration-300 dark:bg-background",
         isSidebarCollapsed ? "w-16" : "w-full md:w-96",
       )}
     >
-      {/* Collapse button - fixed position */}
-      <div
-        className="fixed top-1/2 z-50 -translate-y-1/2"
-        style={{ right: isSidebarCollapsed ? "3rem" : "23rem" }}
-      >
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 rounded-full border bg-background shadow-md hover:bg-gray-100 dark:hover:bg-gray-800"
-          onClick={handleCollapseSidebar}
-        >
-          {isSidebarCollapsed ? (
-            <ChevronLeft className="h-4 w-4" />
-          ) : (
-            <ChevronRight className="h-4 w-4" />
-          )}
-        </Button>
-      </div>
-
       {/* Main content - only show when not collapsed */}
       <div className={cn("flex-1", isSidebarCollapsed ? "hidden" : "block")}>
         <div className="max-h-screen overflow-y-auto p-6 scrollbar-hide">

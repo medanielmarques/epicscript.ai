@@ -93,30 +93,37 @@ export function RightSidebar({ initialCollapsed, editor }: RightSidebarProps) {
           >
             {TABS.map((tab) => (
               <TooltipProvider delayDuration={100} key={tab.id}>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size={isCollapsed ? "icon" : "default"}
-                      onClick={() => handleTabClick(tab.id)}
-                      className={cn(
-                        "flex h-9 items-center gap-2 rounded-full",
-                        !isCollapsed &&
-                          activeTab === tab.id &&
-                          "bg-gray-200 py-0 font-medium text-black hover:bg-gray-200 hover:text-black",
-                      )}
-                    >
-                      {tab.icon}
-                      {!isCollapsed && tab.name}
-                    </Button>
-                  </TooltipTrigger>
-
-                  {isCollapsed && (
+                {isCollapsed ? (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => handleTabClick(tab.id)}
+                        className="flex h-9 items-center gap-2 rounded-full"
+                      >
+                        {tab.icon}
+                      </Button>
+                    </TooltipTrigger>
                     <TooltipContent side="left">
                       <p>{tab.tooltipText}</p>
                     </TooltipContent>
-                  )}
-                </Tooltip>
+                  </Tooltip>
+                ) : (
+                  <Button
+                    variant="ghost"
+                    size="default"
+                    onClick={() => handleTabClick(tab.id)}
+                    className={cn(
+                      "flex h-9 items-center gap-2 rounded-full",
+                      activeTab === tab.id &&
+                        "bg-gray-200 py-0 font-medium text-black hover:bg-gray-200 hover:text-black",
+                    )}
+                  >
+                    {tab.icon}
+                    {tab.name}
+                  </Button>
+                )}
               </TooltipProvider>
             ))}
           </div>

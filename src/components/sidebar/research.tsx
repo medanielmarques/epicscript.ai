@@ -65,12 +65,8 @@ export function Research() {
   if (!scriptId) return null
 
   return (
-    <div
-      className={cn(
-        "relative flex flex-col bg-background transition-all duration-300 dark:bg-background",
-      )}
-    >
-      <div className={cn("flex-1")}>
+    <div className="flex w-full flex-col bg-background transition-all duration-300 dark:bg-background">
+      <div>
         <div className="max-h-screen overflow-y-auto p-6 scrollbar-hide">
           {/* Search input */}
           <div className="top-0 z-10 mb-4 bg-background pb-2">

@@ -64,7 +64,7 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
   return (
     <div
       className={cn(
-        "w-lg flex h-screen max-w-lg",
+        "flex h-screen w-full max-w-md",
         isCollapsed && "fixed right-0 top-[100px]",
       )}
     >

@@ -71,8 +71,7 @@ export const scripts = pgTable("scripts", {
   title: text("title"),
   content: json("content"),
   status: scriptStatusEnum("status").default("draft"),
-  isLeftSidebarCollapsed: boolean("is_left_sidebar_collapsed").default(false),
-  isRightSidebarCollapsed: boolean("is_right_sidebar_collapsed").default(false),
+  isSidebarCollapsed: boolean("is_sidebar_collapsed").default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

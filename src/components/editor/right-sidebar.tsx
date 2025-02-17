@@ -62,7 +62,12 @@ export function RightSidebar({ initialCollapsed, editor }: RightSidebarProps) {
   }
 
   return (
-    <div className="sticky flex">
+    <div
+      className={cn(
+        "w-lg flex h-screen max-w-lg",
+        isCollapsed && "fixed right-0 top-[100px]",
+      )}
+    >
       <div className={cn("flex-col border-l", isCollapsed && "flex")}>
         <div
           className={cn(

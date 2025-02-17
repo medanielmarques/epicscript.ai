@@ -143,12 +143,10 @@ export function RightSidebar({ initialCollapsed, editor }: RightSidebarProps) {
 function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
   switch (activeTab) {
     case "research":
-      return <ResearchSidebar isRightSidebarCollapsed={false} />
+      return <ResearchSidebar />
     case "production":
-      return <ProductionSidebar isCollapsed={false} />
+      return <ProductionSidebar />
     case "context":
-      return (
-        <ScriptContextSidebar isLeftSidebarCollapsed={false} editor={editor} />
-      )
+      return <ScriptContextSidebar editor={editor} />
   }
 }

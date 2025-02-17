@@ -82,7 +82,7 @@ export default function EditorPage() {
         </div>
 
         <RightSidebar
-          initialCollapsed={script?.isRightSidebarCollapsed ?? false}
+          initialCollapsed={Boolean(script?.isSidebarCollapsed)}
           editor={editor}
         />
       </div>

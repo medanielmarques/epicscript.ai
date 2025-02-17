@@ -33,11 +33,7 @@ const NOTE_TYPES = [
   },
 ] as const
 
-type ProductionSidebarProps = {
-  isCollapsed: boolean
-}
-
-export function ProductionSidebar({ isCollapsed }: ProductionSidebarProps) {
+export function ProductionSidebar() {
   const [notes, setNotes] = useState<ProductionNote[]>([])
   const [selectedType, setSelectedType] =
     useState<(typeof NOTE_TYPES)[number]["id"]>("b-roll")

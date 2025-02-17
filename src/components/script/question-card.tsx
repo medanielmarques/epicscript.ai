@@ -52,7 +52,7 @@ export function QuestionCard({
   }, [isExpanded])
 
   return (
-    <Card className={cn("w-full", className)} data-testid="question-card">
+    <Card className={cn("w-sm", className)} data-testid="question-card">
       <Collapsible open={isExpanded} onOpenChange={onToggleExpand}>
         <CollapsibleTrigger asChild>
           <CardHeader className="flex cursor-pointer px-4 py-3">

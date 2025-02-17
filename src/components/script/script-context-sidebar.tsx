@@ -27,16 +27,9 @@ const SCRIPT_CATEGORIES = [
 
 type ScriptContextSidebarProps = {
   editor: Editor | null
-  isLeftSidebarCollapsed: boolean
 }
 
-export function ScriptContextSidebar({
-  editor,
-  isLeftSidebarCollapsed,
-}: ScriptContextSidebarProps) {
-  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(
-    isLeftSidebarCollapsed,
-  )
+export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 
@@ -45,12 +38,6 @@ export function ScriptContextSidebar({
 
   const { mutate: suggestScriptCategory } =
     api.scriptContext.suggestScriptCategory.useMutation()
-
-  const { mutate: updateScript } = api.script.update.useMutation()
-
-  useEffect(() => {
-    setIsSidebarCollapsed(isLeftSidebarCollapsed)
-  }, [isLeftSidebarCollapsed])
 
   const handleTextChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     handleInstructionsChange(e.target.value)
@@ -63,40 +50,13 @@ export function ScriptContextSidebar({
     router.push(`/editor/${scriptId}?showQuestions=true`)
   }
 
-  const handleCollapseSidebar = () => {
-    const isCollapsed = !isSidebarCollapsed
-    setIsSidebarCollapsed(isCollapsed)
-    updateScript({ id: scriptId, isLeftSidebarCollapsed: isCollapsed })
-  }
-
   return (
     <div
       className={cn(
-        "relative flex flex-col bg-gray-50 transition-all duration-300 dark:bg-background",
-        isSidebarCollapsed ? "w-16" : "w-full md:w-96",
+        "w-sm relative flex flex-col bg-gray-50 transition-all duration-300 dark:bg-background",
       )}
     >
-      {/* Collapse button - fixed position */}
-      <div
-        className="fixed top-1/2 z-50 -translate-y-1/2"
-        style={{ left: isSidebarCollapsed ? "3rem" : "23rem" }}
-      >
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 rounded-full border bg-background shadow-sm"
-          onClick={handleCollapseSidebar}
-        >
-          {isSidebarCollapsed ? (
-            <ChevronRight className="h-4 w-4" />
-          ) : (
-            <ChevronLeft className="h-4 w-4" />
-          )}
-        </Button>
-      </div>
-
-      {/* Main content - only show when not collapsed */}
-      <div className={cn("flex-1", isSidebarCollapsed ? "hidden" : "block")}>
+      <div>
         <div className="max-h-screen overflow-y-auto p-4 scrollbar-hide">
           {router.query.showQuestions !== "true" ? (
             <>
@@ -164,15 +124,6 @@ export function ScriptContextSidebar({
           )}
         </div>
       </div>
-
-      {/* Collapsed state - show minimal UI */}
-      {isSidebarCollapsed && (
-        <div className="fixed inset-y-0 left-0 flex w-16 items-center justify-center">
-          <span className="rotate-90 text-sm font-medium text-gray-500 dark:text-gray-400">
-            Context
-          </span>
-        </div>
-      )}
     </div>
   )
 }

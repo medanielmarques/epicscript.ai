@@ -33,7 +33,7 @@ const NOTE_TYPES = [
   },
 ] as const
 
-export function ProductionSidebar() {
+export function Production() {
   const [notes, setNotes] = useState<ProductionNote[]>([])
   const [selectedType, setSelectedType] =
     useState<(typeof NOTE_TYPES)[number]["id"]>("b-roll")

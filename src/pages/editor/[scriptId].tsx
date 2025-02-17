@@ -1,8 +1,8 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { FloatingInput } from "@/components/editor/floating-input"
 import { Header } from "@/components/editor/header"
-import { RightSidebar } from "@/components/editor/right-sidebar"
 import { SuggestionMenu } from "@/components/editor/suggestion-menu"
+import { Sidebar } from "@/components/sidebar"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
 import { useScriptEditor } from "@/hooks/use-script-editor"
@@ -81,7 +81,7 @@ export default function EditorPage() {
           )}
         </div>
 
-        <RightSidebar
+        <Sidebar
           initialCollapsed={Boolean(script?.isSidebarCollapsed)}
           editor={editor}
         />

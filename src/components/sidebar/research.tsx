@@ -17,7 +17,7 @@ type Card = {
   isPinned?: boolean
 }
 
-export function ResearchSidebar() {
+export function Research() {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
   const loadingCards = useLoadingCardsStore((state) => state.loadingCards)

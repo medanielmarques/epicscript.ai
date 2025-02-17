@@ -1,6 +1,6 @@
-import { ProductionSidebar } from "@/components/editor/production-sidebar"
-import { ResearchSidebar } from "@/components/research/research-sidebar"
-import { ScriptContextSidebar } from "@/components/script/script-context-sidebar"
+import { Production } from "@/components/sidebar/production"
+import { Research } from "@/components/sidebar/research"
+import { ScriptContext } from "@/components/sidebar/script-context"
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -47,12 +47,12 @@ const TABS: Tab[] = [
   },
 ]
 
-type RightSidebarProps = {
+type SidebarProps = {
   initialCollapsed: boolean
   editor: Editor | null
 }
 
-export function RightSidebar({ initialCollapsed, editor }: RightSidebarProps) {
+export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
   const [activeTab, setActiveTab] = useState<Tab["id"]>("research")
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
 
@@ -143,10 +143,10 @@ export function RightSidebar({ initialCollapsed, editor }: RightSidebarProps) {
 function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
   switch (activeTab) {
     case "research":
-      return <ResearchSidebar />
+      return <Research />
     case "production":
-      return <ProductionSidebar />
+      return <Production />
     case "context":
-      return <ScriptContextSidebar editor={editor} />
+      return <ScriptContext editor={editor} />
   }
 }

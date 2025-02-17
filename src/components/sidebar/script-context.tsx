@@ -10,7 +10,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useRouter } from "next/router"
 import { type ChangeEvent, useEffect, useState } from "react"
 
-import { ScriptQuestions } from "./script-questions"
+import { ScriptQuestions } from "../script/script-questions"
 
 const SCRIPT_CATEGORIES = [
   { id: "storytelling", label: "Storytelling", count: 0 },
@@ -25,11 +25,11 @@ const SCRIPT_CATEGORIES = [
   { id: "product-demo", label: "Product Demo", count: 0 },
 ]
 
-type ScriptContextSidebarProps = {
+type ScriptContextProps = {
   editor: Editor | null
 }
 
-export function ScriptContextSidebar({ editor }: ScriptContextSidebarProps) {
+export function ScriptContext({ editor }: ScriptContextProps) {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 

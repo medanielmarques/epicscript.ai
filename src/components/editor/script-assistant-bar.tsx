@@ -84,7 +84,7 @@ export function ScriptAssistantBar() {
   const [isExpanded, setIsExpanded] = useState(false)
 
   return (
-    <div className="fixed bottom-6 left-1/2 z-50 w-full max-w-3xl -translate-x-1/2">
+    <div className="w-full max-w-3xl">
       {/* Chat Area */}
       {messages.length > 0 && (
         <div className="mb-2 w-full max-w-3xl rounded-lg border bg-background p-4 shadow-lg">

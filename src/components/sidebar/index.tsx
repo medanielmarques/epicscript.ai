@@ -60,7 +60,14 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
 
   const scriptId = useScriptId()
 
-  const { data: script } = api.script.get.useQuery({ id: scriptId })
+  const { data: script } = api.script.get.useQuery(
+    { id: scriptId },
+    {
+      enabled: !!scriptId,
+      refetchOnWindowFocus: false,
+      retry: false,
+    },
+  )
 
   const updateScriptMutation = api.script.update.useMutation()
 

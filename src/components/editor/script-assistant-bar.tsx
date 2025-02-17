@@ -78,8 +78,8 @@ const modes: Mode[] = [
   },
 ]
 
-export function FloatingInput() {
-  const [selectedMode, setSelectedMode] = useState<Mode>(modes[0])
+export function ScriptAssistantBar() {
+  const [selectedMode, setSelectedMode] = useState(modes[0])
   const [messages, setMessages] = useState<Message[]>([])
   const [isExpanded, setIsExpanded] = useState(false)
 

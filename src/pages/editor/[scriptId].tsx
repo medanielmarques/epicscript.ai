@@ -1,6 +1,6 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
-import { FloatingInput } from "@/components/editor/floating-input"
 import { Header } from "@/components/editor/header"
+import { ScriptAssistantBar } from "@/components/editor/script-assistant-bar"
 import { SuggestionMenu } from "@/components/editor/suggestion-menu"
 import { Sidebar } from "@/components/sidebar"
 import { useAutoSave } from "@/hooks/use-auto-save"
@@ -68,7 +68,7 @@ export default function EditorPage() {
           <EditorContent
             editor={editor}
             data-testid="editor-content"
-            className="prose mx-auto min-h-screen max-w-[800px] dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap"
+            className="prose mx-auto min-h-screen max-w-[800px] pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap"
           />
           {isVisible && (
             <SuggestionMenu
@@ -86,7 +86,7 @@ export default function EditorPage() {
           editor={editor}
         />
       </div>
-      <FloatingInput />
+      <ScriptAssistantBar />
     </div>
   )
 }

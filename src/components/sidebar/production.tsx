@@ -1,8 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Textarea } from "@/components/ui/textarea"
-import { cn } from "@/lib/utils"
-import { Camera, Mic, Timer, Video, X } from "lucide-react"
+import { Mic, Timer, Video, X } from "lucide-react"
 import { useState } from "react"
 
 type ProductionNote = {
@@ -59,14 +58,7 @@ export function Production() {
   }
 
   return (
-    <div className="flex h-screen w-80 flex-col border-l bg-background">
-      <div className="flex items-center justify-between border-b px-4 py-2">
-        <div className="flex items-center gap-2">
-          <Camera className="h-5 w-5" />
-          <span className="text-sm font-medium">Production Notes</span>
-        </div>
-      </div>
-
+    <div className="flex h-screen flex-col border-l bg-background">
       <div className="flex gap-1 border-b p-2">
         {NOTE_TYPES.map((type) => {
           const Icon = type.icon

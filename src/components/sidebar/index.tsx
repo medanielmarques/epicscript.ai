@@ -8,7 +8,9 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { useScriptId } from "@/hooks/use-script-id"
 import { cn } from "@/lib/utils"
+import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import {
   BookOpen,
@@ -17,7 +19,7 @@ import {
   ChevronsRight,
   Search,
 } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 type Tab = {
   id: "research" | "production" | "context"
@@ -56,10 +58,32 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
   const [activeTab, setActiveTab] = useState<Tab["id"]>("research")
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
 
+  const scriptId = useScriptId()
+
+  const { data: script } = api.script.get.useQuery({ id: scriptId })
+
+  const updateScriptMutation = api.script.update.useMutation()
+
   function handleTabClick(tabId: Tab["id"]) {
     setActiveTab(tabId)
     setIsCollapsed(false)
   }
+
+  function handleToggleSidebar() {
+    const isSidebarCollapsed = !isCollapsed
+
+    setIsCollapsed(isSidebarCollapsed)
+    updateScriptMutation.mutate({
+      id: scriptId,
+      isSidebarCollapsed,
+    })
+  }
+
+  useEffect(() => {
+    if (script) {
+      setIsCollapsed(script.isSidebarCollapsed ?? initialCollapsed)
+    }
+  }, [script, initialCollapsed])
 
   return (
     <div
@@ -78,7 +102,7 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => setIsCollapsed(!isCollapsed)}
+            onClick={handleToggleSidebar}
             className="rounded-full"
           >
             {isCollapsed ? (

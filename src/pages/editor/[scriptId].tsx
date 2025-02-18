@@ -59,81 +59,16 @@ export default function EditorPage() {
   // Don't render anything while loading or if script doesn't exist
   if (isLoading || !script) return null
 
-  if (1 === 2) {
-    return (
-      <div className="flex h-screen justify-between">
-        <div className="flex w-[95%] flex-col">
-          <div className="flex-1 overflow-y-auto bg-yellow-700 scrollbar-hide">
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-            <p className="mb-4">Mensagem 1...</p>
-            <p className="mb-4">Mensagem 2...</p>
-            <p className="mb-4">Mensagem 3...</p>
-            <p className="mb-4">Mensagem 4...</p>
-          </div>
-
-          <div className="h-1/5 w-full border-t bg-sky-700" />
-        </div>
-
-        <div className="w-[5%] bg-green-700">
-          <span>@</span>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">
       <Header editor={editor} script={script} />
       <FloatingEditorMenu editor={editor} />
 
       {/* Main container */}
-      <div className="flex h-screen">
-        {/* 64px é a altura do header */}
+      <div className="flex flex-1 overflow-hidden">
         {/* Editor + Assistant container */}
         <div className="flex w-[95%] flex-col">
+          {/* Editor container */}
           <div className="flex-1 overflow-y-auto scrollbar-hide">
             <div className="mx-auto flex max-w-5xl justify-center">
               <EditorContent
@@ -155,8 +90,8 @@ export default function EditorPage() {
           </div>
 
           {/* Assistant container */}
-          <div className="flex h-[15%] items-center justify-center bg-gray-500">
-            <div className="flex w-full items-center justify-center">
+          <div className="h-32 shrink-0">
+            <div className="flex h-full items-center justify-center px-4">
               <ScriptAssistantBar />
             </div>
           </div>

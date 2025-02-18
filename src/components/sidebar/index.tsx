@@ -93,7 +93,12 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
   }, [script, initialCollapsed])
 
   return (
-    <div className={cn("flex w-full max-w-md", isCollapsed && "w-auto")}>
+    <div
+      className={cn(
+        "flex w-full max-w-md justify-center",
+        isCollapsed && "w-[5%]",
+      )}
+    >
       <div className={cn("flex-col border-l", isCollapsed && "flex")}>
         <div
           className={cn(

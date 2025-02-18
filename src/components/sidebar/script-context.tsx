@@ -52,9 +52,7 @@ export function ScriptContext({ editor }: ScriptContextProps) {
 
   return (
     <div
-      className={cn(
-        "w-sm relative flex flex-col bg-gray-50 transition-all duration-300 dark:bg-background",
-      )}
+      className={cn("w-sm relative flex flex-col transition-all duration-300")}
     >
       <div>
         <div className="max-h-screen overflow-y-auto p-4 scrollbar-hide">

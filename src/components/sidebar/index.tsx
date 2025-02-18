@@ -2,21 +2,15 @@ import { Production } from "@/components/sidebar/production"
 import { Research } from "@/components/sidebar/research"
 import { ScriptContext } from "@/components/sidebar/script-context"
 import { Button } from "@/components/ui/button"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
 import { useScriptId } from "@/hooks/use-script-id"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import {
-  BookOpen,
   Camera,
   ChevronsLeft,
   ChevronsRight,
+  PenLine,
   Search,
 } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -25,26 +19,22 @@ type Tab = {
   id: "research" | "production" | "context"
   name: string
   icon: React.ReactNode
-  tooltipText: string
 }
 
 const TABS: Tab[] = [
   {
     id: "research",
     name: "Research",
-    tooltipText: "Research about topics",
     icon: <Search className="size-5" />,
   },
   {
     id: "context",
-    name: "Generate",
-    tooltipText: "Generate a script",
-    icon: <BookOpen className="size-5" />,
+    name: "Write",
+    icon: <PenLine className="size-5" />,
   },
   {
     id: "production",
     name: "Production",
-    tooltipText: "Production notes",
     icon: <Camera className="size-5" />,
   },
 ]
@@ -99,7 +89,9 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
         isCollapsed && "w-16",
       )}
     >
-      <div className={cn("flex-col border-l", isCollapsed && "flex")}>
+      <div
+        className={cn("flex-col border-l", isCollapsed && "flex border-none")}
+      >
         <div
           className={cn(
             "flex items-center gap-2 bg-background p-2",
@@ -110,7 +102,7 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
             variant="ghost"
             size="icon"
             onClick={handleToggleSidebar}
-            className="rounded-full"
+            className="rounded-full text-gray-500"
           >
             {isCollapsed ? (
               <ChevronsLeft className="size-5" />
@@ -119,48 +111,24 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
             )}
           </Button>
 
-          {/* separator */}
-          {isCollapsed && (
-            <div className="h-px w-full bg-gray-200 dark:bg-gray-700" />
-          )}
-
           <div
-            className={cn("flex items-center gap-2", isCollapsed && "flex-col")}
+            className={cn("flex items-center gap-2", isCollapsed && "hidden")}
           >
             {TABS.map((tab) => (
-              <TooltipProvider delayDuration={100} key={tab.id}>
-                {isCollapsed ? (
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => handleTabClick(tab.id)}
-                        className="flex h-9 items-center gap-2 rounded-full"
-                      >
-                        {tab.icon}
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="left">
-                      <p>{tab.tooltipText}</p>
-                    </TooltipContent>
-                  </Tooltip>
-                ) : (
-                  <Button
-                    variant="ghost"
-                    size="default"
-                    onClick={() => handleTabClick(tab.id)}
-                    className={cn(
-                      "flex h-9 items-center gap-2 rounded-full",
-                      activeTab === tab.id &&
-                        "bg-gray-200 py-0 font-medium text-black hover:bg-gray-200 hover:text-black",
-                    )}
-                  >
-                    {tab.icon}
-                    {tab.name}
-                  </Button>
+              <Button
+                key={tab.id}
+                variant="ghost"
+                size="default"
+                onClick={() => handleTabClick(tab.id)}
+                className={cn(
+                  "flex h-9 items-center gap-2 rounded-full",
+                  activeTab === tab.id &&
+                    "bg-gray-200 py-0 font-medium text-black hover:bg-gray-200 hover:text-black",
                 )}
-              </TooltipProvider>
+              >
+                {tab.icon}
+                {tab.name}
+              </Button>
             ))}
           </div>
         </div>

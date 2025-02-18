@@ -37,8 +37,8 @@ const TABS: Tab[] = [
   },
   {
     id: "context",
-    name: "Context",
-    tooltipText: "Context about the script",
+    name: "Generate",
+    tooltipText: "Generate a script",
     icon: <BookOpen className="size-5" />,
   },
   {
@@ -96,7 +96,7 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
     <div
       className={cn(
         "flex w-full max-w-md justify-center",
-        isCollapsed && "w-[5%]",
+        isCollapsed && "w-16",
       )}
     >
       <div className={cn("flex-col border-l", isCollapsed && "flex")}>

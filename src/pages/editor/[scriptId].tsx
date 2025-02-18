@@ -67,7 +67,7 @@ export default function EditorPage() {
       {/* Main container */}
       <div className="flex flex-1 overflow-hidden">
         {/* Editor + Assistant container */}
-        <div className="flex w-[95%] flex-col">
+        <div className="flex w-full flex-col">
           {/* Editor container */}
           <div className="flex-1 overflow-y-auto scrollbar-hide">
             <div className="mx-auto flex max-w-5xl justify-center">

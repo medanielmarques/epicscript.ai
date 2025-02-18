@@ -123,7 +123,7 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
 
   return (
     <DropdownMenuContent className="w-64" align="start">
-      <div className="flex flex-col gap-2 p-2">
+      {/* <div className="flex flex-col gap-2 p-2">
         <Input
           data-testid="ai-commands-prompt-input"
           placeholder="Ask anything about the text..."
@@ -152,9 +152,9 @@ export function AICommandsMenu({ editor }: AICommandsMenuProps) {
             {answer}
           </div>
         )}
-      </div>
+      </div> */}
 
-      <DropdownMenuSeparator />
+      {/* <DropdownMenuSeparator /> */}
 
       <DropdownMenuSub>
         <DropdownMenuSubTrigger data-testid="ai-commands-simplify-trigger">

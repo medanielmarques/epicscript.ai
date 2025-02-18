@@ -98,6 +98,7 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
             AI Commands
           </Button>
         </DropdownMenuTrigger>
+
         <AICommandsMenu editor={editor} />
       </DropdownMenu>
 
@@ -142,9 +143,10 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
           }
         }}
       >
-        <SelectTrigger className="w-[180px] border-none">
+        <SelectTrigger className="w-[180px] border-none hover:bg-gray-100">
           <SelectValue placeholder="Select style" />
         </SelectTrigger>
+
         <SelectContent>
           <SelectGroup>
             <SelectGroup>
@@ -155,18 +157,21 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
                   <span>Paragraph</span>
                 </div>
               </SelectItem>
+
               <SelectItem value="h1">
                 <div className="flex items-center gap-2">
                   <Heading1 className="h-4 w-4" />
                   <span>Heading 1</span>
                 </div>
               </SelectItem>
+
               <SelectItem value="h2">
                 <div className="flex items-center gap-2">
                   <Heading2 className="h-4 w-4" />
                   <span>Heading 2</span>
                 </div>
               </SelectItem>
+
               <SelectItem value="h3">
                 <div className="flex items-center gap-2">
                   <Heading3 className="h-4 w-4" />

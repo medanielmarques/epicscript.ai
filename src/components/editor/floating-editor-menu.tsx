@@ -3,13 +3,26 @@ import {
   DropdownMenu,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { cn } from "@/lib/utils"
-import { api } from "@/utils/api"
 import { Editor, useEditor } from "@tiptap/react"
 import {
   Bold as BoldIcon,
+  Heading1,
+  Heading2,
+  Heading3,
   Italic as ItalicIcon,
+  List,
+  ListOrdered,
   Minus,
+  Pilcrow,
   Sparkles,
   UnderlineIcon,
 } from "lucide-react"
@@ -89,6 +102,96 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
       </DropdownMenu>
 
       <div className="my-auto h-5 w-[1px] bg-border" />
+
+      <Select
+        value={
+          editor?.isActive("heading", { level: 1 })
+            ? "h1"
+            : editor?.isActive("heading", { level: 2 })
+              ? "h2"
+              : editor?.isActive("heading", { level: 3 })
+                ? "h3"
+                : editor?.isActive("bulletList")
+                  ? "bullet"
+                  : editor?.isActive("orderedList")
+                    ? "ordered"
+                    : "paragraph"
+        }
+        onValueChange={(value) => {
+          if (!editor) return
+
+          switch (value) {
+            case "paragraph":
+              editor.chain().focus().setParagraph().run()
+              break
+            case "h1":
+              editor.chain().focus().setHeading({ level: 1 }).run()
+              break
+            case "h2":
+              editor.chain().focus().setHeading({ level: 2 }).run()
+              break
+            case "h3":
+              editor.chain().focus().setHeading({ level: 3 }).run()
+              break
+            case "bullet":
+              editor.chain().focus().toggleBulletList().run()
+              break
+            case "ordered":
+              editor.chain().focus().toggleOrderedList().run()
+              break
+          }
+        }}
+      >
+        <SelectTrigger className="w-[180px] border-none">
+          <SelectValue placeholder="Select style" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectGroup>
+              <div className="px-2 py-1.5 text-sm font-semibold">Hierarchy</div>
+              <SelectItem value="paragraph">
+                <div className="flex items-center gap-2">
+                  <Pilcrow className="h-4 w-4" />
+                  <span>Paragraph</span>
+                </div>
+              </SelectItem>
+              <SelectItem value="h1">
+                <div className="flex items-center gap-2">
+                  <Heading1 className="h-4 w-4" />
+                  <span>Heading 1</span>
+                </div>
+              </SelectItem>
+              <SelectItem value="h2">
+                <div className="flex items-center gap-2">
+                  <Heading2 className="h-4 w-4" />
+                  <span>Heading 2</span>
+                </div>
+              </SelectItem>
+              <SelectItem value="h3">
+                <div className="flex items-center gap-2">
+                  <Heading3 className="h-4 w-4" />
+                  <span>Heading 3</span>
+                </div>
+              </SelectItem>
+            </SelectGroup>
+            <SelectGroup>
+              <div className="px-2 py-1.5 text-sm font-semibold">Lists</div>
+              <SelectItem value="bullet">
+                <div className="flex items-center gap-2">
+                  <List className="h-4 w-4" />
+                  <span>Bullet List</span>
+                </div>
+              </SelectItem>
+              <SelectItem value="ordered">
+                <div className="flex items-center gap-2">
+                  <ListOrdered className="h-4 w-4" />
+                  <span>Numbered List</span>
+                </div>
+              </SelectItem>
+            </SelectGroup>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
 
       <Button
         size="sm"

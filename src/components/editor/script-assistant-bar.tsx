@@ -84,7 +84,7 @@ export function ScriptAssistantBar() {
   const [isExpanded, setIsExpanded] = useState(false)
 
   return (
-    <div className="h-full w-full max-w-3xl">
+    <div className="w-full max-w-3xl">
       {/* Chat Area */}
       {messages.length > 0 && (
         <div className="mb-2 h-[calc(100%-60px)] overflow-auto rounded-lg border bg-background p-4">

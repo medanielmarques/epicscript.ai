@@ -79,7 +79,13 @@ const modes: Mode[] = [
 ]
 
 export function ScriptAssistantBar() {
-  const [selectedMode, setSelectedMode] = useState<Mode>(modes[0])
+  const [selectedMode, setSelectedMode] = useState<Mode>({
+    id: "research",
+    name: "Research",
+    description: "Research about a specific topic",
+    icon: <Search className="h-4 w-4" />,
+    placeholder: "Research about a topic for your script...",
+  })
   const [messages, setMessages] = useState<Message[]>([])
   const [isExpanded, setIsExpanded] = useState(false)
 
@@ -131,15 +137,16 @@ export function ScriptAssistantBar() {
             <Button
               variant="ghost"
               size="sm"
-              className="flex h-10 items-center gap-2 rounded-full border px-3 text-sm font-medium text-muted-foreground hover:bg-muted"
+              className="flex h-10 items-center gap-2 rounded-full border text-sm font-medium text-muted-foreground hover:bg-muted"
             >
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2 text-gray-700">
                 {selectedMode.icon}
                 {selectedMode.name}
               </div>
               <ChevronDown className="h-3 w-3" />
             </Button>
           </PopoverTrigger>
+
           <PopoverContent
             className="w-[280px] p-2"
             align="start"
@@ -188,7 +195,7 @@ export function ScriptAssistantBar() {
         </Popover>
 
         <Textarea
-          className="flex h-14 min-h-0 flex-1 resize-none items-center border-0 bg-transparent pt-4 leading-none focus-visible:ring-0 focus-visible:ring-offset-0 md:text-base"
+          className="flex h-14 min-h-0 flex-1 resize-none items-center border-0 bg-transparent pt-4 leading-none scrollbar-hide focus-visible:ring-0 focus-visible:ring-offset-0 md:text-base"
           placeholder={selectedMode.placeholder}
           data-testid="floating-input"
           rows={1}

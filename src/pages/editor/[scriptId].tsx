@@ -59,26 +59,107 @@ export default function EditorPage() {
   // Don't render anything while loading or if script doesn't exist
   if (isLoading || !script) return null
 
+  if (1 === 2) {
+    return (
+      <div className="flex h-screen justify-between">
+        <div className="flex w-[95%] flex-col">
+          <div className="flex-1 overflow-y-auto bg-yellow-700 scrollbar-hide">
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+            <p className="mb-4">Mensagem 1...</p>
+            <p className="mb-4">Mensagem 2...</p>
+            <p className="mb-4">Mensagem 3...</p>
+            <p className="mb-4">Mensagem 4...</p>
+          </div>
+
+          <div className="h-1/5 w-full border-t bg-sky-700" />
+        </div>
+
+        <div className="w-[5%] bg-green-700">
+          <span>@</span>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header editor={editor} script={script} />
       <FloatingEditorMenu editor={editor} />
-      <div className="flex flex-1">
-        <div className="flex-1">
-          <EditorContent
-            editor={editor}
-            data-testid="editor-content"
-            className="prose mx-auto min-h-screen max-w-[800px] pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap"
-          />
-          {isVisible && (
-            <SuggestionMenu
-              isLoading={isSuggestionsLoading}
-              onAccept={handleAccept}
-              onReject={handleReject}
-              onTryAgain={handleTryAgain}
-              position={position}
-            />
-          )}
+
+      {/* Main container */}
+      <div className="flex h-screen">
+        {/* 64px é a altura do header */}
+        {/* Editor + Assistant container */}
+        <div className="flex w-[95%] flex-col">
+          <div className="flex-1 overflow-y-auto scrollbar-hide">
+            <div className="mx-auto max-w-[800px] px-4">
+              <EditorContent
+                editor={editor}
+                data-testid="editor-content"
+                className="prose dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap"
+              />
+
+              {isVisible && (
+                <SuggestionMenu
+                  isLoading={isSuggestionsLoading}
+                  onAccept={handleAccept}
+                  onReject={handleReject}
+                  onTryAgain={handleTryAgain}
+                  position={position}
+                />
+              )}
+            </div>
+          </div>
+
+          {/* Assistant container */}
+          <div className="h-[10%] bg-gray-700">
+            <div className="my-auto flex w-full justify-center">
+              <ScriptAssistantBar />
+            </div>
+          </div>
         </div>
 
         <Sidebar
@@ -86,7 +167,6 @@ export default function EditorPage() {
           editor={editor}
         />
       </div>
-      <ScriptAssistantBar />
     </div>
   )
 }

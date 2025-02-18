@@ -79,15 +79,15 @@ const modes: Mode[] = [
 ]
 
 export function ScriptAssistantBar() {
-  const [selectedMode, setSelectedMode] = useState(modes[0])
+  const [selectedMode, setSelectedMode] = useState<Mode>(modes[0])
   const [messages, setMessages] = useState<Message[]>([])
   const [isExpanded, setIsExpanded] = useState(false)
 
   return (
-    <div className="w-full max-w-3xl">
+    <div className="h-full w-full max-w-3xl">
       {/* Chat Area */}
       {messages.length > 0 && (
-        <div className="mb-2 w-full max-w-3xl rounded-lg border bg-background p-4 shadow-lg">
+        <div className="mb-2 h-[calc(100%-60px)] overflow-auto rounded-lg border bg-background p-4">
           <div className="mb-2 flex items-center justify-between">
             <span className="text-sm font-medium">Chat</span>
             <Button
@@ -99,7 +99,7 @@ export function ScriptAssistantBar() {
               <X className="h-4 w-4" />
             </Button>
           </div>
-          <ScrollArea className="h-[300px]">
+          <ScrollArea className="h-full">
             <div className="flex flex-col gap-4">
               {messages.map((message) => (
                 <div
@@ -125,7 +125,7 @@ export function ScriptAssistantBar() {
       )}
 
       {/* Input Bar */}
-      <div className="flex w-full max-w-3xl items-center gap-2 rounded-full border bg-background px-4 py-1 shadow-lg">
+      <div className="flex w-full items-center gap-2 rounded-full border bg-background px-4 py-1">
         <Popover>
           <PopoverTrigger asChild>
             <Button

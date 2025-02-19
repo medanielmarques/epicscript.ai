@@ -50,7 +50,9 @@ export function Header({
             >
               My scripts
             </Button>
+
             <ExportMenu editor={editor} title={title} />
+
             <ToggleTheme />
           </div>
         </div>

@@ -6,8 +6,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { type Editor } from "@tiptap/react"
-import { Download, File, FileText, FileType } from "lucide-react"
-import dynamic from "next/dynamic"
+import { Copy, Download, File, FileText, FileType } from "lucide-react"
 
 // Importar dinamicamente os helpers de exportação
 const exportHelpers = {
@@ -22,10 +21,16 @@ type ExportMenuProps = {
 }
 
 export function ExportMenu({ editor, title }: ExportMenuProps) {
-  const handleExport = async (format: "pdf" | "docx" | "txt") => {
+  const handleExport = async (format: "pdf" | "docx" | "txt" | "copy") => {
     if (!editor) return
 
     const content = editor.getText()
+
+    if (format === "copy") {
+      navigator.clipboard.writeText(content)
+      return
+    }
+
     const exportFn = await exportHelpers[format]()
     await exportFn(content, title)
   }
@@ -38,27 +43,42 @@ export function ExportMenu({ editor, title }: ExportMenuProps) {
           Export
         </Button>
       </DropdownMenuTrigger>
+
       <DropdownMenuContent align="end">
         <DropdownMenuItem
+          className="cursor-pointer"
           data-testid="export-menu-item-pdf"
           onClick={() => handleExport("pdf")}
         >
           <File className="mr-2 h-4 w-4" />
-          Export as PDF
+          PDF (.pdf)
         </DropdownMenuItem>
+
         <DropdownMenuItem
+          className="cursor-pointer"
           data-testid="export-menu-item-docx"
           onClick={() => handleExport("docx")}
         >
           <FileText className="mr-2 h-4 w-4" />
-          Export as DOCX
+          Word (.docx)
         </DropdownMenuItem>
+
         <DropdownMenuItem
+          className="cursor-pointer"
           data-testid="export-menu-item-txt"
           onClick={() => handleExport("txt")}
         >
           <FileType className="mr-2 h-4 w-4" />
-          Export as TXT
+          Text (.txt)
+        </DropdownMenuItem>
+
+        <DropdownMenuItem
+          className="cursor-pointer"
+          data-testid="export-menu-item-copy"
+          onClick={() => handleExport("copy")}
+        >
+          <Copy className="mr-2 h-4 w-4" />
+          Copy to clipboard
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

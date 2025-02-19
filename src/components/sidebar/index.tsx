@@ -1,0 +1,151 @@
+import { Production } from "@/components/sidebar/production"
+import { Research } from "@/components/sidebar/research"
+import { ScriptContext } from "@/components/sidebar/script-context"
+import { Button } from "@/components/ui/button"
+import { useScriptId } from "@/hooks/use-script-id"
+import { cn } from "@/lib/utils"
+import { api } from "@/utils/api"
+import { Editor } from "@tiptap/react"
+import {
+  Camera,
+  ChevronsLeft,
+  ChevronsRight,
+  PenLine,
+  Search,
+} from "lucide-react"
+import { useEffect, useState } from "react"
+
+type Tab = {
+  id: "research" | "production" | "context"
+  name: string
+  icon: React.ReactNode
+}
+
+const TABS: Tab[] = [
+  {
+    id: "research",
+    name: "Research",
+    icon: <Search className="size-5" />,
+  },
+  {
+    id: "context",
+    name: "Write",
+    icon: <PenLine className="size-5" />,
+  },
+  {
+    id: "production",
+    name: "Production",
+    icon: <Camera className="size-5" />,
+  },
+]
+
+type SidebarProps = {
+  initialCollapsed: boolean
+  editor: Editor | null
+}
+
+export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
+  const [activeTab, setActiveTab] = useState<Tab["id"]>("research")
+  const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
+
+  const scriptId = useScriptId()
+
+  const { data: script } = api.script.get.useQuery(
+    { id: scriptId },
+    {
+      enabled: !!scriptId,
+      refetchOnWindowFocus: false,
+      retry: false,
+    },
+  )
+
+  const updateScriptMutation = api.script.update.useMutation()
+
+  function handleTabClick(tabId: Tab["id"]) {
+    setActiveTab(tabId)
+    setIsCollapsed(false)
+  }
+
+  function handleToggleSidebar() {
+    const isSidebarCollapsed = !isCollapsed
+
+    setIsCollapsed(isSidebarCollapsed)
+    updateScriptMutation.mutate({
+      id: scriptId,
+      isSidebarCollapsed,
+    })
+  }
+
+  useEffect(() => {
+    if (script) {
+      setIsCollapsed(script.isSidebarCollapsed ?? initialCollapsed)
+    }
+  }, [script, initialCollapsed])
+
+  return (
+    <div
+      className={cn(
+        "flex w-[428px] max-w-md justify-center",
+        isCollapsed && "w-16",
+      )}
+    >
+      <div
+        className={cn("flex-col border-l", isCollapsed && "flex border-none")}
+      >
+        <div
+          className={cn(
+            "flex items-center gap-2 bg-background p-2",
+            isCollapsed && "flex flex-col items-center gap-2 bg-background p-2",
+          )}
+        >
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={handleToggleSidebar}
+            className="rounded-full text-gray-500 dark:text-gray-400"
+          >
+            {isCollapsed ? (
+              <ChevronsLeft className="size-5" />
+            ) : (
+              <ChevronsRight className="size-5" />
+            )}
+          </Button>
+
+          <div
+            className={cn("flex items-center gap-2", isCollapsed && "hidden")}
+          >
+            {TABS.map((tab) => (
+              <Button
+                key={tab.id}
+                variant="ghost"
+                size="default"
+                onClick={() => handleTabClick(tab.id)}
+                className={cn(
+                  "flex h-9 items-center gap-2 rounded-full",
+                  activeTab === tab.id &&
+                    "bg-gray-200 py-0 font-medium text-black hover:bg-gray-200 hover:text-black",
+                )}
+              >
+                {tab.icon}
+                {tab.name}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {!isCollapsed && getSidebarComponent(activeTab, editor)}
+      </div>
+    </div>
+  )
+}
+
+function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
+  switch (activeTab) {
+    case "research":
+      return <Research />
+    case "production":
+      return <Production />
+    case "context":
+      return <ScriptContext editor={editor} />
+  }
+}

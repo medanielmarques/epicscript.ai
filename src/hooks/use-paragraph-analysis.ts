@@ -143,11 +143,13 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
     }
 
     const editorElement = editor.view.dom
+    document.addEventListener("keydown", handleKeyDown)
     editorElement.addEventListener("keydown", handleKeyDown)
     editorElement.addEventListener("paste", handlePaste)
     editor.on("update", handleUpdate)
 
     return () => {
+      document.removeEventListener("keydown", handleKeyDown)
       editorElement.removeEventListener("keydown", handleKeyDown)
       editorElement.removeEventListener("paste", handlePaste)
       editor.off("update", handleUpdate)

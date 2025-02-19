@@ -14,7 +14,6 @@ type ScriptQuestionsProps = {
   scriptId: string
   instructions: string
   category: ScriptCategory
-  className?: string
   editor: Editor | null
 }
 
@@ -22,7 +21,6 @@ export function ScriptQuestions({
   scriptId,
   instructions,
   category,
-  className,
   editor,
 }: ScriptQuestionsProps) {
   const router = useRouter()
@@ -186,18 +184,17 @@ export function ScriptQuestions({
   }
 
   return (
-    <div className={className}>
-      <Button
-        variant="ghost"
-        size="default"
-        className="mb-1 flex items-center gap-1 pl-0"
-        onClick={() => router.back()}
-      >
-        <ChevronLeft className="h-4 w-4" />
-        Back
-      </Button>
+    <div className="max-w-md w-lg">
+      <div className="mb-4 flex items-center gap-3">
+        <Button
+          variant="ghost"
+          size="icon"
+          className=""
+          onClick={() => router.back()}
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </Button>
 
-      <div className="mb-4 flex items-center">
         <WritingStyleSelect
           value={writingStyle ?? "Default"}
           onValueChange={handleChangeWritingStyle}

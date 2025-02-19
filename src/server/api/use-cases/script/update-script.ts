@@ -9,8 +9,7 @@ type UpdateScriptInput = {
   id: string
   title?: string
   content?: Record<string, any>
-  isLeftSidebarCollapsed?: boolean
-  isRightSidebarCollapsed?: boolean
+  isSidebarCollapsed?: boolean
   status?: string
 }
 
@@ -18,8 +17,7 @@ export async function updateScript({
   id,
   title,
   content,
-  isLeftSidebarCollapsed,
-  isRightSidebarCollapsed,
+  isSidebarCollapsed,
   status,
 }: UpdateScriptInput) {
   try {
@@ -37,12 +35,8 @@ export async function updateScript({
       updateData.content = encrypt(JSON.stringify(content))
     }
 
-    if (isLeftSidebarCollapsed !== undefined) {
-      updateData.isLeftSidebarCollapsed = isLeftSidebarCollapsed
-    }
-
-    if (isRightSidebarCollapsed !== undefined) {
-      updateData.isRightSidebarCollapsed = isRightSidebarCollapsed
+    if (isSidebarCollapsed !== undefined) {
+      updateData.isSidebarCollapsed = isSidebarCollapsed
     }
 
     if (status) {

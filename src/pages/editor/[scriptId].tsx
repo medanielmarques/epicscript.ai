@@ -1,8 +1,9 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { Header } from "@/components/editor/header"
+import { ScriptAssistantBar } from "@/components/editor/script-assistant-bar"
 import { SuggestionMenu } from "@/components/editor/suggestion-menu"
-import { ResearchSidebar } from "@/components/research/research-sidebar"
-import { ScriptContextSidebar } from "@/components/script/script-context-sidebar"
+import { WordCount } from "@/components/editor/word-count"
+import { Sidebar } from "@/components/sidebar"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
 import { useScriptEditor } from "@/hooks/use-script-editor"
@@ -16,21 +17,26 @@ export default function EditorPage() {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 
-  const { data: script, isLoading } = api.script.get.useQuery(
+  const {
+    data: script,
+    isLoading,
+    error,
+  } = api.script.get.useQuery(
     {
       id: scriptId,
     },
     {
       enabled: !!scriptId,
       refetchOnWindowFocus: false,
+      retry: false,
     },
   )
 
   useEffect(() => {
-    if (!isLoading && !script) {
+    if (error) {
       router.replace("/scripts/folder/home")
     }
-  }, [script, isLoading, router])
+  }, [script, isLoading, router, scriptId, error])
 
   const editor = useScriptEditor()
   const {
@@ -55,34 +61,48 @@ export default function EditorPage() {
   if (isLoading || !script) return null
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex h-screen flex-col overflow-hidden bg-background">
       <Header editor={editor} script={script} />
       <FloatingEditorMenu editor={editor} />
-      <div className="flex flex-1">
-        <ScriptContextSidebar
-          editor={editor}
-          isLeftSidebarCollapsed={script?.isLeftSidebarCollapsed ?? false}
-        />
 
-        <div className="flex-1">
-          <EditorContent
-            editor={editor}
-            data-testid="editor-content"
-            className="prose mx-auto min-h-screen max-w-[800px] dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap"
-          />
-          {isVisible && (
-            <SuggestionMenu
-              isLoading={isSuggestionsLoading}
-              onAccept={handleAccept}
-              onReject={handleReject}
-              onTryAgain={handleTryAgain}
-              position={position}
-            />
-          )}
+      {/* Main container */}
+      <div className="flex overflow-hidden">
+        {/* Editor + Assistant container */}
+        <div className="mx-auto flex w-full flex-col items-center">
+          {/* Editor container */}
+          <div className="overflow-y-auto scrollbar-hide">
+            <div>
+              <EditorContent
+                editor={editor}
+                data-testid="editor-content"
+                className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
+              />
+
+              {isVisible && (
+                <SuggestionMenu
+                  isLoading={isSuggestionsLoading}
+                  onAccept={handleAccept}
+                  onReject={handleReject}
+                  onTryAgain={handleTryAgain}
+                  position={position}
+                />
+              )}
+            </div>
+          </div>
+
+          {/* Assistant container */}
+          <div className="flex h-20 w-full max-w-[800px] shrink-0 items-end justify-center pr-3">
+            <ScriptAssistantBar />
+          </div>
+
+          <div className="flex w-full max-w-[800px] items-center justify-start px-3 py-3">
+            <WordCount editor={editor} />
+          </div>
         </div>
 
-        <ResearchSidebar
-          isRightSidebarCollapsed={script?.isRightSidebarCollapsed ?? false}
+        <Sidebar
+          initialCollapsed={Boolean(script?.isSidebarCollapsed)}
+          editor={editor}
         />
       </div>
     </div>

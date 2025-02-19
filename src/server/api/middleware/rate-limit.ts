@@ -27,12 +27,6 @@ const RATE_LIMITS = {
   "folder.delete": { limit: 30, windowInSeconds: 60 },
   "folder.changeParentFolder": { limit: 30, windowInSeconds: 60 },
 
-  "card.analyzeScriptAndSaveCard": { limit: 15, windowInSeconds: 60 },
-  "card.get": { limit: 25, windowInSeconds: 60 },
-  "card.update": { limit: 30, windowInSeconds: 60 },
-  "card.delete": { limit: 30, windowInSeconds: 60 },
-  "card.regenerate": { limit: 30, windowInSeconds: 60 },
-
   "ai.ask": { limit: 10, windowInSeconds: 60 },
   "ai.enhance": { limit: 10, windowInSeconds: 60 },
 

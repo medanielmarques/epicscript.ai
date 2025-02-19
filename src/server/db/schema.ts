@@ -79,25 +79,6 @@ export const scripts = pgTable("scripts", {
   deletedAt: timestamp("deleted_at"),
 })
 
-export const researchCards = pgTable("research_cards", {
-  id: text("id").primaryKey().$default(nanoid(17)),
-  userId: text("user_id").notNull(),
-  scriptId: text("script_id")
-    .notNull()
-    .references(() => scripts.id, { onDelete: "cascade" }),
-  content: json("content").notNull(),
-  paragraphId: text("paragraph_id"),
-  analyzedParagraph: text("analyzed_paragraph"),
-  isCollapsed: boolean("is_collapsed").notNull().default(false),
-  isPinned: boolean("is_pinned").default(false),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-  deletedAt: timestamp("deleted_at"),
-  paragraphHash: text("paragraph_hash"),
-})
-
 export const rateLimits = pgTable("rate_limits", {
   id: text("id").primaryKey().$default(nanoid()),
   userId: text("user_id").notNull(),

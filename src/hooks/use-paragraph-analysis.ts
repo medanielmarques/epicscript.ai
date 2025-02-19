@@ -1,33 +1,11 @@
 import { useSentry } from "@/hooks/use-sentry"
-import { useLoadingCardsStore } from "@/stores/loading-cards-store"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { useEffect, useRef } from "react"
 
 export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
   const utils = api.useUtils()
-  const { incrementLoading, decrementLoading } = useLoadingCardsStore()
   const { captureError, addBreadcrumb } = useSentry()
-
-  const { mutate: analyzeScriptAndSaveCard } =
-    api.cards.analyzeScriptAndSaveCard.useMutation({
-      onMutate: () => {
-        incrementLoading()
-      },
-      onSettled: () => {
-        decrementLoading()
-        void utils.cards.get.invalidate()
-      },
-      onError: (error) => {
-        if (error instanceof Error) {
-          captureError(error, {
-            scriptId,
-            action: "analyze-script-and-save-card",
-            originalError: error,
-          })
-        }
-      },
-    })
 
   const previousParagraphRef = useRef<string>("")
   const hasContentRef = useRef(false)
@@ -50,12 +28,6 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
 
         if (paragraphs.length > 0) {
           addBreadcrumb("Analyzing pasted paragraphs", "analysis")
-          paragraphs.forEach((text) => {
-            analyzeScriptAndSaveCard({
-              scriptId,
-              query: text,
-            })
-          })
         }
       } catch (error) {
         if (error instanceof Error) {
@@ -91,10 +63,6 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
               ) {
                 previousParagraphRef.current = paragraphText.trim()
                 addBreadcrumb("Analyzing paragraph on Enter", "analysis")
-                analyzeScriptAndSaveCard({
-                  scriptId,
-                  query: paragraphText.trim(),
-                })
               }
             }
           }, 0)
@@ -127,10 +95,6 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
         ) {
           hasContentRef.current = true
           addBreadcrumb("Analyzing paragraph on update", "analysis")
-          analyzeScriptAndSaveCard({
-            scriptId,
-            query: previousParagraphRef.current,
-          })
         }
       } catch (error) {
         if (error instanceof Error) {
@@ -154,5 +118,5 @@ export function useParagraphAnalysis(editor: Editor | null, scriptId: string) {
       editorElement.removeEventListener("paste", handlePaste)
       editor.off("update", handleUpdate)
     }
-  }, [editor, analyzeScriptAndSaveCard, scriptId, addBreadcrumb, captureError])
+  }, [editor, scriptId, addBreadcrumb, captureError])
 }

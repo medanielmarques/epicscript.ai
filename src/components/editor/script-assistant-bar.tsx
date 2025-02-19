@@ -93,7 +93,7 @@ export function ScriptAssistantBar() {
     <div className="w-full">
       {/* Chat Area */}
       {messages.length > 0 && (
-        <div className="mb-2 h-[calc(100%-60px)] overflow-auto rounded-lg border bg-background p-4">
+        <div className="mb-2 overflow-auto rounded-lg border bg-background p-4">
           <div className="mb-2 flex items-center justify-between">
             <span className="text-sm font-medium">Chat</span>
             <Button

@@ -2,6 +2,7 @@ import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { Header } from "@/components/editor/header"
 import { ScriptAssistantBar } from "@/components/editor/script-assistant-bar"
 import { SuggestionMenu } from "@/components/editor/suggestion-menu"
+import { WordCount } from "@/components/editor/word-count"
 import { Sidebar } from "@/components/sidebar"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
@@ -90,10 +91,12 @@ export default function EditorPage() {
           </div>
 
           {/* Assistant container */}
-          <div className="h-32 w-full max-w-[800px] shrink-0 pr-3">
-            <div className="flex h-full items-center justify-center">
-              <ScriptAssistantBar />
-            </div>
+          <div className="flex h-20 w-full max-w-[800px] shrink-0 items-end justify-center pr-3">
+            <ScriptAssistantBar />
+          </div>
+
+          <div className="flex w-full max-w-[800px] items-center justify-start px-3 py-3">
+            <WordCount editor={editor} />
           </div>
         </div>
 

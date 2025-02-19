@@ -65,16 +65,16 @@ export default function EditorPage() {
       <FloatingEditorMenu editor={editor} />
 
       {/* Main container */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex overflow-hidden">
         {/* Editor + Assistant container */}
-        <div className="flex w-full flex-col">
+        <div className="mx-auto flex w-full flex-col items-center">
           {/* Editor container */}
-          <div className="flex-1 overflow-y-auto scrollbar-hide">
-            <div className="mx-auto flex max-w-5xl justify-center">
+          <div className="overflow-y-auto scrollbar-hide">
+            <div>
               <EditorContent
                 editor={editor}
                 data-testid="editor-content"
-                className="prose pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap"
+                className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
               />
 
               {isVisible && (
@@ -90,8 +90,8 @@ export default function EditorPage() {
           </div>
 
           {/* Assistant container */}
-          <div className="h-32 shrink-0">
-            <div className="flex h-full items-center justify-center px-4">
+          <div className="h-32 w-full max-w-[800px] shrink-0 pr-3">
+            <div className="flex h-full items-center justify-center">
               <ScriptAssistantBar />
             </div>
           </div>

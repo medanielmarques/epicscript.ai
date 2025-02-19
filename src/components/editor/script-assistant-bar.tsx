@@ -139,7 +139,7 @@ export function ScriptAssistantBar() {
               size="sm"
               className="flex h-10 items-center gap-2 rounded-full border text-sm font-medium text-muted-foreground hover:bg-muted"
             >
-              <div className="flex items-center gap-2 text-gray-700">
+              <div className="flex items-center gap-2 text-gray-700 dark:text-gray-300">
                 {selectedMode.icon}
                 {selectedMode.name}
               </div>

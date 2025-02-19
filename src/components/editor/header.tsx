@@ -37,7 +37,7 @@ export function Header({
               onChange={(e) => setTitle(e.target.value)}
               onBlur={() => updateScript({ id: script?.id ?? "", title })}
               placeholder="Document title"
-              className="rounded-8 mb-2 w-full min-w-[100px] max-w-full grow bg-background px-2 py-1 font-medium text-foreground outline-none"
+              className="w-full min-w-[100px] max-w-full grow bg-background font-medium text-foreground outline-none"
             />
           </div>
 

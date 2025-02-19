@@ -102,7 +102,7 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
             variant="ghost"
             size="icon"
             onClick={handleToggleSidebar}
-            className="rounded-full text-gray-500"
+            className="rounded-full text-gray-500 dark:text-gray-400"
           >
             {isCollapsed ? (
               <ChevronsLeft className="size-5" />

@@ -85,7 +85,7 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
   return (
     <div
       className={cn(
-        "flex w-full max-w-md justify-center",
+        "flex w-[428px] max-w-md justify-center",
         isCollapsed && "w-16",
       )}
     >

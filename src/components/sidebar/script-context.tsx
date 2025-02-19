@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils"
 import type { ScriptCategory } from "@/types/script"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useRouter } from "next/router"
 import { type ChangeEvent, useEffect, useState } from "react"
 
@@ -51,9 +50,7 @@ export function ScriptContext({ editor }: ScriptContextProps) {
   }
 
   return (
-    <div
-      className={cn("w-sm relative flex flex-col transition-all duration-300")}
-    >
+    <div className={cn("relative flex flex-col transition-all duration-300")}>
       <div>
         <div className="max-h-screen overflow-y-auto p-4 scrollbar-hide">
           {router.query.showQuestions !== "true" ? (
@@ -66,6 +63,7 @@ export function ScriptContext({ editor }: ScriptContextProps) {
                 >
                   What are you writing today?
                 </label>
+
                 <Textarea
                   id="instructions"
                   placeholder="Write a script for a video about the history of the internet"

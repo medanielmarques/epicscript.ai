@@ -1,5 +1,5 @@
+import { Chat } from "@/components/sidebar/chat"
 import { Production } from "@/components/sidebar/production"
-import { Research } from "@/components/sidebar/research"
 import { ScriptContext } from "@/components/sidebar/script-context"
 import { Button } from "@/components/ui/button"
 import { useScriptId } from "@/hooks/use-script-id"
@@ -10,22 +10,22 @@ import {
   Camera,
   ChevronsLeft,
   ChevronsRight,
+  MessageSquare,
   PenLine,
-  Search,
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
 type Tab = {
-  id: "research" | "production" | "context"
+  id: "chat" | "production" | "context"
   name: string
   icon: React.ReactNode
 }
 
 const TABS: Tab[] = [
   {
-    id: "research",
-    name: "Research",
-    icon: <Search className="size-5" />,
+    id: "chat",
+    name: "Chat",
+    icon: <MessageSquare className="size-5" />,
   },
   {
     id: "context",
@@ -45,7 +45,7 @@ type SidebarProps = {
 }
 
 export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
-  const [activeTab, setActiveTab] = useState<Tab["id"]>("research")
+  const [activeTab, setActiveTab] = useState<Tab["id"]>("chat")
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
 
   const scriptId = useScriptId()
@@ -141,8 +141,8 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
 
 function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
   switch (activeTab) {
-    case "research":
-      return <Research />
+    case "chat":
+      return <Chat />
     case "production":
       return <Production />
     case "context":

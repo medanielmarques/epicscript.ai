@@ -5,6 +5,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useToast } from "@/hooks/use-toast"
 import { type Editor } from "@tiptap/react"
 import { Copy, Download, File, FileText, FileType } from "lucide-react"
 
@@ -21,6 +22,8 @@ type ExportMenuProps = {
 }
 
 export function ExportMenu({ editor, title }: ExportMenuProps) {
+  const { toast } = useToast()
+
   const handleExport = async (format: "pdf" | "docx" | "txt" | "copy") => {
     if (!editor) return
 
@@ -28,6 +31,11 @@ export function ExportMenu({ editor, title }: ExportMenuProps) {
 
     if (format === "copy") {
       navigator.clipboard.writeText(content)
+      toast({
+        title: "Copied to clipboard",
+        duration: 2000,
+        className: "bg-green-500 text-white text-xl font-bold h-12 w-48",
+      })
       return
     }
 

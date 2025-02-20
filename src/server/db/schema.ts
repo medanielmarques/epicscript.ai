@@ -12,7 +12,7 @@ import type { PgColumn } from "drizzle-orm/pg-core"
 import { customAlphabet } from "nanoid"
 
 const alphabet = "abcdefghijklmnopqrstuvwxyz"
-const nanoid = (defaultLength = 12) => customAlphabet(alphabet, defaultLength)
+const nanoid = (defaultLength = 20) => customAlphabet(alphabet, defaultLength)
 
 export const scriptStatusEnum = pgEnum("script_status", [
   "draft",
@@ -33,7 +33,7 @@ export const users = pgTable("users", {
 })
 
 export const folders = pgTable("folders", {
-  id: text("id").primaryKey().$default(nanoid()),
+  id: text("id").primaryKey().$default(nanoid(12)),
   userId: text("user_id").notNull(),
   name: text("name").notNull(),
   parentId: text("parent_id").references((): PgColumn => folders.id),
@@ -66,7 +66,7 @@ export const scriptFolders = pgTable(
 )
 
 export const scripts = pgTable("scripts", {
-  id: text("id").primaryKey().$default(nanoid()),
+  id: text("id").primaryKey().$default(nanoid(12)),
   userId: text("user_id").notNull(),
   title: text("title"),
   content: json("content"),
@@ -134,3 +134,28 @@ export const scriptContextAnswers = pgTable(
     }
   },
 )
+
+export const chats = pgTable("chats", {
+  id: text("id").primaryKey().$default(nanoid()),
+  scriptId: text("script_id").notNull(),
+  title: text("title").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+  deletedAt: timestamp("deleted_at"),
+})
+
+export const messages = pgTable("messages", {
+  id: text("id").primaryKey().$default(nanoid()),
+  chatId: text("chat_id")
+    .notNull()
+    .references(() => chats.id),
+  role: text("role").notNull(), // 'user' | 'assistant'
+  content: text("content").notNull(),
+  context: json("context"), // Optional context like script content, paragraph, etc
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})

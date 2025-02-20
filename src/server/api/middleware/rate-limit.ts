@@ -31,6 +31,27 @@ const RATE_LIMITS = {
   "ai.enhance": { limit: 10, windowInSeconds: 60 },
 
   "suggestion.generate": { limit: 15, windowInSeconds: 60 },
+
+  "chat.create": {
+    limit: 10,
+    windowInSeconds: 60,
+  },
+  "chat.get": {
+    limit: 100,
+    windowInSeconds: 60,
+  },
+  "chat.list": {
+    limit: 100,
+    windowInSeconds: 60,
+  },
+  "chat.delete": {
+    limit: 10,
+    windowInSeconds: 60,
+  },
+  "chat.sendMessage": {
+    limit: 30,
+    windowInSeconds: 60,
+  },
 } as const
 
 export async function checkRateLimit(

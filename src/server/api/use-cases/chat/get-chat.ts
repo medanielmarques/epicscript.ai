@@ -9,24 +9,30 @@ type GetChatInput = {
 
 export async function getChat({ chatId }: GetChatInput) {
   try {
-    const chat = await db
-      .select()
+    const results = await db
+      .select({
+        chat: chats,
+        message: messages,
+      })
       .from(chats)
+      .leftJoin(messages, eq(messages.chatId, chats.id))
       .where(and(eq(chats.id, chatId), isNull(chats.deletedAt)))
-      .then((rows) => rows[0])
+      .orderBy(messages.createdAt)
 
-    if (!chat) {
+    if (!results.length) {
       throw new TRPCError({
         code: "NOT_FOUND",
         message: "Chat not found",
       })
     }
 
-    const chatMessages = await db
-      .select()
-      .from(messages)
-      .where(eq(messages.chatId, chatId))
-      .orderBy(messages.createdAt)
+    // Transform the results into the expected format
+    const chat = results[0]?.chat
+    const chatMessages = results
+      .map((row) => row.message)
+      .filter(
+        (message): message is NonNullable<typeof message> => message !== null,
+      )
 
     return {
       ...chat,
@@ -38,7 +44,7 @@ export async function getChat({ chatId }: GetChatInput) {
     console.error("Error getting chat:", error)
     throw new TRPCError({
       code: "INTERNAL_SERVER_ERROR",
-      message: "Failed to get chat",
+      message: `Failed to get chat, ${error}`,
     })
   }
 }

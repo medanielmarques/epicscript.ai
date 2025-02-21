@@ -7,35 +7,31 @@ import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import {
-  Camera,
   ChevronsLeft,
   ChevronsRight,
   MessageSquare,
   PenLine,
+  Video,
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
 type Tab = {
   id: "chat" | "production" | "context"
   name: string
-  icon: React.ReactNode
 }
 
 const TABS: Tab[] = [
   {
     id: "chat",
     name: "Chat",
-    icon: <MessageSquare className="size-5" />,
   },
   {
     id: "context",
     name: "Write",
-    icon: <PenLine className="size-5" />,
   },
   {
     id: "production",
     name: "Production",
-    icon: <Camera className="size-5" />,
   },
 ]
 
@@ -121,12 +117,12 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
                 size="default"
                 onClick={() => handleTabClick(tab.id)}
                 className={cn(
-                  "flex h-9 items-center gap-2 rounded-full",
+                  "flex h-9 items-center gap-2",
                   activeTab === tab.id &&
-                    "bg-gray-200 py-0 font-medium text-black hover:bg-gray-200 hover:text-black",
+                    "py-0 font-bold text-black hover:text-black dark:text-white",
                 )}
               >
-                {tab.icon}
+                <SidebarIcon tab={tab} active={activeTab === tab.id} />
                 {tab.name}
               </Button>
             ))}
@@ -147,5 +143,27 @@ function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
       return <Production />
     case "context":
       return <ScriptContext editor={editor} />
+  }
+}
+
+function SidebarIcon({ tab, active = false }: { tab: Tab; active: boolean }) {
+  switch (tab.id) {
+    case "chat":
+      return (
+        <MessageSquare
+          className="size-5"
+          fill={active ? "currentColor" : "none"}
+        />
+      )
+
+    case "context":
+      return (
+        <PenLine className="size-5" fill={active ? "currentColor" : "none"} />
+      )
+
+    case "production":
+      return (
+        <Video className="size-5" fill={active ? "currentColor" : "none"} />
+      )
   }
 }

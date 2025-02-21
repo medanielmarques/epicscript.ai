@@ -33,7 +33,7 @@ export function Chat() {
 
   const { data: chats } = api.chat.list.useQuery(
     { scriptId },
-    { enabled: Boolean(scriptId) },
+    { enabled: Boolean(scriptId), refetchOnWindowFocus: false },
   )
 
   const createChatMutation = api.chat.create.useMutation({

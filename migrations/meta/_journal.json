@@ -267,6 +267,13 @@
       "when": 1740090713069,
       "tag": "0037_outgoing_famine",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "6",
+      "when": 1740145202609,
+      "tag": "0038_broken_glorian",
+      "breakpoints": true
     }
   ]
 }

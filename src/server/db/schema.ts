@@ -23,6 +23,8 @@ export const scriptStatusEnum = pgEnum("script_status", [
   "published",
 ])
 
+export const messageRoleEnum = pgEnum("message_role", ["user", "assistant"])
+
 export const users = pgTable("users", {
   id: text("id").primaryKey(),
   email: text("email").notNull(),
@@ -150,8 +152,8 @@ export const messages = pgTable("messages", {
   id: text("id").primaryKey().$default(nanoid()),
   chatId: text("chat_id")
     .notNull()
-    .references(() => chats.id),
-  role: text("role").notNull(), // 'user' | 'assistant'
+    .references(() => chats.id, { onDelete: "cascade" }),
+  role: messageRoleEnum("role").notNull(),
   content: text("content").notNull(),
   context: json("context"), // Optional context like script content, paragraph, etc
   createdAt: timestamp("created_at").defaultNow().notNull(),

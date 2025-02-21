@@ -1,11 +1,16 @@
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { useChatStore } from "@/store/chat"
 import { type Chat as ChatType, type Message } from "@/types/chat"
 import { api } from "@/utils/api"
 import { type TRPCClientErrorLike } from "@trpc/client"
-import { Loader2, Plus, Send } from "lucide-react"
+import { GalleryVerticalEnd, Loader2, Send, SquarePen } from "lucide-react"
 import { useRouter } from "next/router"
 import { useState } from "react"
 
@@ -107,18 +112,39 @@ export function Chat() {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between p-4">
-        <h2 className="text-lg font-semibold">Chat</h2>
+      <div className="flex items-center justify-between border-b border-t py-2">
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="ghost" className="gap-2">
+              <GalleryVerticalEnd className="h-4 w-4" /> Chats
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-80">
+            <ScrollArea className="h-[300px]">
+              <div className="space-y-2">
+                {chats?.map((chat) => (
+                  <Button
+                    key={chat.id}
+                    variant={chat.id === currentChatId ? "default" : "ghost"}
+                    className="w-full justify-start"
+                    onClick={() => handleChatSelect(chat)}
+                  >
+                    {chat.title}
+                  </Button>
+                ))}
+              </div>
+            </ScrollArea>
+          </PopoverContent>
+        </Popover>
+
         <Button
           variant="ghost"
-          size="icon"
+          className="gap-2"
           onClick={() => setIsCreatingChat(true)}
         >
-          <Plus className="h-4 w-4" />
+          <SquarePen className="h-4 w-4" /> New Chat
         </Button>
       </div>
-
-      {/* <Separator /> */}
 
       {isCreatingChat ? (
         <div className="flex gap-2 p-4">
@@ -141,25 +167,8 @@ export function Chat() {
         </div>
       ) : null}
 
-      <ScrollArea className="flex-1">
-        <div className="space-y-2 p-4">
-          {chats?.map((chat) => (
-            <Button
-              key={chat.id}
-              variant={chat.id === currentChatId ? "default" : "ghost"}
-              className="w-full justify-start"
-              onClick={() => handleChatSelect(chat)}
-            >
-              {chat.title}
-            </Button>
-          ))}
-        </div>
-      </ScrollArea>
-
       {currentChatId && (
         <>
-          {/* <Separator /> */}
-
           <ScrollArea className="flex-1">
             <div className="space-y-4 p-4">
               {messages.map((msg) => (

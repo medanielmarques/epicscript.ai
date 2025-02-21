@@ -18,7 +18,7 @@ export async function sendMessage({
   onToken,
 }: SendMessageInput) {
   try {
-    // Verify chat exists and belongs to user
+    // Verify chat exists
     const chat = await db
       .select()
       .from(chats)
@@ -60,7 +60,7 @@ export async function sendMessage({
             "You are a helpful AI assistant helping a content creator write and improve their script. Be concise, professional, and focus on providing actionable feedback and suggestions.",
         },
         ...previousMessages.map((msg) => ({
-          role: msg.role as "user" | "assistant",
+          role: msg.role,
           content: msg.content,
         })),
         { role: "user", content },

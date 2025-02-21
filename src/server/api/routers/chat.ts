@@ -18,9 +18,7 @@ export const chatRouter = createTRPCRouter({
     )
     .mutation(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "chat.create")
-      return createChat({
-        ...input,
-      })
+      return createChat(input)
     }),
 
   get: protectedProcedure

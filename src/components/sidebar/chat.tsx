@@ -10,7 +10,7 @@ import { useChatStore } from "@/store/chat"
 import { type Chat as ChatType, type Message } from "@/types/chat"
 import { api } from "@/utils/api"
 import { type TRPCClientErrorLike } from "@trpc/client"
-import { GalleryVerticalEnd, Loader2, Send, SquarePen } from "lucide-react"
+import { ArrowUp, GalleryVerticalEnd, Loader2, SquarePen } from "lucide-react"
 import { useRouter } from "next/router"
 import { useState } from "react"
 
@@ -168,8 +168,8 @@ export function Chat() {
       ) : null}
 
       {currentChatId && (
-        <>
-          <ScrollArea className="flex-1">
+        <div className="flex flex-col justify-between">
+          <ScrollArea className="h-[calc(100vh-15.5rem)]">
             <div className="space-y-4 p-4">
               {messages.map((msg) => (
                 <div
@@ -207,18 +207,23 @@ export function Chat() {
               onKeyDown={handleKeyDown}
               disabled={isLoading}
             />
-            <Button
-              onClick={handleSendMessage}
-              disabled={!message || isLoading}
-            >
-              {isLoading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Send className="h-4 w-4" />
-              )}
-            </Button>
+
+            <div>
+              <Button
+                onClick={handleSendMessage}
+                disabled={!message || isLoading}
+                className="h-10 w-10 rounded-full"
+                size="icon"
+              >
+                {isLoading ? (
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                ) : (
+                  <ArrowUp className="h-5 w-5" />
+                )}
+              </Button>
+            </div>
           </div>
-        </>
+        </div>
       )}
     </div>
   )

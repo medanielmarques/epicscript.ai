@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/popover"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { getRelativeTime } from "@/lib/get-relative-date"
+import { cn } from "@/lib/utils"
 import { useChatStore } from "@/store/chat"
 import { type Chat as ChatType, type Message } from "@/types/chat"
 import { api } from "@/utils/api"
@@ -135,44 +136,46 @@ export function Chat() {
             </div>
 
             <ScrollArea className="h-[500px]">
-              <div className="space-y-2">
+              <div>
                 {chats?.map((chat) => (
-                  <Button
+                  <div
                     key={chat.id}
-                    variant={chat.id === currentChatId ? "outline" : "ghost"}
-                    className="w-full justify-start"
+                    className={cn(
+                      "flex w-full cursor-pointer items-center justify-between p-2 hover:bg-gray-100",
+                      currentChatId === chat.id && "bg-gray-100",
+                    )}
                     onClick={() => handleChatSelect(chat)}
                     onMouseOver={() => setHoveredChatItemId(chat.id)}
                     onMouseLeave={() => setHoveredChatItemId(null)}
                   >
-                    <div className="flex w-full items-center justify-between">
-                      <span>{chat.title}</span>
+                    <span className="max-w-[240px] truncate font-medium text-gray-700">
+                      {chat.title}
+                    </span>
 
-                      {hoveredChatItemId === chat.id ? (
-                        <div className="flex gap-0">
-                          <Button
-                            variant="ghost"
-                            className="h-7 w-7 p-0"
-                            size="icon"
-                          >
-                            <Pencil className="h-4 w-4" />
-                          </Button>
+                    {hoveredChatItemId === chat.id ? (
+                      <div className="flex gap-1">
+                        <Button
+                          variant="ghost"
+                          className="h-6 w-6 p-0 hover:bg-gray-200"
+                          size="icon"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
 
-                          <Button
-                            variant="ghost"
-                            className="h-7 w-7 p-0"
-                            size="icon"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      ) : (
-                        <span className="text-xs text-muted-foreground">
-                          {getRelativeTime(chat.updatedAt)}
-                        </span>
-                      )}
-                    </div>
-                  </Button>
+                        <Button
+                          variant="ghost"
+                          className="h-6 w-6 p-0 hover:bg-gray-200 hover:text-red-500"
+                          size="icon"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <span className="text-xs text-gray-400">
+                        {getRelativeTime(chat.updatedAt)}
+                      </span>
+                    )}
+                  </div>
                 ))}
               </div>
             </ScrollArea>

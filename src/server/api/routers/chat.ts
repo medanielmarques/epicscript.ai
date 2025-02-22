@@ -46,6 +46,7 @@ export const chatRouter = createTRPCRouter({
       await checkRateLimit(ctx.user.id, "chat.update")
       return updateChat(input)
     }),
+
   delete: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ input, ctx }) => {

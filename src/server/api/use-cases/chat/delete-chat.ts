@@ -9,12 +9,7 @@ type DeleteChatInput = {
 
 export async function deleteChat({ chatId }: DeleteChatInput) {
   try {
-    const chat = await db
-      .update(chats)
-      .set({
-        deletedAt: new Date(),
-      })
-      .where(eq(chats.id, chatId))
+    const chat = await db.delete(chats).where(eq(chats.id, chatId))
 
     return chat
   } catch (error) {

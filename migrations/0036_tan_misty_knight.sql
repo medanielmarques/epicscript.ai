@@ -1,1 +1,1 @@
-DROP TABLE "research_cards";
+DROP TABLE IF EXISTS "research_cards";

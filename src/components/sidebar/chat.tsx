@@ -190,73 +190,17 @@ export function Chat() {
               <p className="font-semibold">All Chats</p>
             </div>
 
-            <ScrollArea className="h-[500px]">
-              <div>
-                {chats?.map((chat) => (
-                  <div
-                    key={chat.id}
-                    className={cn(
-                      "flex w-full cursor-pointer items-center justify-between p-2 hover:bg-gray-100",
-                      currentChatId === chat.id && "bg-gray-100",
-                    )}
-                    onClick={() => handleChatSelect(chat)}
-                    onMouseOver={() => setHoveredChatItemId(chat.id)}
-                    onMouseLeave={() => setHoveredChatItemId(null)}
-                  >
-                    {editingChatId === chat.id ? (
-                      <Input
-                        value={editingTitle}
-                        onChange={(e) => setEditingTitle(e.target.value)}
-                        onKeyDown={(e) => handleEditKeyDown(e, chat)}
-                        className="h-7 w-[240px]"
-                        onClick={(e) => e.stopPropagation()}
-                        autoFocus
-                      />
-                    ) : (
-                      <span className="max-w-[240px] truncate font-medium text-gray-700">
-                        {chat.title}
-                      </span>
-                    )}
-
-                    {hoveredChatItemId === chat.id ? (
-                      <div className="flex gap-1">
-                        <Button
-                          variant="ghost"
-                          className="h-6 w-6 p-0 hover:bg-gray-200"
-                          size="icon"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            handleUpdateChat(chat)
-                          }}
-                        >
-                          {editingChatId === chat.id ? (
-                            <Check className="h-4 w-4" />
-                          ) : (
-                            <Pencil className="h-4 w-4" />
-                          )}
-                        </Button>
-
-                        <Button
-                          variant="ghost"
-                          className="h-6 w-6 p-0 hover:bg-gray-200 hover:text-red-500"
-                          size="icon"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            setChatToDelete(chat)
-                          }}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    ) : (
-                      <span className="text-xs text-gray-400">
-                        {getRelativeTime(chat.createdAt)}
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </ScrollArea>
+            <ChatList
+              chats={chats || []}
+              currentChatId={currentChatId}
+              editingChatId={editingChatId}
+              editingTitle={editingTitle}
+              onChatSelect={handleChatSelect}
+              onChatUpdate={handleUpdateChat}
+              onChatDelete={setChatToDelete}
+              onEditingTitleChange={setEditingTitle}
+              onEditKeyDown={handleEditKeyDown}
+            />
           </PopoverContent>
         </Popover>
 
@@ -292,35 +236,10 @@ export function Chat() {
 
       {currentChatId && (
         <div className="flex flex-col justify-between">
-          <ScrollArea className="h-[calc(100vh-15.5rem)]">
-            <div className="space-y-4 p-4">
-              {messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={`flex ${
-                    msg.role === "assistant" ? "justify-start" : "justify-end"
-                  }`}
-                >
-                  <div
-                    className={`rounded-lg px-4 py-2 ${
-                      msg.role === "assistant"
-                        ? "bg-secondary text-secondary-foreground"
-                        : "bg-primary text-primary-foreground"
-                    }`}
-                  >
-                    {msg.content}
-                  </div>
-                </div>
-              ))}
-              {streamingMessage && (
-                <div className="flex justify-start">
-                  <div className="rounded-lg bg-secondary px-4 py-2 text-secondary-foreground">
-                    {streamingMessage}
-                  </div>
-                </div>
-              )}
-            </div>
-          </ScrollArea>
+          <MessageList
+            messages={messages}
+            streamingMessage={streamingMessage}
+          />
 
           <div className="flex gap-2 p-4">
             <Input
@@ -349,31 +268,220 @@ export function Chat() {
         </div>
       )}
 
-      <Dialog
-        open={Boolean(chatToDelete)}
-        onOpenChange={() => setChatToDelete(null)}
-      >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Deletar Chat</DialogTitle>
-            <DialogDescription>
-              Tem certeza que deseja deletar o chat "{chatToDelete?.title}"?
-              Esta ação não pode ser desfeita.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setChatToDelete(null)}>
-              Cancelar
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={() => chatToDelete && handleDeleteChat(chatToDelete)}
-            >
-              Deletar
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <DeleteDialog
+        chat={chatToDelete}
+        onClose={() => setChatToDelete(null)}
+        onConfirm={handleDeleteChat}
+      />
     </div>
+  )
+}
+
+type ChatItemProps = {
+  chat: { id: string; title: string; createdAt: Date }
+  isSelected: boolean
+  isEditing: boolean
+  editingTitle: string
+  onSelect: (chat: { id: string; title: string }) => void
+  onUpdate: (chat: { id: string; title: string }) => void
+  onDelete: (chat: { id: string; title: string }) => void
+  onEditingTitleChange: (title: string) => void
+  onEditKeyDown: (
+    e: React.KeyboardEvent,
+    chat: { id: string; title: string },
+  ) => void
+}
+
+function ChatItem({
+  chat,
+  isSelected,
+  isEditing,
+  editingTitle,
+  onSelect,
+  onUpdate,
+  onDelete,
+  onEditingTitleChange,
+  onEditKeyDown,
+}: ChatItemProps) {
+  const [isHovered, setIsHovered] = useState(false)
+
+  return (
+    <div
+      className={cn(
+        "flex w-full cursor-pointer items-center justify-between p-2 hover:bg-gray-100",
+        isSelected && "bg-gray-100",
+      )}
+      onClick={() => onSelect(chat)}
+      onMouseOver={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {isEditing ? (
+        <Input
+          value={editingTitle}
+          onChange={(e) => onEditingTitleChange(e.target.value)}
+          onKeyDown={(e) => onEditKeyDown(e, chat)}
+          className="h-7 w-[240px]"
+          onClick={(e) => e.stopPropagation()}
+          autoFocus
+        />
+      ) : (
+        <span className="max-w-[240px] truncate font-medium text-gray-700">
+          {chat.title}
+        </span>
+      )}
+
+      {isHovered ? (
+        <div className="flex gap-1">
+          <Button
+            variant="ghost"
+            className="h-6 w-6 p-0 hover:bg-gray-200"
+            size="icon"
+            onClick={(e) => {
+              e.stopPropagation()
+              onUpdate(chat)
+            }}
+          >
+            {isEditing ? (
+              <Check className="h-4 w-4" />
+            ) : (
+              <Pencil className="h-4 w-4" />
+            )}
+          </Button>
+
+          <Button
+            variant="ghost"
+            className="h-6 w-6 p-0 hover:bg-gray-200 hover:text-red-500"
+            size="icon"
+            onClick={(e) => {
+              e.stopPropagation()
+              onDelete(chat)
+            }}
+          >
+            <Trash2 className="h-4 w-4" />
+          </Button>
+        </div>
+      ) : (
+        <span className="text-xs text-gray-400">
+          {getRelativeTime(chat.createdAt)}
+        </span>
+      )}
+    </div>
+  )
+}
+
+type ChatListProps = {
+  chats: { id: string; title: string; createdAt: Date }[]
+  currentChatId: string | null
+  editingChatId: string | null
+  editingTitle: string
+  onChatSelect: (chat: { id: string; title: string }) => void
+  onChatUpdate: (chat: { id: string; title: string }) => void
+  onChatDelete: (chat: { id: string; title: string }) => void
+  onEditingTitleChange: (title: string) => void
+  onEditKeyDown: (
+    e: React.KeyboardEvent,
+    chat: { id: string; title: string },
+  ) => void
+}
+
+function ChatList({
+  chats,
+  currentChatId,
+  editingChatId,
+  editingTitle,
+  onChatSelect,
+  onChatUpdate,
+  onChatDelete,
+  onEditingTitleChange,
+  onEditKeyDown,
+}: ChatListProps) {
+  return (
+    <ScrollArea className="h-[500px]">
+      <div>
+        {chats?.map((chat) => (
+          <ChatItem
+            key={chat.id}
+            chat={chat}
+            isSelected={chat.id === currentChatId}
+            isEditing={chat.id === editingChatId}
+            editingTitle={editingTitle}
+            onSelect={onChatSelect}
+            onUpdate={onChatUpdate}
+            onDelete={onChatDelete}
+            onEditingTitleChange={onEditingTitleChange}
+            onEditKeyDown={onEditKeyDown}
+          />
+        ))}
+      </div>
+    </ScrollArea>
+  )
+}
+
+type DeleteDialogProps = {
+  chat: { id: string; title: string } | null
+  onClose: () => void
+  onConfirm: (chat: { id: string }) => void
+}
+
+function DeleteDialog({ chat, onClose, onConfirm }: DeleteDialogProps) {
+  return (
+    <Dialog open={Boolean(chat)} onOpenChange={onClose}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Delete Chat</DialogTitle>
+          <DialogDescription>
+            Are you sure you want to delete "{chat?.title}"? This action cannot
+            be undone.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button variant="ghost" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button variant="destructive" onClick={() => chat && onConfirm(chat)}>
+            Delete
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+type MessageListProps = {
+  messages: Message[]
+  streamingMessage: string | null
+}
+
+function MessageList({ messages, streamingMessage }: MessageListProps) {
+  return (
+    <ScrollArea className="h-[calc(100vh-15.5rem)]">
+      <div className="space-y-4 p-4">
+        {messages.map((msg) => (
+          <div
+            key={msg.id}
+            className={`flex ${
+              msg.role === "assistant" ? "justify-start" : "justify-end"
+            }`}
+          >
+            <div
+              className={`rounded-lg px-4 py-2 ${
+                msg.role === "assistant"
+                  ? "bg-secondary text-secondary-foreground"
+                  : "bg-primary text-primary-foreground"
+              }`}
+            >
+              {msg.content}
+            </div>
+          </div>
+        ))}
+        {streamingMessage && (
+          <div className="flex justify-start">
+            <div className="rounded-lg bg-secondary px-4 py-2 text-secondary-foreground">
+              {streamingMessage}
+            </div>
+          </div>
+        )}
+      </div>
+    </ScrollArea>
   )
 }

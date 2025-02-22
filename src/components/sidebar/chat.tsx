@@ -6,6 +6,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { getRelativeTime } from "@/lib/get-relative-date"
 import { useChatStore } from "@/store/chat"
 import { type Chat as ChatType, type Message } from "@/types/chat"
 import { api } from "@/utils/api"
@@ -119,17 +120,26 @@ export function Chat() {
               <GalleryVerticalEnd className="h-4 w-4" /> Chats
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-80">
-            <ScrollArea className="h-[300px]">
+          <PopoverContent className="w-80 px-0">
+            <div className="mb-4 flex items-center justify-between px-2">
+              <p className="font-semibold">All Chats</p>
+            </div>
+
+            <ScrollArea className="h-[500px]">
               <div className="space-y-2">
                 {chats?.map((chat) => (
                   <Button
                     key={chat.id}
-                    variant={chat.id === currentChatId ? "default" : "ghost"}
+                    variant={chat.id === currentChatId ? "outline" : "ghost"}
                     className="w-full justify-start"
                     onClick={() => handleChatSelect(chat)}
                   >
-                    {chat.title}
+                    <div className="flex w-full items-center justify-between">
+                      <span>{chat.title}</span>
+                      <span className="text-xs text-muted-foreground">
+                        {getRelativeTime(chat.updatedAt)}
+                      </span>
+                    </div>
                   </Button>
                 ))}
               </div>

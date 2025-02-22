@@ -1,4 +1,12 @@
 import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import {
   Popover,
@@ -14,6 +22,7 @@ import { api } from "@/utils/api"
 import { type TRPCClientErrorLike } from "@trpc/client"
 import {
   ArrowUp,
+  Check,
   GalleryVerticalEnd,
   Loader2,
   Pencil,
@@ -34,6 +43,12 @@ export function Chat() {
   const [hoveredChatItemId, setHoveredChatItemId] = useState<string | null>(
     null,
   )
+  const [editingChatId, setEditingChatId] = useState<string | null>(null)
+  const [editingTitle, setEditingTitle] = useState("")
+  const [chatToDelete, setChatToDelete] = useState<{
+    id: string
+    title: string
+  } | null>(null)
   const {
     messages,
     isLoading,
@@ -134,11 +149,31 @@ export function Chat() {
   }
 
   const handleUpdateChat = async (chat: { id: string; title: string }) => {
-    updateChatMutation.mutate(chat)
+    if (editingChatId === chat.id) {
+      updateChatMutation.mutate({ id: chat.id, title: editingTitle })
+      setEditingChatId(null)
+      setEditingTitle("")
+    } else {
+      setEditingChatId(chat.id)
+      setEditingTitle(chat.title)
+    }
   }
 
   const handleDeleteChat = async (chat: { id: string }) => {
     deleteChatMutation.mutate(chat)
+    setChatToDelete(null)
+  }
+
+  const handleEditKeyDown = (
+    e: React.KeyboardEvent,
+    chat: { id: string; title: string },
+  ) => {
+    if (e.key === "Enter") {
+      handleUpdateChat(chat)
+    } else if (e.key === "Escape") {
+      setEditingChatId(null)
+      setEditingTitle("")
+    }
   }
 
   return (
@@ -168,9 +203,20 @@ export function Chat() {
                     onMouseOver={() => setHoveredChatItemId(chat.id)}
                     onMouseLeave={() => setHoveredChatItemId(null)}
                   >
-                    <span className="max-w-[240px] truncate font-medium text-gray-700">
-                      {chat.title}
-                    </span>
+                    {editingChatId === chat.id ? (
+                      <Input
+                        value={editingTitle}
+                        onChange={(e) => setEditingTitle(e.target.value)}
+                        onKeyDown={(e) => handleEditKeyDown(e, chat)}
+                        className="h-7 w-[240px]"
+                        onClick={(e) => e.stopPropagation()}
+                        autoFocus
+                      />
+                    ) : (
+                      <span className="max-w-[240px] truncate font-medium text-gray-700">
+                        {chat.title}
+                      </span>
+                    )}
 
                     {hoveredChatItemId === chat.id ? (
                       <div className="flex gap-1">
@@ -178,23 +224,33 @@ export function Chat() {
                           variant="ghost"
                           className="h-6 w-6 p-0 hover:bg-gray-200"
                           size="icon"
-                          onClick={() => handleUpdateChat(chat)}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            handleUpdateChat(chat)
+                          }}
                         >
-                          <Pencil className="h-4 w-4" />
+                          {editingChatId === chat.id ? (
+                            <Check className="h-4 w-4" />
+                          ) : (
+                            <Pencil className="h-4 w-4" />
+                          )}
                         </Button>
 
                         <Button
                           variant="ghost"
                           className="h-6 w-6 p-0 hover:bg-gray-200 hover:text-red-500"
                           size="icon"
-                          onClick={() => handleDeleteChat(chat)}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            setChatToDelete(chat)
+                          }}
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>
                     ) : (
                       <span className="text-xs text-gray-400">
-                        {getRelativeTime(chat.updatedAt)}
+                        {getRelativeTime(chat.createdAt)}
                       </span>
                     )}
                   </div>
@@ -292,6 +348,32 @@ export function Chat() {
           </div>
         </div>
       )}
+
+      <Dialog
+        open={Boolean(chatToDelete)}
+        onOpenChange={() => setChatToDelete(null)}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Deletar Chat</DialogTitle>
+            <DialogDescription>
+              Tem certeza que deseja deletar o chat "{chatToDelete?.title}"?
+              Esta ação não pode ser desfeita.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setChatToDelete(null)}>
+              Cancelar
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={() => chatToDelete && handleDeleteChat(chatToDelete)}
+            >
+              Deletar
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

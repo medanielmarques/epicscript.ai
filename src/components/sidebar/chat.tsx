@@ -61,6 +61,18 @@ export function Chat() {
     },
   })
 
+  const updateChatMutation = api.chat.update.useMutation({
+    onSuccess: () => {
+      utils.chat.list.invalidate({ scriptId })
+    },
+  })
+
+  const deleteChatMutation = api.chat.delete.useMutation({
+    onSuccess: () => {
+      utils.chat.list.invalidate({ scriptId })
+    },
+  })
+
   const sendMessageSubscription = api.chat.sendMessage.useSubscription
 
   const handleCreateChat = async () => {
@@ -121,6 +133,14 @@ export function Chat() {
     }
   }
 
+  const handleUpdateChat = async (chat: { id: string; title: string }) => {
+    updateChatMutation.mutate(chat)
+  }
+
+  const handleDeleteChat = async (chat: { id: string }) => {
+    deleteChatMutation.mutate(chat)
+  }
+
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-t py-2">
@@ -158,6 +178,7 @@ export function Chat() {
                           variant="ghost"
                           className="h-6 w-6 p-0 hover:bg-gray-200"
                           size="icon"
+                          onClick={() => handleUpdateChat(chat)}
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
@@ -166,6 +187,7 @@ export function Chat() {
                           variant="ghost"
                           className="h-6 w-6 p-0 hover:bg-gray-200 hover:text-red-500"
                           size="icon"
+                          onClick={() => handleDeleteChat(chat)}
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>

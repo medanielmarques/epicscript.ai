@@ -11,7 +11,14 @@ import { useChatStore } from "@/store/chat"
 import { type Chat as ChatType, type Message } from "@/types/chat"
 import { api } from "@/utils/api"
 import { type TRPCClientErrorLike } from "@trpc/client"
-import { ArrowUp, GalleryVerticalEnd, Loader2, SquarePen } from "lucide-react"
+import {
+  ArrowUp,
+  GalleryVerticalEnd,
+  Loader2,
+  Pencil,
+  SquarePen,
+  Trash2,
+} from "lucide-react"
 import { useRouter } from "next/router"
 import { useState } from "react"
 
@@ -23,7 +30,9 @@ export function Chat() {
   const [message, setMessage] = useState("")
   const [title, setTitle] = useState("")
   const [isCreatingChat, setIsCreatingChat] = useState(false)
-
+  const [hoveredChatItemId, setHoveredChatItemId] = useState<string | null>(
+    null,
+  )
   const {
     messages,
     isLoading,
@@ -133,12 +142,35 @@ export function Chat() {
                     variant={chat.id === currentChatId ? "outline" : "ghost"}
                     className="w-full justify-start"
                     onClick={() => handleChatSelect(chat)}
+                    onMouseOver={() => setHoveredChatItemId(chat.id)}
+                    onMouseLeave={() => setHoveredChatItemId(null)}
                   >
                     <div className="flex w-full items-center justify-between">
                       <span>{chat.title}</span>
-                      <span className="text-xs text-muted-foreground">
-                        {getRelativeTime(chat.updatedAt)}
-                      </span>
+
+                      {hoveredChatItemId === chat.id ? (
+                        <div className="flex gap-0">
+                          <Button
+                            variant="ghost"
+                            className="h-7 w-7 p-0"
+                            size="icon"
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+
+                          <Button
+                            variant="ghost"
+                            className="h-7 w-7 p-0"
+                            size="icon"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">
+                          {getRelativeTime(chat.updatedAt)}
+                        </span>
+                      )}
                     </div>
                   </Button>
                 ))}

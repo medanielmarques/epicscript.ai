@@ -48,6 +48,10 @@ const RATE_LIMITS = {
     limit: 10,
     windowInSeconds: 60,
   },
+  "chat.update": {
+    limit: 30,
+    windowInSeconds: 60,
+  },
   "chat.sendMessage": {
     limit: 30,
     windowInSeconds: 60,

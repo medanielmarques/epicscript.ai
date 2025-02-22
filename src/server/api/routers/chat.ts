@@ -5,6 +5,7 @@ import { deleteChat } from "@/server/api/use-cases/chat/delete-chat"
 import { getChat } from "@/server/api/use-cases/chat/get-chat"
 import { listChats } from "@/server/api/use-cases/chat/list-chats"
 import { sendMessage } from "@/server/api/use-cases/chat/send-message"
+import { updateChat } from "@/server/api/use-cases/chat/update-chat"
 import { observable } from "@trpc/server/observable"
 import { z } from "zod"
 
@@ -39,6 +40,12 @@ export const chatRouter = createTRPCRouter({
       })
     }),
 
+  update: protectedProcedure
+    .input(z.object({ id: z.string(), title: z.string() }))
+    .mutation(async ({ input, ctx }) => {
+      await checkRateLimit(ctx.user.id, "chat.update")
+      return updateChat(input)
+    }),
   delete: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ input, ctx }) => {

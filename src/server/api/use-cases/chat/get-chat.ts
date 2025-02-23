@@ -1,7 +1,7 @@
 import { db } from "@/server/db"
 import { chats, messages } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
-import { and, eq, isNull } from "drizzle-orm"
+import { eq } from "drizzle-orm"
 
 type GetChatInput = {
   chatId: string
@@ -16,7 +16,7 @@ export async function getChat({ chatId }: GetChatInput) {
       })
       .from(chats)
       .leftJoin(messages, eq(messages.chatId, chats.id))
-      .where(and(eq(chats.id, chatId), isNull(chats.deletedAt)))
+      .where(eq(chats.id, chatId))
       .orderBy(messages.createdAt)
 
     if (!results.length) {

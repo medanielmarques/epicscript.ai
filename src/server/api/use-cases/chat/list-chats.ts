@@ -1,7 +1,7 @@
 import { db } from "@/server/db"
 import { chats } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
-import { and, eq, isNull } from "drizzle-orm"
+import { eq } from "drizzle-orm"
 
 type ListChatsInput = {
   scriptId: string
@@ -12,7 +12,7 @@ export async function listChats({ scriptId }: ListChatsInput) {
     const chatList = await db
       .select()
       .from(chats)
-      .where(and(eq(chats.scriptId, scriptId), isNull(chats.deletedAt)))
+      .where(eq(chats.scriptId, scriptId))
       .orderBy(chats.createdAt)
 
     return chatList

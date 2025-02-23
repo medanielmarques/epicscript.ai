@@ -138,7 +138,7 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
 function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
   switch (activeTab) {
     case "chat":
-      return <Chat />
+      return <Chat editor={editor} />
     case "production":
       return <Production />
     case "context":

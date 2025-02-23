@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils"
 import { useChatStore } from "@/store/chat"
 import { type Chat as ChatType, type Message } from "@/types/chat"
 import { api } from "@/utils/api"
+import { Editor } from "@tiptap/react"
 import { type TRPCClientErrorLike } from "@trpc/client"
 import {
   ArrowUp,
@@ -34,7 +35,7 @@ import {
 import { useRouter } from "next/router"
 import { useState } from "react"
 
-export function Chat() {
+export function Chat({ editor }: { editor: Editor | null }) {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
   const utils = api.useUtils()
@@ -249,6 +250,7 @@ export function Chat() {
           <MessageList
             messages={messages}
             streamingMessage={streamingMessage}
+            editor={editor}
           />
 
           <div className="flex gap-2 p-4">
@@ -461,9 +463,10 @@ function DeleteDialog({ chat, onClose, onConfirm }: DeleteDialogProps) {
 type MessageListProps = {
   messages: Message[]
   streamingMessage: string | null
+  editor: Editor | null
 }
 
-function MessageList({ messages, streamingMessage }: MessageListProps) {
+function MessageList({ messages, streamingMessage, editor }: MessageListProps) {
   return (
     <ScrollArea className="h-[calc(100vh-15.5rem)]">
       <div className="space-y-4 p-4">
@@ -487,6 +490,11 @@ function MessageList({ messages, streamingMessage }: MessageListProps) {
                   <Button
                     variant="ghost"
                     className="gap-1 py-0 hover:bg-gray-200 dark:hover:bg-neutral-800"
+                    onClick={() => {
+                      if (editor) {
+                        editor.commands.insertContent(msg.content)
+                      }
+                    }}
                   >
                     <Plus className="h-4 w-4" />
                     <span className="text-xs">Add to script</span>

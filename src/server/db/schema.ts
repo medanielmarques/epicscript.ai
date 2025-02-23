@@ -145,7 +145,6 @@ export const chats = pgTable("chats", {
   updatedAt: timestamp("updated_at")
     .defaultNow()
     .$onUpdate(() => new Date()),
-  deletedAt: timestamp("deleted_at"),
 })
 
 export const messages = pgTable("messages", {

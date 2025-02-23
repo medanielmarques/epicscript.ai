@@ -62,9 +62,12 @@ export function Chat() {
     clearStreamingMessage,
   } = useChatStore()
 
-  const { data: chats } = api.chat.list.useQuery(
+  const { data: chats, refetch: refetchChats } = api.chat.list.useQuery(
     { scriptId },
-    { enabled: Boolean(scriptId), refetchOnWindowFocus: false },
+    {
+      enabled: false,
+      refetchOnWindowFocus: false,
+    },
   )
 
   const createChatMutation = api.chat.create.useMutation({
@@ -88,7 +91,12 @@ export function Chat() {
     },
   })
 
-  const sendMessageSubscription = api.chat.sendMessage.useSubscription
+  const sendMessage = api.chat.sendMessage.useSubscription(
+    { chatId: "", content: "" },
+    {
+      enabled: false,
+    },
+  )
 
   const handleCreateChat = async () => {
     if (!title) return
@@ -105,7 +113,7 @@ export function Chat() {
     setIsLoading(true)
     clearStreamingMessage()
 
-    sendMessageSubscription(
+    sendMessage.updateSubscription(
       {
         chatId: currentChatId,
         content: message,
@@ -180,7 +188,7 @@ export function Chat() {
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-t py-2">
         <Popover>
-          <PopoverTrigger asChild>
+          <PopoverTrigger asChild onClick={() => refetchChats()}>
             <Button variant="ghost" className="gap-2">
               <GalleryVerticalEnd className="h-4 w-4" /> Chats
             </Button>
@@ -308,8 +316,9 @@ function ChatItem({
   return (
     <div
       className={cn(
-        "flex w-full cursor-pointer items-center justify-between p-2 hover:bg-gray-100",
-        isSelected && "bg-gray-100",
+        "flex w-full cursor-pointer items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-neutral-600",
+        isSelected &&
+          "bg-gray-100 dark:bg-neutral-700 dark:hover:bg-neutral-600",
       )}
       onClick={() => onSelect(chat)}
       onMouseOver={() => setIsHovered(true)}
@@ -325,7 +334,7 @@ function ChatItem({
           autoFocus
         />
       ) : (
-        <span className="max-w-[240px] truncate font-medium text-gray-700">
+        <span className="max-w-[240px] truncate font-medium text-gray-700 dark:text-neutral-200">
           {chat.title}
         </span>
       )}
@@ -334,7 +343,7 @@ function ChatItem({
         <div className="flex gap-1">
           <Button
             variant="ghost"
-            className="h-6 w-6 p-0 hover:bg-gray-200"
+            className="h-6 w-6 p-0 hover:bg-gray-200 dark:hover:bg-neutral-700"
             size="icon"
             onClick={(e) => {
               e.stopPropagation()
@@ -350,7 +359,7 @@ function ChatItem({
 
           <Button
             variant="ghost"
-            className="h-6 w-6 p-0 hover:bg-gray-200 hover:text-red-500"
+            className="h-6 w-6 p-0 hover:bg-gray-200 hover:text-red-500 dark:hover:bg-neutral-700"
             size="icon"
             onClick={(e) => {
               e.stopPropagation()

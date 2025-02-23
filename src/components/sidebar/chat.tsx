@@ -23,9 +23,11 @@ import { type TRPCClientErrorLike } from "@trpc/client"
 import {
   ArrowUp,
   Check,
+  Copy,
   GalleryVerticalEnd,
   Loader2,
   Pencil,
+  Plus,
   SquarePen,
   Trash2,
 } from "lucide-react"
@@ -473,13 +475,33 @@ function MessageList({ messages, streamingMessage }: MessageListProps) {
             }`}
           >
             <div
-              className={`rounded-lg px-4 py-2 ${
+              className={`flex flex-col gap-4 rounded-lg px-4 py-2 ${
                 msg.role === "assistant"
                   ? "bg-secondary text-secondary-foreground"
                   : "bg-primary text-primary-foreground"
               }`}
             >
               {msg.content}
+              {msg.role === "assistant" && (
+                <div className="flex items-center">
+                  <Button
+                    variant="ghost"
+                    className="gap-1 py-0 hover:bg-gray-200 dark:hover:bg-neutral-800"
+                  >
+                    <Plus className="h-4 w-4" />
+                    <span className="text-xs">Add to script</span>
+                  </Button>
+
+                  <Button
+                    variant="ghost"
+                    className="gap-1 py-0 hover:bg-gray-200 dark:hover:bg-neutral-800"
+                    onClick={() => navigator.clipboard.writeText(msg.content)}
+                  >
+                    <Copy className="h-4 w-4" />
+                    <span className="text-xs">Copy</span>
+                  </Button>
+                </div>
+              )}
             </div>
           </div>
         ))}

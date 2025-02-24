@@ -70,13 +70,13 @@ export function Chat({ editor }: { editor: Editor | null }) {
   )
 
   useEffect(() => {
-    if (chats) {
+    if (chats && !currentChatId && chats.length > 0) {
       handleChatSelect({
-        id: chats[0]?.id ?? "",
-        title: chats[0]?.title ?? "",
+        id: chats[0]!.id,
+        title: chats[0]!.title,
       })
     }
-  }, [chats])
+  }, [chats, currentChatId])
 
   const createChatMutation = api.chat.create.useMutation({
     onSuccess: (chat) => {

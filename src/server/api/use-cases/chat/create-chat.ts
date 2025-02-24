@@ -9,12 +9,15 @@ type CreateChatInput = {
 
 export async function createChat({ scriptId, title }: CreateChatInput) {
   try {
-    const chat = await db.insert(chats).values({
-      scriptId,
-      title,
-    })
+    const chat = await db
+      .insert(chats)
+      .values({
+        scriptId,
+        title,
+      })
+      .returning()
 
-    return chat
+    return chat[0]
   } catch (error) {
     console.error("Error creating chat:", error)
     throw new TRPCError({

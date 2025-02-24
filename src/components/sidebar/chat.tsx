@@ -472,49 +472,57 @@ function MessageList({ messages, streamingMessage, editor }: MessageListProps) {
   return (
     <ScrollArea className="h-[calc(100vh-15.5rem)]">
       <div className="space-y-4 p-4">
-        {messages.map((msg) => (
-          <div
-            key={msg.id}
-            className={`flex ${
-              msg.role === "assistant" ? "justify-start" : "justify-end"
-            }`}
-          >
+        {messages.length > 0 ? (
+          messages.map((msg) => (
             <div
-              className={`flex flex-col gap-4 rounded-lg px-4 py-2 ${
-                msg.role === "assistant"
-                  ? "bg-secondary text-secondary-foreground"
-                  : "bg-primary text-primary-foreground"
+              key={msg.id}
+              className={`flex ${
+                msg.role === "assistant" ? "justify-start" : "justify-end"
               }`}
             >
-              {msg.content}
-              {msg.role === "assistant" && (
-                <div className="flex items-center">
-                  <Button
-                    variant="ghost"
-                    className="gap-1 py-0 hover:bg-gray-200 dark:hover:bg-neutral-800"
-                    onClick={() => {
-                      if (editor) {
-                        editor.commands.insertContent(msg.content)
-                      }
-                    }}
-                  >
-                    <Plus className="h-4 w-4" />
-                    <span className="text-xs">Add to script</span>
-                  </Button>
+              <div
+                className={`flex flex-col gap-4 rounded-lg px-4 py-2 ${
+                  msg.role === "assistant"
+                    ? "bg-secondary text-secondary-foreground"
+                    : "bg-primary text-primary-foreground"
+                }`}
+              >
+                {msg.content}
+                {msg.role === "assistant" && (
+                  <div className="flex items-center">
+                    <Button
+                      variant="ghost"
+                      className="gap-1 py-0 hover:bg-gray-200 dark:hover:bg-neutral-800"
+                      onClick={() => {
+                        if (editor) {
+                          editor.commands.insertContent(msg.content)
+                        }
+                      }}
+                    >
+                      <Plus className="h-4 w-4" />
+                      <span className="text-xs">Add to script</span>
+                    </Button>
 
-                  <Button
-                    variant="ghost"
-                    className="gap-1 py-0 hover:bg-gray-200 dark:hover:bg-neutral-800"
-                    onClick={() => navigator.clipboard.writeText(msg.content)}
-                  >
-                    <Copy className="h-4 w-4" />
-                    <span className="text-xs">Copy</span>
-                  </Button>
-                </div>
-              )}
+                    <Button
+                      variant="ghost"
+                      className="gap-1 py-0 hover:bg-gray-200 dark:hover:bg-neutral-800"
+                      onClick={() => navigator.clipboard.writeText(msg.content)}
+                    >
+                      <Copy className="h-4 w-4" />
+                      <span className="text-xs">Copy</span>
+                    </Button>
+                  </div>
+                )}
+              </div>
             </div>
+          ))
+        ) : (
+          <div>
+            <p className="mt-4 text-center text-sm text-gray-500">
+              Research anything with Epic Script AI!
+            </p>
           </div>
-        ))}
+        )}
         {streamingMessage && (
           <div className="flex justify-start">
             <div className="rounded-lg bg-secondary px-4 py-2 text-secondary-foreground">

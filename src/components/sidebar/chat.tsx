@@ -99,6 +99,21 @@ export function Chat({ editor }: { editor: Editor | null }) {
     },
   })
 
+  const handleSendMessage = async () => {
+    if (!message || !currentChatId || isStreamingMessage) return
+
+    appendMessage({
+      id: Date.now().toString(),
+      chatId: currentChatId,
+      content: message,
+      role: "user",
+      context: null,
+      createdAt: new Date(),
+      updatedAt: null,
+    })
+    setIsStreamingMessage(true)
+  }
+
   const sendMessage = api.chat.sendMessage.useSubscription(
     { chatId: currentChatId ?? "", content: message },
     {
@@ -109,15 +124,6 @@ export function Chat({ editor }: { editor: Editor | null }) {
         } else {
           appendMessage({
             id: Date.now().toString(),
-            chatId: currentChatId ?? "",
-            content: message,
-            role: "user",
-            context: null,
-            createdAt: new Date(),
-            updatedAt: null,
-          })
-          appendMessage({
-            id: (Date.now() + 1).toString(),
             chatId: currentChatId ?? "",
             content: streamingMessage ?? "",
             role: "assistant",
@@ -141,12 +147,6 @@ export function Chat({ editor }: { editor: Editor | null }) {
       title,
     })
     setTitle("")
-  }
-
-  const handleSendMessage = async () => {
-    if (!message || !currentChatId || isStreamingMessage) return
-
-    setIsStreamingMessage(true)
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {

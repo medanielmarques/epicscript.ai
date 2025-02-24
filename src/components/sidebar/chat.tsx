@@ -17,10 +17,9 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { getRelativeTime } from "@/lib/get-relative-date"
 import { cn } from "@/lib/utils"
 import { useChatStore } from "@/store/chat"
-import { type Chat as ChatType, type Message } from "@/types/chat"
+import { type Message } from "@/types/chat"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
-import { type TRPCClientErrorLike } from "@trpc/client"
 import {
   ArrowUp,
   Check,
@@ -33,7 +32,7 @@ import {
   Trash2,
 } from "lucide-react"
 import { useRouter } from "next/router"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 export function Chat({ editor }: { editor: Editor | null }) {
   const router = useRouter()
@@ -43,9 +42,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
   const [message, setMessage] = useState("")
   const [title, setTitle] = useState("")
   const [isCreatingChat, setIsCreatingChat] = useState(false)
-  const [hoveredChatItemId, setHoveredChatItemId] = useState<string | null>(
-    null,
-  )
+
   const [editingChatId, setEditingChatId] = useState<string | null>(null)
   const [editingTitle, setEditingTitle] = useState("")
   const [chatToDelete, setChatToDelete] = useState<{
@@ -69,11 +66,17 @@ export function Chat({ editor }: { editor: Editor | null }) {
 
   const { data: chats, refetch: refetchChats } = api.chat.list.useQuery(
     { scriptId },
-    {
-      enabled: false,
-      refetchOnWindowFocus: false,
-    },
+    { refetchOnWindowFocus: false },
   )
+
+  useEffect(() => {
+    if (chats) {
+      handleChatSelect({
+        id: chats[0]?.id ?? "",
+        title: chats[0]?.title ?? "",
+      })
+    }
+  }, [chats])
 
   const createChatMutation = api.chat.create.useMutation({
     onSuccess: (chat) => {

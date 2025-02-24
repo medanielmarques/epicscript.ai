@@ -460,9 +460,17 @@ type MessageListProps = {
 
 function MessageList({ messages, streamingMessage, editor }: MessageListProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const scrollAreaRef = useRef<HTMLDivElement>(null)
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+    if (scrollAreaRef.current) {
+      const scrollContainer = scrollAreaRef.current.querySelector(
+        "[data-radix-scroll-area-viewport]",
+      )
+      if (scrollContainer) {
+        scrollContainer.scrollTop = scrollContainer.scrollHeight
+      }
+    }
   }
 
   useEffect(() => {
@@ -470,7 +478,7 @@ function MessageList({ messages, streamingMessage, editor }: MessageListProps) {
   }, [messages, streamingMessage])
 
   return (
-    <ScrollArea className="h-[calc(100vh-15.5rem)]">
+    <ScrollArea ref={scrollAreaRef} className="h-[calc(100vh-15.5rem)]">
       <div className="space-y-4 p-4">
         {messages.length > 0 ? (
           messages.map((msg) => (

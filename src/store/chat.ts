@@ -12,6 +12,8 @@ interface ChatState {
   setCurrentChatId: (chatId: string | null) => void
   appendToStreamingMessage: (content: string) => void
   clearStreamingMessage: () => void
+  isStreamingMessage: boolean
+  setIsStreamingMessage: (isStreamingMessage: boolean) => void
 }
 
 export const useChatStore = create<ChatState>((set) => ({
@@ -27,4 +29,6 @@ export const useChatStore = create<ChatState>((set) => ({
   appendToStreamingMessage: (content) =>
     set((state) => ({ streamingMessage: state.streamingMessage + content })),
   clearStreamingMessage: () => set({ streamingMessage: "" }),
+  isStreamingMessage: false,
+  setIsStreamingMessage: (isStreamingMessage) => set({ isStreamingMessage }),
 }))

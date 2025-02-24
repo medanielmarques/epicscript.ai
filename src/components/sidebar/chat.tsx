@@ -63,6 +63,8 @@ export function Chat({ editor }: { editor: Editor | null }) {
     setCurrentChatId,
     appendToStreamingMessage,
     clearStreamingMessage,
+    isStreamingMessage,
+    setIsStreamingMessage,
   } = useChatStore()
 
   const { data: chats, refetch: refetchChats } = api.chat.list.useQuery(
@@ -95,9 +97,19 @@ export function Chat({ editor }: { editor: Editor | null }) {
   })
 
   const sendMessage = api.chat.sendMessage.useSubscription(
-    { chatId: "", content: "" },
+    { chatId: currentChatId ?? "", content: message },
     {
-      enabled: false,
+      enabled: isStreamingMessage,
+      onData(data: { content: string; done: boolean }) {
+        if (!data.done) {
+          appendToStreamingMessage(data.content)
+        } else {
+          setIsStreamingMessage(false)
+          clearStreamingMessage()
+          setMessage("")
+          utils.chat.get.invalidate({ id: currentChatId ?? "" })
+        }
+      },
     },
   )
 
@@ -111,33 +123,9 @@ export function Chat({ editor }: { editor: Editor | null }) {
   }
 
   const handleSendMessage = async () => {
-    if (!message || !currentChatId || isLoading) return
+    if (!message || !currentChatId || isStreamingMessage) return
 
-    setIsLoading(true)
-    clearStreamingMessage()
-
-    sendMessage.updateSubscription(
-      {
-        chatId: currentChatId,
-        content: message,
-      },
-      {
-        onData(data: { content: string; done: boolean }) {
-          if (!data.done) {
-            appendToStreamingMessage(data.content)
-          } else {
-            setIsLoading(false)
-            utils.chat.get.invalidate({ id: currentChatId })
-          }
-        },
-        onError(err: TRPCClientErrorLike<any>) {
-          console.error("Error sending message:", err)
-          setIsLoading(false)
-        },
-      },
-    )
-
-    setMessage("")
+    setIsStreamingMessage(true)
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -264,7 +252,8 @@ export function Chat({ editor }: { editor: Editor | null }) {
 
             <div>
               <Button
-                onClick={handleSendMessage}
+                // onClick={handleSendMessage}
+                onClick={() => setIsStreamingMessage(true)}
                 disabled={!message || isLoading}
                 className="h-10 w-10 rounded-full"
                 size="icon"

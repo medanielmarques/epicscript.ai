@@ -40,9 +40,6 @@ export function Chat({ editor }: { editor: Editor | null }) {
   const utils = api.useUtils()
 
   const [message, setMessage] = useState("")
-  const [title, setTitle] = useState("")
-  const [isCreatingChat, setIsCreatingChat] = useState(false)
-
   const [editingChatId, setEditingChatId] = useState<string | null>(null)
   const [editingTitle, setEditingTitle] = useState("")
   const [chatToDelete, setChatToDelete] = useState<{
@@ -79,11 +76,13 @@ export function Chat({ editor }: { editor: Editor | null }) {
   }, [chats, currentChatId])
 
   const createChatMutation = api.chat.create.useMutation({
-    onSuccess: (chat) => {
+    onSuccess: async (chat) => {
       if (!chat) return
-      setCurrentChatId(chat.id)
-      setIsCreatingChat(false)
       utils.chat.list.invalidate({ scriptId })
+      handleChatSelect({
+        id: chat.id,
+        title: "New Chat",
+      })
     },
   })
 
@@ -141,22 +140,16 @@ export function Chat({ editor }: { editor: Editor | null }) {
   )
 
   const handleCreateChat = async () => {
-    if (!title) return
     createChatMutation.mutate({
       scriptId,
-      title,
+      title: "New Chat",
     })
-    setTitle("")
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault()
-      if (isCreatingChat) {
-        handleCreateChat()
-      } else {
-        handleSendMessage()
-      }
+      handleSendMessage()
     }
   }
 
@@ -227,32 +220,18 @@ export function Chat({ editor }: { editor: Editor | null }) {
         <Button
           variant="ghost"
           className="gap-2"
-          onClick={() => setIsCreatingChat(true)}
+          onClick={handleCreateChat}
+          disabled={createChatMutation.isPending}
         >
-          <SquarePen className="h-4 w-4" /> New Chat
+          {createChatMutation.isPending ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <>
+              <SquarePen className="h-4 w-4" /> New Chat
+            </>
+          )}
         </Button>
       </div>
-
-      {isCreatingChat ? (
-        <div className="flex gap-2 p-4">
-          <Input
-            placeholder="Chat title..."
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            onKeyDown={handleKeyDown}
-          />
-          <Button
-            onClick={handleCreateChat}
-            disabled={!title || createChatMutation.isPending}
-          >
-            {createChatMutation.isPending ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              "Create"
-            )}
-          </Button>
-        </div>
-      ) : null}
 
       {currentChatId && (
         <div className="flex flex-col justify-between">

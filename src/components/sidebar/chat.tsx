@@ -32,7 +32,7 @@ import {
   Trash2,
 } from "lucide-react"
 import { useRouter } from "next/router"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 export function Chat({ editor }: { editor: Editor | null }) {
   const router = useRouter()
@@ -64,7 +64,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
     setIsStreamingMessage,
   } = useChatStore()
 
-  const { data: chats, refetch: refetchChats } = api.chat.list.useQuery(
+  const { data: chats } = api.chat.list.useQuery(
     { scriptId },
     { refetchOnWindowFocus: false },
   )
@@ -182,7 +182,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b border-t py-2">
         <Popover>
-          <PopoverTrigger asChild onClick={() => refetchChats()}>
+          <PopoverTrigger asChild>
             <Button variant="ghost" className="gap-2">
               <GalleryVerticalEnd className="h-4 w-4" /> Chats
             </Button>
@@ -459,6 +459,16 @@ type MessageListProps = {
 }
 
 function MessageList({ messages, streamingMessage, editor }: MessageListProps) {
+  const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+  }
+
+  useEffect(() => {
+    scrollToBottom()
+  }, [messages, streamingMessage])
+
   return (
     <ScrollArea className="h-[calc(100vh-15.5rem)]">
       <div className="space-y-4 p-4">
@@ -512,6 +522,7 @@ function MessageList({ messages, streamingMessage, editor }: MessageListProps) {
             </div>
           </div>
         )}
+        <div ref={messagesEndRef} />
       </div>
     </ScrollArea>
   )

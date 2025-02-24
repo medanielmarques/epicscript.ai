@@ -107,6 +107,24 @@ export function Chat({ editor }: { editor: Editor | null }) {
         if (!data.done) {
           appendToStreamingMessage(data.content)
         } else {
+          appendMessage({
+            id: Date.now().toString(),
+            chatId: currentChatId ?? "",
+            content: message,
+            role: "user",
+            context: null,
+            createdAt: new Date(),
+            updatedAt: null,
+          })
+          appendMessage({
+            id: (Date.now() + 1).toString(),
+            chatId: currentChatId ?? "",
+            content: streamingMessage ?? "",
+            role: "assistant",
+            context: null,
+            createdAt: new Date(),
+            updatedAt: null,
+          })
           setIsStreamingMessage(false)
           clearStreamingMessage()
           setMessage("")

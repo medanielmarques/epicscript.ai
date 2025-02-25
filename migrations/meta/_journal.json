@@ -281,6 +281,13 @@
       "when": 1740314371753,
       "tag": "0039_yellow_sentinel",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "6",
+      "when": 1740485194406,
+      "tag": "0040_luxuriant_xorn",
+      "breakpoints": true
     }
   ]
 }

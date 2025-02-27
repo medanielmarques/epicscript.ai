@@ -1,4 +1,5 @@
 import { openai } from "@/server/api/llm/openai"
+import { messagesSummary } from "@/server/api/services/chats/messages-summary"
 import { db } from "@/server/db"
 import { chats, messages } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
@@ -18,12 +19,9 @@ export async function sendMessage({
   onToken,
 }: SendMessageInput) {
   try {
-    // Verify chat exists
-    const chat = await db
-      .select()
-      .from(chats)
-      .where(eq(chats.id, chatId))
-      .then((rows) => rows[0])
+    const chat = await db.query.chats.findFirst({
+      where: eq(chats.id, chatId),
+    })
 
     if (!chat) {
       throw new TRPCError({
@@ -32,15 +30,8 @@ export async function sendMessage({
       })
     }
 
-    // Get previous messages for context
-    const previousMessages = await db
-      .select()
-      .from(messages)
-      .where(eq(messages.chatId, chatId))
-      .orderBy(messages.createdAt)
-      .limit(10) // Get last 10 messages for context
+    const { summary, lastMessages } = await messagesSummary({ chatId })
 
-    // Save user message
     await db.insert(messages).values({
       chatId,
       role: "user",
@@ -50,19 +41,25 @@ export async function sendMessage({
 
     let assistantMessage = ""
 
-    // Stream response from OpenAI
     const stream = await openai.chat.completions.create({
       model: "gpt-4o-mini-2024-07-18",
       messages: [
         {
           role: "system",
           content:
-            "You are a helpful AI assistant helping a content creator write and improve their script. Be concise, professional, and focus on providing actionable feedback and suggestions.",
+            "You are a helpful AI assistant helping a content creator write, research, and improve their script. Be concise, professional, and focus on providing actionable feedback, suggestions and valuable research information.",
         },
-        ...previousMessages.map((msg) => ({
-          role: msg.role,
-          content: msg.content,
-        })),
+        {
+          role: "system",
+          content: `Previous conversation summary: ${summary}`,
+        },
+        // If no summary is found, add the existing messages to give AI some context.
+        ...(!summary
+          ? lastMessages.map((msg) => ({
+              role: msg.role,
+              content: msg.content,
+            }))
+          : []),
         { role: "user", content },
       ],
       stream: true,
@@ -76,7 +73,6 @@ export async function sendMessage({
       }
     }
 
-    // Save assistant message
     await db.insert(messages).values({
       chatId,
       role: "assistant",

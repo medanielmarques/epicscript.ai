@@ -99,7 +99,6 @@ async function generateSummary({
 2. userSummary: A structured summary with:
    - Maximum 3 topics
    - Each topic has: topic (subject), finding (what was discovered), and timestamp (start/middle/end)
-   - Include totalTopics count
 
 Previous summary for context: ${lastSummary ?? "no summary found"}.
 

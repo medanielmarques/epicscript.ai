@@ -26,18 +26,14 @@ export const chatRouter = createTRPCRouter({
     .input(z.object({ id: z.string() }))
     .query(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "chat.get")
-      return getChat({
-        chatId: input.id,
-      })
+      return getChat({ chatId: input.id })
     }),
 
   list: protectedProcedure
     .input(z.object({ scriptId: z.string() }))
     .query(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "chat.list")
-      return listChats({
-        scriptId: input.scriptId,
-      })
+      return listChats({ scriptId: input.scriptId })
     }),
 
   update: protectedProcedure
@@ -51,9 +47,7 @@ export const chatRouter = createTRPCRouter({
     .input(z.object({ id: z.string() }))
     .mutation(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "chat.delete")
-      return deleteChat({
-        chatId: input.id,
-      })
+      return deleteChat({ chatId: input.id })
     }),
 
   sendMessage: protectedProcedure

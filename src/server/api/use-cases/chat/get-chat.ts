@@ -35,7 +35,7 @@ export async function getChat({ chatId }: GetChatInput) {
       )
 
     return {
-      ...chat,
+      chat,
       messages: chatMessages,
     }
   } catch (error) {

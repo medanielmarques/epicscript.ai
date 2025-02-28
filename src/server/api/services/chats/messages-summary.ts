@@ -1,7 +1,7 @@
 import { env } from "@/env"
 import { openai } from "@/server/api/llm/openai"
 import { db } from "@/server/db"
-import { messages } from "@/server/db/schema"
+import { chats, messages } from "@/server/db/schema"
 import { and, desc, eq } from "drizzle-orm"
 
 type Message = typeof messages.$inferSelect
@@ -21,14 +21,14 @@ type SummaryResponse = {
 }
 
 export async function messagesSummary({
-  chatId,
+  chat,
 }: {
-  chatId: string
+  chat: typeof chats.$inferSelect
 }): Promise<{ summary: string; lastMessages: Message[] }> {
   const lastMessages = await db
     .select()
     .from(messages)
-    .where(and(eq(messages.chatId, chatId)))
+    .where(eq(messages.chatId, chat.id))
     .orderBy(desc(messages.createdAt))
     .limit(MESSAGES_BEFORE_SUMMARY)
 
@@ -37,46 +37,40 @@ export async function messagesSummary({
     return { summary: "No summary found", lastMessages }
   }
 
-  const lastSummaryMessage = lastMessages.find(
-    (m) => m.role === "system" && m.type === "summary",
-  )
+  // If the summary is recent enough, just return it.
+  if (chat.messagesSinceLastSummary < MESSAGES_BEFORE_SUMMARY) {
+    await db
+      .update(chats)
+      .set({ messagesSinceLastSummary: chat.messagesSinceLastSummary + 1 })
+      .where(eq(chats.id, chat.id))
 
-  // If a summary is found between the last 5 messages, just return it.
-  if (lastSummaryMessage) {
-    return { summary: lastSummaryMessage.content, lastMessages: [] }
+    return { summary: chat.aiContextSummary ?? "", lastMessages: [] }
   }
 
-  const lastSummary = await db.query.messages.findFirst({
-    where: and(
-      eq(messages.chatId, chatId),
-      eq(messages.role, "system"),
-      eq(messages.type, "summary"),
-    ),
+  const newSummary = await generateSummary({
+    messages: lastMessages,
+    lastSummary: chat.aiContextSummary ?? "",
   })
 
-  const newSummary = await generateSummary(lastMessages, lastSummary?.content)
-
-  if (lastSummary) {
-    await db
-      .update(messages)
-      .set({ content: newSummary.aiContext })
-      .where(eq(messages.id, lastSummary.id))
-  } else {
-    await db.insert(messages).values({
-      chatId,
-      role: "system",
-      type: "summary",
-      content: newSummary.aiContext,
+  await db
+    .update(chats)
+    .set({
+      aiContextSummary: newSummary.aiContext,
+      userTopicsSummary: newSummary.userSummary,
+      messagesSinceLastSummary: 0,
     })
-  }
+    .where(eq(chats.id, chat.id))
 
   return { summary: newSummary.aiContext, lastMessages: [] }
 }
 
-async function generateSummary(
-  messages: Message[],
-  lastSummary: string | undefined,
-): Promise<SummaryResponse> {
+async function generateSummary({
+  messages,
+  lastSummary,
+}: {
+  messages: Message[]
+  lastSummary: string
+}): Promise<SummaryResponse> {
   if (env.NODE_ENV === "development") {
     return {
       aiContext: "Mocked AI context summary",
@@ -99,38 +93,17 @@ async function generateSummary(
     messages: [
       {
         role: "system",
-        content: `
-Generate two types of summaries for this conversation. One of them is a user summary, the other one is an AI context summary.
+        content: `Generate two summaries for this conversation:
+
+1. aiContext: A concise text summary for future AI context
+2. userSummary: A structured summary with:
+   - Maximum 3 topics
+   - Each topic has: topic (subject), finding (what was discovered), and timestamp (start/middle/end)
+   - Include totalTopics count
 
 Previous summary for context: ${lastSummary ?? "no summary found"}.
 
-Conversation: \n${messages.map((m) => `${m.role}: ${m.content}`).join("\n")}
-
-Conversation:\n${messages.map((m) => `${m.role}: ${m.content}`).join("\n")}
-
-Required format for the user summary:
-{
-  "summary": [
-    {
-      "topic": "string", // main topic or subject
-      "finding": "string", // what was discovered/discussed
-      "timestamp": "string" // approximate time in conversation (e.g. "start", "middle", "end")
-    }
-  ],
-  "totalTopics": number
-}
-
-Required format for the AI context summary:
-{
-  "aiContext": "string" // A concise text summary for future AI context
-}
-
-Guidelines:
-- AI Context: A concise text summary for future AI context
-- User Summary: Structured summary of main points
-- Maximum 3 items in summary array
-- Keep findings clear and actionable
-- Topics should be specific and relevant`,
+Conversation:\n${messages.map((m) => `${m.role}: ${m.content}`).join("\n")}`,
       },
     ],
   })

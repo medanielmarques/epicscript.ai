@@ -30,7 +30,7 @@ export async function sendMessage({
       })
     }
 
-    const { summary, lastMessages } = await messagesSummary({ chatId })
+    const { summary, lastMessages } = await messagesSummary({ chat })
 
     await db.insert(messages).values({
       chatId,
@@ -59,7 +59,7 @@ export async function sendMessage({
         },
         {
           role: "system",
-          content: `In case no summary is found, we'll use the first few messages sent in the chat for context. ${lastMessages.map((msg) => `${msg.content}`).join("\n")}`,
+          content: `In case no summary is found, we'll use the first few messages sent in the chat for context. ${lastMessages.length > 0 ? lastMessages.map((msg) => `${msg.content}`).join("\n") : "No messages found"}`,
         },
       ],
       stream: true,

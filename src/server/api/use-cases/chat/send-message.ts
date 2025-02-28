@@ -50,17 +50,17 @@ export async function sendMessage({
             "You are a helpful AI assistant helping a content creator write, research, and improve their script. Be concise, professional, and focus on providing actionable feedback, suggestions and valuable research information.",
         },
         {
-          role: "system",
-          content: `Previous conversation summary: ${summary}`,
+          role: "user",
+          content: `Message the user sent in chat: ${content}`,
         },
-        // If no summary is found, add the existing messages to give AI some context.
-        ...(!summary
-          ? lastMessages.map((msg) => ({
-              role: msg.role,
-              content: msg.content,
-            }))
-          : []),
-        { role: "user", content },
+        {
+          role: "system",
+          content: `Previous conversation summary for context: ${summary}`,
+        },
+        {
+          role: "system",
+          content: `In case no summary is found, we'll use the first few messages sent in the chat for context. ${lastMessages.map((msg) => `${msg.content}`).join("\n")}`,
+        },
       ],
       stream: true,
     })

@@ -22,7 +22,7 @@ export async function messagesSummary({
 
   // If there are less than 5 messages, return nothing.
   if (lastMessages.length < 5) {
-    return { summary: "", lastMessages: [] }
+    return { summary: "No summary found", lastMessages }
   }
 
   const lastSummaryMessage = lastMessages.find(

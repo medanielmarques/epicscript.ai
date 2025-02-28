@@ -10,11 +10,15 @@ export type Message = {
 
 export type Chat = {
   id: string
-  userId: string
   scriptId: string
   title: string
+  aiContextSummary: string | null
+  userTopicsSummary: {
+    topic: string
+    finding: string
+    timestamp: string
+  }[]
+  messagesSinceLastSummary: number
   createdAt: Date
   updatedAt: Date | null
-  deletedAt?: Date | null
-  messages: Message[]
 }

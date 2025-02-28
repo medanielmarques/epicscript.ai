@@ -143,7 +143,9 @@ export const chats = pgTable("chats", {
   title: text("title").notNull(),
   aiContextSummary: text("ai_context_summary"),
   userTopicsSummary: json("user_topics_summary"),
-  messagesSinceLastSummary: integer("messages_since_last_summary").default(0),
+  messagesSinceLastSummary: integer("messages_since_last_summary")
+    .default(0)
+    .notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

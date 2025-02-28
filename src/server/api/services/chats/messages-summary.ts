@@ -8,6 +8,18 @@ type Message = typeof messages.$inferSelect
 
 const MESSAGES_BEFORE_SUMMARY = 5
 
+type SummaryResponse = {
+  aiContext: string
+  userSummary: {
+    summary: Array<{
+      topic: string
+      finding: string
+      timestamp: string
+    }>
+    totalTopics: number
+  }
+}
+
 export async function messagesSummary({
   chatId,
 }: {
@@ -47,40 +59,91 @@ export async function messagesSummary({
   if (lastSummary) {
     await db
       .update(messages)
-      .set({ content: newSummary })
+      .set({ content: newSummary.aiContext })
       .where(eq(messages.id, lastSummary.id))
   } else {
     await db.insert(messages).values({
       chatId,
       role: "system",
       type: "summary",
-      content: newSummary,
+      content: newSummary.aiContext,
     })
   }
 
-  return { summary: newSummary, lastMessages: [] }
+  return { summary: newSummary.aiContext, lastMessages: [] }
 }
+
 async function generateSummary(
   messages: Message[],
   lastSummary: string | undefined,
-) {
+): Promise<SummaryResponse> {
   if (env.NODE_ENV === "development") {
-    return "Mocked summary"
+    return {
+      aiContext: "Mocked AI context summary",
+      userSummary: {
+        summary: [
+          {
+            topic: "Mocked Topic",
+            finding: "Mocked Finding",
+            timestamp: "start",
+          },
+        ],
+        totalTopics: 1,
+      },
+    }
   }
 
   const completion = await openai.chat.completions.create({
     model: "gpt-4o-mini-2024-07-18",
+    response_format: { type: "json_object" },
     messages: [
       {
         role: "system",
-        content: `Create a brief and concise summary of the following conversation. Focus on the key points and decisions made. Keep it short but informative.
-        
-        This is the previous summary of the conversation, use it as context: ${lastSummary ?? "no summary found"}.
+        content: `
+Generate two types of summaries for this conversation. One of them is a user summary, the other one is an AI context summary.
 
-        Conversation:\n${messages.map((m) => `${m.role}: ${m.content}`).join("\n")}`,
+Previous summary for context: ${lastSummary ?? "no summary found"}.
+
+Conversation: \n${messages.map((m) => `${m.role}: ${m.content}`).join("\n")}
+
+Conversation:\n${messages.map((m) => `${m.role}: ${m.content}`).join("\n")}
+
+Required format for the user summary:
+{
+  "summary": [
+    {
+      "topic": "string", // main topic or subject
+      "finding": "string", // what was discovered/discussed
+      "timestamp": "string" // approximate time in conversation (e.g. "start", "middle", "end")
+    }
+  ],
+  "totalTopics": number
+}
+
+Required format for the AI context summary:
+{
+  "aiContext": "string" // A concise text summary for future AI context
+}
+
+Guidelines:
+- AI Context: A concise text summary for future AI context
+- User Summary: Structured summary of main points
+- Maximum 3 items in summary array
+- Keep findings clear and actionable
+- Topics should be specific and relevant`,
       },
     ],
   })
 
-  return completion.choices[0]?.message?.content || ""
+  return (
+    completion.choices[0]?.message?.content
+      ? JSON.parse(completion.choices[0].message.content)
+      : {
+          aiContext: "No AI context generated",
+          userSummary: {
+            summary: [],
+            totalTopics: 0,
+          },
+        }
+  ) as SummaryResponse
 }

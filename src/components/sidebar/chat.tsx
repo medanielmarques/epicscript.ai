@@ -1,5 +1,10 @@
 import { Button } from "@/components/ui/button"
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -17,12 +22,13 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { getRelativeTime } from "@/lib/get-relative-date"
 import { cn } from "@/lib/utils"
 import { useChatStore } from "@/store/chat"
-import { type Message } from "@/types/chat"
+import { type Chat, type Message } from "@/types/chat"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import {
   ArrowUp,
   Check,
+  ChevronDown,
   Copy,
   GalleryVerticalEnd,
   Loader2,
@@ -47,13 +53,14 @@ export function Chat({ editor }: { editor: Editor | null }) {
     title: string
   } | null>(null)
   const {
+    chat,
     messages,
     isLoading,
     currentChatId,
     streamingMessage,
     setMessages,
+    setChat,
     appendMessage,
-    setIsLoading,
     setCurrentChatId,
     appendToStreamingMessage,
     clearStreamingMessage,
@@ -113,7 +120,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
     setIsStreamingMessage(true)
   }
 
-  const sendMessage = api.chat.sendMessage.useSubscription(
+  api.chat.sendMessage.useSubscription(
     { chatId: currentChatId ?? "", content: message },
     {
       enabled: isStreamingMessage,
@@ -158,6 +165,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
     const data = await utils.chat.get.fetch({ id: chat.id })
     if (data) {
       setMessages(data.messages as Message[])
+      setChat(data.chat as Chat)
     }
   }
 
@@ -235,12 +243,25 @@ export function Chat({ editor }: { editor: Editor | null }) {
 
       {currentChatId && (
         <div className="flex flex-col justify-between">
+          <Collapsible>
+            <CollapsibleTrigger className="flex items-center gap-2">
+              <ChevronDown className="h-4 w-4" />
+              Chat summary
+            </CollapsibleTrigger>
+            <CollapsibleContent>
+              <div className="flex flex-col gap-2">
+                {chat?.userTopicsSummary?.map((topic) => (
+                  <p key={topic.topic}>{topic.topic}</p>
+                ))}
+              </div>
+            </CollapsibleContent>
+          </Collapsible>
+
           <MessageList
             messages={messages}
             streamingMessage={streamingMessage}
             editor={editor}
           />
-
           <div className="flex gap-2 p-4">
             <Input
               placeholder="Type a message..."

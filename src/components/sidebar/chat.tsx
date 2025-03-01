@@ -28,13 +28,12 @@ import { Editor } from "@tiptap/react"
 import {
   ArrowUp,
   Check,
-  ChevronDown,
   Copy,
+  FileText,
   GalleryVerticalEnd,
   Loader2,
   Pencil,
   Plus,
-  SquarePen,
   Trash2,
 } from "lucide-react"
 import { useRouter } from "next/router"
@@ -153,7 +152,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
     })
   }
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const handleKeyDownSendMessage = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault()
       handleSendMessage()
@@ -197,9 +196,12 @@ export function Chat({ editor }: { editor: Editor | null }) {
     }
   }
 
+  const shouldShowUserSummary =
+    chat?.userTopicsSummary && chat.userTopicsSummary.length > 0
+
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-t py-2">
+      <div className="flex items-center justify-between py-2">
         <Popover>
           <PopoverTrigger asChild>
             <Button variant="ghost" className="gap-2">
@@ -207,56 +209,59 @@ export function Chat({ editor }: { editor: Editor | null }) {
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-80 px-0">
-            <div className="mb-4 flex items-center justify-between px-2">
-              <p className="font-semibold">All Chats</p>
-            </div>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between pl-4 pr-2">
+                <p className="font-semibold">All Chats</p>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="gap-2"
+                  onClick={handleCreateChat}
+                  disabled={createChatMutation.isPending}
+                >
+                  {createChatMutation.isPending ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <>
+                      <Plus className="h-4 w-4" /> New Chat
+                    </>
+                  )}
+                </Button>
+              </div>
 
-            <ChatList
-              chats={chats || []}
-              currentChatId={currentChatId}
-              editingChatId={editingChatId}
-              editingTitle={editingTitle}
-              onChatSelect={handleChatSelect}
-              onChatUpdate={handleUpdateChat}
-              onChatDelete={setChatToDelete}
-              onEditingTitleChange={setEditingTitle}
-              onEditKeyDown={handleEditKeyDown}
-            />
+              <ChatList
+                chats={chats || []}
+                currentChatId={currentChatId}
+                editingChatId={editingChatId}
+                editingTitle={editingTitle}
+                onChatSelect={handleChatSelect}
+                onChatUpdate={handleUpdateChat}
+                onChatDelete={setChatToDelete}
+                onEditingTitleChange={setEditingTitle}
+                onEditKeyDown={handleEditKeyDown}
+              />
+            </div>
           </PopoverContent>
         </Popover>
 
-        <Button
-          variant="ghost"
-          className="gap-2"
-          onClick={handleCreateChat}
-          disabled={createChatMutation.isPending}
-        >
-          {createChatMutation.isPending ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <>
-              <SquarePen className="h-4 w-4" /> New Chat
-            </>
-          )}
-        </Button>
+        <Popover>
+          <PopoverTrigger asChild disabled={!shouldShowUserSummary}>
+            <Button variant="ghost" className="gap-2">
+              <FileText className="h-4 w-4" /> Chat summary
+            </Button>
+          </PopoverTrigger>
+
+          <PopoverContent>
+            {shouldShowUserSummary &&
+              chat?.userTopicsSummary.map((topic) => (
+                <p key={topic.topic}>{topic.topic}</p>
+              ))}
+          </PopoverContent>
+        </Popover>
       </div>
 
       {currentChatId && (
         <div className="flex flex-col justify-between">
-          <Collapsible>
-            <CollapsibleTrigger className="flex items-center gap-2">
-              <ChevronDown className="h-4 w-4" />
-              Chat summary
-            </CollapsibleTrigger>
-            <CollapsibleContent>
-              <div className="flex flex-col gap-2">
-                {chat?.userTopicsSummary?.map((topic) => (
-                  <p key={topic.topic}>{topic.topic}</p>
-                ))}
-              </div>
-            </CollapsibleContent>
-          </Collapsible>
-
           <MessageList
             messages={messages}
             streamingMessage={streamingMessage}
@@ -267,14 +272,13 @@ export function Chat({ editor }: { editor: Editor | null }) {
               placeholder="Type a message..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              onKeyDown={handleKeyDown}
+              onKeyDown={handleKeyDownSendMessage}
               disabled={isLoading}
             />
 
             <div>
               <Button
-                // onClick={handleSendMessage}
-                onClick={() => setIsStreamingMessage(true)}
+                onClick={handleSendMessage}
                 disabled={!message || isLoading}
                 className="h-10 w-10 rounded-full"
                 size="icon"

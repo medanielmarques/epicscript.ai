@@ -23,7 +23,7 @@ type Tab = {
 const TABS: Tab[] = [
   {
     id: "chat",
-    name: "Chat",
+    name: "AI Research",
   },
   {
     id: "context",
@@ -81,7 +81,7 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
   return (
     <div
       className={cn(
-        "flex w-[428px] max-w-md justify-center",
+        "flex w-[450px] max-w-md justify-center",
         isCollapsed && "w-16",
       )}
     >

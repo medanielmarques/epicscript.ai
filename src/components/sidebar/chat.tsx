@@ -47,6 +47,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
   const [message, setMessage] = useState("")
   const [editingChatId, setEditingChatId] = useState<string | null>(null)
   const [editingTitle, setEditingTitle] = useState("")
+  const [pendingMessage, setPendingMessage] = useState("")
   const [chatToDelete, setChatToDelete] = useState<{
     id: string
     title: string
@@ -107,6 +108,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
   const handleSendMessage = async () => {
     if (!message || !currentChatId || isStreamingMessage) return
 
+    setPendingMessage(message)
     appendMessage({
       id: Date.now().toString(),
       chatId: currentChatId,
@@ -116,11 +118,12 @@ export function Chat({ editor }: { editor: Editor | null }) {
       createdAt: new Date(),
       updatedAt: null,
     })
+    setMessage("")
     setIsStreamingMessage(true)
   }
 
   api.chat.sendMessage.useSubscription(
-    { chatId: currentChatId ?? "", content: message },
+    { chatId: currentChatId ?? "", content: pendingMessage },
     {
       enabled: isStreamingMessage,
       onData(data: { content: string; done: boolean }) {
@@ -138,7 +141,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
           })
           setIsStreamingMessage(false)
           clearStreamingMessage()
-          setMessage("")
+          setPendingMessage("")
           utils.chat.get.invalidate({ id: currentChatId ?? "" })
         }
       },

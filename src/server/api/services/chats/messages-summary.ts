@@ -2,7 +2,7 @@ import { env } from "@/env"
 import { openai } from "@/server/api/llm/openai"
 import { db } from "@/server/db"
 import { chats, messages } from "@/server/db/schema"
-import { and, desc, eq } from "drizzle-orm"
+import { desc, eq } from "drizzle-orm"
 
 type Message = typeof messages.$inferSelect
 
@@ -16,7 +16,6 @@ type SummaryResponse = {
       finding: string
       timestamp: string
     }>
-    totalTopics: number
   }
 }
 
@@ -82,7 +81,6 @@ async function generateSummary({
             timestamp: "start",
           },
         ],
-        totalTopics: 1,
       },
     }
   }
@@ -114,7 +112,6 @@ Conversation:\n${messages.map((m) => `${m.role}: ${m.content}`).join("\n")}`,
           aiContext: "No AI context generated",
           userSummary: {
             summary: [],
-            totalTopics: 0,
           },
         }
   ) as SummaryResponse

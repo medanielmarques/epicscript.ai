@@ -2,6 +2,7 @@ import { env } from "@/env"
 import { openai } from "@/server/api/llm/openai"
 import { db } from "@/server/db"
 import { chats, messages } from "@/server/db/schema"
+import { decrypt } from "@/utils/encryption"
 import { desc, eq } from "drizzle-orm"
 
 type Message = typeof messages.$inferSelect
@@ -22,12 +23,17 @@ export async function messagesSummary({
 }: {
   chat: typeof chats.$inferSelect
 }): Promise<{ summary: string; lastMessages: Message[] }> {
-  const lastMessages = await db
+  const encryptedLastMessages = await db
     .select()
     .from(messages)
     .where(eq(messages.chatId, chat.id))
     .orderBy(desc(messages.createdAt))
     .limit(MESSAGES_BEFORE_SUMMARY)
+
+  const lastMessages = encryptedLastMessages.map((message) => ({
+    ...message,
+    content: decrypt(message.content),
+  }))
 
   // If there are less than 5 messages, return nothing.
   if (lastMessages.length < 5) {

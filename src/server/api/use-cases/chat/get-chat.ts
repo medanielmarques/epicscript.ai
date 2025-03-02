@@ -1,5 +1,6 @@
 import { db } from "@/server/db"
 import { chats, messages } from "@/server/db/schema"
+import { decrypt } from "@/utils/encryption"
 import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
@@ -33,6 +34,10 @@ export async function getChat({ chatId }: GetChatInput) {
       .filter(
         (message): message is NonNullable<typeof message> => message !== null,
       )
+      .map((message) => ({
+        ...message,
+        content: decrypt(message.content),
+      }))
 
     return {
       chat,

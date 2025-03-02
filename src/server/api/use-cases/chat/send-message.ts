@@ -3,6 +3,7 @@ import { openai } from "@/server/api/llm/openai"
 import { messagesSummary } from "@/server/api/services/chats/messages-summary"
 import { db } from "@/server/db"
 import { chats, messages } from "@/server/db/schema"
+import { encrypt } from "@/utils/encryption"
 import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
@@ -41,7 +42,7 @@ export async function sendMessage({
     await db.insert(messages).values({
       chatId,
       role: "user",
-      content,
+      content: encrypt(content),
       context,
     })
 
@@ -51,7 +52,7 @@ export async function sendMessage({
       await db.insert(messages).values({
         chatId,
         role: "assistant",
-        content: "Mocked assistant message",
+        content: encrypt("Mocked assistant message"),
       })
 
       return
@@ -109,7 +110,7 @@ export async function sendMessage({
     await db.insert(messages).values({
       chatId,
       role: "assistant",
-      content: assistantMessage,
+      content: encrypt(assistantMessage),
     })
 
     return { success: true }

@@ -13,6 +13,11 @@ type SendMessageInput = {
   onToken: (token: string) => void
 }
 
+const FALLBACK_ERROR_MESSAGE =
+  "I apologize, but I'm unable to process that request at the moment. Could you try rephrasing your question or asking something else?"
+
+const MAX_TOKENS = 250 // This will keep responses concise and readable in the chat UI
+
 export async function sendMessage({
   chatId,
   content,
@@ -54,36 +59,51 @@ export async function sendMessage({
 
     let assistantMessage = ""
 
-    const stream = await openai.chat.completions.create({
-      model: "gpt-4o-mini-2024-07-18",
-      messages: [
-        {
-          role: "system",
-          content:
-            "You are a helpful AI assistant helping a content creator write, research, and improve their script. Be concise, professional, and focus on providing actionable feedback, suggestions and valuable research information.",
-        },
-        {
-          role: "user",
-          content: `Message the user sent in chat: ${content}`,
-        },
-        {
-          role: "system",
-          content: `Previous conversation summary for context: ${summary}`,
-        },
-        {
-          role: "system",
-          content: `In case no summary is found, we'll use the first few messages sent in the chat for context. ${lastMessages.length > 0 ? lastMessages.map((msg) => `${msg.content}`).join("\n") : "No messages found"}`,
-        },
-      ],
-      stream: true,
-    })
+    try {
+      const stream = await openai.chat.completions.create({
+        model: "gpt-4o-mini-2024-07-18",
+        messages: [
+          {
+            role: "system",
+            content:
+              "You are a helpful AI assistant helping a content creator write, research, and improve their script. Your responses should be:\n" +
+              "1. Always in English\n" +
+              "2. Concise and focused\n" +
+              "3. Professional but friendly\n" +
+              "4. Actionable and specific\n" +
+              "5. Limited to essential information\n\n" +
+              "Focus on providing valuable research information, constructive feedback, and practical suggestions." +
+              "If you can't answer the question, due to the context provided or the lack of it, reply with the fallback error message: " +
+              FALLBACK_ERROR_MESSAGE,
+          },
+          {
+            role: "user",
+            content: `Message the user sent in chat: ${content}`,
+          },
+          {
+            role: "system",
+            content: `Previous conversation summary for context: ${summary}`,
+          },
+          {
+            role: "system",
+            content: `In case no summary is found, we'll use the first few messages sent in the chat for context. ${lastMessages.length > 0 ? lastMessages.map((msg) => `${msg.content}`).join("\n") : "No messages found"}`,
+          },
+        ],
+        stream: true,
+        max_tokens: MAX_TOKENS,
+      })
 
-    for await (const chunk of stream) {
-      const token = chunk.choices[0]?.delta?.content || ""
-      if (token) {
-        assistantMessage += token
-        onToken(token)
+      for await (const chunk of stream) {
+        const token = chunk.choices[0]?.delta?.content || ""
+        if (token) {
+          assistantMessage += token
+          onToken(token)
+        }
       }
+    } catch (error) {
+      console.error("Error generating response:", error)
+      assistantMessage = FALLBACK_ERROR_MESSAGE
+      onToken(FALLBACK_ERROR_MESSAGE)
     }
 
     await db.insert(messages).values({

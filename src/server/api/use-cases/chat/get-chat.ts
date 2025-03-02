@@ -1,5 +1,6 @@
 import { db } from "@/server/db"
 import { chats, messages } from "@/server/db/schema"
+import { Chat } from "@/types/chat"
 import { decrypt } from "@/utils/encryption"
 import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
@@ -28,7 +29,18 @@ export async function getChat({ chatId }: GetChatInput) {
     }
 
     // Transform the results into the expected format
-    const chat = results[0]?.chat
+    const encryptedChat = results[0]?.chat
+
+    const chat = {
+      ...encryptedChat,
+      aiContextSummary: encryptedChat?.aiContextSummary
+        ? decrypt(encryptedChat.aiContextSummary as string)
+        : null,
+      userTopicsSummary: encryptedChat?.userTopicsSummary
+        ? JSON.parse(decrypt(encryptedChat.userTopicsSummary as string))
+        : null,
+    } as Chat
+
     const chatMessages = results
       .map((row) => row.message)
       .filter(

@@ -2,7 +2,7 @@ import { env } from "@/env"
 import { openai } from "@/server/api/llm/openai"
 import { db } from "@/server/db"
 import { chats, messages } from "@/server/db/schema"
-import { decrypt } from "@/utils/encryption"
+import { decrypt, encrypt } from "@/utils/encryption"
 import { desc, eq } from "drizzle-orm"
 
 type Message = typeof messages.$inferSelect
@@ -58,8 +58,8 @@ export async function messagesSummary({
   await db
     .update(chats)
     .set({
-      aiContextSummary: newSummary.aiContext,
-      userTopicsSummary: newSummary.userSummary,
+      aiContextSummary: encrypt(newSummary.aiContext),
+      userTopicsSummary: encrypt(JSON.stringify(newSummary.userSummary)),
       messagesSinceLastSummary: 0,
     })
     .where(eq(chats.id, chat.id))

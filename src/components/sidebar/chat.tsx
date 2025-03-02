@@ -1,10 +1,5 @@
 import { Button } from "@/components/ui/button"
 import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
-import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -72,6 +67,18 @@ export function Chat({ editor }: { editor: Editor | null }) {
     { scriptId },
     { refetchOnWindowFocus: false },
   )
+
+  const { data: currentChatData } = api.chat.get.useQuery(
+    { id: currentChatId ?? "" },
+    { enabled: !!currentChatId },
+  )
+
+  useEffect(() => {
+    if (currentChatData) {
+      setChat(currentChatData.chat as Chat)
+      setMessages(currentChatData.messages as Message[])
+    }
+  }, [currentChatData, setChat, setMessages])
 
   useEffect(() => {
     if (chats && !currentChatId && chats.length > 0) {
@@ -162,13 +169,8 @@ export function Chat({ editor }: { editor: Editor | null }) {
     }
   }
 
-  const handleChatSelect = async (chat: { id: string; title: string }) => {
+  const handleChatSelect = (chat: { id: string; title: string }) => {
     setCurrentChatId(chat.id)
-    const data = await utils.chat.get.fetch({ id: chat.id })
-    if (data) {
-      setMessages(data.messages as Message[])
-      setChat(data.chat as Chat)
-    }
   }
 
   const handleUpdateChat = async (chat: { id: string; title: string }) => {

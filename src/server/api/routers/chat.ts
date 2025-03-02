@@ -77,10 +77,6 @@ export const chatRouter = createTRPCRouter({
           .catch((err) => {
             emit.error(err)
           })
-
-        return () => {
-          // Cleanup if needed
-        }
       })
     }),
 })

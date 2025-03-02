@@ -10,13 +10,11 @@ const MESSAGES_BEFORE_SUMMARY = 5
 
 type SummaryResponse = {
   aiContext: string
-  userSummary: {
-    summary: Array<{
-      topic: string
-      finding: string
-      timestamp: string
-    }>
-  }
+  userSummary: Array<{
+    topic: string
+    finding: string
+    timestamp: string
+  }>
 }
 
 export async function messagesSummary({
@@ -73,15 +71,13 @@ async function generateSummary({
   if (env.NODE_ENV === "development") {
     return {
       aiContext: "Mocked AI context summary",
-      userSummary: {
-        summary: [
-          {
-            topic: "Mocked Topic",
-            finding: "Mocked Finding",
-            timestamp: "start",
-          },
-        ],
-      },
+      userSummary: [
+        {
+          topic: "Mocked Topic",
+          finding: "Mocked Finding",
+          timestamp: "start",
+        },
+      ],
     }
   }
 
@@ -110,9 +106,7 @@ Conversation:\n${messages.map((m) => `${m.role}: ${m.content}`).join("\n")}`,
       ? JSON.parse(completion.choices[0].message.content)
       : {
           aiContext: "No AI context generated",
-          userSummary: {
-            summary: [],
-          },
+          userSummary: [],
         }
   ) as SummaryResponse
 }

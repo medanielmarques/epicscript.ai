@@ -1,3 +1,4 @@
+import { env } from "@/env"
 import { openai } from "@/server/api/llm/openai"
 import { messagesSummary } from "@/server/api/services/chats/messages-summary"
 import { db } from "@/server/db"
@@ -38,6 +39,18 @@ export async function sendMessage({
       content,
       context,
     })
+
+    if (env.NODE_ENV === "development") {
+      onToken("Mocked assistant message")
+
+      await db.insert(messages).values({
+        chatId,
+        role: "assistant",
+        content: "Mocked assistant message",
+      })
+
+      return
+    }
 
     let assistantMessage = ""
 

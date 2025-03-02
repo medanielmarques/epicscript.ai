@@ -31,6 +31,11 @@ export async function messagesSummary({
     content: decrypt(message.content),
   }))
 
+  await db
+    .update(chats)
+    .set({ messagesSinceLastSummary: chat.messagesSinceLastSummary + 1 })
+    .where(eq(chats.id, chat.id))
+
   // If there are less than 5 messages, return nothing.
   if (lastMessages.length < 5) {
     return { summary: "No summary found", lastMessages }
@@ -38,11 +43,6 @@ export async function messagesSummary({
 
   // If the summary is recent enough, just return it.
   if (chat.messagesSinceLastSummary < MESSAGES_BEFORE_SUMMARY) {
-    await db
-      .update(chats)
-      .set({ messagesSinceLastSummary: chat.messagesSinceLastSummary + 1 })
-      .where(eq(chats.id, chat.id))
-
     return { summary: chat.aiContextSummary ?? "", lastMessages: [] }
   }
 

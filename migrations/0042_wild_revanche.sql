@@ -1,0 +1,1 @@
+ALTER TABLE "chats" ALTER COLUMN "messages_since_last_summary" SET NOT NULL;

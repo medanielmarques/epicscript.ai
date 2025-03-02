@@ -1,7 +1,7 @@
 # Language
 
-Respostas no composer sempre em português do Brasil.
-Código sempre em inglês. A copy dos elementos também deve ser em inglês.
+- Respostas no composer sempre em português do Brasil.
+- Código e copy sempre em inglês.
 
 # About the app
 
@@ -35,7 +35,7 @@ Código sempre em inglês. A copy dos elementos também deve ser em inglês.
 - I'm using drizzle orm.
 - I'm using OpenAI to generate the content.
 - I'm using tiptap as the editor.
-- I'm using posthog to track the usage.
+- I'm using posthog for analytics.
 - File naming convention is kebab-case, example: research-assistant.tsx.
 - Component naming convention is PascalCase, example: ResearchAssistant.tsx.
 - Functions and variables naming convention is camelCase, example: generateResearch.

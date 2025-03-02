@@ -1,0 +1,570 @@
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { ScrollArea } from "@/components/ui/scroll-area"
+import { getRelativeTime } from "@/lib/get-relative-date"
+import { cn } from "@/lib/utils"
+import { useChatStore } from "@/store/chat"
+import { type Chat, type Message } from "@/types/chat"
+import { api } from "@/utils/api"
+import { Editor } from "@tiptap/react"
+import {
+  ArrowUp,
+  Check,
+  Copy,
+  FileText,
+  GalleryVerticalEnd,
+  Loader2,
+  Pencil,
+  Plus,
+  Trash2,
+} from "lucide-react"
+import { useRouter } from "next/router"
+import { useEffect, useRef, useState } from "react"
+
+export function Chat({ editor }: { editor: Editor | null }) {
+  const router = useRouter()
+  const { scriptId } = router.query as { scriptId: string }
+  const utils = api.useUtils()
+
+  const [message, setMessage] = useState("")
+  const [editingChatId, setEditingChatId] = useState<string | null>(null)
+  const [editingTitle, setEditingTitle] = useState("")
+  const [pendingMessage, setPendingMessage] = useState("")
+  const [chatToDelete, setChatToDelete] = useState<{
+    id: string
+    title: string
+  } | null>(null)
+  const {
+    chat,
+    messages,
+    isLoading,
+    currentChatId,
+    streamingMessage,
+    setMessages,
+    setChat,
+    appendMessage,
+    setCurrentChatId,
+    appendToStreamingMessage,
+    clearStreamingMessage,
+    isStreamingMessage,
+    setIsStreamingMessage,
+  } = useChatStore()
+
+  const { data: chats } = api.chat.list.useQuery(
+    { scriptId },
+    { refetchOnWindowFocus: false },
+  )
+
+  const { data: currentChatData } = api.chat.get.useQuery(
+    { id: currentChatId ?? "" },
+    { enabled: !!currentChatId },
+  )
+
+  useEffect(() => {
+    if (currentChatData) {
+      setChat(currentChatData.chat as Chat)
+      setMessages(currentChatData.messages as Message[])
+    }
+  }, [currentChatData, setChat, setMessages])
+
+  useEffect(() => {
+    if (chats && !currentChatId && chats.length > 0) {
+      handleChatSelect({
+        id: chats[0]!.id,
+        title: chats[0]!.title,
+      })
+    }
+  }, [chats, currentChatId])
+
+  const createChatMutation = api.chat.create.useMutation({
+    onSuccess: async (chat) => {
+      if (!chat) return
+      utils.chat.list.invalidate({ scriptId })
+      handleChatSelect({
+        id: chat.id,
+        title: "New Chat",
+      })
+    },
+  })
+
+  const updateChatMutation = api.chat.update.useMutation({
+    onSuccess: () => {
+      utils.chat.list.invalidate({ scriptId })
+    },
+  })
+
+  const deleteChatMutation = api.chat.delete.useMutation({
+    onSuccess: () => {
+      utils.chat.list.invalidate({ scriptId })
+    },
+  })
+
+  const handleSendMessage = async () => {
+    if (!message || !currentChatId || isStreamingMessage) return
+
+    setPendingMessage(message)
+    appendMessage({
+      id: Date.now().toString(),
+      chatId: currentChatId,
+      content: message,
+      role: "user",
+      context: null,
+      createdAt: new Date(),
+      updatedAt: null,
+    })
+    setMessage("")
+    setIsStreamingMessage(true)
+  }
+
+  api.chat.sendMessage.useSubscription(
+    { chatId: currentChatId ?? "", content: pendingMessage },
+    {
+      enabled: isStreamingMessage,
+      onData(data: { content: string; done: boolean }) {
+        if (!data.done) {
+          appendToStreamingMessage(data.content)
+        } else {
+          appendMessage({
+            id: Date.now().toString(),
+            chatId: currentChatId ?? "",
+            content: streamingMessage ?? "",
+            role: "assistant",
+            context: null,
+            createdAt: new Date(),
+            updatedAt: null,
+          })
+          setIsStreamingMessage(false)
+          clearStreamingMessage()
+          setPendingMessage("")
+          utils.chat.get.invalidate({ id: currentChatId ?? "" })
+        }
+      },
+    },
+  )
+
+  const handleCreateChat = async () => {
+    createChatMutation.mutate({
+      scriptId,
+      title: "New Chat",
+    })
+  }
+
+  const handleKeyDownSendMessage = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault()
+      handleSendMessage()
+    }
+  }
+
+  const handleChatSelect = (chat: { id: string; title: string }) => {
+    setCurrentChatId(chat.id)
+  }
+
+  const handleUpdateChat = async (chat: { id: string; title: string }) => {
+    if (editingChatId === chat.id) {
+      updateChatMutation.mutate({ id: chat.id, title: editingTitle })
+      setEditingChatId(null)
+      setEditingTitle("")
+    } else {
+      setEditingChatId(chat.id)
+      setEditingTitle(chat.title)
+    }
+  }
+
+  const handleDeleteChat = async (chat: { id: string }) => {
+    deleteChatMutation.mutate(chat)
+    setChatToDelete(null)
+  }
+
+  const handleEditKeyDown = (
+    e: React.KeyboardEvent,
+    chat: { id: string; title: string },
+  ) => {
+    if (e.key === "Enter") {
+      handleUpdateChat(chat)
+    } else if (e.key === "Escape") {
+      setEditingChatId(null)
+      setEditingTitle("")
+    }
+  }
+
+  const shouldShowUserSummary =
+    chat?.userTopicsSummary && chat.userTopicsSummary.length > 0
+
+  return (
+    <div className="flex h-full flex-col">
+      <div className="flex items-center justify-between py-2">
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="ghost" className="gap-2">
+              <GalleryVerticalEnd className="h-4 w-4" /> Chats
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-80 px-0">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between pl-4 pr-2">
+                <p className="font-semibold">All Chats</p>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="gap-2"
+                  onClick={handleCreateChat}
+                  disabled={createChatMutation.isPending}
+                >
+                  {createChatMutation.isPending ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <>
+                      <Plus className="h-4 w-4" /> New Chat
+                    </>
+                  )}
+                </Button>
+              </div>
+
+              <ChatList
+                chats={chats || []}
+                currentChatId={currentChatId}
+                editingChatId={editingChatId}
+                editingTitle={editingTitle}
+                onChatSelect={handleChatSelect}
+                onChatUpdate={handleUpdateChat}
+                onChatDelete={setChatToDelete}
+                onEditingTitleChange={setEditingTitle}
+                onEditKeyDown={handleEditKeyDown}
+              />
+            </div>
+          </PopoverContent>
+        </Popover>
+
+        <Popover>
+          <PopoverTrigger asChild disabled={!shouldShowUserSummary}>
+            <Button variant="ghost" className="gap-2">
+              <FileText className="h-4 w-4" /> Chat summary
+            </Button>
+          </PopoverTrigger>
+
+          <PopoverContent>
+            {shouldShowUserSummary &&
+              chat?.userTopicsSummary.map((item) => <li key={item}>{item}</li>)}
+          </PopoverContent>
+        </Popover>
+      </div>
+
+      {currentChatId && (
+        <div className="flex flex-col justify-between">
+          <MessageList
+            messages={messages}
+            streamingMessage={streamingMessage}
+            editor={editor}
+          />
+          <div className="flex gap-2 p-4">
+            <Input
+              placeholder="How old was Gandalf when he died?"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              onKeyDown={handleKeyDownSendMessage}
+              disabled={isLoading}
+            />
+
+            <div>
+              <Button
+                onClick={handleSendMessage}
+                disabled={!message || isLoading}
+                className="h-10 w-10 rounded-full"
+                size="icon"
+              >
+                {isLoading ? (
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                ) : (
+                  <ArrowUp className="h-5 w-5" />
+                )}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <DeleteDialog
+        chat={chatToDelete}
+        onClose={() => setChatToDelete(null)}
+        onConfirm={handleDeleteChat}
+      />
+    </div>
+  )
+}
+
+type ChatItemProps = {
+  chat: { id: string; title: string; createdAt: Date }
+  isSelected: boolean
+  isEditing: boolean
+  editingTitle: string
+  onSelect: (chat: { id: string; title: string }) => void
+  onUpdate: (chat: { id: string; title: string }) => void
+  onDelete: (chat: { id: string; title: string }) => void
+  onEditingTitleChange: (title: string) => void
+  onEditKeyDown: (
+    e: React.KeyboardEvent,
+    chat: { id: string; title: string },
+  ) => void
+}
+
+function ChatItem({
+  chat,
+  isSelected,
+  isEditing,
+  editingTitle,
+  onSelect,
+  onUpdate,
+  onDelete,
+  onEditingTitleChange,
+  onEditKeyDown,
+}: ChatItemProps) {
+  const [isHovered, setIsHovered] = useState(false)
+
+  return (
+    <div
+      className={cn(
+        "flex w-full cursor-pointer items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-neutral-600",
+        isSelected &&
+          "bg-gray-100 dark:bg-neutral-700 dark:hover:bg-neutral-600",
+      )}
+      onClick={() => onSelect(chat)}
+      onMouseOver={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {isEditing ? (
+        <Input
+          value={editingTitle}
+          onChange={(e) => onEditingTitleChange(e.target.value)}
+          onKeyDown={(e) => onEditKeyDown(e, chat)}
+          className="h-7 w-[240px]"
+          onClick={(e) => e.stopPropagation()}
+          autoFocus
+        />
+      ) : (
+        <span className="max-w-[240px] truncate font-medium text-gray-700 dark:text-neutral-200">
+          {chat.title}
+        </span>
+      )}
+
+      {isHovered ? (
+        <div className="flex gap-1">
+          <Button
+            variant="ghost"
+            className="h-6 w-6 p-0 hover:bg-gray-200 dark:hover:bg-neutral-700"
+            size="icon"
+            onClick={(e) => {
+              e.stopPropagation()
+              onUpdate(chat)
+            }}
+          >
+            {isEditing ? (
+              <Check className="h-4 w-4" />
+            ) : (
+              <Pencil className="h-4 w-4" />
+            )}
+          </Button>
+
+          <Button
+            variant="ghost"
+            className="h-6 w-6 p-0 hover:bg-gray-200 hover:text-red-500 dark:hover:bg-neutral-700"
+            size="icon"
+            onClick={(e) => {
+              e.stopPropagation()
+              onDelete(chat)
+            }}
+          >
+            <Trash2 className="h-4 w-4" />
+          </Button>
+        </div>
+      ) : (
+        <span className="text-xs text-gray-400">
+          {getRelativeTime(chat.createdAt)}
+        </span>
+      )}
+    </div>
+  )
+}
+
+type ChatListProps = {
+  chats: { id: string; title: string; createdAt: Date }[]
+  currentChatId: string | null
+  editingChatId: string | null
+  editingTitle: string
+  onChatSelect: (chat: { id: string; title: string }) => void
+  onChatUpdate: (chat: { id: string; title: string }) => void
+  onChatDelete: (chat: { id: string; title: string }) => void
+  onEditingTitleChange: (title: string) => void
+  onEditKeyDown: (
+    e: React.KeyboardEvent,
+    chat: { id: string; title: string },
+  ) => void
+}
+
+function ChatList({
+  chats,
+  currentChatId,
+  editingChatId,
+  editingTitle,
+  onChatSelect,
+  onChatUpdate,
+  onChatDelete,
+  onEditingTitleChange,
+  onEditKeyDown,
+}: ChatListProps) {
+  return (
+    <ScrollArea className="h-[500px]">
+      <div>
+        {chats?.map((chat) => (
+          <ChatItem
+            key={chat.id}
+            chat={chat}
+            isSelected={chat.id === currentChatId}
+            isEditing={chat.id === editingChatId}
+            editingTitle={editingTitle}
+            onSelect={onChatSelect}
+            onUpdate={onChatUpdate}
+            onDelete={onChatDelete}
+            onEditingTitleChange={onEditingTitleChange}
+            onEditKeyDown={onEditKeyDown}
+          />
+        ))}
+      </div>
+    </ScrollArea>
+  )
+}
+
+type DeleteDialogProps = {
+  chat: { id: string; title: string } | null
+  onClose: () => void
+  onConfirm: (chat: { id: string }) => void
+}
+
+function DeleteDialog({ chat, onClose, onConfirm }: DeleteDialogProps) {
+  return (
+    <Dialog open={Boolean(chat)} onOpenChange={onClose}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Delete Chat</DialogTitle>
+          <DialogDescription>
+            Are you sure you want to delete "{chat?.title}"? This action cannot
+            be undone.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <Button variant="ghost" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button variant="destructive" onClick={() => chat && onConfirm(chat)}>
+            Delete
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+type MessageListProps = {
+  messages: Message[]
+  streamingMessage: string | null
+  editor: Editor | null
+}
+
+function MessageList({ messages, streamingMessage, editor }: MessageListProps) {
+  const messagesEndRef = useRef<HTMLDivElement>(null)
+  const scrollAreaRef = useRef<HTMLDivElement>(null)
+
+  const scrollToBottom = () => {
+    if (scrollAreaRef.current) {
+      const scrollContainer = scrollAreaRef.current.querySelector(
+        "[data-radix-scroll-area-viewport]",
+      )
+      if (scrollContainer) {
+        scrollContainer.scrollTop = scrollContainer.scrollHeight
+      }
+    }
+  }
+
+  useEffect(() => {
+    scrollToBottom()
+  }, [messages, streamingMessage])
+
+  return (
+    <ScrollArea ref={scrollAreaRef} className="h-[calc(100vh-15.5rem)]">
+      <div className="space-y-4 p-4">
+        {messages.length > 0 ? (
+          messages.map((msg) => (
+            <div
+              key={msg.id}
+              className={`flex ${
+                msg.role === "assistant" ? "justify-start" : "justify-end"
+              }`}
+            >
+              <div
+                className={`flex flex-col gap-4 rounded-lg px-4 py-2 ${
+                  msg.role === "assistant"
+                    ? "bg-secondary text-secondary-foreground"
+                    : "bg-primary text-primary-foreground"
+                }`}
+              >
+                {msg.content}
+                {msg.role === "assistant" && (
+                  <div className="flex items-center">
+                    <Button
+                      variant="ghost"
+                      className="gap-1 py-0 hover:bg-gray-200 dark:hover:bg-neutral-800"
+                      onClick={() => {
+                        if (editor) {
+                          editor.commands.insertContent(msg.content)
+                        }
+                      }}
+                    >
+                      <Plus className="h-4 w-4" />
+                      <span className="text-xs">Add to script</span>
+                    </Button>
+
+                    <Button
+                      variant="ghost"
+                      className="gap-1 py-0 hover:bg-gray-200 dark:hover:bg-neutral-800"
+                      onClick={() => navigator.clipboard.writeText(msg.content)}
+                    >
+                      <Copy className="h-4 w-4" />
+                      <span className="text-xs">Copy</span>
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))
+        ) : (
+          <div>
+            <p className="mt-4 text-center text-sm text-gray-500">
+              Research anything with Epic Script AI!
+            </p>
+          </div>
+        )}
+        {streamingMessage && (
+          <div className="flex justify-start">
+            <div className="rounded-lg bg-secondary px-4 py-2 text-secondary-foreground">
+              {streamingMessage}
+            </div>
+          </div>
+        )}
+        <div ref={messagesEndRef} />
+      </div>
+    </ScrollArea>
+  )
+}

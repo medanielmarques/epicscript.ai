@@ -1,5 +1,5 @@
+import { Chat } from "@/components/sidebar/chat"
 import { Production } from "@/components/sidebar/production"
-import { Research } from "@/components/sidebar/research"
 import { ScriptContext } from "@/components/sidebar/script-context"
 import { Button } from "@/components/ui/button"
 import { useScriptId } from "@/hooks/use-script-id"
@@ -7,35 +7,31 @@ import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import {
-  Camera,
   ChevronsLeft,
   ChevronsRight,
+  MessageSquare,
   PenLine,
-  Search,
+  Video,
 } from "lucide-react"
 import { useEffect, useState } from "react"
 
 type Tab = {
-  id: "research" | "production" | "context"
+  id: "chat" | "production" | "context"
   name: string
-  icon: React.ReactNode
 }
 
 const TABS: Tab[] = [
   {
-    id: "research",
-    name: "Research",
-    icon: <Search className="size-5" />,
+    id: "chat",
+    name: "AI Research",
   },
   {
     id: "context",
     name: "Write",
-    icon: <PenLine className="size-5" />,
   },
   {
     id: "production",
     name: "Production",
-    icon: <Camera className="size-5" />,
   },
 ]
 
@@ -45,7 +41,7 @@ type SidebarProps = {
 }
 
 export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
-  const [activeTab, setActiveTab] = useState<Tab["id"]>("research")
+  const [activeTab, setActiveTab] = useState<Tab["id"]>("chat")
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
 
   const scriptId = useScriptId()
@@ -85,7 +81,7 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
   return (
     <div
       className={cn(
-        "flex w-[428px] max-w-md justify-center",
+        "flex w-[450px] max-w-md justify-center",
         isCollapsed && "w-16",
       )}
     >
@@ -121,12 +117,12 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
                 size="default"
                 onClick={() => handleTabClick(tab.id)}
                 className={cn(
-                  "flex h-9 items-center gap-2 rounded-full",
+                  "flex h-9 items-center gap-2",
                   activeTab === tab.id &&
-                    "bg-gray-200 py-0 font-medium text-black hover:bg-gray-200 hover:text-black",
+                    "py-0 font-bold text-black hover:text-black dark:text-white",
                 )}
               >
-                {tab.icon}
+                <SidebarIcon tab={tab} active={activeTab === tab.id} />
                 {tab.name}
               </Button>
             ))}
@@ -141,11 +137,33 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
 
 function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
   switch (activeTab) {
-    case "research":
-      return <Research />
+    case "chat":
+      return <Chat editor={editor} />
     case "production":
       return <Production />
     case "context":
       return <ScriptContext editor={editor} />
+  }
+}
+
+function SidebarIcon({ tab, active = false }: { tab: Tab; active: boolean }) {
+  switch (tab.id) {
+    case "chat":
+      return (
+        <MessageSquare
+          className="size-5"
+          fill={active ? "currentColor" : "none"}
+        />
+      )
+
+    case "context":
+      return (
+        <PenLine className="size-5" fill={active ? "currentColor" : "none"} />
+      )
+
+    case "production":
+      return (
+        <Video className="size-5" fill={active ? "currentColor" : "none"} />
+      )
   }
 }

@@ -253,6 +253,55 @@
       "when": 1739754174082,
       "tag": "0035_overrated_cassandra_nova",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "6",
+      "when": 1740004899169,
+      "tag": "0036_tan_misty_knight",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "6",
+      "when": 1740090713069,
+      "tag": "0037_outgoing_famine",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "6",
+      "when": 1740145202609,
+      "tag": "0038_broken_glorian",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "6",
+      "when": 1740314371753,
+      "tag": "0039_yellow_sentinel",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "6",
+      "when": 1740485194406,
+      "tag": "0040_luxuriant_xorn",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "6",
+      "when": 1740757165853,
+      "tag": "0041_loud_network",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "6",
+      "when": 1740757601794,
+      "tag": "0042_wild_revanche",
+      "breakpoints": true
     }
   ]
 }

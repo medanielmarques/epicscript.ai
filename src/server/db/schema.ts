@@ -12,7 +12,7 @@ import type { PgColumn } from "drizzle-orm/pg-core"
 import { customAlphabet } from "nanoid"
 
 const alphabet = "abcdefghijklmnopqrstuvwxyz"
-const nanoid = (defaultLength = 12) => customAlphabet(alphabet, defaultLength)
+const nanoid = (defaultLength = 20) => customAlphabet(alphabet, defaultLength)
 
 export const scriptStatusEnum = pgEnum("script_status", [
   "draft",
@@ -22,6 +22,8 @@ export const scriptStatusEnum = pgEnum("script_status", [
   "edited",
   "published",
 ])
+
+export const messageRoleEnum = pgEnum("message_role", ["user", "assistant"])
 
 export const users = pgTable("users", {
   id: text("id").primaryKey(),
@@ -33,7 +35,7 @@ export const users = pgTable("users", {
 })
 
 export const folders = pgTable("folders", {
-  id: text("id").primaryKey().$default(nanoid()),
+  id: text("id").primaryKey().$default(nanoid(12)),
   userId: text("user_id").notNull(),
   name: text("name").notNull(),
   parentId: text("parent_id").references((): PgColumn => folders.id),
@@ -66,7 +68,7 @@ export const scriptFolders = pgTable(
 )
 
 export const scripts = pgTable("scripts", {
-  id: text("id").primaryKey().$default(nanoid()),
+  id: text("id").primaryKey().$default(nanoid(12)),
   userId: text("user_id").notNull(),
   title: text("title"),
   content: json("content"),
@@ -77,25 +79,6 @@ export const scripts = pgTable("scripts", {
     .defaultNow()
     .$onUpdate(() => new Date()),
   deletedAt: timestamp("deleted_at"),
-})
-
-export const researchCards = pgTable("research_cards", {
-  id: text("id").primaryKey().$default(nanoid(17)),
-  userId: text("user_id").notNull(),
-  scriptId: text("script_id")
-    .notNull()
-    .references(() => scripts.id, { onDelete: "cascade" }),
-  content: json("content").notNull(),
-  paragraphId: text("paragraph_id"),
-  analyzedParagraph: text("analyzed_paragraph"),
-  isCollapsed: boolean("is_collapsed").notNull().default(false),
-  isPinned: boolean("is_pinned").default(false),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-  deletedAt: timestamp("deleted_at"),
-  paragraphHash: text("paragraph_hash"),
 })
 
 export const rateLimits = pgTable("rate_limits", {
@@ -153,3 +136,32 @@ export const scriptContextAnswers = pgTable(
     }
   },
 )
+
+export const chats = pgTable("chats", {
+  id: text("id").primaryKey().$default(nanoid()),
+  scriptId: text("script_id").notNull(),
+  title: text("title").notNull(),
+  aiContextSummary: text("ai_context_summary"),
+  userTopicsSummary: json("user_topics_summary"),
+  messagesSinceLastSummary: integer("messages_since_last_summary")
+    .default(0)
+    .notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+export const messages = pgTable("messages", {
+  id: text("id").primaryKey().$default(nanoid()),
+  chatId: text("chat_id")
+    .notNull()
+    .references(() => chats.id, { onDelete: "cascade" }),
+  role: messageRoleEnum("role").notNull(),
+  content: text("content").notNull(),
+  context: json("context"), // Optional context like script content, paragraph, etc
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})

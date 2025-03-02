@@ -5,7 +5,12 @@
  * We also create a few inference helpers for input and output types.
  */
 import { type AppRouter } from "@/server/api/root"
-import { httpBatchLink, loggerLink } from "@trpc/client"
+import {
+  httpBatchLink,
+  loggerLink,
+  splitLink,
+  unstable_httpSubscriptionLink,
+} from "@trpc/client"
 import { createTRPCNext } from "@trpc/next"
 import { type inferRouterInputs, type inferRouterOutputs } from "@trpc/server"
 import superjson from "superjson"
@@ -26,19 +31,30 @@ export const api = createTRPCNext<AppRouter>({
        * @see https://trpc.io/docs/links
        */
       links: [
+        // unstable_httpSubscriptionLink({
+        //   url: `${getBaseUrl()}/api/trpc`,
+        //   transformer: superjson,
+        // }),
         loggerLink({
           enabled: (opts) =>
             process.env.NODE_ENV === "development" ||
             (opts.direction === "down" && opts.result instanceof Error),
         }),
-        httpBatchLink({
-          /**
-           * Transformer used for data de-serialization from the server.
-           *
-           * @see https://trpc.io/docs/data-transformers
-           */
-          transformer: superjson,
-          url: `${getBaseUrl()}/api/trpc`,
+        splitLink({
+          condition: (op) => op.type === "subscription",
+          true: unstable_httpSubscriptionLink({
+            url: `${getBaseUrl()}/api/trpc`,
+            transformer: superjson,
+          }),
+          false: httpBatchLink({
+            /**
+             * Transformer used for data de-serialization from the server.
+             *
+             * @see https://trpc.io/docs/data-transformers
+             */
+            transformer: superjson,
+            url: `${getBaseUrl()}/api/trpc`,
+          }),
         }),
       ],
     }

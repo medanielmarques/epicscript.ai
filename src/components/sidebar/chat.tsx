@@ -256,9 +256,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
 
           <PopoverContent>
             {shouldShowUserSummary &&
-              chat?.userTopicsSummary.map((topic) => (
-                <p key={topic.topic}>{topic.topic}</p>
-              ))}
+              chat?.userTopicsSummary.map((item) => <li key={item}>{item}</li>)}
           </PopoverContent>
         </Popover>
       </div>
@@ -272,7 +270,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
           />
           <div className="flex gap-2 p-4">
             <Input
-              placeholder="Type a message..."
+              placeholder="How old was Gandalf when he died?"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               onKeyDown={handleKeyDownSendMessage}

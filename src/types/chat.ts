@@ -13,11 +13,7 @@ export type Chat = {
   scriptId: string
   title: string
   aiContextSummary: string | null
-  userTopicsSummary: {
-    topic: string
-    finding: string
-    timestamp: string
-  }[]
+  userTopicsSummary: string[]
   messagesSinceLastSummary: number
   createdAt: Date
   updatedAt: Date | null

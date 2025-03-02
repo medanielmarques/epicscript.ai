@@ -11,11 +11,7 @@ const MESSAGES_BEFORE_SUMMARY = 5
 
 type SummaryResponse = {
   aiContext: string
-  userSummary: Array<{
-    topic: string
-    finding: string
-    timestamp: string
-  }>
+  userSummary: string[]
 }
 
 export async function messagesSummary({
@@ -77,13 +73,7 @@ async function generateSummary({
   if (env.NODE_ENV === "development") {
     return {
       aiContext: "Mocked AI context summary",
-      userSummary: [
-        {
-          topic: "Mocked Topic",
-          finding: "Mocked Finding",
-          timestamp: "start",
-        },
-      ],
+      userSummary: ["Topic 1", "Topic 2", "Topic 3"],
     }
   }
 
@@ -98,7 +88,8 @@ async function generateSummary({
 1. aiContext: A concise text summary for future AI context
 2. userSummary: A structured summary with:
    - Maximum 3 topics
-   - Each topic has: topic (subject), finding (what was discovered), and timestamp (start/middle/end)
+   - Each topic is just text
+   - Example final output: ["This is the first topic", "This is the second topic", "This is the third topic"]
 
 Previous summary for context: ${lastSummary ?? "no summary found"}.
 

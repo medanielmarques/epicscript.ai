@@ -83,17 +83,23 @@ async function generateSummary({
     messages: [
       {
         role: "system",
-        content: `Generate two summaries for this conversation:
+        content: `You must respond with a valid JSON object. Generate two summaries for this conversation:
 
 1. aiContext: A concise text summary for future AI context
 2. userSummary: A structured summary with:
    - Maximum 3 topics
    - Each topic is just text
-   - Example final output: ["This is the first topic", "This is the second topic", "This is the third topic"]
 
 Previous summary for context: ${lastSummary ?? "no summary found"}.
 
-Conversation:\n${messages.map((m) => `${m.role}: ${m.content}`).join("\n")}`,
+Conversation:\n${messages.map((m) => `${m.role}: ${m.content}`).join("\n")}
+
+Example final output:
+{
+  "aiContext": "This is the AI context summary",
+  "userSummary": ["This is the first topic", "This is the second topic", "This is the third topic"]
+}
+`,
       },
     ],
   })

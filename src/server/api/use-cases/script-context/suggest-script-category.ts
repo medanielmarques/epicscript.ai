@@ -6,12 +6,10 @@ import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
 const CATEGORIES = [
-  "Storytelling",
   "Educational",
   "Tutorial",
   "Review",
   "News Commentary",
-  "Entertainment",
   "Interview",
   "Documentary",
   "Vlog",
@@ -35,26 +33,19 @@ export async function suggestScriptCategory({
   }
 
   try {
-    const prompt = `
-      You are a content creator and script writer. You will help write scripts for videos.
-      You will be given a set of instructions and you will need to suggest a category for the script.
-      The category should be one of the following: ${CATEGORIES.join(", ")}.
-      Instructions: ${instructions}
-
-      If the instructions are not clear, return "Storytelling".
-    `
-
     const response = await openai.chat.completions.create({
       model: "gpt-4o-mini-2024-07-18",
       messages: [
         {
           role: "system",
-          content:
-            "You are a content creator and script writer. You will help write scripts for videos.",
-        },
-        {
-          role: "user",
-          content: prompt,
+          content: `
+            You are a content creator and script writer. You will help write scripts for videos.
+            You will be given a set of instructions and you will need to suggest a category for the script.
+            The category should be one of the following: ${CATEGORIES.join(", ")}.
+
+            Instructions: ${instructions}.
+            If the instructions are not clear, return "Storytelling".
+          `,
         },
       ],
     })

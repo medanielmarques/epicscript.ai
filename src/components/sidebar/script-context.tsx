@@ -1,3 +1,4 @@
+import { ScriptQuestions } from "@/components/script/script-questions"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
@@ -7,21 +8,17 @@ import type { ScriptCategory } from "@/types/script"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { useRouter } from "next/router"
-import { type ChangeEvent, useEffect, useState } from "react"
-
-import { ScriptQuestions } from "../script/script-questions"
+import { type ChangeEvent } from "react"
 
 const SCRIPT_CATEGORIES = [
-  { id: "storytelling", label: "Storytelling", count: 0 },
-  { id: "educational", label: "Educational", count: 0 },
-  { id: "tutorial", label: "Tutorial", count: 0 },
-  { id: "review", label: "Review", count: 0 },
-  { id: "news", label: "News/Commentary", count: 0 },
-  { id: "entertainment", label: "Entertainment", count: 0 },
-  { id: "interview", label: "Interview", count: 0 },
-  { id: "documentary", label: "Documentary", count: 0 },
-  { id: "vlog", label: "Vlog", count: 0 },
-  { id: "product-demo", label: "Product Demo", count: 0 },
+  { id: "educational", label: "Educational" },
+  { id: "tutorial", label: "Tutorial" },
+  { id: "review", label: "Review" },
+  { id: "news", label: "News/Commentary" },
+  { id: "interview", label: "Interview" },
+  { id: "documentary", label: "Documentary" },
+  { id: "vlog", label: "Vlog" },
+  { id: "product-demo", label: "Product Demo" },
 ]
 
 type ScriptContextProps = {
@@ -56,7 +53,7 @@ export function ScriptContext({ editor }: ScriptContextProps) {
           {router.query.showQuestions !== "true" ? (
             <>
               {/* Instructions textarea */}
-              <div className="mb-6">
+              <div className="mb-12">
                 <label
                   htmlFor="instructions"
                   className="mb-2 block text-base font-semibold text-gray-900 dark:text-gray-100"
@@ -83,32 +80,29 @@ export function ScriptContext({ editor }: ScriptContextProps) {
               </div>
 
               {/* Categories section */}
-              {/* <div>
-                <h3 className="mb-4 text-base font-semibold text-gray-900">
-                  Categories
+              <div>
+                <h3 className="mb-4 font-semibold text-gray-900 dark:text-gray-100">
+                  Not sure what to write? Choose a category
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
                   {SCRIPT_CATEGORIES.map((cat) => (
                     <Card
                       key={cat.id}
                       className={cn(
-                        "flex cursor-pointer items-center justify-between bg-white p-2 transition-colors hover:bg-gray-50",
+                        "flex cursor-pointer items-center justify-between bg-white p-3 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800",
                         category === cat.id && "border-gray-500 bg-gray-100",
                       )}
                       onClick={() =>
                         handleCategoryChange(cat.id as ScriptCategory)
                       }
                     >
-                      <span className="text-sm font-medium text-gray-700">
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-100">
                         {cat.label}
-                      </span>
-                      <span className="text-sm text-muted-foreground">
-                        {cat.count}
                       </span>
                     </Card>
                   ))}
                 </div>
-              </div> */}
+              </div>
             </>
           ) : (
             <ScriptQuestions

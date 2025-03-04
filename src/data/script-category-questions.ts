@@ -11,63 +11,6 @@ type ScriptCategoryQuestion = {
 
 export const scriptCategoryQuestions: ScriptCategoryQuestion[] = [
   {
-    category: "Storytelling",
-    questions: [
-      {
-        title: "Main Theme",
-        question:
-          "What is the central theme or story you want to convey in your video? Please provide a brief overview of the narrative.",
-        suggestions: [
-          "Adventure",
-          "Romance",
-          "Mystery",
-          "Fantasy",
-          "Inspirational",
-          "Historical",
-        ],
-      },
-      {
-        title: "Target Audience",
-        question:
-          "Who is the primary audience for your storytelling video? Specify the age group, interests, and any other relevant demographics.",
-        suggestions: [
-          "Teens",
-          "Adults",
-          "Families",
-          "Hobbyists",
-          "Professionals",
-          "Students",
-        ],
-      },
-      {
-        title: "Tone and Style",
-        question:
-          "What tone and style are you aiming for in your story? Should it be humorous, serious, dramatic, or something else?",
-        suggestions: [
-          "Humorous",
-          "Serious",
-          "Dramatic",
-          "Light-hearted",
-          "Suspenseful",
-          "Emotional",
-        ],
-      },
-      {
-        title: "Key Characters",
-        question:
-          "Who are the main characters in your story? Provide brief descriptions of their roles and personalities.",
-        suggestions: [
-          "Hero",
-          "Villain",
-          "Sidekick",
-          "Mentor",
-          "Antagonist",
-          "Protagonist",
-        ],
-      },
-    ],
-  },
-  {
     category: "Educational",
     questions: [
       {
@@ -291,63 +234,6 @@ export const scriptCategoryQuestions: ScriptCategoryQuestion[] = [
           "Statistics",
           "Interviews",
           "Data Analysis",
-        ],
-      },
-    ],
-  },
-  {
-    category: "Entertainment",
-    questions: [
-      {
-        title: "Content Type",
-        question:
-          "What type of entertainment content will you create? Specify if it's comedy, drama, music, etc.",
-        suggestions: [
-          "Comedy",
-          "Drama",
-          "Music",
-          "Magic",
-          "Dance",
-          "Animation",
-        ],
-      },
-      {
-        title: "Target Audience",
-        question:
-          "Who is the primary audience for your entertainment video? Describe their preferences and age group.",
-        suggestions: [
-          "Teens",
-          "Adults",
-          "Families",
-          "Kids",
-          "Young Adults",
-          "Seniors",
-        ],
-      },
-      {
-        title: "Format and Structure",
-        question:
-          "What format will your entertainment video follow? Outline the structure or key segments.",
-        suggestions: [
-          "Sketches",
-          "Monologue",
-          "Performance",
-          "Gameplay",
-          "Storyline",
-          "Variety",
-        ],
-      },
-      {
-        title: "Unique Selling Point",
-        question:
-          "What makes your entertainment content unique or different from others? Highlight any special features.",
-        suggestions: [
-          "Original Ideas",
-          "High Production",
-          "Interactive",
-          "Celebrity Guests",
-          "Unique Style",
-          "Engaging Story",
         ],
       },
     ],

@@ -100,6 +100,7 @@ export const scriptContext = pgTable(
     category: text("category"),
     writingStyle: text("writing_style"),
     summary: text("summary"),
+    showQuestions: boolean("show_questions").default(false),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at")
       .defaultNow()

@@ -11,15 +11,15 @@ import { useRouter } from "next/router"
 import { type ChangeEvent } from "react"
 
 const SCRIPT_CATEGORIES = [
-  { id: "educational", label: "Educational" },
-  { id: "tutorial", label: "Tutorial" },
-  { id: "review", label: "Review" },
-  { id: "news", label: "News/Commentary" },
-  { id: "interview", label: "Interview" },
-  { id: "documentary", label: "Documentary" },
-  { id: "vlog", label: "Vlog" },
-  { id: "product-demo", label: "Product Demo" },
-]
+  "Educational",
+  "Tutorial",
+  "Review",
+  "News/Commentary",
+  "Interview",
+  "Documentary",
+  "Vlog",
+  "Product Demo",
+] as ScriptCategory[]
 
 type ScriptContextProps = {
   editor: Editor | null
@@ -28,13 +28,14 @@ type ScriptContextProps = {
 export function ScriptContext({ editor }: ScriptContextProps) {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
-
+  const utils = api.useUtils()
   const {
     instructions,
     category,
     handleInstructionsChange,
     showQuestions,
     handleChangeShowQuestions,
+    handleClickCategory,
   } = useScriptContext(scriptId)
 
   const { mutate: suggestScriptCategory } =
@@ -56,6 +57,13 @@ export function ScriptContext({ editor }: ScriptContextProps) {
       <div>
         <div className="max-h-screen overflow-y-auto p-4 scrollbar-hide">
           {showQuestions ? (
+            <ScriptQuestions
+              scriptId={scriptId}
+              instructions={instructions}
+              category={category ?? "Educational"}
+              editor={editor}
+            />
+          ) : (
             <>
               {/* Instructions textarea */}
               <div className="mb-12">
@@ -92,30 +100,21 @@ export function ScriptContext({ editor }: ScriptContextProps) {
                 <div className="grid grid-cols-2 gap-3">
                   {SCRIPT_CATEGORIES.map((cat) => (
                     <Card
-                      key={cat.id}
+                      key={cat}
                       className={cn(
                         "flex cursor-pointer items-center justify-between bg-white p-3 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800",
-                        category === cat.id && "border-gray-500 bg-gray-100",
+                        category === cat && "border-gray-500 bg-gray-100",
                       )}
-                      onClick={() =>
-                        handleCategoryChange(cat.id as ScriptCategory)
-                      }
+                      onClick={() => handleClickCategory(cat)}
                     >
                       <span className="text-sm font-medium text-gray-700 dark:text-gray-100">
-                        {cat.label}
+                        {cat}
                       </span>
                     </Card>
                   ))}
                 </div>
               </div>
             </>
-          ) : (
-            <ScriptQuestions
-              scriptId={scriptId}
-              instructions={instructions}
-              category={category ?? "Storytelling"}
-              editor={editor}
-            />
           )}
         </div>
       </div>

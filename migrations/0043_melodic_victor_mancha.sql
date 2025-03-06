@@ -1,0 +1,1 @@
+ALTER TABLE "script_context" ADD COLUMN "show_questions" boolean DEFAULT false;

@@ -1,3 +1,4 @@
+import { env } from "@/env"
 import { db } from "@/server/db"
 import { scriptContext } from "@/server/db/schema"
 import type { WritingStyle } from "@/types/script"
@@ -7,6 +8,7 @@ type UpdateScriptContextParams = {
   instructions?: string
   category?: string
   writingStyle?: WritingStyle
+  showQuestions?: boolean
   userId: string
 }
 
@@ -15,8 +17,13 @@ export async function updateScriptContext({
   instructions,
   category,
   writingStyle,
+  showQuestions,
   userId,
 }: UpdateScriptContextParams) {
+  if (env.NODE_ENV === "development") {
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+  }
+
   const [context] = await db
     .insert(scriptContext)
     .values({
@@ -25,6 +32,7 @@ export async function updateScriptContext({
       instructions,
       category,
       writingStyle,
+      showQuestions,
     })
     .onConflictDoUpdate({
       target: [scriptContext.scriptId],
@@ -32,6 +40,7 @@ export async function updateScriptContext({
         instructions,
         category,
         writingStyle,
+        showQuestions,
       },
     })
     .returning()

@@ -16,7 +16,31 @@ export function useScriptContext(scriptId: string) {
   )
 
   const { mutate: updateContext } = api.scriptContext.update.useMutation({
-    onSuccess: () => {
+    onMutate: async (newContext) => {
+      // Cancel any outgoing refetches
+      await utils.scriptContext.get.cancel()
+
+      // Snapshot the previous value
+      const previousContext = utils.scriptContext.get.getData()
+
+      // Optimistically update to the new value
+      utils.scriptContext.get.setData({ scriptId }, (old) => {
+        if (!old) return old
+        return {
+          ...old,
+          ...newContext,
+        }
+      })
+
+      // Return a context object with the snapshotted value
+      return { previousContext }
+    },
+    onError: (_err, _newContext, context) => {
+      // If the mutation fails, use the context returned from onMutate to roll back
+      utils.scriptContext.get.setData({ scriptId }, context?.previousContext)
+    },
+    onSettled: () => {
+      // Always refetch after error or success to ensure we have the latest data
       void utils.scriptContext.get.invalidate()
     },
   })

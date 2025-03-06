@@ -83,9 +83,16 @@ export function Chat({ editor }: { editor: Editor | null }) {
 
   useEffect(() => {
     if (chats && !currentChatId && chats.length > 0) {
+      const mostRecentChat = chats.sort((a, b) => {
+        return (
+          new Date(b.updatedAt ?? b.createdAt).getTime() -
+          new Date(a.updatedAt ?? a.createdAt).getTime()
+        )
+      })[0]
+
       handleChatSelect({
-        id: chats[0]!.id,
-        title: chats[0]!.title,
+        id: mostRecentChat!.id,
+        title: mostRecentChat!.title,
       })
     }
   }, [chats, currentChatId])

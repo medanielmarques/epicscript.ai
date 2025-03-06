@@ -1,3 +1,4 @@
+import { env } from "@/env"
 import { db } from "@/server/db"
 import { scriptContext } from "@/server/db/schema"
 import type { WritingStyle } from "@/types/script"
@@ -19,6 +20,10 @@ export async function updateScriptContext({
   showQuestions,
   userId,
 }: UpdateScriptContextParams) {
+  if (env.NODE_ENV === "development") {
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+  }
+
   const [context] = await db
     .insert(scriptContext)
     .values({

@@ -182,7 +182,7 @@ export const scriptCategoryQuestions: ScriptCategoryQuestion[] = [
     ],
   },
   {
-    category: "News Commentary",
+    category: "News/Commentary",
     questions: [
       {
         title: "News Topic",

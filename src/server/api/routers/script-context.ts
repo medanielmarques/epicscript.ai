@@ -26,6 +26,7 @@ export const scriptContextRouter = createTRPCRouter({
         scriptId: z.string(),
         instructions: z.string().optional(),
         category: z.string().optional(),
+        showQuestions: z.boolean().optional(),
         writingStyle: z
           .enum([
             "Casual",

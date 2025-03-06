@@ -7,6 +7,7 @@ type UpdateScriptContextParams = {
   instructions?: string
   category?: string
   writingStyle?: WritingStyle
+  showQuestions?: boolean
   userId: string
 }
 
@@ -15,6 +16,7 @@ export async function updateScriptContext({
   instructions,
   category,
   writingStyle,
+  showQuestions,
   userId,
 }: UpdateScriptContextParams) {
   const [context] = await db
@@ -25,6 +27,7 @@ export async function updateScriptContext({
       instructions,
       category,
       writingStyle,
+      showQuestions,
     })
     .onConflictDoUpdate({
       target: [scriptContext.scriptId],
@@ -32,6 +35,7 @@ export async function updateScriptContext({
         instructions,
         category,
         writingStyle,
+        showQuestions,
       },
     })
     .returning()

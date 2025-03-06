@@ -105,7 +105,8 @@ export function ScriptQuestions({
       },
     })
 
-  const { writingStyle, handleChangeWritingStyle } = useScriptContext(scriptId)
+  const { writingStyle, handleChangeWritingStyle, handleChangeShowQuestions } =
+    useScriptContext(scriptId)
 
   useEffect(() => {
     if (answers) {
@@ -190,7 +191,7 @@ export function ScriptQuestions({
           variant="ghost"
           size="icon"
           className=""
-          onClick={() => router.back()}
+          onClick={handleChangeShowQuestions}
         >
           <ChevronLeft className="h-4 w-4" />
         </Button>

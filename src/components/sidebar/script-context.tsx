@@ -29,8 +29,13 @@ export function ScriptContext({ editor }: ScriptContextProps) {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
 
-  const { instructions, category, handleInstructionsChange } =
-    useScriptContext(scriptId)
+  const {
+    instructions,
+    category,
+    handleInstructionsChange,
+    showQuestions,
+    handleChangeShowQuestions,
+  } = useScriptContext(scriptId)
 
   const { mutate: suggestScriptCategory } =
     api.scriptContext.suggestScriptCategory.useMutation()
@@ -43,14 +48,14 @@ export function ScriptContext({ editor }: ScriptContextProps) {
     if (!instructions) return
 
     suggestScriptCategory({ scriptId, instructions })
-    router.push(`/editor/${scriptId}?showQuestions=true`)
+    handleChangeShowQuestions()
   }
 
   return (
     <div className={cn("relative flex flex-col transition-all duration-300")}>
       <div>
         <div className="max-h-screen overflow-y-auto p-4 scrollbar-hide">
-          {router.query.showQuestions !== "true" ? (
+          {showQuestions ? (
             <>
               {/* Instructions textarea */}
               <div className="mb-12">

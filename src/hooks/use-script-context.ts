@@ -5,8 +5,9 @@ import { useEffect, useState } from "react"
 export function useScriptContext(scriptId: string) {
   const [instructions, setInstructions] = useState("")
   const [category, setCategory] = useState<ScriptCategory | null>(null)
-  const [isDirty, setIsDirty] = useState(false)
+  const [showQuestions, setShowQuestions] = useState(false)
   const [writingStyle, setWritingStyle] = useState<WritingStyle | null>(null)
+  const [isDirty, setIsDirty] = useState(false)
 
   const utils = api.useUtils()
 
@@ -32,6 +33,7 @@ export function useScriptContext(scriptId: string) {
       setInstructions(context.instructions ?? "")
       setCategory(context.category as ScriptCategory)
       setWritingStyle(context.writingStyle as WritingStyle)
+      setShowQuestions(context.showQuestions ?? false)
     }
   }, [context])
 
@@ -50,6 +52,11 @@ export function useScriptContext(scriptId: string) {
     setIsDirty(true)
   }
 
+  const handleChangeShowQuestions = () => {
+    setShowQuestions((q) => !q)
+    setIsDirty(true)
+  }
+
   useEffect(() => {
     if (isDirty) {
       const timeout = setTimeout(() => {
@@ -58,6 +65,7 @@ export function useScriptContext(scriptId: string) {
           instructions,
           category: category ?? undefined,
           writingStyle: writingStyle ?? undefined,
+          showQuestions: showQuestions ?? undefined,
         })
       }, 1000)
 
@@ -66,11 +74,13 @@ export function useScriptContext(scriptId: string) {
   }, [instructions, category, writingStyle, isDirty, scriptId, updateContext])
 
   return {
+    showQuestions,
     instructions,
     category,
     writingStyle,
     handleInstructionsChange,
     handleCategoryChange,
     handleChangeWritingStyle,
+    handleChangeShowQuestions,
   }
 }

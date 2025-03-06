@@ -61,6 +61,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
     clearStreamingMessage,
     isStreamingMessage,
     setIsStreamingMessage,
+    setIsLoading,
   } = useChatStore()
 
   const { data: chats } = api.chat.list.useQuery(
@@ -116,6 +117,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
     if (!message || !currentChatId || isStreamingMessage) return
 
     setPendingMessage(message)
+    setIsLoading(true)
     appendMessage({
       id: Date.now().toString(),
       chatId: currentChatId,
@@ -147,6 +149,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
             updatedAt: null,
           })
           setIsStreamingMessage(false)
+          setIsLoading(false)
           clearStreamingMessage()
           setPendingMessage("")
           utils.chat.get.invalidate({ id: currentChatId ?? "" })
@@ -269,6 +272,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
             messages={messages}
             streamingMessage={streamingMessage}
             editor={editor}
+            isLoading={isLoading}
           />
           <div className="flex gap-2 p-4">
             <Input
@@ -481,9 +485,15 @@ type MessageListProps = {
   messages: Message[]
   streamingMessage: string | null
   editor: Editor | null
+  isLoading: boolean
 }
 
-function MessageList({ messages, streamingMessage, editor }: MessageListProps) {
+function MessageList({
+  messages,
+  streamingMessage,
+  editor,
+  isLoading,
+}: MessageListProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
 
@@ -554,6 +564,23 @@ function MessageList({ messages, streamingMessage, editor }: MessageListProps) {
             <p className="mt-4 text-center text-sm text-gray-500">
               Research anything with Epic Script AI!
             </p>
+          </div>
+        )}
+        {isLoading && !streamingMessage && (
+          <div className="flex justify-start">
+            <div className="rounded-lg bg-secondary px-4 py-2 text-secondary-foreground">
+              <span className="inline-flex">
+                <span className="animate-[bounce_1s_infinite] delay-100">
+                  .
+                </span>
+                <span className="animate-[bounce_1s_infinite] delay-200">
+                  .
+                </span>
+                <span className="animate-[bounce_1s_infinite] delay-300">
+                  .
+                </span>
+              </span>
+            </div>
           </div>
         )}
         {streamingMessage && (

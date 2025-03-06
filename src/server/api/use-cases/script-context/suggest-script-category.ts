@@ -26,7 +26,7 @@ export async function suggestScriptCategory({
   if (process.env.NODE_ENV === "development") {
     await db
       .update(scriptContext)
-      .set({ category: "Storytelling" })
+      .set({ category: "Educational" })
       .where(eq(scriptContext.scriptId, scriptId))
 
     return
@@ -44,7 +44,7 @@ export async function suggestScriptCategory({
             The category should be one of the following: ${CATEGORIES.join(", ")}.
 
             Instructions: ${instructions}.
-            If the instructions are not clear, return "Storytelling".
+            If the instructions are not clear, return "Educational".
           `,
         },
       ],

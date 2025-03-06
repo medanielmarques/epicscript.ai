@@ -28,7 +28,6 @@ type ScriptContextProps = {
 export function ScriptContext({ editor }: ScriptContextProps) {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
-  const utils = api.useUtils()
   const {
     instructions,
     category,

@@ -50,8 +50,6 @@ export function useScriptContext(scriptId: string) {
   const [showQuestions, setShowQuestions] = useState(false)
   const [writingStyle, setWritingStyle] = useState<WritingStyle | null>(null)
 
-  console.log("category", category)
-
   useEffect(() => {
     if (context) {
       setInstructions(context.instructions ?? "")

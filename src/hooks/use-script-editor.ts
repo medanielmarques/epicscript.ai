@@ -5,6 +5,7 @@ import Strike from "@tiptap/extension-strike"
 import Underline from "@tiptap/extension-underline"
 import { Extension, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
+import { useEffect } from "react"
 
 const LoadingMark = Mark.create({
   name: "loading",
@@ -32,6 +33,7 @@ const LoadingMark = Mark.create({
 
 export function useScriptEditor(
   initialContent: string = "<p>Start writing</p>",
+  isReadOnly: boolean = false,
 ) {
   const editor = useEditor({
     extensions: [
@@ -53,13 +55,20 @@ export function useScriptEditor(
           "prose prose-lg dark:prose-invert [&_ol]:list-decimal [&_ul]:list-disc max-w-[800px] mx-auto focus:outline-none min-h-screen py-6",
       },
     },
-    autofocus: true,
-    editable: true,
+    autofocus: !isReadOnly,
+    editable: !isReadOnly,
     parseOptions: {
       preserveWhitespace: "full",
     },
     immediatelyRender: false,
   })
+
+  // Atualiza a propriedade editable do editor quando isEditable mudar
+  useEffect(() => {
+    if (editor) {
+      editor.setEditable(!isReadOnly)
+    }
+  }, [editor, isReadOnly])
 
   return editor
 }

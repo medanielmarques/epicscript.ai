@@ -4,18 +4,25 @@ import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { Script } from "@/types/script"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
+import { Share2 } from "lucide-react"
 import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
 
-export function Header({
-  editor,
-  script,
-}: {
+type HeaderProps = {
   editor: Editor | null
   script: Script | null | undefined
-}) {
+  isReadOnly?: boolean
+}
+
+export function Header({ editor, script, isReadOnly }: HeaderProps) {
   const router = useRouter()
-  const { mutate: updateScript } = api.script.update.useMutation()
+  const utils = api.useUtils()
+
+  const { mutate: updateScript } = api.script.update.useMutation({
+    onSuccess: () => {
+      utils.script.get.invalidate()
+    },
+  })
 
   const [title, setTitle] = useState(script?.title ?? "")
 
@@ -24,6 +31,11 @@ export function Header({
       setTitle(script.title)
     }
   }, [script?.title])
+
+  const handleTogglePublic = () => {
+    if (!script?.id) return
+    updateScript({ id: script.id, isPublic: !script.isPublic })
+  }
 
   return (
     <div className="sticky top-0 z-10 border-b bg-background">
@@ -38,18 +50,33 @@ export function Header({
               onBlur={() => updateScript({ id: script?.id ?? "", title })}
               placeholder="Document title"
               className="w-full min-w-[100px] max-w-full grow bg-background font-medium text-foreground outline-none"
+              readOnly={isReadOnly}
             />
           </div>
 
           <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => router.push("/scripts/folder/home")}
-              data-testid="back-to-scripts"
-            >
-              My scripts
-            </Button>
+            {!isReadOnly && (
+              <>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => router.push("/scripts/folder/home")}
+                  data-testid="back-to-scripts"
+                >
+                  My scripts
+                </Button>
+
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleTogglePublic}
+                  data-testid="toggle-public"
+                >
+                  <Share2 className="mr-2 h-4 w-4" />
+                  {script?.isPublic ? "Make Private" : "Make Public"}
+                </Button>
+              </>
+            )}
 
             <ExportMenu editor={editor} title={title} />
 

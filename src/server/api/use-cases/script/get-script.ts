@@ -4,7 +4,7 @@ import { decrypt } from "@/utils/encryption"
 import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
-export async function getScript(id: string) {
+export async function getScript(id: string, userId?: string) {
   if (process.env.NODE_ENV === "development") {
     await new Promise((resolve) => setTimeout(resolve, 1000))
   }
@@ -18,6 +18,13 @@ export async function getScript(id: string) {
       throw new TRPCError({
         code: "NOT_FOUND",
         message: `Failed to fetch script -> scriptId: "${id}" not found`,
+      })
+    }
+
+    if (!script.isPublic && script.userId !== userId) {
+      throw new TRPCError({
+        code: "FORBIDDEN",
+        message: "You don't have permission to access this script",
       })
     }
 

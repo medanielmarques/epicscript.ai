@@ -1,0 +1,1 @@
+ALTER TABLE "scripts" ALTER COLUMN "is_public" SET NOT NULL;

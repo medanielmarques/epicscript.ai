@@ -3,11 +3,17 @@ import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { useEffect, useRef } from "react"
 
-export function useAutoSave(
-  editor: Editor | null,
-  scriptId: string,
-  isSuggestionActive: boolean,
-) {
+export function useAutoSave({
+  editor,
+  scriptId,
+  isSuggestionActive,
+  isReadOnly,
+}: {
+  editor: Editor | null
+  scriptId: string
+  isSuggestionActive: boolean
+  isReadOnly: boolean
+}) {
   const { mutate: updateScript } = api.script.update.useMutation()
   const lastContentRef = useRef("")
   const { captureError, addBreadcrumb } = useSentry()
@@ -32,20 +38,22 @@ export function useAutoSave(
           lastContentRef.current = contentString
 
           addBreadcrumb("Auto-saving script", "auto-save")
-          updateScript(
-            { id: scriptId, content },
-            {
-              onError: (error) => {
-                if (error instanceof Error) {
-                  captureError(error, {
-                    scriptId,
-                    contentLength: contentString.length,
-                    originalError: error,
-                  })
-                }
+          if (!isReadOnly) {
+            updateScript(
+              { id: scriptId, content },
+              {
+                onError: (error) => {
+                  if (error instanceof Error) {
+                    captureError(error, {
+                      scriptId,
+                      contentLength: contentString.length,
+                      originalError: error,
+                    })
+                  }
+                },
               },
-            },
-          )
+            )
+          }
         } catch (error) {
           if (error instanceof Error) {
             captureError(error, {

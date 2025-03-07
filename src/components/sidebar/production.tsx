@@ -58,7 +58,7 @@ export function Production() {
   }
 
   return (
-    <div className="flex h-screen flex-col bg-background">
+    <div className="flex h-screen w-[450px] flex-col bg-background">
       <div className="flex gap-1 border-b p-2">
         {NOTE_TYPES.map((type) => {
           const Icon = type.icon

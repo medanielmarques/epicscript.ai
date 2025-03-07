@@ -11,6 +11,7 @@ type UpdateScriptInput = {
   content?: Record<string, any>
   isSidebarCollapsed?: boolean
   status?: string
+  isPublic?: boolean
 }
 
 export async function updateScript({
@@ -19,6 +20,7 @@ export async function updateScript({
   content,
   isSidebarCollapsed,
   status,
+  isPublic,
 }: UpdateScriptInput) {
   try {
     if (env.NODE_ENV === "development") {
@@ -41,6 +43,10 @@ export async function updateScript({
 
     if (status) {
       updateData.status = status
+    }
+
+    if (isPublic !== undefined) {
+      updateData.isPublic = isPublic
     }
 
     const updatedScript = await db

@@ -1,10 +1,11 @@
 // This file configures the initialization of Sentry on the client.
 // The config you add here will be used whenever a users loads a page in their browser.
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
+import { env } from "@/env"
 import * as Sentry from "@sentry/nextjs"
 
 Sentry.init({
-  dsn: "https://1ce190cf0d435b01e6f0c73653f3dc3d@o435402.ingest.us.sentry.io/4508575154372608",
+  dsn: env.SENTRY_DSN,
   enabled: process.env.NODE_ENV === "production",
 
   // Add optional integrations for additional features

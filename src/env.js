@@ -23,6 +23,8 @@ export const env = createEnv({
       (str) => str === "true",
       z.boolean().default(false),
     ),
+
+    SENTRY_DSN: z.string(),
   },
 
   client: {
@@ -61,6 +63,8 @@ export const env = createEnv({
 
     IS_E2E_TEST: process.env.IS_E2E_TEST,
     NEXT_PUBLIC_IS_E2E_TEST: process.env.NEXT_PUBLIC_IS_E2E_TEST,
+
+    SENTRY_DSN: process.env.SENTRY_DSN,
   },
 
   skipValidation: !!process.env.SKIP_ENV_VALIDATION,

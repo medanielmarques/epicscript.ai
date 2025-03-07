@@ -115,7 +115,10 @@ export function Sidebar({
           </Button>
 
           <div
-            className={cn("flex items-center gap-2", isCollapsed && "hidden")}
+            className={cn(
+              "flex w-full items-center justify-center gap-2",
+              isCollapsed && "hidden",
+            )}
           >
             {TABS.filter((tab) =>
               isReadOnly ? tab.id === "production" : true,

@@ -9,6 +9,7 @@ import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
 import { useScriptEditor } from "@/hooks/use-script-editor"
 import { useSuggestions } from "@/hooks/use-suggestions"
 import { api } from "@/utils/api"
+import { useSession } from "@supabase/auth-helpers-react"
 import { EditorContent } from "@tiptap/react"
 import { useRouter } from "next/router"
 import { useEffect } from "react"
@@ -16,6 +17,7 @@ import { useEffect } from "react"
 export default function EditorPage() {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
+  const session = useSession()
 
   const {
     data: script,
@@ -38,7 +40,8 @@ export default function EditorPage() {
     }
   }, [script, isLoading, router, scriptId, error])
 
-  const editor = useScriptEditor()
+  const isReadOnly = script?.userId !== session?.user.id
+  const editor = useScriptEditor("<p>Start writing</p>", isReadOnly)
   const {
     isVisible,
     isLoading: isSuggestionsLoading,
@@ -62,8 +65,8 @@ export default function EditorPage() {
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">
-      <Header editor={editor} script={script} />
-      <FloatingEditorMenu editor={editor} />
+      <Header editor={editor} script={script} isReadOnly={isReadOnly} />
+      {!isReadOnly && <FloatingEditorMenu editor={editor} />}
 
       {/* Main container */}
       <div className="flex overflow-hidden">
@@ -78,7 +81,7 @@ export default function EditorPage() {
                 className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
               />
 
-              {isVisible && (
+              {!isReadOnly && isVisible && (
                 <SuggestionMenu
                   isLoading={isSuggestionsLoading}
                   onAccept={handleAccept}
@@ -91,9 +94,11 @@ export default function EditorPage() {
           </div>
 
           {/* Assistant container */}
-          <div className="flex h-20 w-full max-w-[800px] shrink-0 items-end justify-center pr-3">
-            <ScriptAssistantBar />
-          </div>
+          {!isReadOnly && (
+            <div className="flex h-20 w-full max-w-[800px] shrink-0 items-end justify-center pr-3">
+              <ScriptAssistantBar />
+            </div>
+          )}
 
           <div className="flex w-full max-w-[800px] items-center justify-start px-3 py-3">
             <WordCount editor={editor} />

@@ -1,0 +1,1 @@
+ALTER TABLE "scripts" ADD COLUMN "is_public" boolean DEFAULT false;

@@ -108,6 +108,7 @@ export default function EditorPage() {
         <Sidebar
           initialCollapsed={Boolean(script?.isSidebarCollapsed)}
           editor={editor}
+          isReadOnly={isReadOnly}
         />
       </div>
     </div>

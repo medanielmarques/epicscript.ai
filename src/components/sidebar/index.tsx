@@ -38,10 +38,17 @@ const TABS: Tab[] = [
 type SidebarProps = {
   initialCollapsed: boolean
   editor: Editor | null
+  isReadOnly: boolean
 }
 
-export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
-  const [activeTab, setActiveTab] = useState<Tab["id"]>("chat")
+export function Sidebar({
+  initialCollapsed,
+  editor,
+  isReadOnly,
+}: SidebarProps) {
+  const initialActiveTab = isReadOnly ? "production" : "chat"
+
+  const [activeTab, setActiveTab] = useState<Tab["id"]>(initialActiveTab)
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
 
   const scriptId = useScriptId()
@@ -110,7 +117,9 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
           <div
             className={cn("flex items-center gap-2", isCollapsed && "hidden")}
           >
-            {TABS.map((tab) => (
+            {TABS.filter((tab) =>
+              isReadOnly ? tab.id === "production" : true,
+            ).map((tab) => (
               <Button
                 key={tab.id}
                 variant="ghost"
@@ -123,7 +132,7 @@ export function Sidebar({ initialCollapsed, editor }: SidebarProps) {
                 )}
               >
                 <SidebarIcon tab={tab} active={activeTab === tab.id} />
-                {tab.name}
+                {isReadOnly ? "Production Notes" : tab.name}
               </Button>
             ))}
           </div>

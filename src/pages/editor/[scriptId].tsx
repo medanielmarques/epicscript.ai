@@ -57,7 +57,13 @@ export default function EditorPage() {
     }
   }, [editor, script?.content])
 
-  useAutoSave(editor, scriptId, isVisible)
+  useAutoSave({
+    editor,
+    scriptId,
+    isSuggestionActive: isVisible,
+    isReadOnly,
+  })
+
   useParagraphAnalysis(editor, scriptId)
 
   // Don't render anything while loading or if script doesn't exist

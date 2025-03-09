@@ -4,10 +4,15 @@ import { db } from "@/server/db"
 import { productionNotes } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
 
+type ProductionNoteItem = {
+  moment: string
+  suggestion: string
+}
+
 type ProductionNote = {
-  "b-roll": string[]
-  pause: string[]
-  tone: string[]
+  "b-roll": ProductionNoteItem[]
+  pause: ProductionNoteItem[]
+  tone: ProductionNoteItem[]
 }
 
 export async function createProductionNotes({
@@ -77,10 +82,11 @@ Guidelines:
 - Maintain consistency with YouTube best practices
 
 Return a JSON in this exact format:
+
 "notes": {
-  "b-roll": [],
-  "pause": [],
-  "tone":  []
+  "b-roll": [{ "moment": "string", "suggestion": "string" }],
+  "pause": [{ "moment": "string", "suggestion": "string" }],
+  "tone": [{ "moment": "string", "suggestion": "string" }]
 }
 
 Each note should be self-contained and immediately actionable by any team member.`,

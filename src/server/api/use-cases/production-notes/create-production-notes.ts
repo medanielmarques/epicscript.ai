@@ -28,6 +28,8 @@ export async function createProductionNotes({
         tone: ["Tone 1", "Tone 2", "Tone 3"],
       },
     })
+
+    return
   }
 
   const completion = await openai.chat.completions.create({

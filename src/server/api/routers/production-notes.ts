@@ -11,7 +11,7 @@ export const productionNotesRouter = createTRPCRouter({
     .input(
       z.object({
         scriptId: z.string(),
-        content: z.string(),
+        context: z.string(),
       }),
     )
     .mutation(async ({ ctx, input }) => {

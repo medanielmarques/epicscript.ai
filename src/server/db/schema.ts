@@ -171,6 +171,7 @@ export const messages = pgTable("messages", {
 export const productionNotes = pgTable("production_notes", {
   id: text("id").primaryKey().$default(nanoid()),
   scriptId: text("script_id")
+    .unique()
     .notNull()
     .references(() => scripts.id, { onDelete: "cascade" }),
   content: json("content").notNull(),

@@ -330,6 +330,13 @@
       "when": 1741394307646,
       "tag": "0046_bizarre_anthem",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "6",
+      "when": 1741560665835,
+      "tag": "0047_unknown_invaders",
+      "breakpoints": true
     }
   ]
 }

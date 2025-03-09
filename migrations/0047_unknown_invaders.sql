@@ -1,0 +1,1 @@
+ALTER TABLE "production_notes" ADD CONSTRAINT "production_notes_script_id_unique" UNIQUE("script_id");

@@ -4,15 +4,13 @@ import { db } from "@/server/db"
 import { productionNotes } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
 
-type ProductionNoteItem = {
-  moment: string
-  suggestion: string
-}
-
 type ProductionNote = {
-  "b-roll": ProductionNoteItem[]
-  pause: ProductionNoteItem[]
-  tone: ProductionNoteItem[]
+  section: string
+  suggestions: {
+    "b-roll": string
+    pause: string
+    tone: string
+  }
 }
 
 export async function createProductionNotes({
@@ -27,11 +25,32 @@ export async function createProductionNotes({
 
     await db.insert(productionNotes).values({
       scriptId,
-      content: {
-        "b-roll": ["B-roll 1", "B-roll 2", "B-roll 3"],
-        pause: ["Pause 1", "Pause 2", "Pause 3"],
-        tone: ["Tone 1", "Tone 2", "Tone 3"],
-      },
+      content: [
+        {
+          section: "Introduction",
+          suggestions: {
+            "b-roll": "Opening shot of the city skyline",
+            pause: "Dramatic pause after the hook",
+            tone: "Energetic and welcoming",
+          },
+        },
+        {
+          section: "Main Content",
+          suggestions: {
+            "b-roll": "Relevant footage showing the topic",
+            pause: "Natural breaks between key points",
+            tone: "Clear and informative",
+          },
+        },
+        {
+          section: "Conclusion",
+          suggestions: {
+            "b-roll": "Closing montage summarizing key points",
+            pause: "Final reflective pause",
+            tone: "Warm and encouraging",
+          },
+        },
+      ],
     })
 
     return
@@ -46,15 +65,14 @@ export async function createProductionNotes({
         role: "system",
         content: `You are an expert video production assistant specializing in YouTube and digital content creation.
 
-Provided Script: ${context}.
+Provided Script: ${context}
 
-Your task is to analyze the provided script and generate detailed production notes in three categories:
+Your task is to analyze the provided script and break it down into logical sections (minimum 5, maximum 10 sections). For each section, provide detailed production notes in three categories:
 
 1. B-ROLL (Supporting Footage):
 - Suggest specific, obtainable footage that enhances the narrative
 - Focus on practical shots that editors can source or film
 - Consider visual flow and scene transitions
-- Specify exact moments in the script for each b-roll insertion
 - Include suggestions for stock footage, custom shots, or graphics
 - Consider budget-friendly alternatives when applicable
 
@@ -64,7 +82,6 @@ Your task is to analyze the provided script and generate detailed production not
 - Highlight key phrases that need emphasis
 - Note natural breathing points
 - Suggest pacing changes for emotional impact
-- Mark transition points between topics
 
 3. TONE (Voice & Delivery):
 - Define the appropriate vocal tone for each section
@@ -72,7 +89,18 @@ Your task is to analyze the provided script and generate detailed production not
 - Mark energy shifts throughout the script
 - Provide clear voice direction (e.g., "enthusiastic but professional")
 - Note where to modulate voice for emphasis
-- Suggest personality and character moments
+
+Common sections to consider (but not limited to):
+- Introduction/Hook
+- Context/Background
+- Main Points (can be multiple sections)
+- Examples/Case Studies
+- Technical Explanations
+- Practical Applications
+- Counterarguments/Challenges
+- Solutions/Recommendations
+- Call to Action
+- Conclusion
 
 Guidelines:
 - Keep each note actionable and specific
@@ -83,10 +111,17 @@ Guidelines:
 
 Return a JSON in this exact format:
 
-"notes": {
-  "b-roll": [{ "moment": "string", "suggestion": "string" }],
-  "pause": [{ "moment": "string", "suggestion": "string" }],
-  "tone": [{ "moment": "string", "suggestion": "string" }]
+{
+  "notes": [
+    {
+      "section": "string (section name)",
+      "suggestions": {
+        "b-roll": "string (specific b-roll suggestion)",
+        "pause": "string (specific pause suggestion)",
+        "tone": "string (specific tone suggestion)"
+      }
+    }
+  ]
 }
 
 Each note should be self-contained and immediately actionable by any team member.`,

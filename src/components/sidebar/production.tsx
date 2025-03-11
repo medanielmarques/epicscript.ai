@@ -1,19 +1,33 @@
 import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useScriptId } from "@/hooks/use-script-id"
 import { api } from "@/utils/api"
-import { Loader2, Mic, Timer, Video } from "lucide-react"
+import { Loader2 } from "lucide-react"
 
-type ProductionNoteItem = {
-  moment: string
-  suggestion: string
-}
-
-type ProductionNotes = {
-  "b-roll": ProductionNoteItem[]
-  pause: ProductionNoteItem[]
-  tone: ProductionNoteItem[]
+type ProductionNote = {
+  section: string
+  suggestions: {
+    visual: {
+      "b-roll": string
+      graphics: string
+      camera: string
+    }
+    audio: {
+      music: string
+      sfx: string
+    }
+    delivery: {
+      tone: string
+      pacing: string
+      emphasis: string
+    }
+    engagement: {
+      hooks: string
+      callouts: string
+    }
+  }
 }
 
 export function Production() {
@@ -39,12 +53,20 @@ export function Production() {
       <div className="border-b p-4">
         <h2 className="font-semibold">Production Notes</h2>
         <p className="text-sm text-muted-foreground">
-          Timeline view of your video production notes
+          Detailed suggestions for your video production
         </p>
       </div>
 
-      {productionNotes?.length > 0 ? (
-        <Timeline notes={productionNotes[0].content as ProductionNotes} />
+      {productionNotes && productionNotes[0]?.content ? (
+        <ScrollArea className="h-[calc(100vh-160px)]">
+          <div className="space-y-4 p-4">
+            {(productionNotes[0].content as ProductionNote[]).map(
+              (note, index) => (
+                <SectionCard key={index} note={note} />
+              ),
+            )}
+          </div>
+        </ScrollArea>
       ) : (
         <div className="flex flex-1 flex-col items-center justify-center gap-4 p-4">
           <span className="text-sm text-muted-foreground">
@@ -75,85 +97,102 @@ export function Production() {
   )
 }
 
-function TimelineItem({
-  type,
-  moment,
-  suggestion,
-}: {
-  type: "b-roll" | "pause" | "tone"
-  moment: string
-  suggestion: string
-}) {
-  const icons = {
-    "b-roll": <Video className="h-4 w-4" />,
-    pause: <Timer className="h-4 w-4" />,
-    tone: <Mic className="h-4 w-4" />,
-  }
-
-  const colors = {
-    "b-roll": "bg-blue-500/10 text-blue-500 ring-blue-500/20",
-    pause: "bg-amber-500/10 text-amber-500 ring-amber-500/20",
-    tone: "bg-purple-500/10 text-purple-500 ring-purple-500/20",
-  }
-
+function SectionCard({ note }: { note: ProductionNote }) {
   return (
-    <div className="relative flex gap-4 pb-8">
-      {/* Timeline line */}
-      <div className="absolute left-[19px] top-10 h-full w-[2px] bg-border" />
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-lg">{note.section}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <Tabs defaultValue="visual" className="w-full">
+          <TabsList className="w-full">
+            <TabsTrigger value="visual" className="flex-1">
+              Visual
+            </TabsTrigger>
+            <TabsTrigger value="audio" className="flex-1">
+              Audio
+            </TabsTrigger>
+            <TabsTrigger value="delivery" className="flex-1">
+              Delivery
+            </TabsTrigger>
+            <TabsTrigger value="engagement" className="flex-1">
+              Engagement
+            </TabsTrigger>
+          </TabsList>
 
-      {/* Icon circle */}
-      <div
-        className={`relative z-10 mt-2 flex h-10 w-10 items-center justify-center rounded-full ${colors[type]} ring-1 ring-inset`}
-      >
-        {icons[type]}
-      </div>
+          <TabsContent value="visual" className="space-y-4 pt-4">
+            <div>
+              <h4 className="mb-2 font-medium">B-Roll</h4>
+              <p className="text-sm text-muted-foreground">
+                {note.suggestions.visual["b-roll"]}
+              </p>
+            </div>
+            <div>
+              <h4 className="mb-2 font-medium">Graphics</h4>
+              <p className="text-sm text-muted-foreground">
+                {note.suggestions.visual.graphics}
+              </p>
+            </div>
+            <div>
+              <h4 className="mb-2 font-medium">Camera</h4>
+              <p className="text-sm text-muted-foreground">
+                {note.suggestions.visual.camera}
+              </p>
+            </div>
+          </TabsContent>
 
-      {/* Content */}
-      <Card className="flex-1 p-4">
-        <div className="mb-2 text-sm font-medium">{moment}</div>
-        <p className="text-sm text-muted-foreground">{suggestion}</p>
-      </Card>
-    </div>
-  )
-}
+          <TabsContent value="audio" className="space-y-4 pt-4">
+            <div>
+              <h4 className="mb-2 font-medium">Music</h4>
+              <p className="text-sm text-muted-foreground">
+                {note.suggestions.audio.music}
+              </p>
+            </div>
+            <div>
+              <h4 className="mb-2 font-medium">Sound Effects</h4>
+              <p className="text-sm text-muted-foreground">
+                {note.suggestions.audio.sfx}
+              </p>
+            </div>
+          </TabsContent>
 
-function Timeline({ notes }: { notes: ProductionNotes }) {
-  // Combinar todas as notas em uma única timeline
-  const timelineItems = [
-    ...notes["b-roll"].map((note) => ({ type: "b-roll" as const, ...note })),
-    ...notes.pause.map((note) => ({ type: "pause" as const, ...note })),
-    ...notes.tone.map((note) => ({ type: "tone" as const, ...note })),
-  ]
+          <TabsContent value="delivery" className="space-y-4 pt-4">
+            <div>
+              <h4 className="mb-2 font-medium">Tone</h4>
+              <p className="text-sm text-muted-foreground">
+                {note.suggestions.delivery.tone}
+              </p>
+            </div>
+            <div>
+              <h4 className="mb-2 font-medium">Pacing</h4>
+              <p className="text-sm text-muted-foreground">
+                {note.suggestions.delivery.pacing}
+              </p>
+            </div>
+            <div>
+              <h4 className="mb-2 font-medium">Emphasis</h4>
+              <p className="text-sm text-muted-foreground">
+                {note.suggestions.delivery.emphasis}
+              </p>
+            </div>
+          </TabsContent>
 
-  // Ordenar por momento (assumindo que os momentos seguem uma ordem lógica)
-  const sortedItems = timelineItems.sort((a, b) => {
-    const order = [
-      "Opening Scene",
-      "Introduction",
-      "First Key Point",
-      "Key Point Discussion",
-      "Statistics Mention",
-      "Key Statistic",
-      "Emotional Story",
-      "Transitioning Topics",
-      "Conclusion",
-      "Closing Statement",
-    ]
-    return order.indexOf(a.moment) - order.indexOf(b.moment)
-  })
-
-  return (
-    <ScrollArea className="h-[calc(100vh-120px)]">
-      <div className="space-y-2 p-4">
-        {sortedItems.map((item, index) => (
-          <TimelineItem
-            key={`${item.type}-${index}`}
-            type={item.type}
-            moment={item.moment}
-            suggestion={item.suggestion}
-          />
-        ))}
-      </div>
-    </ScrollArea>
+          <TabsContent value="engagement" className="space-y-4 pt-4">
+            <div>
+              <h4 className="mb-2 font-medium">Hooks</h4>
+              <p className="text-sm text-muted-foreground">
+                {note.suggestions.engagement.hooks}
+              </p>
+            </div>
+            <div>
+              <h4 className="mb-2 font-medium">Callouts</h4>
+              <p className="text-sm text-muted-foreground">
+                {note.suggestions.engagement.callouts}
+              </p>
+            </div>
+          </TabsContent>
+        </Tabs>
+      </CardContent>
+    </Card>
   )
 }

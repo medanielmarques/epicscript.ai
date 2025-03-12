@@ -32,7 +32,7 @@ type ProductionNote = {
 
 export function Production() {
   const scriptId = useScriptId()
-
+  const utils = api.useUtils()
   const { data: productionNotes } = api.productionNotes.get.useQuery(
     {
       scriptId,
@@ -46,12 +46,15 @@ export function Production() {
   const {
     mutate: createProductionNotes,
     isPending: isPendingCreateProductionNotes,
-  } = api.productionNotes.create.useMutation()
+  } = api.productionNotes.create.useMutation({
+    onSuccess: () => {
+      utils.productionNotes.get.invalidate({ scriptId })
+    },
+  })
 
   return (
-    <div className="flex h-screen w-[450px] flex-col bg-background">
+    <div className="flex h-screen w-[500px] flex-col bg-background">
       <div className="border-b p-4">
-        <h2 className="font-semibold">Production Notes</h2>
         <p className="text-sm text-muted-foreground">
           Detailed suggestions for your video production
         </p>

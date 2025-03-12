@@ -1,6 +1,6 @@
 import { Chat } from "@/components/sidebar/chat"
 import { Production } from "@/components/sidebar/production"
-import { ScriptContext } from "@/components/sidebar/script-context"
+import { ScriptWriter } from "@/components/sidebar/script-writer"
 import { Button } from "@/components/ui/button"
 import { useScriptId } from "@/hooks/use-script-id"
 import { cn } from "@/lib/utils"
@@ -27,11 +27,11 @@ const TABS: Tab[] = [
   },
   {
     id: "context",
-    name: "Write",
+    name: "Script Writer",
   },
   {
     id: "production",
-    name: "Production",
+    name: "Notes",
   },
 ]
 
@@ -88,7 +88,7 @@ export function Sidebar({
   return (
     <div
       className={cn(
-        "flex w-[450px] max-w-md justify-center",
+        "flex w-[500px] max-w-[500px] justify-center",
         isCollapsed && "w-16",
       )}
     >
@@ -97,7 +97,7 @@ export function Sidebar({
       >
         <div
           className={cn(
-            "flex items-center gap-2 bg-background p-2",
+            "flex items-center bg-background p-2",
             isCollapsed && "flex flex-col items-center gap-2 bg-background p-2",
           )}
         >
@@ -129,13 +129,13 @@ export function Sidebar({
                 size="default"
                 onClick={() => handleTabClick(tab.id)}
                 className={cn(
-                  "flex h-9 items-center gap-2",
+                  "flex h-9 items-center gap-2 text-sm",
                   activeTab === tab.id &&
                     "py-0 font-bold text-black hover:text-black dark:text-white",
                 )}
               >
                 <SidebarIcon tab={tab} active={activeTab === tab.id} />
-                {isReadOnly ? "Production Notes" : tab.name}
+                {tab.name}
               </Button>
             ))}
           </div>
@@ -154,7 +154,7 @@ function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
     case "production":
       return <Production />
     case "context":
-      return <ScriptContext editor={editor} />
+      return <ScriptWriter editor={editor} />
   }
 }
 

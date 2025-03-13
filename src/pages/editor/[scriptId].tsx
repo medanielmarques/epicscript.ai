@@ -99,12 +99,12 @@ export default function EditorPage() {
             </div>
           </div>
 
-          {/* Assistant container */}
-          {!isReadOnly && (
+          {/* ScriptAssistantBar container */}
+          {/* {!isReadOnly && (
             <div className="flex h-20 w-full max-w-[800px] shrink-0 items-end justify-center pr-3">
               <ScriptAssistantBar />
             </div>
-          )}
+          )} */}
 
           <div className="flex w-full max-w-[800px] items-center justify-start px-3 py-3">
             <WordCount editor={editor} />

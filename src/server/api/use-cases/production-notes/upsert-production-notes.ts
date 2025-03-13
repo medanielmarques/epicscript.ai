@@ -10,7 +10,7 @@ import { productionNotes } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
-type ProductionNote = {
+export type ProductionNote = {
   section: string
   suggestions: {
     visual: {
@@ -71,7 +71,7 @@ export async function upsertProductionNotes({
         role: "system",
         content: productionNotesPrompt({
           script,
-          previousNotes: previousNotes?.content as string,
+          previousNotes: previousNotes?.content as ProductionNote[],
           shouldUpdate: !!previousNotes,
         }),
       },

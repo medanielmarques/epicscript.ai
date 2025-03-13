@@ -1,16 +1,18 @@
+import { ProductionNote } from "@/server/api/use-cases/production-notes/upsert-production-notes"
+
 export function productionNotesPrompt({
   script,
-  previousNotes = "",
+  previousNotes = [],
   shouldUpdate = false,
 }: {
   script: string
-  previousNotes?: string
+  previousNotes?: ProductionNote[]
   shouldUpdate?: boolean
 }) {
-  const updateNotesPrompt = (previousNotes: string) => `
+  const updateNotesPrompt = (notes: ProductionNote[]) => `
   Analyze the previous notes and update them to reflect the new script. If the previous notes are not relevant, create new ones. If the previous notes are still relevant, keep them, but update them and/or add new sections to reflect the new script.
 
-  Previous Notes: ${previousNotes}
+  Previous Notes: ${JSON.stringify(notes, null, 2)}
 `
 
   return `You are an expert video production assistant specializing in YouTube and digital content creation.

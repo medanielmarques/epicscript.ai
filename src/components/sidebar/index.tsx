@@ -1,5 +1,5 @@
 import { Chat } from "@/components/sidebar/chat"
-import { Production } from "@/components/sidebar/production"
+import { ProductionNotes } from "@/components/sidebar/production-notes"
 import { ScriptWriter } from "@/components/sidebar/script-writer"
 import { Button } from "@/components/ui/button"
 import { useScriptId } from "@/hooks/use-script-id"
@@ -152,7 +152,7 @@ function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
     case "chat":
       return <Chat editor={editor} />
     case "production":
-      return <Production />
+      return <ProductionNotes editor={editor} />
     case "context":
       return <ScriptWriter editor={editor} />
   }

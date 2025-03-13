@@ -4,6 +4,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useScriptId } from "@/hooks/use-script-id"
 import { api } from "@/utils/api"
+import { Editor } from "@tiptap/react"
 import { Loader2, RefreshCcw } from "lucide-react"
 
 type ProductionNote = {
@@ -30,7 +31,7 @@ type ProductionNote = {
   }
 }
 
-export function Production() {
+export function ProductionNotes({ editor }: { editor: Editor | null }) {
   const scriptId = useScriptId()
   const utils = api.useUtils()
   const { data: productionNotes } = api.productionNotes.get.useQuery(
@@ -52,6 +53,13 @@ export function Production() {
     },
   })
 
+  function handleUpsertProductionNotes() {
+    upsertProductionNotes({
+      scriptId,
+      script: editor?.getText() ?? "",
+    })
+  }
+
   return (
     <div className="flex h-screen w-[500px] flex-col bg-background">
       <div className="flex items-center justify-between border-b p-4">
@@ -63,12 +71,7 @@ export function Production() {
           variant="outline"
           size="sm"
           className="w-[197px]"
-          onClick={() => {
-            upsertProductionNotes({
-              scriptId,
-              context: "script content goes here",
-            })
-          }}
+          onClick={handleUpsertProductionNotes}
           disabled={isPendingUpsertProductionNotes}
         >
           {isPendingUpsertProductionNotes ? (
@@ -102,12 +105,7 @@ export function Production() {
             variant="outline"
             size="sm"
             className="w-96"
-            onClick={() =>
-              upsertProductionNotes({
-                scriptId,
-                context: "script content goes here",
-              })
-            }
+            onClick={handleUpsertProductionNotes}
             disabled={isPendingUpsertProductionNotes}
           >
             {isPendingUpsertProductionNotes ? (

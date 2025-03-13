@@ -4,7 +4,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useScriptId } from "@/hooks/use-script-id"
 import { api } from "@/utils/api"
-import { Loader2 } from "lucide-react"
+import { Loader2, RefreshCcw } from "lucide-react"
 
 type ProductionNote = {
   section: string
@@ -54,14 +54,36 @@ export function Production() {
 
   return (
     <div className="flex h-screen w-[500px] flex-col bg-background">
-      <div className="border-b p-4">
+      <div className="flex items-center justify-between border-b p-4">
         <p className="text-sm text-muted-foreground">
-          Detailed suggestions for your video production
+          Suggestions for your video production
         </p>
+
+        <Button
+          variant="outline"
+          size="sm"
+          className="w-[197px]"
+          onClick={() => {
+            upsertProductionNotes({
+              scriptId,
+              context: "script content goes here",
+            })
+          }}
+          disabled={isPendingUpsertProductionNotes}
+        >
+          {isPendingUpsertProductionNotes ? (
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          ) : (
+            <>
+              <RefreshCcw className="mr-2 h-4 w-4" />
+              Remake/Update notes
+            </>
+          )}
+        </Button>
       </div>
 
       {productionNotes && productionNotes[0]?.content ? (
-        <ScrollArea className="h-[calc(100vh-160px)]">
+        <ScrollArea className="h-[calc(100vh-160px)] pb-6">
           <div className="space-y-4 p-4">
             {(productionNotes[0].content as ProductionNote[]).map(
               (note, index) => (

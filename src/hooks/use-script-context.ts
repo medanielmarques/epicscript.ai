@@ -61,7 +61,6 @@ export function useScriptContext(scriptId: string) {
 
   const handleInstructionsChange = (value: string) => {
     setInstructions(value)
-    updateContext({ scriptId, instructions: value })
   }
 
   const handleCategoryChange = (value: ScriptCategory) => {
@@ -77,7 +76,11 @@ export function useScriptContext(scriptId: string) {
   const handleChangeShowQuestions = () => {
     const newShowQuestions = !showQuestions
     setShowQuestions(newShowQuestions)
-    updateContext({ scriptId, showQuestions: newShowQuestions })
+    updateContext({
+      scriptId,
+      instructions,
+      showQuestions: newShowQuestions,
+    })
   }
 
   const handleClickCategory = (value: ScriptCategory) => {

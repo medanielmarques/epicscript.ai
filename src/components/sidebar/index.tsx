@@ -16,7 +16,7 @@ import {
 import { useEffect, useState } from "react"
 
 type Tab = {
-  id: "chat" | "production" | "context"
+  id: "chat" | "script-writer" | "production-notes"
   name: string
 }
 
@@ -26,11 +26,11 @@ const TABS: Tab[] = [
     name: "AI Research",
   },
   {
-    id: "context",
+    id: "script-writer",
     name: "Script Writer",
   },
   {
-    id: "production",
+    id: "production-notes",
     name: "Notes",
   },
 ]
@@ -46,7 +46,7 @@ export function Sidebar({
   editor,
   isReadOnly,
 }: SidebarProps) {
-  const initialActiveTab = isReadOnly ? "production" : "chat"
+  const initialActiveTab = isReadOnly ? "production-notes" : "chat"
 
   const [activeTab, setActiveTab] = useState<Tab["id"]>(initialActiveTab)
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
@@ -121,7 +121,7 @@ export function Sidebar({
             )}
           >
             {TABS.filter((tab) =>
-              isReadOnly ? tab.id === "production" : true,
+              isReadOnly ? tab.id === "production-notes" : true,
             ).map((tab) => (
               <Button
                 key={tab.id}
@@ -151,9 +151,9 @@ function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
   switch (activeTab) {
     case "chat":
       return <Chat editor={editor} />
-    case "production":
+    case "production-notes":
       return <ProductionNotes editor={editor} />
-    case "context":
+    case "script-writer":
       return <ScriptWriter editor={editor} />
   }
 }
@@ -168,12 +168,12 @@ function SidebarIcon({ tab, active = false }: { tab: Tab; active: boolean }) {
         />
       )
 
-    case "context":
+    case "script-writer":
       return (
         <PenLine className="size-5" fill={active ? "currentColor" : "none"} />
       )
 
-    case "production":
+    case "production-notes":
       return (
         <Video className="size-5" fill={active ? "currentColor" : "none"} />
       )

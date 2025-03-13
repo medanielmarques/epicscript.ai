@@ -1,10 +1,14 @@
 import { env } from "@/env"
 import { openai } from "@/server/api/llm/openai"
 import { productionNotesPrompt } from "@/server/api/llm/prompts/production-notes-prompt"
-import { productionNotesMock } from "@/server/api/mocks/production-notes-mock"
+import {
+  productionNotesMock,
+  productionNotesMockWithUpdatedSection,
+} from "@/server/api/mocks/production-notes-mock"
 import { db } from "@/server/db"
 import { productionNotes } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
+import { eq } from "drizzle-orm"
 
 type ProductionNote = {
   section: string
@@ -30,7 +34,7 @@ type ProductionNote = {
   }
 }
 
-export async function createProductionNotes({
+export async function upsertProductionNotes({
   scriptId,
   context,
 }: {
@@ -40,13 +44,23 @@ export async function createProductionNotes({
   if (env.NODE_ENV === "development") {
     await new Promise((resolve) => setTimeout(resolve, 1000))
 
-    await db.insert(productionNotes).values({
-      scriptId,
-      content: productionNotesMock,
-    })
+    await db
+      .insert(productionNotes)
+      .values({
+        scriptId,
+        content: productionNotesMock,
+      })
+      .onConflictDoUpdate({
+        target: [productionNotes.scriptId],
+        set: { content: productionNotesMockWithUpdatedSection },
+      })
 
     return
   }
+
+  const previousNotes = await db.query.productionNotes.findFirst({
+    where: eq(productionNotes.scriptId, scriptId),
+  })
 
   const completion = await openai.chat.completions.create({
     model: "gpt-4o-mini-2024-07-18",
@@ -55,7 +69,11 @@ export async function createProductionNotes({
     messages: [
       {
         role: "system",
-        content: productionNotesPrompt({ script: context }),
+        content: productionNotesPrompt({
+          script: context,
+          previousNotes: previousNotes?.content as string,
+          shouldUpdate: !!previousNotes,
+        }),
       },
     ],
   })
@@ -70,10 +88,16 @@ export async function createProductionNotes({
 
   const { notes } = JSON.parse(response) as { notes: ProductionNote[] }
 
-  await db.insert(productionNotes).values({
-    scriptId,
-    content: notes,
-  })
+  await db
+    .insert(productionNotes)
+    .values({
+      scriptId,
+      content: notes,
+    })
+    .onConflictDoUpdate({
+      target: [productionNotes.scriptId],
+      set: { content: notes },
+    })
 
   return notes
 }

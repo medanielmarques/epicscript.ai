@@ -69,3 +69,30 @@ export const productionNotesMock = [
     },
   },
 ]
+
+export const productionNotesMockWithUpdatedSection = [
+  ...productionNotesMock,
+  {
+    section: "Updated Section",
+    suggestions: {
+      visual: {
+        "b-roll": "Updated b-roll suggestion",
+        graphics: "Updated graphics suggestion",
+        camera: "Updated camera suggestion",
+      },
+      audio: {
+        music: "Updated music suggestion",
+        sfx: "Updated sfx suggestion",
+      },
+      delivery: {
+        tone: "Updated tone suggestion",
+        pacing: "Updated pacing suggestion",
+        emphasis: "Updated emphasis suggestion",
+      },
+      engagement: {
+        hooks: "Updated hooks suggestion",
+        callouts: "Updated callouts suggestion",
+      },
+    },
+  },
+]

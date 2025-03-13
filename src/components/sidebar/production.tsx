@@ -44,9 +44,9 @@ export function Production() {
   )
 
   const {
-    mutate: createProductionNotes,
-    isPending: isPendingCreateProductionNotes,
-  } = api.productionNotes.create.useMutation({
+    mutate: upsertProductionNotes,
+    isPending: isPendingUpsertProductionNotes,
+  } = api.productionNotes.upsert.useMutation({
     onSuccess: () => {
       utils.productionNotes.get.invalidate({ scriptId })
     },
@@ -81,14 +81,14 @@ export function Production() {
             size="sm"
             className="w-96"
             onClick={() =>
-              createProductionNotes({
+              upsertProductionNotes({
                 scriptId,
                 context: "script content goes here",
               })
             }
-            disabled={isPendingCreateProductionNotes}
+            disabled={isPendingUpsertProductionNotes}
           >
-            {isPendingCreateProductionNotes ? (
+            {isPendingUpsertProductionNotes ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
               "Create notes for your team"

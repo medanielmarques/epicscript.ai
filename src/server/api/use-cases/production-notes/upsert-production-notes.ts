@@ -36,10 +36,10 @@ type ProductionNote = {
 
 export async function upsertProductionNotes({
   scriptId,
-  context,
+  script,
 }: {
   scriptId: string
-  context: string
+  script: string
 }) {
   if (env.NODE_ENV === "development") {
     await new Promise((resolve) => setTimeout(resolve, 1000))
@@ -70,7 +70,7 @@ export async function upsertProductionNotes({
       {
         role: "system",
         content: productionNotesPrompt({
-          script: context,
+          script,
           previousNotes: previousNotes?.content as string,
           shouldUpdate: !!previousNotes,
         }),

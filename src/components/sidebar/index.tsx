@@ -31,7 +31,7 @@ const TABS: Tab[] = [
   },
   {
     id: "production-notes",
-    name: "Notes",
+    name: "Production Notes",
   },
 ]
 
@@ -88,7 +88,7 @@ export function Sidebar({
   return (
     <div
       className={cn(
-        "flex w-[500px] max-w-[500px] justify-center",
+        "flex w-[520px] max-w-[520px] justify-center",
         isCollapsed && "w-16",
       )}
     >
@@ -116,7 +116,7 @@ export function Sidebar({
 
           <div
             className={cn(
-              "flex w-full items-center justify-center gap-2",
+              "flex w-full items-center justify-center",
               isCollapsed && "hidden",
             )}
           >

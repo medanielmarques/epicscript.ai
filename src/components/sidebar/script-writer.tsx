@@ -55,7 +55,7 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
   return (
     <div
       className={cn(
-        "relative flex w-[500px] flex-col transition-all duration-300",
+        "relative flex w-[520px] flex-col transition-all duration-300",
       )}
     >
       <div>

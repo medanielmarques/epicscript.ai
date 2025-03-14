@@ -1,6 +1,6 @@
 import { Chat } from "@/components/sidebar/chat"
-import { Production } from "@/components/sidebar/production"
-import { ScriptContext } from "@/components/sidebar/script-context"
+import { ProductionNotes } from "@/components/sidebar/production-notes"
+import { ScriptWriter } from "@/components/sidebar/script-writer"
 import { Button } from "@/components/ui/button"
 import { useScriptId } from "@/hooks/use-script-id"
 import { cn } from "@/lib/utils"
@@ -16,7 +16,7 @@ import {
 import { useEffect, useState } from "react"
 
 type Tab = {
-  id: "chat" | "production" | "context"
+  id: "chat" | "script-writer" | "production-notes"
   name: string
 }
 
@@ -26,12 +26,12 @@ const TABS: Tab[] = [
     name: "AI Research",
   },
   {
-    id: "context",
-    name: "Write",
+    id: "script-writer",
+    name: "Script Writer",
   },
   {
-    id: "production",
-    name: "Production",
+    id: "production-notes",
+    name: "Notes",
   },
 ]
 
@@ -46,7 +46,7 @@ export function Sidebar({
   editor,
   isReadOnly,
 }: SidebarProps) {
-  const initialActiveTab = isReadOnly ? "production" : "chat"
+  const initialActiveTab = isReadOnly ? "production-notes" : "chat"
 
   const [activeTab, setActiveTab] = useState<Tab["id"]>(initialActiveTab)
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
@@ -88,7 +88,7 @@ export function Sidebar({
   return (
     <div
       className={cn(
-        "flex w-[450px] max-w-md justify-center",
+        "flex w-[500px] max-w-[500px] justify-center",
         isCollapsed && "w-16",
       )}
     >
@@ -97,7 +97,7 @@ export function Sidebar({
       >
         <div
           className={cn(
-            "flex items-center gap-2 bg-background p-2",
+            "flex items-center bg-background p-2",
             isCollapsed && "flex flex-col items-center gap-2 bg-background p-2",
           )}
         >
@@ -121,7 +121,7 @@ export function Sidebar({
             )}
           >
             {TABS.filter((tab) =>
-              isReadOnly ? tab.id === "production" : true,
+              isReadOnly ? tab.id === "production-notes" : true,
             ).map((tab) => (
               <Button
                 key={tab.id}
@@ -129,13 +129,13 @@ export function Sidebar({
                 size="default"
                 onClick={() => handleTabClick(tab.id)}
                 className={cn(
-                  "flex h-9 items-center gap-2",
+                  "flex h-9 items-center gap-2 text-sm",
                   activeTab === tab.id &&
                     "py-0 font-bold text-black hover:text-black dark:text-white",
                 )}
               >
                 <SidebarIcon tab={tab} active={activeTab === tab.id} />
-                {isReadOnly ? "Production Notes" : tab.name}
+                {tab.name}
               </Button>
             ))}
           </div>
@@ -151,10 +151,10 @@ function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
   switch (activeTab) {
     case "chat":
       return <Chat editor={editor} />
-    case "production":
-      return <Production />
-    case "context":
-      return <ScriptContext editor={editor} />
+    case "production-notes":
+      return <ProductionNotes editor={editor} />
+    case "script-writer":
+      return <ScriptWriter editor={editor} />
   }
 }
 
@@ -168,12 +168,12 @@ function SidebarIcon({ tab, active = false }: { tab: Tab; active: boolean }) {
         />
       )
 
-    case "context":
+    case "script-writer":
       return (
         <PenLine className="size-5" fill={active ? "currentColor" : "none"} />
       )
 
-    case "production":
+    case "production-notes":
       return (
         <Video className="size-5" fill={active ? "currentColor" : "none"} />
       )

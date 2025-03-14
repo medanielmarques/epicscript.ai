@@ -167,3 +167,16 @@ export const messages = pgTable("messages", {
     .defaultNow()
     .$onUpdate(() => new Date()),
 })
+
+export const productionNotes = pgTable("production_notes", {
+  id: text("id").primaryKey().$default(nanoid()),
+  scriptId: text("script_id")
+    .unique()
+    .notNull()
+    .references(() => scripts.id, { onDelete: "cascade" }),
+  content: json("content").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})

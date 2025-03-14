@@ -11,6 +11,63 @@ type ScriptCategoryQuestion = {
 
 export const scriptCategoryQuestions: ScriptCategoryQuestion[] = [
   {
+    category: "General Content",
+    questions: [
+      {
+        title: "Content Purpose",
+        question:
+          "What is the main purpose or goal of your content? What do you want to achieve with this video?",
+        suggestions: [
+          "Inform",
+          "Entertain",
+          "Inspire",
+          "Teach",
+          "Persuade",
+          "Share Experience",
+        ],
+      },
+      {
+        title: "Target Audience",
+        question:
+          "Who is your target audience? Describe their interests, age group, and what they're looking for.",
+        suggestions: [
+          "General Public",
+          "Specific Age Group",
+          "Professionals",
+          "Enthusiasts",
+          "Students",
+          "Niche Community",
+        ],
+      },
+      {
+        title: "Content Structure",
+        question:
+          "How will you structure your content? What are the main sections or points you want to cover?",
+        suggestions: [
+          "Introduction",
+          "Main Points",
+          "Examples",
+          "Discussion",
+          "Call to Action",
+          "Conclusion",
+        ],
+      },
+      {
+        title: "Engagement Style",
+        question:
+          "What style or approach will you use to engage your audience? How will you keep them interested?",
+        suggestions: [
+          "Conversational",
+          "Professional",
+          "Humorous",
+          "Story-based",
+          "Direct",
+          "Interactive",
+        ],
+      },
+    ],
+  },
+  {
     category: "Educational",
     questions: [
       {

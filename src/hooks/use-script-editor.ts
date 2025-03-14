@@ -52,7 +52,7 @@ export function useScriptEditor(
     editorProps: {
       attributes: {
         class:
-          "prose prose-lg dark:prose-invert [&_ol]:list-decimal [&_ul]:list-disc max-w-[800px] mx-auto focus:outline-none min-h-screen py-6",
+          "prose prose-lg dark:prose-invert [&_ol]:list-decimal [&_ul]:list-disc max-w-[800px] w-[800px] mx-auto focus:outline-none min-h-screen py-6",
       },
     },
     autofocus: !isReadOnly,

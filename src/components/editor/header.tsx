@@ -38,10 +38,10 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
   }
 
   return (
-    <div className="sticky top-0 z-10 border-b bg-background">
+    <div className="border-b bg-background">
       <div className="px-6 py-2">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <div className="flex w-full max-w-md items-center gap-2">
             <input
               data-testid="script-title-input"
               type="text"

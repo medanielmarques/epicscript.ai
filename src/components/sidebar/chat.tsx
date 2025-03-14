@@ -215,7 +215,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
     chat?.userTopicsSummary && chat.userTopicsSummary.length > 0
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full w-[500px] flex-col">
       <div className="flex items-center justify-between py-2">
         <Popover>
           <PopoverTrigger asChild>

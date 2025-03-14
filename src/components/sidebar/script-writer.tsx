@@ -11,6 +11,7 @@ import { useRouter } from "next/router"
 import { type ChangeEvent } from "react"
 
 const SCRIPT_CATEGORIES = [
+  "General Content",
   "Educational",
   "Tutorial",
   "Review",
@@ -21,11 +22,11 @@ const SCRIPT_CATEGORIES = [
   "Product Demo",
 ] as ScriptCategory[]
 
-type ScriptContextProps = {
+type ScriptWriterProps = {
   editor: Editor | null
 }
 
-export function ScriptContext({ editor }: ScriptContextProps) {
+export function ScriptWriter({ editor }: ScriptWriterProps) {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
   const {
@@ -52,14 +53,18 @@ export function ScriptContext({ editor }: ScriptContextProps) {
   }
 
   return (
-    <div className={cn("relative flex flex-col transition-all duration-300")}>
+    <div
+      className={cn(
+        "relative flex w-[500px] flex-col transition-all duration-300",
+      )}
+    >
       <div>
         <div className="max-h-screen overflow-y-auto p-4 scrollbar-hide">
           {showQuestions ? (
             <ScriptQuestions
               scriptId={scriptId}
               instructions={instructions}
-              category={category ?? "Educational"}
+              category={category ?? "General Content"}
               editor={editor}
             />
           ) : (

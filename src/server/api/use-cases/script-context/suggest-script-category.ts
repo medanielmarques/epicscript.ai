@@ -6,6 +6,7 @@ import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
 const CATEGORIES = [
+  "General Content",
   "Educational",
   "Tutorial",
   "Review",
@@ -26,7 +27,7 @@ export async function suggestScriptCategory({
   if (process.env.NODE_ENV === "development") {
     await db
       .update(scriptContext)
-      .set({ category: "Educational" })
+      .set({ category: "General Content" })
       .where(eq(scriptContext.scriptId, scriptId))
 
     return

@@ -27,6 +27,7 @@ export const scriptContextRouter = createTRPCRouter({
         instructions: z.string().optional(),
         category: z
           .enum([
+            "General Content",
             "Educational",
             "Tutorial",
             "Review",

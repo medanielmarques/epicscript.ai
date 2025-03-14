@@ -11,6 +11,7 @@ import { useRouter } from "next/router"
 import { type ChangeEvent } from "react"
 
 const SCRIPT_CATEGORIES = [
+  "General Content",
   "Educational",
   "Tutorial",
   "Review",
@@ -63,7 +64,7 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
             <ScriptQuestions
               scriptId={scriptId}
               instructions={instructions}
-              category={category ?? "Educational"}
+              category={category ?? "General Content"}
               editor={editor}
             />
           ) : (

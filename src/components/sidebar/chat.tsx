@@ -14,6 +14,12 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { getRelativeTime } from "@/lib/get-relative-date"
 import { cn } from "@/lib/utils"
 import { useChatStore } from "@/store/chat"
@@ -259,18 +265,38 @@ export function Chat({ editor }: { editor: Editor | null }) {
           </PopoverContent>
         </Popover>
 
-        <Popover>
-          <PopoverTrigger asChild disabled={!shouldShowUserSummary}>
-            <Button variant="ghost" className="gap-2">
-              <FileText className="h-4 w-4" /> Chat summary
-            </Button>
-          </PopoverTrigger>
+        {shouldShowUserSummary ? (
+          <Popover>
+            <PopoverTrigger asChild disabled={!shouldShowUserSummary}>
+              <Button variant="ghost" className="gap-2">
+                <FileText className="h-4 w-4" /> Chat summary
+              </Button>
+            </PopoverTrigger>
 
-          <PopoverContent>
-            {shouldShowUserSummary &&
-              chat?.userTopicsSummary.map((item) => <li key={item}>{item}</li>)}
-          </PopoverContent>
-        </Popover>
+            <PopoverContent>
+              {shouldShowUserSummary &&
+                chat?.userTopicsSummary.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+            </PopoverContent>
+          </Popover>
+        ) : (
+          <TooltipProvider delayDuration={0}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div>
+                  <Button variant="ghost" className="gap-2" disabled>
+                    <FileText className="h-4 w-4" /> Chat summary
+                  </Button>
+                </div>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Chat summary will be available after a few more messages</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        )}
       </div>
 
       {currentChatId && (

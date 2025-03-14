@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useScriptId } from "@/hooks/use-script-id"
+import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
 import { Loader2, RefreshCcw } from "lucide-react"
@@ -61,28 +62,30 @@ export function ProductionNotes({ editor }: { editor: Editor | null }) {
   }
 
   return (
-    <div className="flex h-screen w-[500px] flex-col bg-background">
-      <div className="flex items-center justify-between border-b p-4">
-        <p className="text-sm text-muted-foreground">
-          Suggestions for your video production
+    <div className="flex h-screen w-[520px] flex-col bg-background">
+      <div className="flex items-center justify-between gap-4 border-b p-4">
+        <p className="text-center text-sm text-muted-foreground">
+          Production notes for you and your team
         </p>
 
-        <Button
-          variant="outline"
-          size="sm"
-          className="w-[197px]"
-          onClick={handleUpsertProductionNotes}
-          disabled={isPendingUpsertProductionNotes}
-        >
-          {isPendingUpsertProductionNotes ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          ) : (
-            <>
-              <RefreshCcw className="mr-2 h-4 w-4" />
-              Remake/Update notes
-            </>
-          )}
-        </Button>
+        {productionNotes && productionNotes.length > 0 && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-[197px]"
+            onClick={handleUpsertProductionNotes}
+            disabled={isPendingUpsertProductionNotes}
+          >
+            {isPendingUpsertProductionNotes ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              <>
+                <RefreshCcw className="mr-2 h-4 w-4" />
+                Remake/Update notes
+              </>
+            )}
+          </Button>
+        )}
       </div>
 
       {productionNotes && productionNotes[0]?.content ? (
@@ -96,7 +99,14 @@ export function ProductionNotes({ editor }: { editor: Editor | null }) {
           </div>
         </ScrollArea>
       ) : (
-        <div className="flex flex-1 flex-col items-center justify-center gap-4 p-4">
+        <div
+          className={cn(
+            "flex flex-1 flex-col items-center gap-4 p-4",
+            productionNotes && productionNotes.length < 0
+              ? "justify-start"
+              : "justify-center",
+          )}
+        >
           <span className="text-sm text-muted-foreground">
             No production notes found
           </span>
@@ -111,7 +121,7 @@ export function ProductionNotes({ editor }: { editor: Editor | null }) {
             {isPendingUpsertProductionNotes ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : (
-              "Create notes for your team"
+              "Create notes"
             )}
           </Button>
         </div>

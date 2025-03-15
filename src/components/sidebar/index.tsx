@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { useScriptId } from "@/hooks/use-script-id"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
-import { Editor } from "@tiptap/react"
+import { type Editor } from "@tiptap/react"
 import {
   ChevronsLeft,
   ChevronsRight,

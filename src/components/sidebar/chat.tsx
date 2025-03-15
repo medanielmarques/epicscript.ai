@@ -77,7 +77,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
 
   const { data: currentChatData } = api.chat.get.useQuery(
     { id: currentChatId ?? "" },
-    { enabled: !!currentChatId },
+    { enabled: !!currentChatId, refetchOnWindowFocus: false },
   )
 
   useEffect(() => {

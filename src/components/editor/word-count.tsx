@@ -19,11 +19,16 @@ export function WordCount({ editor }: { editor: Editor | null }) {
       setWordCount(words)
     }
 
-    editor.on("update", updateWordCount)
+    // Atualiza imediatamente e também quando o editor é atualizado
     updateWordCount()
+    editor.on("update", updateWordCount)
+
+    // Força uma atualização após um pequeno delay para garantir que o conteúdo foi carregado
+    const timeout = setTimeout(updateWordCount, 100)
 
     return () => {
       editor.off("update", updateWordCount)
+      clearTimeout(timeout)
     }
   }, [editor])
 

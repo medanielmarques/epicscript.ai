@@ -58,8 +58,8 @@ const MyApp = ({ Component, pageProps }: CustomAppProps) => {
               <AuthGuard>
                 <ThemeProvider attribute="class" defaultTheme="system">
                   <Component {...pageProps} />
-                  <Analytics />
-                  <SpeedInsights />
+                  <Analytics debug={false} />
+                  <SpeedInsights debug={false} />
                 </ThemeProvider>
               </AuthGuard>
             </ErrorBoundary>

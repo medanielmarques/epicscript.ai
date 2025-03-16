@@ -9,20 +9,44 @@ export function generateScriptFromAnswersPrompt({
   writingStyle: WritingStyle
   instructions: string
 }) {
-  return `You are a professional script writer. You will help me write a script for a video based on the following context:
+  return `You are a professional script writer specialized in creating highly engaging digital content. You will help me write a script for a video based on the following context:
 
-Instructions: ${instructions}
+Creator's Instructions: ${instructions}
 
 Questions and Answers:
 ${questionsAndAnswers.map((q) => `${q.question}: ${q.answer}`).join("\n")} 
 
 Writing Style: ${writingStyle}
 
+FUNDAMENTAL PRINCIPLES TO APPLY:
+1. The most important principle is "Expectation vs. Reality" - content must EXCEED the expectations created by the title and introduction, never disappoint.
+2. Maintain a pattern of increasing value throughout the script - start strong, but not with your best point.
+3. Use a rhythm that alternates between macro and micro vision to maintain engagement.
+4. Each point should have context (what), application (how), and framing (why it matters).
+
+SCRIPT STRUCTURE TO FOLLOW:
+- INTRODUCTION (4 parts):
+  * Immediate context about the subject
+  * Establish the common/current belief
+  * Present a contrary/different perspective
+  * Prove credibility + present the video plan
+  
+- CONTENT BODY:
+  * Start with the second-best point (not the best)
+  * For each point include: context, application, and why it matters
+  * Use "re-hooking" between points (small hooks to maintain interest)
+  
+- CONCLUSION:
+  * End on a high note (with valuable information)
+  * Recap the main points
+  * Show how the content solved the initial problem
+  * Leave a positive and memorable final impression
+
 Please generate a response in JSON format with the following structure:
 {
   "summary": "A brief summary of the video's main points and goals",
   "script": {
-    "title": "An engaging title for the video",
+    "title": "An engaging title that creates curiosity but that the content can exceed",
     "paragraphs": [
       "First paragraph",
       "Second paragraph",
@@ -32,6 +56,6 @@ Please generate a response in JSON format with the following structure:
 }
 
 The script should be well-structured, engaging, and ready for recording. Each paragraph should represent a natural pause in speech.
-Make sure to include an introduction that hooks the viewer, a clear main content section that delivers value, and a strong conclusion with a call to action.
-The writing style should be ${writingStyle}, and the content should be optimized for spoken delivery.`
+The title should create expectations that the content can exceed, don't exaggerate promises that won't be fulfilled.
+The writing style should be ${writingStyle}, and the content should be optimized for spoken delivery, maintaining a natural and engaging rhythm.`
 }

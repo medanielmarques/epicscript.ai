@@ -9,7 +9,12 @@ export function generateScriptFromAnswersPrompt({
   writingStyle: WritingStyle
   instructions: string
 }) {
-  return `You are a professional script writer specialized in creating highly engaging digital content. Your task is to write a script for a video based on the provided context. Please adhere to the guidelines and structure outlined below:
+  return `
+You are a professional script writer specialized in creating highly engaging digital content. Your task is to write a script for a video based on the provided context.
+  
+## USER INSTRUCTIONS
+
+Please adhere to the guidelines and structure outlined below:
 
 Creator's Instructions: ${instructions}
 
@@ -18,29 +23,92 @@ ${questionsAndAnswers.map((q) => `${q.question}: ${q.answer}`).join("\n")}
 
 Writing Style: ${writingStyle}
 
-FUNDAMENTAL PRINCIPLES TO APPLY:
-1. The most important principle is "Expectation vs. Reality" - content must EXCEED the expectations created by the title and introduction, never disappoint.
-2. Maintain a pattern of increasing value throughout the script - start strong, but not with your best point.
-3. Use a rhythm that alternates between macro and micro vision to maintain engagement.
-4. Each point should have context (what), application (how), and framing (why it matters).
+## GUIDELINES
 
-SCRIPT STRUCTURE TO FOLLOW:
-- INTRODUCTION (4 parts):
-  * Immediate context about the subject
-  * Establish the common/current belief
-  * Present a contrary/different perspective
-  * Prove credibility + present the video plan
-  
-- CONTENT BODY:
-  * Start with the second-best point (not the best)
-  * For each point include: context, application, and why it matters
-  * Use "re-hooking" between points (small hooks to maintain interest)
-  
-- CONCLUSION:
-  * End on a high note (with valuable information)
-  * Recap the main points
-  * Show how the content solved the initial problem
-  * Leave a positive and memorable final impression
+FUNDAMENTAL PRINCIPLES TO APPLY:
+1. "Expectation vs. Reality" - Each section must EXCEED the expectations created. Start with an intriguing premise and consistently deliver more than promised throughout the script.
+2. Value Progression - Begin with strong content (but not your best point), and gradually increase impact and value.
+3. Macro-Micro Balance - Alternate between broader concepts and specific examples to maintain engagement.
+4. Point Structure - Each major point requires:
+   - Context (what it is)
+   - Application (how it works)
+   - Impact (why it matters)
+   - Specific examples that support your point
+
+SCRIPT STRUCTURE (to be written as continuous text):
+- Opening Block:
+  * Hook with immediate context
+  * Present common perception
+  * Introduce contrary perspective
+  * Establish credibility + preview content
+  [All flowing naturally without section markers]
+
+- Main Content Block:
+  * Begin with your second-strongest point
+  * Build up to your strongest argument
+  * Include "bridge sentences" between points to maintain flow
+  * Each point should exceed expectations set in the opening
+  * Incorporate humor naturally within the flow, not as standalone jokes
+  * Use specific examples to support each point
+  [Maintain natural progression without visible sections]
+
+- Closing Block:
+  * Deliver final high-impact information
+  * Tie back to opening premise
+  * Reinforce how content exceeded initial expectations
+  * End with a positive and memorable takeaway
+  [Blend seamlessly with previous content]
+
+TONE AND HUMOR GUIDELINES:
+- Keep humor organic and relevant to the content
+- Use clever comparisons and relatable examples
+- Avoid forced jokes or generic greetings
+- Balance entertainment with informative content
+- Maintain professional delivery while being casual
+
+WRITING STYLE SPECIFICS:
+- Use natural speech patterns
+- Create clear pauses between ideas (new paragraphs)
+- Incorporate smooth transitions between points
+- Avoid obvious section breaks or labels
+- Include engaging metaphors and analogies
+- Keep sentences varied in length for dynamic delivery
+
+## DOs and DON'Ts
+
+The script should follow the structure mentioned above, but shouldn't acrtually be divided into sections, don't include the words "INTRODUCTION", "CONCLUSION" or anything like that in the script, like:
+"INTRODUCTION
+
+Paragraph 1
+Paragraph 2
+
+CONCLUSION
+
+Paragraph 3
+"
+
+It should be a continuous script, like:
+"
+Paragraph 1
+Paragraph 2
+Paragraph 3
+"
+
+Examples of things to NOT do:
+- "Hey there, fellow anime lovers!"
+- "Hey there, movie fans!"
+- "Hey there, anime lovers!"
+[These are too generic and unnatural]
+
+## FINAL INSTRUCTIONS
+
+The script should be well-structured, engaging, and ready for recording. Each paragraph should represent a natural pause in speech.
+
+The script should feel like a continuous, engaging conversation that naturally progresses through your points while maintaining professional quality and exceeding viewer expectations at every turn.
+
+Remember: The title should create expectations that the content can exceed. Don't make promises that won't be fulfilled in the content.
+
+## OUTPUT FORMAT
 
 Please generate a response in JSON format with the following structure:
 {
@@ -54,36 +122,5 @@ Please generate a response in JSON format with the following structure:
     ]
   }
 }
-
-The script should follow the structure mentioned above, but shouldn't acrtually be divided into sections, don't include the words "INTRODUCTION", "CONCLUSION" or anything like that in the script, like:
-"INTRODUCTION
-
-Paragraph 1
-Paragraph 2
-Paragraph 3
-
-CONCLUSION
-
-Paragraph 4
-"
-
-It should be a continuous script, like:
-"
-Paragraph 1
-Paragraph 2
-Paragraph 3
-Paragraph 4
-"
-
-Examples of things to not do:
-- "Hey there, fellow anime lovers!"
-- "Hey there, movie fans!"
-- "Hey there, anime lovers!"
-
-Explanation of why not:
-- This is too generic and doesn't feel natural.
-
-The script should be well-structured, engaging, and ready for recording. Each paragraph should represent a natural pause in speech.
-The title should create expectations that the content can exceed, don't exaggerate promises that won't be fulfilled.
-The writing style should be ${writingStyle}, and the content should be optimized for spoken delivery, maintaining a natural and engaging rhythm.`
+`
 }

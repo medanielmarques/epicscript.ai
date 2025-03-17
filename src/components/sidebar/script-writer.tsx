@@ -5,8 +5,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { useScriptContext } from "@/hooks/use-script-context"
 import { cn } from "@/lib/utils"
 import type { ScriptCategory } from "@/types/script"
-import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
+import { Loader2 } from "lucide-react"
 import { useRouter } from "next/router"
 import { type ChangeEvent } from "react"
 
@@ -34,22 +34,13 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
     category,
     handleInstructionsChange,
     showQuestions,
-    handleChangeShowQuestions,
     handleClickCategory,
-  } = useScriptContext(scriptId)
-
-  const { mutate: suggestScriptCategory } =
-    api.scriptContext.suggestScriptCategory.useMutation()
+    handleClickGenerateScript,
+    isGeneratingScript,
+  } = useScriptContext({ scriptId, editor })
 
   const handleTextChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     handleInstructionsChange(e.target.value)
-  }
-
-  const handleCreateScriptClick = () => {
-    if (!instructions) return
-
-    suggestScriptCategory({ scriptId, instructions })
-    handleChangeShowQuestions()
   }
 
   return (
@@ -81,18 +72,22 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
                 <Textarea
                   id="instructions"
                   placeholder="Write a script for a video about the history of the internet"
-                  className="min-h-[100px] resize-none bg-white dark:bg-background"
+                  className="max-h-[400px] min-h-[140px] bg-white dark:bg-background"
                   value={instructions}
                   onChange={handleTextChange}
                 />
 
                 <Button
                   className="mt-4 w-44 font-semibold"
-                  onClick={handleCreateScriptClick}
-                  disabled={!instructions}
+                  onClick={handleClickGenerateScript}
+                  disabled={!instructions || isGeneratingScript}
                   data-testid="create-script-button"
                 >
-                  Create your script
+                  {isGeneratingScript ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    "Create your script"
+                  )}
                 </Button>
               </div>
 

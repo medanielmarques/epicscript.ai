@@ -9,7 +9,7 @@ export function generateScriptFromAnswersPrompt({
   writingStyle: WritingStyle
   instructions: string
 }) {
-  return `You are a professional script writer specialized in creating highly engaging digital content. You will help me write a script for a video based on the following context:
+  return `You are a professional script writer specialized in creating highly engaging digital content. Your task is to write a script for a video based on the provided context. Please adhere to the guidelines and structure outlined below:
 
 Creator's Instructions: ${instructions}
 
@@ -54,6 +54,34 @@ Please generate a response in JSON format with the following structure:
     ]
   }
 }
+
+The script should follow the structure mentioned above, but shouldn't acrtually be divided into sections, don't include the words "INTRODUCTION", "CONCLUSION" or anything like that in the script, like:
+"INTRODUCTION
+
+Paragraph 1
+Paragraph 2
+Paragraph 3
+
+CONCLUSION
+
+Paragraph 4
+"
+
+It should be a continuous script, like:
+"
+Paragraph 1
+Paragraph 2
+Paragraph 3
+Paragraph 4
+"
+
+Examples of things to not do:
+- "Hey there, fellow anime lovers!"
+- "Hey there, movie fans!"
+- "Hey there, anime lovers!"
+
+Explanation of why not:
+- This is too generic and doesn't feel natural.
 
 The script should be well-structured, engaging, and ready for recording. Each paragraph should represent a natural pause in speech.
 The title should create expectations that the content can exceed, don't exaggerate promises that won't be fulfilled.

@@ -74,6 +74,14 @@ WRITING STYLE SPECIFICS:
 - Include engaging metaphors and analogies
 - Keep sentences varied in length for dynamic delivery
 
+PACING AND TIMING GUIDELINES
+- Maintain a consistent, engaging pace throughout the script
+- Include natural pauses for emphasis (marked with [pause])
+- Mark emphasis words in *asterisks* for stronger delivery
+- Indicate tone changes with [excited], [serious], [thoughtful], etc.
+- Structure content for optimal 8-12 minute video length
+- Place key points at 2-3 minute intervals for retention
+
 ## DOs and DON'Ts
 
 The script should follow the structure mentioned above, but shouldn't acrtually be divided into sections, don't include the words "INTRODUCTION", "CONCLUSION" or anything like that in the script, like:

@@ -9,7 +9,7 @@ import { eq } from "drizzle-orm"
 
 type GenerateScriptInput = {
   scriptId: string
-  questionsAndAnswers: { question: string; answer: string }[]
+  questionsAndAnswers?: { question: string; answer: string }[]
   writingStyle: WritingStyle
   instructions: string
 }
@@ -41,7 +41,7 @@ export async function generateScriptFromAnswers({
 
   try {
     const prompt = generateScriptFromAnswersPrompt({
-      questionsAndAnswers,
+      questionsAndAnswers: questionsAndAnswers ?? [],
       writingStyle,
       instructions,
     })

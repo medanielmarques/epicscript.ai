@@ -80,12 +80,14 @@ export const scriptContextRouter = createTRPCRouter({
     .input(
       z.object({
         scriptId: z.string(),
-        questionsAndAnswers: z.array(
-          z.object({
-            question: z.string(),
-            answer: z.string(),
-          }),
-        ),
+        questionsAndAnswers: z
+          .array(
+            z.object({
+              question: z.string(),
+              answer: z.string(),
+            }),
+          )
+          .optional(),
         instructions: z.string(),
         writingStyle: z.enum([
           "Casual",

@@ -63,10 +63,12 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
             />
           ) : (
             <>
-              <WritingStyleSelect
-                value={writingStyle ?? "Default"}
-                onValueChange={handleChangeWritingStyle}
-              />
+              <div className="mb-4">
+                <WritingStyleSelect
+                  value={writingStyle ?? "Default"}
+                  onValueChange={handleChangeWritingStyle}
+                />
+              </div>
 
               {/* Instructions textarea */}
               <div className="mb-12">

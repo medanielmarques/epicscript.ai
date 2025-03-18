@@ -186,20 +186,14 @@ export function ScriptQuestions({
 
   return (
     <div className="w-lg max-w-md">
-      <div className="mb-4 flex items-center gap-3">
+      <div className="mb-4">
         <Button
           variant="ghost"
-          size="icon"
-          className=""
+          className="gap-1"
           onClick={handleChangeShowQuestions}
         >
-          <ChevronLeft className="h-4 w-4" />
+          <ChevronLeft className="h-4 w-4" /> Back
         </Button>
-
-        <WritingStyleSelect
-          value={writingStyle ?? "Default"}
-          onValueChange={handleChangeWritingStyle}
-        />
       </div>
 
       <div className="space-y-2">

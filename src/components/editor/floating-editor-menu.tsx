@@ -143,7 +143,7 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
           }
         }}
       >
-        <SelectTrigger className="w-[180px] border-none hover:bg-gray-100">
+        <SelectTrigger className="w-[180px] border-none hover:bg-gray-100 dark:bg-neutral-800 dark:hover:bg-neutral-700">
           <SelectValue placeholder="Select style" />
         </SelectTrigger>
 

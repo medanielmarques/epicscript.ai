@@ -106,7 +106,7 @@ export function ScriptQuestions({
     })
 
   const { writingStyle, handleChangeWritingStyle, handleChangeShowQuestions } =
-    useScriptContext(scriptId)
+    useScriptContext({ scriptId, editor })
 
   useEffect(() => {
     if (answers) {
@@ -199,7 +199,6 @@ export function ScriptQuestions({
         <WritingStyleSelect
           value={writingStyle ?? "Default"}
           onValueChange={handleChangeWritingStyle}
-          className="w-64"
         />
       </div>
 

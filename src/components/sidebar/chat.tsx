@@ -87,6 +87,24 @@ export function Chat({ editor }: { editor: Editor | null }) {
     }
   }, [currentChatData, setChat, setMessages])
 
+  // Clear messages when scriptId changes
+  useEffect(() => {
+    setMessages([])
+    setChat(null)
+    setCurrentChatId(null)
+    clearStreamingMessage()
+    setIsStreamingMessage(false)
+    setIsLoading(false)
+  }, [
+    scriptId,
+    setMessages,
+    setChat,
+    setCurrentChatId,
+    clearStreamingMessage,
+    setIsStreamingMessage,
+    setIsLoading,
+  ])
+
   useEffect(() => {
     if (chats && !currentChatId && chats.length > 0) {
       const mostRecentChat = chats.sort((a, b) => {

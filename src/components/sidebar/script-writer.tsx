@@ -1,4 +1,5 @@
 import { ScriptQuestions } from "@/components/script/script-questions"
+import { WritingStyleSelect } from "@/components/script/writing-style-select"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
@@ -37,6 +38,8 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
     handleClickCategory,
     handleClickGenerateScript,
     isGeneratingScript,
+    writingStyle,
+    handleChangeWritingStyle,
   } = useScriptContext({ scriptId, editor })
 
   const handleTextChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
@@ -60,6 +63,11 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
             />
           ) : (
             <>
+              <WritingStyleSelect
+                value={writingStyle ?? "Default"}
+                onValueChange={handleChangeWritingStyle}
+              />
+
               {/* Instructions textarea */}
               <div className="mb-12">
                 <label

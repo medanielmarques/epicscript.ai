@@ -31,10 +31,15 @@ const LoadingMark = Mark.create({
   },
 })
 
-export function useScriptEditor(
-  initialContent: string = "<p>Start writing</p>",
-  isReadOnly: boolean = false,
-) {
+export function useScriptEditor({
+  initialContent = "<p>Start writing</p>",
+  isReadOnly = false,
+  isScriptLoading = true,
+}: {
+  initialContent?: string
+  isReadOnly?: boolean
+  isScriptLoading?: boolean
+}) {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
@@ -55,8 +60,8 @@ export function useScriptEditor(
           "prose prose-lg dark:prose-invert [&_ol]:list-decimal [&_ul]:list-disc max-w-[800px] w-[800px] mx-auto focus:outline-none min-h-screen py-6",
       },
     },
-    autofocus: !isReadOnly,
-    editable: !isReadOnly,
+    autofocus: !isReadOnly && !isScriptLoading,
+    editable: !isReadOnly && !isScriptLoading,
     parseOptions: {
       preserveWhitespace: "full",
     },

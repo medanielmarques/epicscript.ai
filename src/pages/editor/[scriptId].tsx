@@ -21,7 +21,7 @@ export default function EditorPage() {
 
   const {
     data: script,
-    isLoading,
+    isLoading: isScriptLoading,
     error,
   } = api.script.get.useQuery(
     {
@@ -38,10 +38,14 @@ export default function EditorPage() {
     if (error) {
       router.replace("/scripts/folder/home")
     }
-  }, [script, isLoading, router, scriptId, error])
+  }, [script, isScriptLoading, router, scriptId, error])
 
   const isReadOnly = script?.userId !== session?.user.id
-  const editor = useScriptEditor("<p>Start writing</p>", isReadOnly)
+  const editor = useScriptEditor({
+    initialContent: "<p>Start writing</p>",
+    isReadOnly,
+    isScriptLoading,
+  })
   const {
     isVisible,
     isLoading: isSuggestionsLoading,
@@ -65,9 +69,6 @@ export default function EditorPage() {
   })
 
   useParagraphAnalysis(editor, scriptId)
-
-  // Don't render anything while loading or if script doesn't exist
-  if (isLoading || !script) return null
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">

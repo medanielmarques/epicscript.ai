@@ -72,7 +72,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
 
   const { data: chats } = api.chat.list.useQuery(
     { scriptId },
-    { refetchOnWindowFocus: false },
+    { refetchOnWindowFocus: false, enabled: !!scriptId },
   )
 
   const { data: currentChatData } = api.chat.get.useQuery(

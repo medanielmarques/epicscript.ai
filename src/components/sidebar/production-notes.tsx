@@ -62,7 +62,7 @@ export function ProductionNotes({ editor }: { editor: Editor | null }) {
   }
 
   return (
-    <div className="flex h-screen w-[520px] flex-col bg-background">
+    <div className="flex h-screen w-full flex-col bg-background sm:w-[520px]">
       <div className="flex items-center justify-between gap-4 border-b p-4">
         <p className="text-center text-sm text-muted-foreground">
           Production notes for you and your team
@@ -114,7 +114,7 @@ export function ProductionNotes({ editor }: { editor: Editor | null }) {
           <Button
             variant="outline"
             size="sm"
-            className="w-96"
+            className="w-full sm:w-96"
             onClick={handleUpsertProductionNotes}
             disabled={isPendingUpsertProductionNotes}
           >

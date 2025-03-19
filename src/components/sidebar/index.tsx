@@ -2,6 +2,7 @@ import { Chat } from "@/components/sidebar/chat"
 import { ProductionNotes } from "@/components/sidebar/production-notes"
 import { ScriptWriter } from "@/components/sidebar/script-writer"
 import { Button } from "@/components/ui/button"
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { useScriptId } from "@/hooks/use-script-id"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
@@ -18,20 +19,24 @@ import { useEffect, useState } from "react"
 type Tab = {
   id: "chat" | "script-writer" | "production-notes"
   name: string
+  mobileName: "Research" | "Writer" | "Notes"
 }
 
 const TABS: Tab[] = [
   {
     id: "chat",
     name: "AI Research",
+    mobileName: "Research",
   },
   {
     id: "script-writer",
     name: "Script Writer",
+    mobileName: "Writer",
   },
   {
     id: "production-notes",
     name: "Production Notes",
+    mobileName: "Notes",
   },
 ]
 
@@ -50,6 +55,7 @@ export function Sidebar({
 
   const [activeTab, setActiveTab] = useState<Tab["id"]>(initialActiveTab)
   const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
+  const [isSheetOpen, setIsSheetOpen] = useState(false)
 
   const scriptId = useScriptId()
 
@@ -85,15 +91,18 @@ export function Sidebar({
     }
   }, [script, initialCollapsed])
 
-  return (
+  const sidebarContent = (
     <div
       className={cn(
-        "flex w-[520px] max-w-[520px] justify-center",
+        "flex w-full justify-center sm:w-[520px] sm:max-w-[520px]",
         isCollapsed && "w-8 sm:w-16",
       )}
     >
       <div
-        className={cn("flex-col border-l", isCollapsed && "flex border-none")}
+        className={cn(
+          "flex-col border-l-0 sm:border-l",
+          isCollapsed && "flex border-none",
+        )}
       >
         <div
           className={cn(
@@ -105,7 +114,7 @@ export function Sidebar({
             variant="ghost"
             size="icon"
             onClick={handleToggleSidebar}
-            className="rounded-full text-gray-500 dark:text-gray-400"
+            className="hidden rounded-full text-gray-500 dark:text-gray-400 sm:block"
           >
             {isCollapsed ? (
               <ChevronsLeft className="size-5" />
@@ -129,13 +138,14 @@ export function Sidebar({
                 size="default"
                 onClick={() => handleTabClick(tab.id)}
                 className={cn(
-                  "flex h-9 items-center gap-2 text-sm",
+                  "flex h-9 items-center gap-2 text-xs sm:text-sm",
                   activeTab === tab.id &&
                     "py-0 font-bold text-black hover:text-black dark:text-white",
                 )}
               >
                 <SidebarIcon tab={tab} active={activeTab === tab.id} />
-                {tab.name}
+                <span className="hidden sm:block">{tab.name}</span>
+                <span className="block sm:hidden">{tab.mobileName}</span>
               </Button>
             ))}
           </div>
@@ -144,6 +154,37 @@ export function Sidebar({
         {!isCollapsed && getSidebarComponent(activeTab, editor)}
       </div>
     </div>
+  )
+
+  // Mobile version using Sheet
+  const mobileContent = (
+    <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+      <SheetTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="rounded-full text-gray-500 dark:text-gray-400 md:hidden"
+        >
+          <ChevronsLeft className="size-5" />
+        </Button>
+      </SheetTrigger>
+      <SheetContent
+        side="right"
+        className="w-[90%] max-w-[520px] p-0 sm:w-[520px]"
+      >
+        {sidebarContent}
+      </SheetContent>
+    </Sheet>
+  )
+
+  // Desktop version
+  const desktopContent = <div className="hidden md:block">{sidebarContent}</div>
+
+  return (
+    <>
+      {mobileContent}
+      {desktopContent}
+    </>
   )
 }
 

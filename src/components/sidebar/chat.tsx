@@ -239,7 +239,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
     chat?.userTopicsSummary && chat.userTopicsSummary.length > 0
 
   return (
-    <div className="flex h-full w-[520px] flex-col">
+    <div className="flex h-full w-full flex-col sm:w-[520px] sm:max-w-[520px]">
       <div className="flex items-center justify-between py-2">
         <Popover>
           <PopoverTrigger asChild>
@@ -247,7 +247,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
               <GalleryVerticalEnd className="h-4 w-4" /> Chats
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-80 px-0">
+          <PopoverContent className="w-full px-0">
             <div className="space-y-4">
               <div className="flex items-center justify-between pl-4 pr-2">
                 <p className="font-semibold">All Chats</p>
@@ -325,7 +325,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
             editor={editor}
             isLoading={isLoading}
           />
-          <div className="flex gap-2 p-4">
+          <div className="flex gap-2 py-2 sm:p-4">
             <Input
               placeholder="How old was Gandalf when he died?"
               value={message}
@@ -405,12 +405,12 @@ function ChatItem({
           value={editingTitle}
           onChange={(e) => onEditingTitleChange(e.target.value)}
           onKeyDown={(e) => onEditKeyDown(e, chat)}
-          className="h-7 w-[240px]"
+          className="h-7 w-full sm:w-[240px]"
           onClick={(e) => e.stopPropagation()}
           autoFocus
         />
       ) : (
-        <span className="max-w-[240px] truncate font-medium text-gray-700 dark:text-neutral-200">
+        <span className="max-w-full truncate font-medium text-gray-700 dark:text-neutral-200 sm:max-w-[240px]">
           {chat.title}
         </span>
       )}

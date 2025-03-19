@@ -185,11 +185,11 @@ export function ScriptQuestions({
   }
 
   return (
-    <div className="w-lg max-w-md">
+    <div className="w-full max-w-[320px] flex-col sm:w-[520px] sm:max-w-lg">
       <div className="mb-4">
         <Button
           variant="ghost"
-          className="gap-1"
+          className="gap-1 py-0"
           onClick={handleChangeShowQuestions}
         >
           <ChevronLeft className="h-4 w-4" /> Back

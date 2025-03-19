@@ -52,7 +52,10 @@ export function QuestionCard({
   }, [isExpanded])
 
   return (
-    <Card className={cn("w-sm", className)} data-testid="question-card">
+    <Card
+      className={cn("w-[320px] max-w-[320px] sm:w-full sm:max-w-md", className)}
+      data-testid="question-card"
+    >
       <Collapsible open={isExpanded} onOpenChange={onToggleExpand}>
         <CollapsibleTrigger asChild>
           <CardHeader className="flex cursor-pointer px-4 py-3">
@@ -150,7 +153,7 @@ export function QuestionCard({
               {isLoading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : isLast ? (
-                "Generate"
+                "Generate script"
               ) : (
                 "Next"
               )}

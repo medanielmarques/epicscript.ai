@@ -32,13 +32,9 @@ const LoadingMark = Mark.create({
 })
 
 export function useScriptEditor({
-  initialContent = "<p>Start writing</p>",
   isReadOnly = false,
-  isScriptLoading = true,
 }: {
-  initialContent?: string
   isReadOnly?: boolean
-  isScriptLoading?: boolean
 }) {
   const editor = useEditor({
     extensions: [
@@ -53,7 +49,6 @@ export function useScriptEditor({
       Underline,
       LoadingMark,
     ] as Extension[],
-    content: initialContent,
     editorProps: {
       attributes: {
         class:
@@ -68,7 +63,6 @@ export function useScriptEditor({
     immediatelyRender: false,
   })
 
-  // Atualiza a propriedade editable do editor quando isEditable mudar
   useEffect(() => {
     if (editor) {
       editor.setEditable(!isReadOnly)

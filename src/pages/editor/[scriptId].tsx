@@ -1,6 +1,5 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { Header } from "@/components/editor/header"
-import { ScriptAssistantBar } from "@/components/editor/script-assistant-bar"
 import { SuggestionMenu } from "@/components/editor/suggestion-menu"
 import { WordCount } from "@/components/editor/word-count"
 import { Sidebar } from "@/components/sidebar"
@@ -41,11 +40,7 @@ export default function EditorPage() {
   }, [script, isScriptLoading, router, scriptId, error])
 
   const isReadOnly = script?.userId !== session?.user.id
-  const editor = useScriptEditor({
-    initialContent: "<p>Start writing</p>",
-    isReadOnly,
-    isScriptLoading,
-  })
+  const editor = useScriptEditor({ isReadOnly })
   const {
     isVisible,
     isLoading: isSuggestionsLoading,
@@ -57,7 +52,11 @@ export default function EditorPage() {
 
   useEffect(() => {
     if (editor && script?.content) {
-      editor.commands.setContent(script.content)
+      editor
+        .chain()
+        .setMeta("addToHistory", false)
+        .insertContent(script.content)
+        .run()
     }
   }, [editor, script?.content])
 

@@ -89,7 +89,7 @@ export function Sidebar({
     <div
       className={cn(
         "flex w-[520px] max-w-[520px] justify-center",
-        isCollapsed && "w-16",
+        isCollapsed && "w-8 sm:w-16",
       )}
     >
       <div

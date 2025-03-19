@@ -60,8 +60,8 @@ export function useScriptEditor({
           "prose prose-lg dark:prose-invert [&_ol]:list-decimal [&_ul]:list-disc max-w-[800px] w-[800px] mx-auto focus:outline-none min-h-screen py-6",
       },
     },
-    autofocus: !isReadOnly && !isScriptLoading,
-    editable: !isReadOnly && !isScriptLoading,
+    autofocus: false,
+    editable: false,
     parseOptions: {
       preserveWhitespace: "full",
     },
@@ -72,6 +72,7 @@ export function useScriptEditor({
   useEffect(() => {
     if (editor) {
       editor.setEditable(!isReadOnly)
+      editor.setOptions({ autofocus: !isReadOnly })
     }
   }, [editor, isReadOnly])
 

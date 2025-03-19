@@ -39,7 +39,7 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
 
   return (
     <div className="border-b bg-background">
-      <div className="px-6 py-2">
+      <div className="px-2 py-2 sm:px-6">
         <div className="flex items-center justify-between">
           <div className="flex w-full max-w-md items-center gap-2">
             <input
@@ -54,7 +54,7 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
             />
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             {!isReadOnly && (
               <>
                 <Button
@@ -73,7 +73,10 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
                   data-testid="toggle-public"
                 >
                   <Share2 className="mr-2 h-4 w-4" />
-                  {script?.isPublic ? "Make Private" : "Make Public"}
+                  <div className="flex items-center gap-1">
+                    <span className="hidden sm:block">Make</span>
+                    {script?.isPublic ? "Private" : "Public"}
+                  </div>
                 </Button>
               </>
             )}

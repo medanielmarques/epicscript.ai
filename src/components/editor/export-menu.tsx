@@ -48,7 +48,7 @@ export function ExportMenu({ editor, title }: ExportMenuProps) {
       <DropdownMenuTrigger asChild>
         <Button data-testid="export-menu-trigger" variant="ghost" size="sm">
           <Download className="mr-2 h-4 w-4" />
-          Export
+          <span className="hidden sm:block">Export</span>
         </Button>
       </DropdownMenuTrigger>
 

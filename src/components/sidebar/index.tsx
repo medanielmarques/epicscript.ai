@@ -94,8 +94,8 @@ export function Sidebar({
   const sidebarContent = (
     <div
       className={cn(
-        "flex w-full justify-center sm:w-[520px] sm:max-w-[520px]",
-        isCollapsed && "w-8 sm:w-16",
+        "flex w-full justify-center xl:w-[520px] xl:max-w-[520px]",
+        isCollapsed && "w-12 max-w-12 xl:max-w-12",
       )}
     >
       <div
@@ -114,7 +114,7 @@ export function Sidebar({
             variant="ghost"
             size="icon"
             onClick={handleToggleSidebar}
-            className="hidden rounded-full text-gray-500 dark:text-gray-400 sm:block"
+            className="hidden rounded-full text-gray-500 dark:text-gray-400 sm:flex"
           >
             {isCollapsed ? (
               <ChevronsLeft className="size-5" />

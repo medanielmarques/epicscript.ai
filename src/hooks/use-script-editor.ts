@@ -52,7 +52,7 @@ export function useScriptEditor({
     editorProps: {
       attributes: {
         class:
-          "prose prose-lg dark:prose-invert [&_ol]:list-decimal text-base sm:text-lg [&_ul]:list-disc max-w-[800px] w-fit lg:w-[800px] mx-auto focus:outline-none min-h-screen py-6 px-2 sm:px-6",
+          "prose prose-lg dark:prose-invert [&_ol]:list-decimal text-base sm:text-lg [&_ul]:list-disc max-w-[800px] w-fit  mx-auto focus:outline-none min-h-screen py-6 px-2 sm:px-6",
       },
     },
     autofocus: false,

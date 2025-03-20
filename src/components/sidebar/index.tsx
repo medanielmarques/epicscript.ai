@@ -163,7 +163,7 @@ export function Sidebar({
         <Button
           variant="ghost"
           size="icon"
-          className="rounded-full text-gray-500 dark:text-gray-400 md:hidden"
+          className="rounded-full text-gray-500 dark:text-gray-400 xl:hidden"
         >
           <ChevronsLeft className="size-5" />
         </Button>
@@ -178,7 +178,7 @@ export function Sidebar({
   )
 
   // Desktop version
-  const desktopContent = <div className="hidden md:block">{sidebarContent}</div>
+  const desktopContent = <div className="hidden xl:block">{sidebarContent}</div>
 
   return (
     <>

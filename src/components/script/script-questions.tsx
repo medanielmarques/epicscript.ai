@@ -185,7 +185,7 @@ export function ScriptQuestions({
   }
 
   return (
-    <div className="w-full max-w-[320px] flex-col sm:w-[520px] sm:max-w-lg">
+    <div className="flex w-full max-w-[320px] flex-col sm:w-[520px] sm:max-w-lg">
       <div className="mb-4">
         <Button
           variant="ghost"

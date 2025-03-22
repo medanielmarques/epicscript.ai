@@ -241,13 +241,13 @@ export function Chat({ editor }: { editor: Editor | null }) {
   return (
     <div className="flex h-full w-full flex-col sm:w-[520px] sm:max-w-[520px]">
       <div className="flex items-center justify-between py-2">
-        <Popover>
+        <Popover modal>
           <PopoverTrigger asChild>
             <Button variant="ghost" className="gap-2">
               <GalleryVerticalEnd className="h-4 w-4" /> Chats
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-full px-0 sm:w-full">
+          <PopoverContent className="w-60 px-0 sm:w-72 sm:max-w-[300px]">
             <div className="space-y-4">
               <div className="flex items-center justify-between pl-4 pr-2">
                 <p className="font-semibold">All Chats</p>

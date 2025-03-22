@@ -165,7 +165,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
   api.chat.sendMessage.useSubscription(
     { chatId: currentChatId ?? "", content: pendingMessage },
     {
-      enabled: isStreamingMessage,
+      enabled: isStreamingMessage && Boolean(pendingMessage),
       onData(data: { content: string; done: boolean }) {
         if (!data.done) {
           appendToStreamingMessage(data.content)
@@ -565,7 +565,7 @@ function MessageList({
   }, [messages, streamingMessage])
 
   return (
-    <ScrollArea ref={scrollAreaRef} className="h-[calc(100vh-15.5rem)]">
+    <ScrollArea ref={scrollAreaRef} className="h-[calc(100vh-12rem)]">
       <div className="space-y-4 p-4">
         {messages.length > 0 ? (
           messages.map((msg) => (

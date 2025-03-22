@@ -54,7 +54,7 @@ export const chatRouter = createTRPCRouter({
     .input(
       z.object({
         chatId: z.string(),
-        content: z.string(),
+        content: z.string().min(1, "Message content cannot be empty"),
         context: z.record(z.any()).optional(),
       }),
     )
@@ -65,7 +65,9 @@ export const chatRouter = createTRPCRouter({
         const promise = sendMessage({
           ...input,
           onToken: (token: string) => {
-            emit.next({ content: token, done: false })
+            if (token) {
+              emit.next({ content: token, done: false })
+            }
           },
         })
 

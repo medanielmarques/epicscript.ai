@@ -247,7 +247,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
               <GalleryVerticalEnd className="h-4 w-4" /> Chats
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-60 px-0 sm:w-72 sm:max-w-[300px]">
+          <PopoverContent className="w-full px-0 sm:w-full">
             <div className="space-y-4">
               <div className="flex items-center justify-between pl-4 pr-2">
                 <p className="font-semibold">All Chats</p>

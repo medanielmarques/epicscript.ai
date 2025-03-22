@@ -95,8 +95,10 @@ export function Sidebar({
   const sidebarContent = (
     <div
       className={cn(
-        "flex w-full justify-center xl:w-[520px] xl:max-w-[520px]",
-        isSidebarCollapsed && "w-12 max-w-12 xl:max-w-12",
+        "flex w-full justify-center md:w-[520px] md:max-w-[520px]",
+        isSidebarCollapsed &&
+          !isMobileSidebarOpen &&
+          "w-12 max-w-12 xl:max-w-12",
       )}
     >
       <div
@@ -112,23 +114,25 @@ export function Sidebar({
               "flex flex-col items-center gap-2 bg-background p-2",
           )}
         >
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={handleToggleSidebar}
-            className="hidden rounded-full text-gray-500 dark:text-gray-400 sm:flex"
-          >
-            {isSidebarCollapsed ? (
-              <ChevronsLeft className="size-5" />
-            ) : (
-              <ChevronsRight className="size-5" />
-            )}
-          </Button>
+          {!isMobileSidebarOpen && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleToggleSidebar}
+              className="hidden rounded-full text-gray-500 dark:text-gray-400 sm:flex"
+            >
+              {isSidebarCollapsed ? (
+                <ChevronsLeft className="size-5" />
+              ) : (
+                <ChevronsRight className="size-5" />
+              )}
+            </Button>
+          )}
 
           <div
             className={cn(
               "flex w-full items-center justify-center",
-              isSidebarCollapsed && "hidden",
+              isSidebarCollapsed && !isMobileSidebarOpen && "hidden",
             )}
           >
             {TABS.filter((tab) =>
@@ -153,7 +157,8 @@ export function Sidebar({
           </div>
         </div>
 
-        {!isSidebarCollapsed && getSidebarComponent(activeTab, editor)}
+        {(!isSidebarCollapsed || isMobileSidebarOpen) &&
+          getSidebarComponent(activeTab, editor)}
       </div>
     </div>
   )
@@ -184,7 +189,7 @@ export function Sidebar({
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-[90%] max-w-[520px] p-0 sm:w-[520px]"
+        className="w-[90%] max-w-[520px] p-0 sm:w-[520px] sm:max-w-[520px]"
       >
         {sidebarContent}
       </SheetContent>

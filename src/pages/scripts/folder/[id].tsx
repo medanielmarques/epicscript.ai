@@ -38,47 +38,13 @@ export default function ScriptsFoldersPage() {
     onSuccess: (script) => router.push(`/editor/${script.id}`),
   })
 
-  const updateScriptMutation = api.script.update.useMutation({
-    onSuccess: () => {
-      void refetchFolderContent()
-    },
-  })
-
   const createFolderMutation = api.folders.create.useMutation({
     onSuccess: () => {
       void refetchFolderContent()
     },
   })
 
-  const updateFolderMutation = api.folders.update.useMutation({
-    onSuccess: () => {
-      void refetchFolderContent()
-    },
-  })
-
-  const deleteFolderMutation = api.folders.delete.useMutation({
-    onSuccess: () => {
-      void refetchFolderContent()
-    },
-  })
-
-  const deleteScriptMutation = api.script.delete.useMutation({
-    onSuccess: () => {
-      void refetchFolderContent()
-    },
-  })
-
-  const updateScriptStatusMutation = api.script.update.useMutation({
-    onSuccess: () => {
-      void refetchFolderContent()
-    },
-  })
-
   const utils = api.useContext()
-
-  const handleScriptClick = (scriptId: string) => {
-    router.push(`/editor/${scriptId}`)
-  }
 
   const handleCreateScript = () => {
     createScriptMutation.mutate({
@@ -91,48 +57,6 @@ export default function ScriptsFoldersPage() {
     createFolderMutation.mutate({
       name: "New Folder",
       parentId: folderId,
-    })
-  }
-
-  const handleRename = (
-    id: string,
-    type: "folder" | "script",
-    currentName: string,
-  ) => {
-    const newName = window.prompt("Enter new name", currentName)
-    if (!newName) return
-
-    if (type === "folder") {
-      updateFolderMutation.mutate({
-        id,
-        name: newName,
-      })
-    } else {
-      updateScriptMutation.mutate({
-        id,
-        title: newName,
-      })
-    }
-  }
-
-  const handleDelete = async (id: string, type: "folder" | "script") => {
-    if (!window.confirm("Are you sure you want to delete this item?")) return
-
-    if (type === "folder") {
-      await deleteFolderMutation.mutateAsync({
-        id,
-      })
-    } else {
-      await deleteScriptMutation.mutateAsync({
-        id,
-      })
-    }
-  }
-
-  const handleStatusChange = (scriptId: string, status: string) => {
-    updateScriptStatusMutation.mutate({
-      id: scriptId,
-      status,
     })
   }
 

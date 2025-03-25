@@ -565,7 +565,10 @@ function MessageList({
   }, [messages, streamingMessage])
 
   return (
-    <ScrollArea ref={scrollAreaRef} className="h-[calc(100vh-12rem)]">
+    <ScrollArea
+      ref={scrollAreaRef}
+      className="h-[calc(100vh-12rem)] xl:h-[calc(100vh-15.5rem)]"
+    >
       <div className="space-y-4 p-4">
         {messages.length > 0 ? (
           messages.map((msg) => (

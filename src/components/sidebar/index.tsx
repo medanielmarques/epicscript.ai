@@ -86,6 +86,18 @@ export function Sidebar({
     })
   }
 
+  const handleChangeMobileSidebar = () => {
+    const isMobileSidebarCollapsed = !isMobileSidebarOpen
+
+    setIsMobileSidebarOpen(isMobileSidebarCollapsed)
+    setIsSidebarCollapsed(isMobileSidebarCollapsed)
+
+    updateScriptMutation.mutate({
+      id: scriptId,
+      isSidebarCollapsed: isMobileSidebarCollapsed,
+    })
+  }
+
   useEffect(() => {
     if (script) {
       setIsSidebarCollapsed(script.isSidebarCollapsed ?? initialCollapsed)
@@ -93,6 +105,50 @@ export function Sidebar({
   }, [script, initialCollapsed])
 
   const sidebarContent = (
+    <SidebarContent
+      isSidebarCollapsed={isSidebarCollapsed}
+      isMobileSidebarOpen={isMobileSidebarOpen}
+      handleToggleSidebar={handleToggleSidebar}
+      handleTabClick={handleTabClick}
+      activeTab={activeTab}
+      editor={editor}
+      isReadOnly={isReadOnly}
+    />
+  )
+
+  return (
+    <>
+      <MobileSidebar
+        isMobileSidebarOpen={isMobileSidebarOpen}
+        handleChangeMobileSidebar={handleChangeMobileSidebar}
+        sidebarContent={sidebarContent}
+      />
+
+      <DesktopSidebar sidebarContent={sidebarContent} />
+    </>
+  )
+}
+
+type SidebarContentProps = {
+  isSidebarCollapsed: boolean
+  isMobileSidebarOpen: boolean
+  handleToggleSidebar: () => void
+  handleTabClick: (tabId: Tab["id"]) => void
+  activeTab: Tab["id"]
+  editor: Editor | null
+  isReadOnly: boolean
+}
+
+function SidebarContent({
+  isSidebarCollapsed,
+  isMobileSidebarOpen,
+  handleToggleSidebar,
+  handleTabClick,
+  activeTab,
+  editor,
+  isReadOnly,
+}: SidebarContentProps) {
+  return (
     <div
       className={cn(
         "flex w-full justify-center md:w-[520px] md:max-w-[520px]",
@@ -162,21 +218,20 @@ export function Sidebar({
       </div>
     </div>
   )
+}
 
-  const handleChangeMobileSidebar = () => {
-    const isMobileSidebarCollapsed = !isMobileSidebarOpen
+type MobileSidebarProps = {
+  isMobileSidebarOpen: boolean
+  handleChangeMobileSidebar: () => void
+  sidebarContent: React.ReactNode
+}
 
-    setIsMobileSidebarOpen(isMobileSidebarCollapsed)
-    setIsSidebarCollapsed(isMobileSidebarCollapsed)
-
-    updateScriptMutation.mutate({
-      id: scriptId,
-      isSidebarCollapsed: isMobileSidebarCollapsed,
-    })
-  }
-
-  // Mobile version using Sheet
-  const mobileContent = (
+function MobileSidebar({
+  isMobileSidebarOpen,
+  handleChangeMobileSidebar,
+  sidebarContent,
+}: MobileSidebarProps) {
+  return (
     <Sheet open={isMobileSidebarOpen} onOpenChange={handleChangeMobileSidebar}>
       <SheetTrigger asChild>
         <Button
@@ -195,16 +250,14 @@ export function Sidebar({
       </SheetContent>
     </Sheet>
   )
+}
 
-  // Desktop version
-  const desktopContent = <div className="hidden xl:block">{sidebarContent}</div>
+type DesktopSidebarProps = {
+  sidebarContent: React.ReactNode
+}
 
-  return (
-    <>
-      {mobileContent}
-      {desktopContent}
-    </>
-  )
+function DesktopSidebar({ sidebarContent }: DesktopSidebarProps) {
+  return <div className="hidden xl:block">{sidebarContent}</div>
 }
 
 function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {

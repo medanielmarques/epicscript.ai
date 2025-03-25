@@ -151,21 +151,21 @@ export default function ScriptsFoldersPage() {
             ))}
           </Breadcrumb>
 
-          <div className="flex w-full items-center justify-between">
-            <div>
+          <div className="flex w-full flex-col items-center justify-between gap-4 sm:flex-row">
+            <div className="w-full max-w-xl">
               <Input
                 placeholder="Search scripts and folders..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="max-w-xl"
+                className="w-full text-xs sm:text-sm"
               />
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex w-full items-center gap-3">
               <Button
                 variant="outline"
                 onClick={handleCreateFolder}
-                className="flex items-center gap-2"
+                className="flex w-full max-w-full items-center gap-2 text-xs sm:max-w-40 sm:text-sm"
                 disabled={createFolderMutation.isPending}
               >
                 {createFolderMutation.isPending ? (
@@ -178,7 +178,7 @@ export default function ScriptsFoldersPage() {
               <Button
                 data-testid="create-script-button"
                 onClick={handleCreateScript}
-                className="flex items-center gap-2"
+                className="flex w-full max-w-full items-center gap-2 text-xs sm:max-w-40 sm:text-sm"
                 disabled={createScriptMutation.isPending}
               >
                 {createScriptMutation.isPending ? (

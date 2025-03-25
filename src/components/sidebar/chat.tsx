@@ -567,19 +567,19 @@ function MessageList({
   return (
     <ScrollArea
       ref={scrollAreaRef}
-      className="h-[calc(100vh-12rem)] xl:h-[calc(100vh-15.5rem)]"
+      className="h-[calc(100vh-12rem)] w-[320px] sm:w-[520px] xl:h-[calc(100vh-15.5rem)]"
     >
       <div className="space-y-4 p-4">
         {messages.length > 0 ? (
           messages.map((msg) => (
             <div
               key={msg.id}
-              className={`flex ${
+              className={`flex w-[300px] sm:w-[490px] ${
                 msg.role === "assistant" ? "justify-start" : "justify-end"
               }`}
             >
               <div
-                className={`flex flex-col gap-4 rounded-lg px-4 py-2 ${
+                className={`flex w-fit max-w-[85%] flex-col gap-4 whitespace-pre-wrap break-words rounded-lg px-4 py-2 ${
                   msg.role === "assistant"
                     ? "bg-secondary text-secondary-foreground"
                     : "bg-primary text-primary-foreground"

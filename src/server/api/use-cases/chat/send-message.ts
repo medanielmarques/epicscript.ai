@@ -52,7 +52,8 @@ export async function sendMessage({
     if (env.NODE_ENV === "development") {
       await new Promise((resolve) => setTimeout(resolve, 2000))
 
-      const mockedMessage = "Mocked assistant message"
+      const mockedMessage =
+        "Mocked assistant message. Mocked assistant message. Mocked assistant message. Mocked assistant message. Mocked assistant message. Mocked assistant message"
       onToken(mockedMessage)
 
       await db.insert(messages).values({

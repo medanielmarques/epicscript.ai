@@ -2,7 +2,13 @@ import { Chat } from "@/components/sidebar/chat"
 import { ProductionNotes } from "@/components/sidebar/production-notes"
 import { ScriptWriter } from "@/components/sidebar/script-writer"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { useScriptId } from "@/hooks/use-script-id"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
@@ -246,6 +252,8 @@ function MobileSidebar({
         side="right"
         className="w-[90%] max-w-[520px] p-0 sm:w-[520px] sm:max-w-[520px]"
       >
+        <SheetDescription className="sr-only">Sidebar</SheetDescription>
+        <SheetTitle className="sr-only">Sidebar</SheetTitle>
         {sidebarContent}
       </SheetContent>
     </Sheet>

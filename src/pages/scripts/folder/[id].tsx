@@ -161,7 +161,7 @@ export default function ScriptsFoldersPage() {
               />
             </div>
 
-            <div className="flex w-full items-center gap-3">
+            <div className="flex w-full max-w-[366px] items-center gap-3 sm:max-w-[332px]">
               <Button
                 variant="outline"
                 onClick={handleCreateFolder}

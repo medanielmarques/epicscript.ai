@@ -14,6 +14,12 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { getRelativeTime } from "@/lib/get-relative-date"
 import { cn } from "@/lib/utils"
 import { useChatStore } from "@/store/chat"
@@ -66,12 +72,12 @@ export function Chat({ editor }: { editor: Editor | null }) {
 
   const { data: chats } = api.chat.list.useQuery(
     { scriptId },
-    { refetchOnWindowFocus: false },
+    { refetchOnWindowFocus: false, enabled: !!scriptId },
   )
 
   const { data: currentChatData } = api.chat.get.useQuery(
     { id: currentChatId ?? "" },
-    { enabled: !!currentChatId },
+    { enabled: !!currentChatId, refetchOnWindowFocus: false },
   )
 
   useEffect(() => {
@@ -80,6 +86,24 @@ export function Chat({ editor }: { editor: Editor | null }) {
       setMessages(currentChatData.messages as Message[])
     }
   }, [currentChatData, setChat, setMessages])
+
+  // Clear messages when scriptId changes
+  useEffect(() => {
+    setMessages([])
+    setChat(null)
+    setCurrentChatId(null)
+    clearStreamingMessage()
+    setIsStreamingMessage(false)
+    setIsLoading(false)
+  }, [
+    scriptId,
+    setMessages,
+    setChat,
+    setCurrentChatId,
+    clearStreamingMessage,
+    setIsStreamingMessage,
+    setIsLoading,
+  ])
 
   useEffect(() => {
     if (chats && !currentChatId && chats.length > 0) {
@@ -141,7 +165,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
   api.chat.sendMessage.useSubscription(
     { chatId: currentChatId ?? "", content: pendingMessage },
     {
-      enabled: isStreamingMessage,
+      enabled: isStreamingMessage && Boolean(pendingMessage),
       onData(data: { content: string; done: boolean }) {
         if (!data.done) {
           appendToStreamingMessage(data.content)
@@ -215,18 +239,19 @@ export function Chat({ editor }: { editor: Editor | null }) {
     chat?.userTopicsSummary && chat.userTopicsSummary.length > 0
 
   return (
-    <div className="flex h-full w-[500px] flex-col">
+    <div className="flex h-full w-full flex-col sm:w-[520px] sm:max-w-[520px]">
       <div className="flex items-center justify-between py-2">
-        <Popover>
+        <Popover modal>
           <PopoverTrigger asChild>
             <Button variant="ghost" className="gap-2">
               <GalleryVerticalEnd className="h-4 w-4" /> Chats
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-80 px-0">
+          <PopoverContent className="w-60 px-0 sm:w-72 sm:max-w-[300px]">
             <div className="space-y-4">
               <div className="flex items-center justify-between pl-4 pr-2">
                 <p className="font-semibold">All Chats</p>
+
                 <Button
                   variant="ghost"
                   size="sm"
@@ -259,18 +284,38 @@ export function Chat({ editor }: { editor: Editor | null }) {
           </PopoverContent>
         </Popover>
 
-        <Popover>
-          <PopoverTrigger asChild disabled={!shouldShowUserSummary}>
-            <Button variant="ghost" className="gap-2">
-              <FileText className="h-4 w-4" /> Chat summary
-            </Button>
-          </PopoverTrigger>
+        {shouldShowUserSummary ? (
+          <Popover>
+            <PopoverTrigger asChild disabled={!shouldShowUserSummary}>
+              <Button variant="ghost" className="gap-2">
+                <FileText className="h-4 w-4" /> Chat summary
+              </Button>
+            </PopoverTrigger>
 
-          <PopoverContent>
-            {shouldShowUserSummary &&
-              chat?.userTopicsSummary.map((item) => <li key={item}>{item}</li>)}
-          </PopoverContent>
-        </Popover>
+            <PopoverContent>
+              {shouldShowUserSummary &&
+                chat?.userTopicsSummary.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+            </PopoverContent>
+          </Popover>
+        ) : (
+          <TooltipProvider delayDuration={0}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div>
+                  <Button variant="ghost" className="gap-2" disabled>
+                    <FileText className="h-4 w-4" /> Chat summary
+                  </Button>
+                </div>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Chat summary will be available after a few more messages</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        )}
       </div>
 
       {currentChatId && (
@@ -281,7 +326,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
             editor={editor}
             isLoading={isLoading}
           />
-          <div className="flex gap-2 p-4">
+          <div className="flex gap-2 py-2 sm:p-4">
             <Input
               placeholder="How old was Gandalf when he died?"
               value={message}
@@ -361,12 +406,12 @@ function ChatItem({
           value={editingTitle}
           onChange={(e) => onEditingTitleChange(e.target.value)}
           onKeyDown={(e) => onEditKeyDown(e, chat)}
-          className="h-7 w-[240px]"
+          className="h-7 w-full sm:w-[240px]"
           onClick={(e) => e.stopPropagation()}
           autoFocus
         />
       ) : (
-        <span className="max-w-[240px] truncate font-medium text-gray-700 dark:text-neutral-200">
+        <span className="max-w-full truncate font-medium text-gray-700 dark:text-neutral-200 sm:max-w-[240px]">
           {chat.title}
         </span>
       )}
@@ -520,18 +565,21 @@ function MessageList({
   }, [messages, streamingMessage])
 
   return (
-    <ScrollArea ref={scrollAreaRef} className="h-[calc(100vh-15.5rem)]">
+    <ScrollArea
+      ref={scrollAreaRef}
+      className="h-[calc(100vh-12rem)] w-[320px] sm:w-[520px] xl:h-[calc(100vh-15.5rem)]"
+    >
       <div className="space-y-4 p-4">
         {messages.length > 0 ? (
           messages.map((msg) => (
             <div
               key={msg.id}
-              className={`flex ${
+              className={`flex w-[300px] sm:w-[490px] ${
                 msg.role === "assistant" ? "justify-start" : "justify-end"
               }`}
             >
               <div
-                className={`flex flex-col gap-4 rounded-lg px-4 py-2 ${
+                className={`flex w-fit max-w-[85%] flex-col gap-4 whitespace-pre-wrap break-words rounded-lg px-4 py-2 ${
                   msg.role === "assistant"
                     ? "bg-secondary text-secondary-foreground"
                     : "bg-primary text-primary-foreground"

@@ -39,22 +39,27 @@ export async function sendMessage({
 
     const { summary, lastMessages } = await messagesSummary({ chat })
 
-    await db.insert(messages).values({
-      chatId,
-      role: "user",
-      content: encrypt(content),
-      context,
-    })
+    // Save user message only if content is not empty
+    if (content) {
+      await db.insert(messages).values({
+        chatId,
+        role: "user",
+        content: encrypt(content),
+        context,
+      })
+    }
 
     if (env.NODE_ENV === "development") {
       await new Promise((resolve) => setTimeout(resolve, 2000))
 
-      onToken("Mocked assistant message")
+      const mockedMessage =
+        "Mocked assistant message. Mocked assistant message. Mocked assistant message. Mocked assistant message. Mocked assistant message. Mocked assistant message"
+      onToken(mockedMessage)
 
       await db.insert(messages).values({
         chatId,
         role: "assistant",
-        content: encrypt("Mocked assistant message"),
+        content: encrypt(mockedMessage),
       })
 
       return

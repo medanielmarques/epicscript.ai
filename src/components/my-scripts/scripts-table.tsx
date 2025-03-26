@@ -132,8 +132,12 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
                 <TableHeader>
                   <TableRow>
                     <TableHead>Name</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Last Modified</TableHead>
+                    <TableHead className="hidden sm:table-cell">
+                      Status
+                    </TableHead>
+                    <TableHead className="hidden md:table-cell">
+                      Last Modified
+                    </TableHead>
                     <TableHead className="w-[100px]"></TableHead>
                   </TableRow>
                 </TableHeader>
@@ -195,25 +199,25 @@ function TableRowItem({
                   onClick={() => onItemClick(item.id, item.itemType)}
                 >
                   {droppableProvided.placeholder}
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2 sm:gap-4">
                     <Folder className="size-[14px]" />
-                    {item.name}
+                    <span className="truncate">{item.name}</span>
                   </div>
                 </TableCell>
               )}
             </Droppable>
           ) : (
             <TableCell onClick={() => onItemClick(item.id, item.itemType)}>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 sm:gap-4">
                 <NotebookPen className="size-[14px]" />
-                {item.name}
+                <span className="truncate">{item.name}</span>
               </div>
             </TableCell>
           )}
 
           <StatusCell item={item} onStatusChange={onStatusChange} />
 
-          <TableCell>
+          <TableCell className="hidden md:table-cell">
             {item.updatedAt
               ? new Date(item.updatedAt).toLocaleDateString(
                   navigator.language,
@@ -240,29 +244,33 @@ function StatusCell({
   item: Item
   onStatusChange: (id: string, status: string) => void
 }) {
-  if (item.itemType !== "script") return <TableCell>-</TableCell>
+  if (item.itemType !== "script")
+    return <TableCell className="hidden sm:table-cell">-</TableCell>
 
   return (
-    <TableCell>
+    <TableCell className="hidden sm:table-cell">
       <Select
         defaultValue={item.status ?? "draft"}
         onValueChange={(value) => onStatusChange(item.id, value)}
       >
         <SelectTrigger
-          className={cn("w-[130px] border-none text-sm font-medium", {
-            "bg-gray-500/10 text-gray-600 dark:bg-gray-500/20 dark:text-gray-400":
-              item.status === "draft",
-            "bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400":
-              item.status === "reviewed",
-            "bg-green-500/10 text-green-600 dark:bg-green-500/20 dark:text-green-400":
-              item.status === "finished",
-            "bg-purple-500/10 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400":
-              item.status === "recorded",
-            "bg-orange-500/10 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400":
-              item.status === "edited",
-            "bg-teal-500/10 text-teal-600 dark:bg-teal-500/20 dark:text-teal-400":
-              item.status === "published",
-          })}
+          className={cn(
+            "w-[100px] border-none text-sm font-medium sm:w-[130px]",
+            {
+              "bg-gray-500/10 text-gray-600 dark:bg-gray-500/20 dark:text-gray-400":
+                item.status === "draft",
+              "bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400":
+                item.status === "reviewed",
+              "bg-green-500/10 text-green-600 dark:bg-green-500/20 dark:text-green-400":
+                item.status === "finished",
+              "bg-purple-500/10 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400":
+                item.status === "recorded",
+              "bg-orange-500/10 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400":
+                item.status === "edited",
+              "bg-teal-500/10 text-teal-600 dark:bg-teal-500/20 dark:text-teal-400":
+                item.status === "published",
+            },
+          )}
         >
           <SelectValue />
         </SelectTrigger>

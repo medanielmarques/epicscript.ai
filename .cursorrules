@@ -33,6 +33,7 @@ I wanna make Epic Script the goto app for content creation, working as an assist
 - If you are unsure about something, ask the user.
 - Never modify the original shadcn components under src/components/ui. If you need to change something, call the original component and modify it passing className prop.
 - Never remove comments from the code.
+- Never create components inside other components
 
 # About the user
 
@@ -71,4 +72,3 @@ I wanna make Epic Script the goto app for content creation, working as an assist
 - The design should be beautiful.
 - The design should be consistent.
 - Leverage shadcn components design as much as possible, don't reinvent the wheel. That means not changing the default styles of the components so much, only when it makes sense. Leverage shadcn ui components to do that, even if i dont have the component in the codebase yet, I'll install it if you in include one that is not in the codebase yet.
-- Don't worry about mobile design, focus on desktop first, because since this is a script writer, the user will write on desktop.

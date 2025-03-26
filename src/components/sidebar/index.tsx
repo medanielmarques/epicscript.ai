@@ -2,10 +2,17 @@ import { Chat } from "@/components/sidebar/chat"
 import { ProductionNotes } from "@/components/sidebar/production-notes"
 import { ScriptWriter } from "@/components/sidebar/script-writer"
 import { Button } from "@/components/ui/button"
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { useScriptId } from "@/hooks/use-script-id"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
-import { Editor } from "@tiptap/react"
+import { type Editor } from "@tiptap/react"
 import {
   ChevronsLeft,
   ChevronsRight,
@@ -18,20 +25,24 @@ import { useEffect, useState } from "react"
 type Tab = {
   id: "chat" | "script-writer" | "production-notes"
   name: string
+  mobileName: "Research" | "Writer" | "Notes"
 }
 
 const TABS: Tab[] = [
   {
     id: "chat",
     name: "AI Research",
+    mobileName: "Research",
   },
   {
     id: "script-writer",
     name: "Script Writer",
+    mobileName: "Writer",
   },
   {
     id: "production-notes",
-    name: "Notes",
+    name: "Production Notes",
+    mobileName: "Notes",
   },
 ]
 
@@ -49,7 +60,8 @@ export function Sidebar({
   const initialActiveTab = isReadOnly ? "production-notes" : "chat"
 
   const [activeTab, setActiveTab] = useState<Tab["id"]>(initialActiveTab)
-  const [isCollapsed, setIsCollapsed] = useState(initialCollapsed)
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(initialCollapsed)
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
 
   const scriptId = useScriptId()
 
@@ -66,58 +78,123 @@ export function Sidebar({
 
   function handleTabClick(tabId: Tab["id"]) {
     setActiveTab(tabId)
-    setIsCollapsed(false)
+    setIsSidebarCollapsed(false)
   }
 
   function handleToggleSidebar() {
-    const isSidebarCollapsed = !isCollapsed
+    const sidebarState = !isSidebarCollapsed
 
-    setIsCollapsed(isSidebarCollapsed)
+    setIsSidebarCollapsed(sidebarState)
+
     updateScriptMutation.mutate({
       id: scriptId,
-      isSidebarCollapsed,
+      isSidebarCollapsed: sidebarState,
+    })
+  }
+
+  const handleChangeMobileSidebar = () => {
+    const isMobileSidebarCollapsed = !isMobileSidebarOpen
+
+    setIsMobileSidebarOpen(isMobileSidebarCollapsed)
+    setIsSidebarCollapsed(isMobileSidebarCollapsed)
+
+    updateScriptMutation.mutate({
+      id: scriptId,
+      isSidebarCollapsed: isMobileSidebarCollapsed,
     })
   }
 
   useEffect(() => {
     if (script) {
-      setIsCollapsed(script.isSidebarCollapsed ?? initialCollapsed)
+      setIsSidebarCollapsed(script.isSidebarCollapsed ?? initialCollapsed)
     }
   }, [script, initialCollapsed])
 
+  const sidebarContent = (
+    <SidebarContent
+      isSidebarCollapsed={isSidebarCollapsed}
+      isMobileSidebarOpen={isMobileSidebarOpen}
+      handleToggleSidebar={handleToggleSidebar}
+      handleTabClick={handleTabClick}
+      activeTab={activeTab}
+      editor={editor}
+      isReadOnly={isReadOnly}
+    />
+  )
+
+  return (
+    <>
+      <MobileSidebar
+        isMobileSidebarOpen={isMobileSidebarOpen}
+        handleChangeMobileSidebar={handleChangeMobileSidebar}
+        sidebarContent={sidebarContent}
+      />
+
+      <DesktopSidebar sidebarContent={sidebarContent} />
+    </>
+  )
+}
+
+type SidebarContentProps = {
+  isSidebarCollapsed: boolean
+  isMobileSidebarOpen: boolean
+  handleToggleSidebar: () => void
+  handleTabClick: (tabId: Tab["id"]) => void
+  activeTab: Tab["id"]
+  editor: Editor | null
+  isReadOnly: boolean
+}
+
+function SidebarContent({
+  isSidebarCollapsed,
+  isMobileSidebarOpen,
+  handleToggleSidebar,
+  handleTabClick,
+  activeTab,
+  editor,
+  isReadOnly,
+}: SidebarContentProps) {
   return (
     <div
       className={cn(
-        "flex w-[500px] max-w-[500px] justify-center",
-        isCollapsed && "w-16",
+        "flex w-full justify-center md:w-[520px] md:max-w-[520px]",
+        isSidebarCollapsed &&
+          !isMobileSidebarOpen &&
+          "w-12 max-w-12 xl:max-w-12",
       )}
     >
       <div
-        className={cn("flex-col border-l", isCollapsed && "flex border-none")}
+        className={cn(
+          "flex-col border-l-0 sm:border-l",
+          isSidebarCollapsed && "flex border-none",
+        )}
       >
         <div
           className={cn(
             "flex items-center bg-background p-2",
-            isCollapsed && "flex flex-col items-center gap-2 bg-background p-2",
+            isSidebarCollapsed &&
+              "flex flex-col items-center gap-2 bg-background p-2",
           )}
         >
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={handleToggleSidebar}
-            className="rounded-full text-gray-500 dark:text-gray-400"
-          >
-            {isCollapsed ? (
-              <ChevronsLeft className="size-5" />
-            ) : (
-              <ChevronsRight className="size-5" />
-            )}
-          </Button>
+          {!isMobileSidebarOpen && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleToggleSidebar}
+              className="hidden rounded-full text-gray-500 dark:text-gray-400 sm:flex"
+            >
+              {isSidebarCollapsed ? (
+                <ChevronsLeft className="size-5" />
+              ) : (
+                <ChevronsRight className="size-5" />
+              )}
+            </Button>
+          )}
 
           <div
             className={cn(
-              "flex w-full items-center justify-center gap-2",
-              isCollapsed && "hidden",
+              "flex w-full items-center justify-center",
+              isSidebarCollapsed && !isMobileSidebarOpen && "hidden",
             )}
           >
             {TABS.filter((tab) =>
@@ -129,22 +206,66 @@ export function Sidebar({
                 size="default"
                 onClick={() => handleTabClick(tab.id)}
                 className={cn(
-                  "flex h-9 items-center gap-2 text-sm",
+                  "flex h-9 items-center gap-2 text-xs sm:text-sm",
                   activeTab === tab.id &&
                     "py-0 font-bold text-black hover:text-black dark:text-white",
                 )}
               >
                 <SidebarIcon tab={tab} active={activeTab === tab.id} />
-                {tab.name}
+                <span className="hidden sm:block">{tab.name}</span>
+                <span className="block sm:hidden">{tab.mobileName}</span>
               </Button>
             ))}
           </div>
         </div>
 
-        {!isCollapsed && getSidebarComponent(activeTab, editor)}
+        {(!isSidebarCollapsed || isMobileSidebarOpen) &&
+          getSidebarComponent(activeTab, editor)}
       </div>
     </div>
   )
+}
+
+type MobileSidebarProps = {
+  isMobileSidebarOpen: boolean
+  handleChangeMobileSidebar: () => void
+  sidebarContent: React.ReactNode
+}
+
+function MobileSidebar({
+  isMobileSidebarOpen,
+  handleChangeMobileSidebar,
+  sidebarContent,
+}: MobileSidebarProps) {
+  return (
+    <Sheet open={isMobileSidebarOpen} onOpenChange={handleChangeMobileSidebar}>
+      <SheetTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="rounded-full text-gray-500 dark:text-gray-400 xl:hidden"
+        >
+          <ChevronsLeft className="size-5" />
+        </Button>
+      </SheetTrigger>
+      <SheetContent
+        side="right"
+        className="w-[90%] max-w-[520px] p-0 sm:w-[520px] sm:max-w-[520px]"
+      >
+        <SheetDescription className="sr-only">Sidebar</SheetDescription>
+        <SheetTitle className="sr-only">Sidebar</SheetTitle>
+        {sidebarContent}
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+type DesktopSidebarProps = {
+  sidebarContent: React.ReactNode
+}
+
+function DesktopSidebar({ sidebarContent }: DesktopSidebarProps) {
+  return <div className="hidden xl:block">{sidebarContent}</div>
 }
 
 function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {

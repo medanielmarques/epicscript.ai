@@ -3,21 +3,17 @@ import { createPagesBrowserClient } from "@supabase/auth-helpers-nextjs"
 export const supabase = createPagesBrowserClient()
 
 function getBaseUrl() {
-  if (process.env.NEXT_PUBLIC_VERCEL_ENV === "preview") {
-    return `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
-  }
-
-  return process.env.NEXT_PUBLIC_BASE_URL || `https://${process.env.VERCEL_URL}`
+  return process.env.NEXT_PUBLIC_BASE_URL
 }
 
 export async function signInWithMagicLink(email: string) {
-  const baseUrl = getBaseUrl()
+  const redirectUrl = `${getBaseUrl()}/scripts/folder/home`
 
   await supabase.auth.signInWithOtp({
     email,
     options: {
       shouldCreateUser: true,
-      emailRedirectTo: baseUrl,
+      emailRedirectTo: redirectUrl,
     },
   })
 }

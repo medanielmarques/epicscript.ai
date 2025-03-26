@@ -106,7 +106,7 @@ export function ScriptQuestions({
     })
 
   const { writingStyle, handleChangeWritingStyle, handleChangeShowQuestions } =
-    useScriptContext(scriptId)
+    useScriptContext({ scriptId, editor })
 
   useEffect(() => {
     if (answers) {
@@ -185,22 +185,15 @@ export function ScriptQuestions({
   }
 
   return (
-    <div className="w-lg max-w-md">
-      <div className="mb-4 flex items-center gap-3">
+    <div className="flex w-full max-w-[320px] flex-col sm:w-[520px] sm:max-w-lg">
+      <div className="mb-4">
         <Button
           variant="ghost"
-          size="icon"
-          className=""
+          className="gap-1 py-0"
           onClick={handleChangeShowQuestions}
         >
-          <ChevronLeft className="h-4 w-4" />
+          <ChevronLeft className="h-4 w-4" /> Back
         </Button>
-
-        <WritingStyleSelect
-          value={writingStyle ?? "Default"}
-          onValueChange={handleChangeWritingStyle}
-          className="w-64"
-        />
       </div>
 
       <div className="space-y-2">

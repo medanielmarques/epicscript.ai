@@ -7,7 +7,6 @@ export const env = createEnv({
       .enum(["development", "test", "production"])
       .default("development"),
     DATABASE_URL: z.string(),
-    DATABASE_TOKEN: z.string().optional(),
 
     RESEND_API_KEY: z.string(),
 
@@ -43,7 +42,6 @@ export const env = createEnv({
   runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
     DATABASE_URL: process.env.DATABASE_URL,
-    DATABASE_TOKEN: process.env.DATABASE_TOKEN,
 
     RESEND_API_KEY: process.env.RESEND_API_KEY,
 

@@ -1,6 +1,5 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { Header } from "@/components/editor/header"
-import { ScriptAssistantBar } from "@/components/editor/script-assistant-bar"
 import { SuggestionMenu } from "@/components/editor/suggestion-menu"
 import { WordCount } from "@/components/editor/word-count"
 import { Sidebar } from "@/components/sidebar"
@@ -21,7 +20,7 @@ export default function EditorPage() {
 
   const {
     data: script,
-    isLoading,
+    isLoading: isScriptLoading,
     error,
   } = api.script.get.useQuery(
     {
@@ -38,10 +37,10 @@ export default function EditorPage() {
     if (error) {
       router.replace("/scripts/folder/home")
     }
-  }, [script, isLoading, router, scriptId, error])
+  }, [script, isScriptLoading, router, scriptId, error])
 
   const isReadOnly = script?.userId !== session?.user.id
-  const editor = useScriptEditor("<p>Start writing</p>", isReadOnly)
+  const editor = useScriptEditor({ isReadOnly })
   const {
     isVisible,
     isLoading: isSuggestionsLoading,
@@ -53,7 +52,11 @@ export default function EditorPage() {
 
   useEffect(() => {
     if (editor && script?.content) {
-      editor.commands.setContent(script.content)
+      editor
+        .chain()
+        .setMeta("addToHistory", false)
+        .insertContent(script.content)
+        .run()
     }
   }, [editor, script?.content])
 
@@ -65,9 +68,6 @@ export default function EditorPage() {
   })
 
   useParagraphAnalysis(editor, scriptId)
-
-  // Don't render anything while loading or if script doesn't exist
-  if (isLoading || !script) return null
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">

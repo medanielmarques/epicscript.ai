@@ -1,10 +1,23 @@
 import { ExportMenu } from "@/components/editor/export-menu"
 import { Button } from "@/components/ui/button"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { Script } from "@/types/script"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
-import { Share2 } from "lucide-react"
+import { Copy, Globe, Loader2, LockKeyhole, Menu, Share2 } from "lucide-react"
+import Link from "next/link"
 import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
 
@@ -32,14 +45,9 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
     }
   }, [script?.title])
 
-  const handleTogglePublic = () => {
-    if (!script?.id) return
-    updateScript({ id: script.id, isPublic: !script.isPublic })
-  }
-
   return (
     <div className="border-b bg-background">
-      <div className="px-6 py-2">
+      <div className="px-2 py-2 sm:px-6">
         <div className="flex items-center justify-between">
           <div className="flex w-full max-w-md items-center gap-2">
             <input
@@ -54,7 +62,39 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
             />
           </div>
 
-          <div className="flex items-center gap-2">
+          <Popover>
+            <PopoverTrigger asChild className="sm:hidden">
+              <Button variant="ghost" size="sm">
+                <Menu className="mr-2 h-4 w-4" />
+              </Button>
+            </PopoverTrigger>
+
+            <PopoverContent className="flex w-52 flex-col gap-2 bg-background py-4">
+              {!isReadOnly && (
+                <>
+                  <Button variant="ghost" size="sm" asChild>
+                    <Link href="/scripts/folder/home">My scripts</Link>
+                  </Button>
+
+                  <div className="h-px bg-border" />
+
+                  <ShareButton script={script} />
+                </>
+              )}
+
+              <div className="h-px bg-border" />
+
+              <ExportMenu editor={editor} title={title} />
+
+              <div className="h-px bg-border" />
+
+              <div className="flex items-center justify-center pr-2">
+                <ToggleTheme />
+              </div>
+            </PopoverContent>
+          </Popover>
+
+          <div className="hidden items-center gap-1 sm:flex sm:gap-2">
             {!isReadOnly && (
               <>
                 <Button
@@ -66,15 +106,7 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
                   My scripts
                 </Button>
 
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={handleTogglePublic}
-                  data-testid="toggle-public"
-                >
-                  <Share2 className="mr-2 h-4 w-4" />
-                  {script?.isPublic ? "Make Private" : "Make Public"}
-                </Button>
+                <ShareButton script={script} />
               </>
             )}
 
@@ -85,5 +117,89 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
         </div>
       </div>
     </div>
+  )
+}
+
+function ShareButton({ script }: { script: Script | null | undefined }) {
+  const utils = api.useUtils()
+
+  const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false)
+
+  const { mutate: updateScript, isPending: isUpdatingScript } =
+    api.script.update.useMutation({
+      onSuccess: () => {
+        utils.script.get.invalidate()
+      },
+    })
+
+  const handleTogglePublic = () => {
+    if (!script?.id) return
+    updateScript({ id: script.id, isPublic: !script.isPublic })
+  }
+
+  const handleCopyLink = () => {
+    if (!script?.id) return
+    const link = `${window.location.origin}/editor/${script.id}`
+    navigator.clipboard.writeText(link)
+  }
+
+  return (
+    <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
+      <PopoverTrigger asChild>
+        <Button variant="ghost" size="sm">
+          <Share2 className="mr-2 h-4 w-4" />
+
+          <div className="flex items-center gap-1">
+            <span>Share</span>
+          </div>
+        </Button>
+      </PopoverTrigger>
+
+      <PopoverContent className="flex flex-col gap-8 bg-background py-6">
+        <div className="flex flex-col gap-4">
+          <Button
+            variant="outline"
+            onClick={handleTogglePublic}
+            disabled={isUpdatingScript}
+          >
+            {isUpdatingScript ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : script?.isPublic ? (
+              <LockKeyhole className="mr-2 h-4 w-4" />
+            ) : (
+              <Globe className="mr-2 h-4 w-4" />
+            )}
+            <span className="">
+              {script?.isPublic ? "Make Private" : "Make Public"}
+            </span>
+          </Button>
+
+          <span className="text-center text-sm text-muted-foreground">
+            {script?.isPublic
+              ? "Anyone with the link can view this script"
+              : "Only you can view this script"}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <Button
+            variant="outline"
+            className="rounded-full px-8"
+            onClick={handleCopyLink}
+          >
+            <Copy className="mr-2 h-4 w-4" />
+            Copy link
+          </Button>
+
+          <Button
+            variant="default"
+            className="rounded-full px-6"
+            onClick={() => setIsSharePopoverOpen(false)}
+          >
+            Done
+          </Button>
+        </div>
+      </PopoverContent>
+    </Popover>
   )
 }

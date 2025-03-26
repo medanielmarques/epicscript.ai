@@ -25,7 +25,7 @@ export type WritingStyle =
   | "Authoritative"
   | "Empathetic"
   | "Professional"
-
+  | "Default"
 export type ScriptQuestion = {
   title: string
   question: string

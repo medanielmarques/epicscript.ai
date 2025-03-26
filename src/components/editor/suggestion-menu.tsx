@@ -66,10 +66,13 @@ export function SuggestionMenu({
 
   return (
     <Card
-      className="absolute z-50 flex items-center gap-2 p-2"
+      className={`absolute z-50 flex max-w-60 items-center gap-2 overflow-x-auto p-2 sm:max-w-none ${
+        position.x < 100 ? "left-0" : "left-auto"
+      }`}
       style={{
         top: `calc(${position.y}px + 1.5em)`,
-        left: position.x,
+        // left: position.x,
+        maxWidth: "min(calc(100vw - 2rem), 100%)",
       }}
       data-suggestion-menu="true"
     >

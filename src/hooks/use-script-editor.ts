@@ -31,10 +31,11 @@ const LoadingMark = Mark.create({
   },
 })
 
-export function useScriptEditor(
-  initialContent: string = "<p>Start writing</p>",
-  isReadOnly: boolean = false,
-) {
+export function useScriptEditor({
+  isReadOnly = false,
+}: {
+  isReadOnly?: boolean
+}) {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
@@ -48,25 +49,24 @@ export function useScriptEditor(
       Underline,
       LoadingMark,
     ] as Extension[],
-    content: initialContent,
     editorProps: {
       attributes: {
         class:
-          "prose prose-lg dark:prose-invert [&_ol]:list-decimal [&_ul]:list-disc max-w-[800px] w-[800px] mx-auto focus:outline-none min-h-screen py-6",
+          "prose prose-lg dark:prose-invert [&_ol]:list-decimal text-base sm:text-lg [&_ul]:list-disc max-w-[800px] w-fit  mx-auto focus:outline-none min-h-screen py-6 px-2 sm:px-6",
       },
     },
-    autofocus: !isReadOnly,
-    editable: !isReadOnly,
+    autofocus: false,
+    editable: false,
     parseOptions: {
       preserveWhitespace: "full",
     },
     immediatelyRender: false,
   })
 
-  // Atualiza a propriedade editable do editor quando isEditable mudar
   useEffect(() => {
     if (editor) {
       editor.setEditable(!isReadOnly)
+      editor.setOptions({ autofocus: !isReadOnly })
     }
   }, [editor, isReadOnly])
 

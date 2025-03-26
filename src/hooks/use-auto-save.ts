@@ -1,7 +1,7 @@
 import { useSentry } from "@/hooks/use-sentry"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 
 export function useAutoSave({
   editor,
@@ -18,6 +18,8 @@ export function useAutoSave({
   const lastContentRef = useRef("")
   const { captureError, addBreadcrumb } = useSentry()
 
+  const [isFirstUpdate, setIsFirstUpdate] = useState(true)
+
   useEffect(() => {
     if (!editor) return
 
@@ -27,6 +29,11 @@ export function useAutoSave({
       clearTimeout(typingTimeout)
       typingTimeout = setTimeout(() => {
         try {
+          if (isFirstUpdate) {
+            setIsFirstUpdate(false)
+            return
+          }
+
           // Don't save if there's an active suggestion
           if (isSuggestionActive) return
 
@@ -71,5 +78,5 @@ export function useAutoSave({
       editor.off("update", handleUpdate)
       clearTimeout(typingTimeout)
     }
-  }, [editor, updateScript, scriptId, isSuggestionActive])
+  }, [editor, updateScript, scriptId, isSuggestionActive, isFirstUpdate])
 }

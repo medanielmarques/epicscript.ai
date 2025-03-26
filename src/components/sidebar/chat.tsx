@@ -239,7 +239,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
     chat?.userTopicsSummary && chat.userTopicsSummary.length > 0
 
   return (
-    <div className="flex h-full w-full flex-col sm:w-[520px] sm:max-w-[520px]">
+    <div className="flex h-screen w-full flex-col sm:w-[520px] sm:max-w-[520px]">
       <div className="flex items-center justify-between py-2">
         <Popover modal>
           <PopoverTrigger asChild>
@@ -318,6 +318,33 @@ export function Chat({ editor }: { editor: Editor | null }) {
         )}
       </div>
 
+      {chats?.length === 0 && (
+        <div
+          className={cn(
+            "flex flex-1 flex-col items-center gap-4 p-4",
+            chats && chats.length < 0 ? "justify-start" : "justify-center",
+          )}
+        >
+          <span className="text-sm text-muted-foreground">No chats found</span>
+
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-full sm:w-96"
+            onClick={handleCreateChat}
+            disabled={createChatMutation.isPending}
+          >
+            {createChatMutation.isPending ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              <div className="flex items-center gap-2">
+                <Plus className="h-4 w-4" /> New Chat
+              </div>
+            )}
+          </Button>
+        </div>
+      )}
+
       {currentChatId && (
         <div className="flex flex-col justify-between">
           <MessageList
@@ -326,6 +353,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
             editor={editor}
             isLoading={isLoading}
           />
+
           <div className="flex gap-2 py-2 sm:p-4">
             <Input
               placeholder="How old was Gandalf when he died?"

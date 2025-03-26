@@ -11,13 +11,13 @@ function getBaseUrl() {
 }
 
 export async function signInWithMagicLink(email: string) {
-  const baseUrl = getBaseUrl()
+  const redirectUrl = `${getBaseUrl()}/scripts/folder/home`
 
   await supabase.auth.signInWithOtp({
     email,
     options: {
       shouldCreateUser: true,
-      emailRedirectTo: baseUrl,
+      emailRedirectTo: redirectUrl,
     },
   })
 }

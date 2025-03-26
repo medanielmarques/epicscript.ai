@@ -595,7 +595,7 @@ function MessageList({
   return (
     <ScrollArea
       ref={scrollAreaRef}
-      className="h-[calc(100vh-12rem)] w-[320px] sm:w-[520px] xl:h-[calc(100vh-15.5rem)]"
+      className="h-[calc(100dvh-12rem)] w-[320px] sm:w-[520px] xl:h-[calc(100dvh-15.5rem)]"
     >
       <div className="space-y-4 p-4">
         {messages.length > 0 ? (

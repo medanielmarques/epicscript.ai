@@ -7,7 +7,6 @@ import {
 import { changeScriptParentFolder } from "@/server/api/use-cases/script/change-script-parent-folder"
 import { createScript } from "@/server/api/use-cases/script/create-script"
 import { deleteScript } from "@/server/api/use-cases/script/delete-script"
-import { getAllScripts } from "@/server/api/use-cases/script/get-all-scripts"
 import { getScript } from "@/server/api/use-cases/script/get-script"
 import { updateScript } from "@/server/api/use-cases/script/update-script"
 import { z } from "zod"
@@ -47,11 +46,6 @@ export const scriptRouter = createTRPCRouter({
       }
       return getScript(input.id, ctx.user?.id)
     }),
-
-  getAll: protectedProcedure.query(async ({ ctx }) => {
-    await checkRateLimit(ctx.user.id, "script.getAll")
-    return getAllScripts(ctx.user.id)
-  }),
 
   delete: protectedProcedure
     .input(z.object({ id: z.string() }))

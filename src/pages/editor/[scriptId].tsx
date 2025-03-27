@@ -52,11 +52,18 @@ export default function EditorPage() {
 
   useEffect(() => {
     if (editor && script?.content) {
-      editor
-        .chain()
-        .setMeta("addToHistory", false)
-        .insertContent(script.content)
-        .run()
+      const firstParagraph = script.content.content?.[0]
+      const hasContent = firstParagraph?.content?.length > 0
+
+      if (hasContent) {
+        editor.chain().setMeta("addToHistory", false).clearContent().run()
+
+        editor
+          .chain()
+          .setMeta("addToHistory", false)
+          .insertContent(script.content)
+          .run()
+      }
     }
   }, [editor, script?.content])
 

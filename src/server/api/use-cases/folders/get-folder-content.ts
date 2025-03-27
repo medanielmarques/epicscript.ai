@@ -59,6 +59,7 @@ export async function getFolderContent({
       .innerJoin(scripts, eq(scripts.id, scriptFolders.scriptId))
       .where(
         and(
+          eq(scripts.userId, userId),
           isHomeFolder
             ? isNull(scriptFolders.folderId)
             : eq(scriptFolders.folderId, folderId),
@@ -86,10 +87,13 @@ export async function getFolderContent({
         ),
       )
 
-    const decryptedScripts = scriptsInFolder.map((script) => ({
-      ...script,
-      name: script.name ? decrypt(script.name) : null,
-    }))
+    const decryptedScripts =
+      scriptsInFolder.length > 0
+        ? scriptsInFolder.map((script) => ({
+            ...script,
+            name: script.name ? decrypt(script.name) : null,
+          }))
+        : []
 
     const allContent = [...subfolders, ...decryptedScripts]
 

@@ -110,27 +110,34 @@ export function Sidebar({
     }
   }, [script, initialCollapsed])
 
-  const sidebarContent = (
-    <SidebarContent
-      isSidebarCollapsed={isSidebarCollapsed}
-      isMobileSidebarOpen={isMobileSidebarOpen}
-      handleToggleSidebar={handleToggleSidebar}
-      handleTabClick={handleTabClick}
-      activeTab={activeTab}
-      editor={editor}
-      isReadOnly={isReadOnly}
-    />
-  )
-
   return (
     <>
       <MobileSidebar
         isMobileSidebarOpen={isMobileSidebarOpen}
         handleChangeMobileSidebar={handleChangeMobileSidebar}
-        sidebarContent={sidebarContent}
-      />
+      >
+        <SidebarContent
+          isSidebarCollapsed={isSidebarCollapsed}
+          isMobileSidebarOpen={isMobileSidebarOpen}
+          handleToggleSidebar={handleToggleSidebar}
+          handleTabClick={handleTabClick}
+          activeTab={activeTab}
+          editor={editor}
+          isReadOnly={isReadOnly}
+        />
+      </MobileSidebar>
 
-      <DesktopSidebar sidebarContent={sidebarContent} />
+      <DesktopSidebar>
+        <SidebarContent
+          isSidebarCollapsed={isSidebarCollapsed}
+          isMobileSidebarOpen={isMobileSidebarOpen}
+          handleToggleSidebar={handleToggleSidebar}
+          handleTabClick={handleTabClick}
+          activeTab={activeTab}
+          editor={editor}
+          isReadOnly={isReadOnly}
+        />
+      </DesktopSidebar>
     </>
   )
 }
@@ -229,13 +236,13 @@ function SidebarContent({
 type MobileSidebarProps = {
   isMobileSidebarOpen: boolean
   handleChangeMobileSidebar: () => void
-  sidebarContent: React.ReactNode
+  children: React.ReactNode
 }
 
 function MobileSidebar({
   isMobileSidebarOpen,
   handleChangeMobileSidebar,
-  sidebarContent,
+  children,
 }: MobileSidebarProps) {
   return (
     <Sheet open={isMobileSidebarOpen} onOpenChange={handleChangeMobileSidebar}>
@@ -254,18 +261,18 @@ function MobileSidebar({
       >
         <SheetDescription className="sr-only">Sidebar</SheetDescription>
         <SheetTitle className="sr-only">Sidebar</SheetTitle>
-        {sidebarContent}
+        {children}
       </SheetContent>
     </Sheet>
   )
 }
 
 type DesktopSidebarProps = {
-  sidebarContent: React.ReactNode
+  children: React.ReactNode
 }
 
-function DesktopSidebar({ sidebarContent }: DesktopSidebarProps) {
-  return <div className="hidden xl:block">{sidebarContent}</div>
+function DesktopSidebar({ children }: DesktopSidebarProps) {
+  return <div className="hidden xl:block">{children}</div>
 }
 
 function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {

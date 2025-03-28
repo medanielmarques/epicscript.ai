@@ -47,5 +47,5 @@ export default withSentryConfig(config, {
   disableLogger: true,
 
   // Enables automatic instrumentation of Vercel Cron Monitors.
-  automaticVercelMonitors: false,
+  automaticVercelMonitors: true,
 })

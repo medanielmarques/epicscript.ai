@@ -6,6 +6,8 @@ import "@/styles/globals.css"
 import { api } from "@/utils/api"
 import { supabase } from "@/utils/supabase"
 import { Session, SessionContextProvider } from "@supabase/auth-helpers-react"
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { type AppProps } from "next/app"
 import { Inter } from "next/font/google"
 import Head from "next/head"
@@ -56,6 +58,8 @@ const MyApp = ({ Component, pageProps }: CustomAppProps) => {
               <AuthGuard>
                 <ThemeProvider attribute="class" defaultTheme="system">
                   <Component {...pageProps} />
+                  <Analytics />
+                  <SpeedInsights />
                 </ThemeProvider>
               </AuthGuard>
             </ErrorBoundary>

@@ -83,7 +83,7 @@ function Step({
 export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-sm">
+      <div className="sticky top-0 border-b bg-background/80 backdrop-blur-sm">
         <div className="container py-4">
           <Header />
         </div>
@@ -91,23 +91,27 @@ export default function HomePage() {
 
       <main>
         {/* Hero Section */}
-        <section className="container flex min-h-[80vh] flex-col items-center justify-center py-20 text-center">
-          <Badge className="mb-8" variant="secondary">
-            ✨ Revolucione sua criação de conteúdo
+        <section className="container flex flex-col items-center justify-center py-20 text-center">
+          <Badge className="mb-6 px-4 text-sm" variant="outline">
+            ✨ Revolutionize your content creation
           </Badge>
-          <h1 className="mb-6 bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-5xl font-bold tracking-tight text-transparent md:text-6xl">
-            Create killer scripts
-            <br /> in minutes, not hours
+
+          <h1 className="mb-6 flex flex-col gap-2 bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-5xl font-bold tracking-tight text-transparent md:text-6xl">
+            <span>Your AI content creator partner.</span>
+            <span className="text-indigo-600">
+              Research, write and produce 10x faster
+            </span>
           </h1>
+
           <p className="mb-8 max-w-2xl text-xl text-muted-foreground">
-            Epic Script is your AI assistant to create perfect scripts. Search,
-            write and produce exceptional content with the help of artificial
-            intelligence.
+            Save hours of research and writing time with our AI assistant. Share
+            your scripts with your team and get feedback in real time.
           </p>
+
           <div className="flex flex-col gap-4 sm:flex-row">
             <Button
               variant="secondary"
-              className="gap-3 bg-white px-10 py-7 text-xl font-semibold text-indigo-600 hover:bg-white/90"
+              className="gap-3 rounded-xl bg-indigo-600 px-10 py-7 text-xl font-semibold text-white hover:bg-indigo-700"
             >
               Start writing <PenLine className="size-5" />
             </Button>

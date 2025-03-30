@@ -33,7 +33,7 @@ export function SignInButton() {
         <PopoverTrigger asChild>
           <Button
             onClick={() => session?.user.email && signOut()}
-            className="rounded-xl bg-indigo-600 px-6 hover:bg-indigo-700"
+            className="rounded-xl bg-indigo-600 px-6 text-white hover:bg-indigo-700"
           >
             {session?.user.email ? "Sign out" : "Sign in"}
           </Button>

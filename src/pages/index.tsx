@@ -1,84 +1,16 @@
-import { EmailForm } from "@/components/landing-page/email-form"
 import { Header } from "@/components/landing-page/header"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import {
-  ArrowRight,
   Brain,
+  Clapperboard,
   Clock,
   FileText,
-  PenLine,
   Share2,
-  Text,
-  TextCursor,
   Video,
   Wand2,
 } from "lucide-react"
-
-function Feature({
-  icon: Icon,
-  title,
-  description,
-}: {
-  icon: any
-  title: string
-  description: string
-}) {
-  return (
-    <div className="flex flex-col items-center gap-4 text-center">
-      <div className="rounded-full bg-indigo-100 p-3 dark:bg-indigo-900">
-        <Icon className="h-6 w-6 text-indigo-600 dark:text-indigo-300" />
-      </div>
-      <h3 className="text-xl font-semibold">{title}</h3>
-      <p className="text-muted-foreground">{description}</p>
-    </div>
-  )
-}
-
-function Testimonial({
-  quote,
-  author,
-  role,
-}: {
-  quote: string
-  author: string
-  role: string
-}) {
-  return (
-    <Card className="relative overflow-hidden">
-      <CardContent className="flex flex-col gap-4 p-6">
-        <p className="text-lg text-muted-foreground">&ldquo;{quote}&rdquo;</p>
-        <div>
-          <p className="font-semibold">{author}</p>
-          <p className="text-sm text-muted-foreground">{role}</p>
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-function Step({
-  number,
-  title,
-  description,
-}: {
-  number: number
-  title: string
-  description: string
-}) {
-  return (
-    <div className="flex gap-4">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
-        {number}
-      </div>
-      <div>
-        <h3 className="font-semibold">{title}</h3>
-        <p className="text-muted-foreground">{description}</p>
-      </div>
-    </div>
-  )
-}
 
 export default function HomePage() {
   return (
@@ -97,23 +29,23 @@ export default function HomePage() {
           </Badge>
 
           <h1 className="mb-6 flex flex-col gap-2 bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-5xl font-bold tracking-tight text-transparent md:text-6xl">
-            <span>Your AI content creator partner.</span>
-            <span className="text-indigo-600">
-              Research, write and produce 10x faster
-            </span>
+            <span>Your AI Content Creator Companion.</span>
+            <span className="text-indigo-600">From Start to Finish.</span>
           </h1>
 
+          <p className="mb-1 max-w-2xl text-xl text-muted-foreground">
+            Research, write and record, all in one place.
+          </p>
           <p className="mb-8 max-w-2xl text-xl text-muted-foreground">
-            Save hours of research and writing time with our AI assistant. Share
-            your scripts with your team and get feedback in real time.
+            Save hours of research and writing time with Epic Script.
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row">
             <Button
               variant="secondary"
-              className="gap-3 rounded-xl bg-indigo-600 px-10 py-7 text-xl font-semibold text-white hover:bg-indigo-700"
+              className="gap-3 rounded-xl bg-indigo-600 px-16 py-7 text-xl font-semibold text-white hover:bg-indigo-700"
             >
-              Start writing <PenLine className="size-5" />
+              Start creating now <Clapperboard className="size-5" />
             </Button>
           </div>
         </section>
@@ -231,7 +163,7 @@ export default function HomePage() {
               variant="secondary"
               className="gap-2 bg-white text-indigo-600 hover:bg-white/90"
             >
-              Start writing <ArrowRight className="h-4 w-4" />
+              Start creating now <Clapperboard className="size-5" />
             </Button>
           </div>
         </section>
@@ -277,6 +209,70 @@ export default function HomePage() {
           </div>
         </footer>
       </main>
+    </div>
+  )
+}
+
+function Feature({
+  icon: Icon,
+  title,
+  description,
+}: {
+  icon: any
+  title: string
+  description: string
+}) {
+  return (
+    <div className="flex flex-col items-center gap-4 text-center">
+      <div className="rounded-full bg-indigo-100 p-3 dark:bg-indigo-900">
+        <Icon className="h-6 w-6 text-indigo-600 dark:text-indigo-300" />
+      </div>
+      <h3 className="text-xl font-semibold">{title}</h3>
+      <p className="text-muted-foreground">{description}</p>
+    </div>
+  )
+}
+
+function Testimonial({
+  quote,
+  author,
+  role,
+}: {
+  quote: string
+  author: string
+  role: string
+}) {
+  return (
+    <Card className="relative overflow-hidden">
+      <CardContent className="flex flex-col gap-4 p-6">
+        <p className="text-lg text-muted-foreground">&ldquo;{quote}&rdquo;</p>
+        <div>
+          <p className="font-semibold">{author}</p>
+          <p className="text-sm text-muted-foreground">{role}</p>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+function Step({
+  number,
+  title,
+  description,
+}: {
+  number: number
+  title: string
+  description: string
+}) {
+  return (
+    <div className="flex gap-4">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
+        {number}
+      </div>
+      <div>
+        <h3 className="font-semibold">{title}</h3>
+        <p className="text-muted-foreground">{description}</p>
+      </div>
     </div>
   )
 }

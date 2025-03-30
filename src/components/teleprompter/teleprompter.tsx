@@ -1,0 +1,152 @@
+"use client"
+
+import { Button } from "@/components/ui/button"
+import { Slider } from "@/components/ui/slider"
+import { cn } from "@/lib/utils"
+import { useEffect, useRef, useState } from "react"
+
+type TeleprompterProps = {
+  content: string
+  className?: string
+}
+
+export function Teleprompter({ content, className }: TeleprompterProps) {
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [speed, setSpeed] = useState(2) // pixels per second
+  const [fontSize, setFontSize] = useState(32)
+  const [isMirrored, setIsMirrored] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const animationRef = useRef<number>()
+
+  const scroll = () => {
+    if (!containerRef.current) return
+
+    containerRef.current.scrollTop += speed / 60 // 60fps
+    animationRef.current = requestAnimationFrame(scroll)
+  }
+
+  useEffect(() => {
+    if (isPlaying) {
+      animationRef.current = requestAnimationFrame(scroll)
+    } else {
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current)
+      }
+    }
+
+    return () => {
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current)
+      }
+    }
+  }, [isPlaying, speed])
+
+  useEffect(() => {
+    const handleKeyPress = (e: KeyboardEvent) => {
+      switch (e.code) {
+        case "Space":
+          setIsPlaying((prev) => !prev)
+          break
+        case "ArrowUp":
+          setFontSize((prev) => Math.min(prev + 2, 72))
+          break
+        case "ArrowDown":
+          setFontSize((prev) => Math.max(prev - 2, 16))
+          break
+        case "ArrowLeft":
+          setSpeed((prev) => Math.max(prev - 0.5, 0.5))
+          break
+        case "ArrowRight":
+          setSpeed((prev) => Math.min(prev + 0.5, 10))
+          break
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyPress)
+    return () => window.removeEventListener("keydown", handleKeyPress)
+  }, [])
+
+  const handleSpeedChange = (values: number[]) => {
+    const newSpeed = values[0]
+    if (typeof newSpeed === "number") {
+      setSpeed(newSpeed)
+    }
+  }
+
+  const handleFontSizeChange = (values: number[]) => {
+    const newFontSize = values[0]
+    if (typeof newFontSize === "number") {
+      setFontSize(newFontSize)
+    }
+  }
+
+  return (
+    <div
+      className={cn("flex h-full w-full flex-col gap-4", className)}
+      data-testid="teleprompter"
+    >
+      {/* Controls */}
+      <div className="flex items-center justify-between gap-4 rounded-lg border bg-background p-4">
+        <Button
+          onClick={() => setIsPlaying(!isPlaying)}
+          data-testid="teleprompter-play-button"
+        >
+          {isPlaying ? "Pause" : "Play"}
+        </Button>
+
+        <div className="flex max-w-[200px] flex-1 items-center gap-2">
+          <span className="text-sm">Speed</span>
+          <Slider
+            value={[speed]}
+            onValueChange={handleSpeedChange}
+            min={0.5}
+            max={10}
+            step={0.5}
+            data-testid="teleprompter-speed-slider"
+          />
+        </div>
+
+        <div className="flex max-w-[200px] flex-1 items-center gap-2">
+          <span className="text-sm">Font Size</span>
+          <Slider
+            value={[fontSize]}
+            onValueChange={handleFontSizeChange}
+            min={16}
+            max={72}
+            step={2}
+            data-testid="teleprompter-font-slider"
+          />
+        </div>
+
+        <Button
+          variant="outline"
+          onClick={() => setIsMirrored(!isMirrored)}
+          data-testid="teleprompter-mirror-button"
+        >
+          {isMirrored ? "Normal" : "Mirror"}
+        </Button>
+      </div>
+
+      {/* Text Display */}
+      <div
+        className="flex-1 overflow-hidden rounded-lg border bg-background"
+        data-testid="teleprompter-container"
+      >
+        <div
+          ref={containerRef}
+          className={cn(
+            "h-full overflow-y-auto p-8",
+            isMirrored && "scale-x-[-1]",
+          )}
+          style={{
+            fontSize: `${fontSize}px`,
+            lineHeight: 1.5,
+          }}
+          data-testid="teleprompter-content"
+        >
+          {content}
+        </div>
+      </div>
+    </div>
+  )
+}

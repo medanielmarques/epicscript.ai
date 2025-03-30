@@ -16,7 +16,15 @@ import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { Script } from "@/types/script"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
-import { Copy, Globe, Loader2, LockKeyhole, Menu, Share2 } from "lucide-react"
+import {
+  Copy,
+  Globe,
+  Loader2,
+  LockKeyhole,
+  Menu,
+  Share2,
+  Tv,
+} from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
@@ -25,9 +33,17 @@ type HeaderProps = {
   editor: Editor | null
   script: Script | null | undefined
   isReadOnly?: boolean
+  isTeleprompterActive?: boolean
+  onTeleprompterToggle?: () => void
 }
 
-export function Header({ editor, script, isReadOnly }: HeaderProps) {
+export function Header({
+  editor,
+  script,
+  isReadOnly,
+  isTeleprompterActive = false,
+  onTeleprompterToggle,
+}: HeaderProps) {
   const router = useRouter()
   const utils = api.useUtils()
 
@@ -109,6 +125,16 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
                 <ShareButton script={script} />
               </>
             )}
+
+            <Button
+              variant={isTeleprompterActive ? "default" : "ghost"}
+              size="sm"
+              onClick={onTeleprompterToggle}
+              data-testid="toggle-teleprompter"
+            >
+              <Tv className="mr-2 h-4 w-4" />
+              Teleprompter
+            </Button>
 
             <ExportMenu editor={editor} title={title} />
 

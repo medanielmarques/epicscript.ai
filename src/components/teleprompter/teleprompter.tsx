@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
+import { ToggleThemeSimplified } from "@/components/ui/toggle-theme"
 import { cn } from "@/lib/utils"
 import { useEffect, useRef, useState } from "react"
 
@@ -90,6 +91,7 @@ export function Teleprompter({ content, className }: TeleprompterProps) {
         <Button
           onClick={() => setIsPlaying(!isPlaying)}
           data-testid="teleprompter-play-button"
+          className="w-20"
         >
           {isPlaying ? "Pause" : "Play"}
         </Button>
@@ -125,6 +127,8 @@ export function Teleprompter({ content, className }: TeleprompterProps) {
         >
           {isMirrored ? "Normal" : "Mirror"}
         </Button>
+
+        <ToggleThemeSimplified />
       </div>
 
       {/* Text Display */}

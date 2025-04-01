@@ -134,9 +134,11 @@ export default function EditorPage() {
             </div>
           )} */}
 
-          <div className="flex w-full max-w-[800px] items-center justify-start px-3 py-3">
-            <WordCount editor={editor} />
-          </div>
+          {!isTeleprompterActive && (
+            <div className="flex w-full max-w-[800px] items-center justify-start px-3 py-3">
+              <WordCount editor={editor} />
+            </div>
+          )}
         </div>
 
         {!isTeleprompterActive && (

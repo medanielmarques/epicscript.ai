@@ -1,21 +1,26 @@
-"use client"
-
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { ToggleThemeSimplified } from "@/components/ui/toggle-theme"
 import { cn } from "@/lib/utils"
-import { useEffect, useRef, useState } from "react"
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react"
 
 type TeleprompterProps = {
   content: string
   className?: string
+  isPlaying: boolean
+  setIsPlaying: Dispatch<SetStateAction<boolean>>
 }
 
-export function Teleprompter({ content, className }: TeleprompterProps) {
-  const [isPlaying, setIsPlaying] = useState(false)
+export function Teleprompter({
+  content,
+  className,
+  isPlaying,
+  setIsPlaying,
+}: TeleprompterProps) {
   const [speed, setSpeed] = useState(2) // pixels per second
   const [fontSize, setFontSize] = useState(32)
   const [isMirrored, setIsMirrored] = useState(false)
+  const [isAutoMode, setIsAutoMode] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const animationRef = useRef<number>()
 
@@ -43,10 +48,20 @@ export function Teleprompter({ content, className }: TeleprompterProps) {
   }, [isPlaying, speed])
 
   useEffect(() => {
+    if (isAutoMode) {
+      setIsPlaying(true)
+    } else {
+      setIsPlaying(false)
+    }
+  }, [isAutoMode])
+
+  useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
       switch (e.code) {
         case "Space":
-          setIsPlaying((prev) => !prev)
+          if (!isAutoMode) {
+            setIsPlaying((prev) => !prev)
+          }
           break
         case "ArrowUp":
           setFontSize((prev) => Math.min(prev + 2, 72))
@@ -65,7 +80,7 @@ export function Teleprompter({ content, className }: TeleprompterProps) {
 
     window.addEventListener("keydown", handleKeyPress)
     return () => window.removeEventListener("keydown", handleKeyPress)
-  }, [])
+  }, [isAutoMode])
 
   const handleSpeedChange = (values: number[]) => {
     const newSpeed = values[0]
@@ -88,13 +103,24 @@ export function Teleprompter({ content, className }: TeleprompterProps) {
     >
       {/* Controls */}
       <div className="flex items-center justify-between gap-4 rounded-lg border bg-background p-4">
-        <Button
-          onClick={() => setIsPlaying(!isPlaying)}
-          data-testid="teleprompter-play-button"
-          className="w-20"
-        >
-          {isPlaying ? "Pause" : "Play"}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            onClick={() => setIsPlaying(!isPlaying)}
+            data-testid="teleprompter-play-button"
+            className="w-20"
+          >
+            {isPlaying ? "Pause" : "Play"}
+          </Button>
+
+          <Button
+            variant="outline"
+            onClick={() => setIsAutoMode(!isAutoMode)}
+            data-testid="teleprompter-auto-mode-button"
+            className="w-20"
+          >
+            {isAutoMode ? "Auto" : "Manual"}
+          </Button>
+        </div>
 
         <div className="flex max-w-[200px] flex-1 items-center gap-2">
           <span className="text-sm">Speed</span>
@@ -105,6 +131,7 @@ export function Teleprompter({ content, className }: TeleprompterProps) {
             max={10}
             step={0.5}
             data-testid="teleprompter-speed-slider"
+            tabIndex={-1}
           />
         </div>
 
@@ -117,6 +144,7 @@ export function Teleprompter({ content, className }: TeleprompterProps) {
             max={72}
             step={2}
             data-testid="teleprompter-font-slider"
+            tabIndex={-1}
           />
         </div>
 

@@ -5,14 +5,8 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
+import { cn } from "@/lib/utils"
 import { Script } from "@/types/script"
 import { api } from "@/utils/api"
 import { Editor } from "@tiptap/react"
@@ -33,6 +27,7 @@ type HeaderProps = {
   editor: Editor | null
   script: Script | null | undefined
   isReadOnly?: boolean
+  isTeleprompterPlaying?: boolean
   isTeleprompterActive?: boolean
   onTeleprompterToggle?: () => void
 }
@@ -41,6 +36,7 @@ export function Header({
   editor,
   script,
   isReadOnly,
+  isTeleprompterPlaying = false,
   isTeleprompterActive = false,
   onTeleprompterToggle,
 }: HeaderProps) {
@@ -62,7 +58,12 @@ export function Header({
   }, [script?.title])
 
   return (
-    <div className="border-b bg-background">
+    <div
+      className={cn(
+        "border-b bg-background transition-opacity duration-300",
+        isTeleprompterPlaying && "opacity-0 hover:opacity-100",
+      )}
+    >
       <div className="px-2 py-2 sm:px-6">
         <div className="flex items-center justify-between">
           <div className="flex w-full max-w-md items-center gap-2">

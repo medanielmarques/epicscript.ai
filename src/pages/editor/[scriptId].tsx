@@ -18,7 +18,9 @@ export default function EditorPage() {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
   const session = useSession()
+
   const [isTeleprompterActive, setIsTeleprompterActive] = useState(false)
+  const [isTeleprompterPlaying, setIsTeleprompterPlaying] = useState(false)
 
   const {
     data: script,
@@ -85,6 +87,7 @@ export default function EditorPage() {
         script={script}
         isReadOnly={isReadOnly}
         isTeleprompterActive={isTeleprompterActive}
+        isTeleprompterPlaying={isTeleprompterPlaying}
         onTeleprompterToggle={() =>
           setIsTeleprompterActive(!isTeleprompterActive)
         }
@@ -104,6 +107,8 @@ export default function EditorPage() {
                 <Teleprompter
                   content={editor?.getText() ?? ""}
                   className="max-w-[800px] px-8 sm:px-0"
+                  isPlaying={isTeleprompterPlaying}
+                  setIsPlaying={setIsTeleprompterPlaying}
                 />
               ) : (
                 <>

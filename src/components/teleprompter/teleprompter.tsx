@@ -20,6 +20,7 @@ export function Teleprompter({
   const [speed, setSpeed] = useState(2) // pixels per second
   const [fontSize, setFontSize] = useState(32)
   const [isMirrored, setIsMirrored] = useState(false)
+  const [isVerticalMirrored, setIsVerticalMirrored] = useState(false)
   const [isAutoMode, setIsAutoMode] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const animationRef = useRef<number>()
@@ -156,6 +157,14 @@ export function Teleprompter({
           {isMirrored ? "Normal" : "Mirror"}
         </Button>
 
+        <Button
+          variant="outline"
+          onClick={() => setIsVerticalMirrored(!isVerticalMirrored)}
+          data-testid="teleprompter-vertical-mirror-button"
+        >
+          {isVerticalMirrored ? "Normal" : "Vertical Mirror"}
+        </Button>
+
         <ToggleThemeSimplified />
       </div>
 
@@ -169,6 +178,7 @@ export function Teleprompter({
           className={cn(
             "h-full overflow-y-auto p-8",
             isMirrored && "scale-x-[-1]",
+            isVerticalMirrored && "scale-y-[-1]",
           )}
           style={{
             fontSize: `${fontSize}px`,

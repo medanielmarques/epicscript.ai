@@ -6,14 +6,12 @@ import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react"
 
 type TeleprompterProps = {
   content: string
-  className?: string
   isPlaying: boolean
   setIsPlaying: Dispatch<SetStateAction<boolean>>
 }
 
 export function Teleprompter({
   content,
-  className,
   isPlaying,
   setIsPlaying,
 }: TeleprompterProps) {
@@ -100,12 +98,17 @@ export function Teleprompter({
 
   return (
     <div
-      className={cn("flex h-full w-full flex-col gap-4", className)}
+      className="flex h-full w-full flex-col gap-4 px-8 sm:px-0"
       data-testid="teleprompter"
     >
       {/* Controls */}
-      <div className="flex items-center justify-between gap-4 rounded-lg border bg-background p-4">
-        <div className="flex items-center gap-2">
+      <div
+        className={cn(
+          "flex items-center gap-4 border-b bg-background p-4",
+          isPlaying && "border-t",
+        )}
+      >
+        <div className="flex items-center gap-4">
           <Button
             onClick={() => setIsPlaying(!isPlaying)}
             data-testid="teleprompter-play-button"

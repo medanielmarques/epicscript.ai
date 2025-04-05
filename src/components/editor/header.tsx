@@ -61,7 +61,7 @@ export function Header({
     <div
       className={cn(
         "border-b bg-background transition-opacity duration-300",
-        isTeleprompterPlaying && "opacity-0 hover:opacity-100",
+        isTeleprompterPlaying && "hidden",
       )}
     >
       <div className="px-2 py-2 sm:px-6">

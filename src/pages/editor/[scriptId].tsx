@@ -106,7 +106,6 @@ export default function EditorPage() {
               {isTeleprompterActive ? (
                 <Teleprompter
                   content={editor?.getText() ?? ""}
-                  className="max-w-[800px] px-8 sm:px-0"
                   isPlaying={isTeleprompterPlaying}
                   setIsPlaying={setIsTeleprompterPlaying}
                 />

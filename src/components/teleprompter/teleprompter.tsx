@@ -21,6 +21,7 @@ export function Teleprompter({
   const [fontSize, setFontSize] = useState(32)
   const [isMirrored, setIsMirrored] = useState(false)
   const [isVerticalMirrored, setIsVerticalMirrored] = useState(false)
+  const [isTextCentered, setIsTextCentered] = useState(false)
   const [isAutoMode, setIsAutoMode] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const animationRef = useRef<number>()
@@ -165,12 +166,20 @@ export function Teleprompter({
           {isVerticalMirrored ? "Normal" : "Vertical Mirror"}
         </Button>
 
+        <Button
+          variant="outline"
+          onClick={() => setIsTextCentered(!isTextCentered)}
+          data-testid="teleprompter-text-centered-button"
+        >
+          {isTextCentered ? "Normal" : "Text Centered"}
+        </Button>
+
         <ToggleThemeSimplified />
       </div>
 
       {/* Text Display */}
       <div
-        className="flex-1 overflow-hidden rounded-lg border bg-background"
+        className="flex-1 overflow-hidden bg-background"
         data-testid="teleprompter-container"
       >
         <div
@@ -179,6 +188,7 @@ export function Teleprompter({
             "h-full overflow-y-auto p-8",
             isMirrored && "scale-x-[-1]",
             isVerticalMirrored && "scale-y-[-1]",
+            isTextCentered && "text-center",
           )}
           style={{
             fontSize: `${fontSize}px`,

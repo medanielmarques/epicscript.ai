@@ -1,6 +1,10 @@
 import { Button } from "@/components/ui/button"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import { Slider } from "@/components/ui/slider"
-import { ToggleThemeSimplified } from "@/components/ui/toggle-theme"
 import {
   Tooltip,
   TooltipContent,
@@ -8,6 +12,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
+import { DotsHorizontalIcon } from "@radix-ui/react-icons"
 import {
   AlignCenter,
   AlignLeft,
@@ -126,7 +131,7 @@ export function Teleprompter({
       {/* Controls */}
       <div
         className={cn(
-          "flex flex-col items-center gap-4 border-b bg-background p-2 sm:flex-row sm:p-4",
+          "flex flex-col items-center gap-4 bg-background p-2 sm:flex-row sm:p-4",
           isPlaying && "border-t",
         )}
       >
@@ -212,10 +217,46 @@ export function Teleprompter({
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
+
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="ghost" size="icon" className="sm:hidden">
+                <DotsHorizontalIcon className="h-4 w-4" />
+              </Button>
+            </PopoverTrigger>
+
+            <PopoverContent>
+              <div className="flex w-full items-center gap-2">
+                <span className="text-sm">Speed</span>
+                <Slider
+                  value={[speed]}
+                  onValueChange={handleSpeedChange}
+                  min={0.5}
+                  max={10}
+                  step={0.5}
+                  data-testid="teleprompter-speed-slider"
+                  tabIndex={-1}
+                />
+              </div>
+
+              <div className="flex w-full items-center gap-2">
+                <span className="w-full text-sm">Text Size</span>
+                <Slider
+                  value={[fontSize]}
+                  onValueChange={handleFontSizeChange}
+                  min={16}
+                  max={72}
+                  step={2}
+                  data-testid="teleprompter-font-slider"
+                  tabIndex={-1}
+                />
+              </div>
+            </PopoverContent>
+          </Popover>
         </div>
 
         {/* Sliders */}
-        <div className="flex w-full justify-between gap-4">
+        <div className="hidden w-full justify-between gap-4 sm:flex">
           <div className="flex w-full items-center gap-2">
             <span className="text-sm">Speed</span>
             <Slider

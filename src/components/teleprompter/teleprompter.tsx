@@ -215,8 +215,8 @@ export function Teleprompter({
         </div>
 
         {/* Sliders */}
-        <div className="flex justify-between sm:flex-none">
-          <div className="flex flex-1 items-center gap-2">
+        <div className="flex w-full justify-between gap-4">
+          <div className="flex w-full items-center gap-2">
             <span className="text-sm">Speed</span>
             <Slider
               value={[speed]}
@@ -229,8 +229,8 @@ export function Teleprompter({
             />
           </div>
 
-          {/* <div className="flex max-w-[200px] flex-1 items-center gap-2">
-            <span className="text-sm">Font Size</span>
+          <div className="flex w-full items-center gap-2">
+            <span className="w-full text-sm">Text Size</span>
             <Slider
               value={[fontSize]}
               onValueChange={handleFontSizeChange}
@@ -240,7 +240,7 @@ export function Teleprompter({
               data-testid="teleprompter-font-slider"
               tabIndex={-1}
             />
-          </div> */}
+          </div>
         </div>
       </div>
 

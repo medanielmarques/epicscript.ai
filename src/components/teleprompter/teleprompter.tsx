@@ -1,8 +1,30 @@
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { ToggleThemeSimplified } from "@/components/ui/toggle-theme"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
-import { Dispatch, SetStateAction, useEffect, useRef, useState } from "react"
+import {
+  AlignCenter,
+  AlignLeft,
+  Circle,
+  CircleOff,
+  FlipHorizontal,
+  FlipVertical,
+  Pause,
+  Play,
+} from "lucide-react"
+import {
+  type Dispatch,
+  type SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+} from "react"
 
 type TeleprompterProps = {
   content: string
@@ -104,80 +126,122 @@ export function Teleprompter({
       {/* Controls */}
       <div
         className={cn(
-          "flex items-center gap-4 border-b bg-background p-4",
+          "flex flex-col items-center gap-4 border-b bg-background p-2 sm:flex-row sm:p-4",
           isPlaying && "border-t",
         )}
       >
+        {/* Play/Pause / Auto Mode / Mirror / Text Centered */}
         <div className="flex items-center gap-4">
           <Button
             onClick={() => setIsPlaying(!isPlaying)}
             data-testid="teleprompter-play-button"
-            className="w-20"
           >
-            {isPlaying ? "Pause" : "Play"}
+            {isPlaying ? (
+              <Pause className="h-4 w-4" />
+            ) : (
+              <Play className="h-4 w-4" />
+            )}
           </Button>
 
           <Button
-            variant="outline"
+            variant="ghost"
             onClick={() => setIsAutoMode(!isAutoMode)}
             data-testid="teleprompter-auto-mode-button"
-            className="w-20"
           >
-            {isAutoMode ? "Auto" : "Manual"}
+            {isAutoMode ? (
+              <Circle className="h-4 w-4" />
+            ) : (
+              <CircleOff className="h-4 w-4" />
+            )}
           </Button>
+
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  onClick={() => setIsMirrored(!isMirrored)}
+                  data-testid="teleprompter-mirror-button"
+                >
+                  <FlipHorizontal className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Mirror text horizontally</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  onClick={() => setIsVerticalMirrored(!isVerticalMirrored)}
+                  data-testid="teleprompter-vertical-mirror-button"
+                >
+                  <FlipVertical className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Mirror text vertically</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  onClick={() => setIsTextCentered(!isTextCentered)}
+                  data-testid="teleprompter-text-centered-button"
+                >
+                  {isTextCentered ? (
+                    <AlignLeft className="h-4 w-4" />
+                  ) : (
+                    <AlignCenter className="h-4 w-4" />
+                  )}
+                </Button>
+              </TooltipTrigger>
+
+              <TooltipContent>
+                <p>Align text {isTextCentered ? "left" : "center"}</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
         </div>
 
-        <div className="flex max-w-[200px] flex-1 items-center gap-2">
-          <span className="text-sm">Speed</span>
-          <Slider
-            value={[speed]}
-            onValueChange={handleSpeedChange}
-            min={0.5}
-            max={10}
-            step={0.5}
-            data-testid="teleprompter-speed-slider"
-            tabIndex={-1}
-          />
+        {/* Sliders */}
+        <div className="flex justify-between sm:flex-none">
+          <div className="flex flex-1 items-center gap-2">
+            <span className="text-sm">Speed</span>
+            <Slider
+              value={[speed]}
+              onValueChange={handleSpeedChange}
+              min={0.5}
+              max={10}
+              step={0.5}
+              data-testid="teleprompter-speed-slider"
+              tabIndex={-1}
+            />
+          </div>
+
+          {/* <div className="flex max-w-[200px] flex-1 items-center gap-2">
+            <span className="text-sm">Font Size</span>
+            <Slider
+              value={[fontSize]}
+              onValueChange={handleFontSizeChange}
+              min={16}
+              max={72}
+              step={2}
+              data-testid="teleprompter-font-slider"
+              tabIndex={-1}
+            />
+          </div> */}
         </div>
-
-        <div className="flex max-w-[200px] flex-1 items-center gap-2">
-          <span className="text-sm">Font Size</span>
-          <Slider
-            value={[fontSize]}
-            onValueChange={handleFontSizeChange}
-            min={16}
-            max={72}
-            step={2}
-            data-testid="teleprompter-font-slider"
-            tabIndex={-1}
-          />
-        </div>
-
-        <Button
-          variant="outline"
-          onClick={() => setIsMirrored(!isMirrored)}
-          data-testid="teleprompter-mirror-button"
-        >
-          {isMirrored ? "Normal" : "Mirror"}
-        </Button>
-
-        <Button
-          variant="outline"
-          onClick={() => setIsVerticalMirrored(!isVerticalMirrored)}
-          data-testid="teleprompter-vertical-mirror-button"
-        >
-          {isVerticalMirrored ? "Normal" : "Vertical Mirror"}
-        </Button>
-
-        <Button
-          variant="outline"
-          onClick={() => setIsTextCentered(!isTextCentered)}
-          data-testid="teleprompter-text-centered-button"
-        >
-          {isTextCentered ? "Normal" : "Text Centered"}
-        </Button>
-
-        <ToggleThemeSimplified />
       </div>
 
       {/* Text Display */}

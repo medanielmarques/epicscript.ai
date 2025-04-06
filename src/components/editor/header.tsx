@@ -7,9 +7,9 @@ import {
 } from "@/components/ui/popover"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { cn } from "@/lib/utils"
-import { Script } from "@/types/script"
+import { type Script } from "@/types/script"
 import { api } from "@/utils/api"
-import { Editor } from "@tiptap/react"
+import { type Editor } from "@tiptap/react"
 import {
   Copy,
   Globe,
@@ -45,7 +45,7 @@ export function Header({
 
   const { mutate: updateScript } = api.script.update.useMutation({
     onSuccess: () => {
-      utils.script.get.invalidate()
+      void utils.script.get.invalidate()
     },
   })
 
@@ -78,6 +78,16 @@ export function Header({
               readOnly={isReadOnly}
             />
           </div>
+
+          <Button
+            variant={isTeleprompterActive ? "default" : "ghost"}
+            size="icon"
+            onClick={onTeleprompterToggle}
+            data-testid="toggle-teleprompter"
+            className="h-8 w-10 sm:hidden"
+          >
+            <Tv className="h-4 w-4" />
+          </Button>
 
           <Popover>
             <PopoverTrigger asChild className="sm:hidden">
@@ -155,7 +165,7 @@ function ShareButton({ script }: { script: Script | null | undefined }) {
   const { mutate: updateScript, isPending: isUpdatingScript } =
     api.script.update.useMutation({
       onSuccess: () => {
-        utils.script.get.invalidate()
+        void utils.script.get.invalidate()
       },
     })
 
@@ -167,7 +177,7 @@ function ShareButton({ script }: { script: Script | null | undefined }) {
   const handleCopyLink = () => {
     if (!script?.id) return
     const link = `${window.location.origin}/editor/${script.id}`
-    navigator.clipboard.writeText(link)
+    void navigator.clipboard.writeText(link)
   }
 
   return (

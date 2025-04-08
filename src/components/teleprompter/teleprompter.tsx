@@ -44,7 +44,7 @@ export function Teleprompter({
 }: TeleprompterProps) {
   const [speed, setSpeed] = useState(2) // pixels per second
   const [fontSize, setFontSize] = useState(32)
-  const [margin, setMargin] = useState(5)
+  const [margin, setMargin] = useState(1)
   const [isMirrored, setIsMirrored] = useState(false)
   const [isVerticalMirrored, setIsVerticalMirrored] = useState(false)
   const [isTextCentered, setIsTextCentered] = useState(false)
@@ -274,8 +274,8 @@ export function Teleprompter({
                 <Slider
                   value={[margin]}
                   onValueChange={handleMarginChange}
-                  min={5}
-                  max={40}
+                  min={1}
+                  max={30}
                   step={1}
                   data-testid="teleprompter-margin-slider"
                   tabIndex={-1}
@@ -318,8 +318,8 @@ export function Teleprompter({
             <Slider
               value={[margin]}
               onValueChange={handleMarginChange}
-              min={5}
-              max={40}
+              min={1}
+              max={30}
               step={1}
               data-testid="teleprompter-margin-slider"
               tabIndex={-1}
@@ -330,13 +330,13 @@ export function Teleprompter({
 
       {/* Text Display */}
       <div
-        className="flex-1 overflow-hidden bg-background"
+        className="overflow-hidden bg-background"
         data-testid="teleprompter-container"
       >
         <div
           ref={containerRef}
           className={cn(
-            "h-full overflow-y-auto p-8",
+            "h-full overflow-y-auto p-2 leading-loose sm:p-8",
             isMirrored && "scale-x-[-1]",
             isVerticalMirrored && "scale-y-[-1]",
             isTextCentered && "text-center",
@@ -350,6 +350,15 @@ export function Teleprompter({
           data-testid="teleprompter-content"
         >
           {content}
+        </div>
+
+        {/* Triangle indicator */}
+        <div
+          className={`pointer-events-none fixed left-0 top-[15%] ${
+            isPlaying ? "block" : "hidden"
+          }`}
+        >
+          <div className="h-0 w-0 border-b-[15px] border-l-[20px] border-t-[15px] border-b-transparent border-l-primary border-t-transparent" />
         </div>
       </div>
     </div>

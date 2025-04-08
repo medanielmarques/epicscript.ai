@@ -44,6 +44,7 @@ export function Teleprompter({
 }: TeleprompterProps) {
   const [speed, setSpeed] = useState(2) // pixels per second
   const [fontSize, setFontSize] = useState(32)
+  const [margin, setMargin] = useState(5)
   const [isMirrored, setIsMirrored] = useState(false)
   const [isVerticalMirrored, setIsVerticalMirrored] = useState(false)
   const [isTextCentered, setIsTextCentered] = useState(false)
@@ -123,6 +124,15 @@ export function Teleprompter({
     }
   }
 
+  const handleMarginChange = (values: number[]) => {
+    const newMargin = values[0]
+    if (typeof newMargin === "number") {
+      setMargin(newMargin)
+    }
+  }
+
+  console.log(`mx-[${margin}%]`)
+
   return (
     <div
       className="flex h-full w-full flex-col gap-4 px-8 sm:px-0"
@@ -131,7 +141,7 @@ export function Teleprompter({
       {/* Controls */}
       <div
         className={cn(
-          "flex flex-col items-center gap-4 bg-background p-2 sm:flex-row sm:p-4",
+          "sticky top-0 flex flex-col items-center gap-4 bg-background p-2 sm:flex-row sm:p-4",
           isPlaying && "border-t",
         )}
       >
@@ -148,19 +158,37 @@ export function Teleprompter({
             )}
           </Button>
 
-          <Button
-            variant="ghost"
-            onClick={() => setIsAutoMode(!isAutoMode)}
-            data-testid="teleprompter-auto-mode-button"
-          >
-            {isAutoMode ? (
-              <Circle className="h-4 w-4" />
-            ) : (
-              <CircleOff className="h-4 w-4" />
-            )}
-          </Button>
+          <TooltipProvider delayDuration={100}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  onClick={() => setIsAutoMode(!isAutoMode)}
+                  data-testid="teleprompter-auto-mode-button"
+                >
+                  {isAutoMode ? (
+                    <Circle className="h-4 w-4" />
+                  ) : (
+                    <CircleOff className="h-4 w-4" />
+                  )}
+                </Button>
+              </TooltipTrigger>
 
-          <TooltipProvider>
+              <TooltipContent className="flex flex-col gap-2">
+                <b>Auto/Manual Mode</b>
+                <div className="border border-dashed border-gray-300"></div>
+                <p>
+                  <b>Auto:</b> Run the teleprompter automatically
+                </p>
+                <p>
+                  <b>Manual:</b> Run the teleprompter manually by pressing the
+                  spacebar
+                </p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+
+          <TooltipProvider delayDuration={100}>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -178,7 +206,7 @@ export function Teleprompter({
             </Tooltip>
           </TooltipProvider>
 
-          <TooltipProvider>
+          <TooltipProvider delayDuration={100}>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -196,7 +224,7 @@ export function Teleprompter({
             </Tooltip>
           </TooltipProvider>
 
-          <TooltipProvider>
+          <TooltipProvider delayDuration={100}>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -251,6 +279,19 @@ export function Teleprompter({
                   tabIndex={-1}
                 />
               </div>
+
+              <div className="flex w-full items-center gap-2">
+                <span className="w-full text-sm">Margin</span>
+                <Slider
+                  value={[margin]}
+                  onValueChange={handleMarginChange}
+                  min={0}
+                  max={40}
+                  step={1}
+                  data-testid="teleprompter-margin-slider"
+                  tabIndex={-1}
+                />
+              </div>
             </PopoverContent>
           </Popover>
         </div>
@@ -282,6 +323,19 @@ export function Teleprompter({
               tabIndex={-1}
             />
           </div>
+
+          <div className="flex w-full items-center gap-2">
+            <span className="w-full text-sm">Margin</span>
+            <Slider
+              value={[margin]}
+              onValueChange={handleMarginChange}
+              min={0}
+              max={40}
+              step={1}
+              data-testid="teleprompter-margin-slider"
+              tabIndex={-1}
+            />
+          </div>
         </div>
       </div>
 
@@ -293,7 +347,7 @@ export function Teleprompter({
         <div
           ref={containerRef}
           className={cn(
-            "h-full overflow-y-auto p-8",
+            `h-full overflow-y-auto p-8 mx-[${margin}%]`,
             isMirrored && "scale-x-[-1]",
             isVerticalMirrored && "scale-y-[-1]",
             isTextCentered && "text-center",

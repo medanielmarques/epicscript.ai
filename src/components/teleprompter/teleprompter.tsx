@@ -242,7 +242,7 @@ export function Teleprompter({
               </Button>
             </PopoverTrigger>
 
-            <PopoverContent>
+            <PopoverContent className="flex flex-col gap-4">
               <div className="flex w-full items-center gap-2">
                 <span className="text-sm">Speed</span>
                 <Slider
@@ -257,7 +257,7 @@ export function Teleprompter({
               </div>
 
               <div className="flex w-full items-center gap-2">
-                <span className="w-full text-sm">Text Size</span>
+                <span className="w-20 text-sm">Text Size</span>
                 <Slider
                   value={[fontSize]}
                   onValueChange={handleFontSizeChange}
@@ -270,11 +270,11 @@ export function Teleprompter({
               </div>
 
               <div className="flex w-full items-center gap-2">
-                <span className="w-full text-sm">Margin</span>
+                <span className="text-sm">Margin</span>
                 <Slider
                   value={[margin]}
                   onValueChange={handleMarginChange}
-                  min={0}
+                  min={5}
                   max={40}
                   step={1}
                   data-testid="teleprompter-margin-slider"
@@ -301,7 +301,7 @@ export function Teleprompter({
           </div>
 
           <div className="flex w-full items-center gap-2">
-            <span className="w-full text-sm">Text Size</span>
+            <span className="w-20 text-sm">Text Size</span>
             <Slider
               value={[fontSize]}
               onValueChange={handleFontSizeChange}
@@ -314,11 +314,11 @@ export function Teleprompter({
           </div>
 
           <div className="flex w-full items-center gap-2">
-            <span className="w-full text-sm">Margin</span>
+            <span className="text-sm">Margin</span>
             <Slider
               value={[margin]}
               onValueChange={handleMarginChange}
-              min={0}
+              min={5}
               max={40}
               step={1}
               data-testid="teleprompter-margin-slider"

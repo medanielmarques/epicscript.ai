@@ -336,7 +336,7 @@ export function Teleprompter({
         <div
           ref={containerRef}
           className={cn(
-            `h-full overflow-y-auto p-8 mx-[${margin}%]`,
+            "h-full overflow-y-auto p-8",
             isMirrored && "scale-x-[-1]",
             isVerticalMirrored && "scale-y-[-1]",
             isTextCentered && "text-center",
@@ -344,6 +344,8 @@ export function Teleprompter({
           style={{
             fontSize: `${fontSize}px`,
             lineHeight: 1.5,
+            marginLeft: `${margin}%`,
+            marginRight: `${margin}%`,
           }}
           data-testid="teleprompter-content"
         >

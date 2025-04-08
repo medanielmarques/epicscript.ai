@@ -76,14 +76,6 @@ export function Teleprompter({
   }, [isPlaying, speed])
 
   useEffect(() => {
-    if (isAutoMode) {
-      setIsPlaying(true)
-    } else {
-      setIsPlaying(false)
-    }
-  }, [isAutoMode])
-
-  useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
       switch (e.code) {
         case "Space":
@@ -166,11 +158,7 @@ export function Teleprompter({
                   onClick={() => setIsAutoMode(!isAutoMode)}
                   data-testid="teleprompter-auto-mode-button"
                 >
-                  {isAutoMode ? (
-                    <Circle className="h-4 w-4" />
-                  ) : (
-                    <CircleOff className="h-4 w-4" />
-                  )}
+                  <span className="font-bold">{isAutoMode ? "M" : "A"}</span>
                 </Button>
               </TooltipTrigger>
 

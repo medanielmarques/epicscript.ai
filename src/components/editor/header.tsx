@@ -124,14 +124,15 @@ export function Header({
           <div className="hidden items-center gap-1 sm:flex sm:gap-2">
             {!isReadOnly && (
               <>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => router.push("/scripts/folder/home")}
-                  data-testid="back-to-scripts"
-                >
-                  My scripts
-                </Button>
+                <Link href="/scripts/folder/home">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    data-testid="back-to-scripts"
+                  >
+                    My scripts
+                  </Button>
+                </Link>
 
                 <ShareButton script={script} />
               </>

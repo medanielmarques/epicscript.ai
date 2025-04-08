@@ -157,6 +157,7 @@ export function Teleprompter({
                   variant="ghost"
                   onClick={() => setIsAutoMode(!isAutoMode)}
                   data-testid="teleprompter-auto-mode-button"
+                  className="w-12"
                 >
                   <span className="font-bold">{isAutoMode ? "M" : "A"}</span>
                 </Button>

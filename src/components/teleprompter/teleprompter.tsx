@@ -44,7 +44,7 @@ export function Teleprompter({
 }: TeleprompterProps) {
   const [speed, setSpeed] = useState(2) // pixels per second
   const [fontSize, setFontSize] = useState(32)
-  const [margin, setMargin] = useState(1)
+  const [margin, setMargin] = useState(5)
   const [isMirrored, setIsMirrored] = useState(false)
   const [isVerticalMirrored, setIsVerticalMirrored] = useState(false)
   const [isTextCentered, setIsTextCentered] = useState(false)
@@ -122,8 +122,6 @@ export function Teleprompter({
       setMargin(newMargin)
     }
   }
-
-  console.log(`mx-[${margin}%]`)
 
   return (
     <div
@@ -243,7 +241,7 @@ export function Teleprompter({
             </PopoverTrigger>
 
             <PopoverContent className="flex flex-col gap-4">
-              <div className="flex w-full items-center gap-2">
+              <div className="flex w-full max-w-72 items-center gap-2">
                 <span className="text-sm">Speed</span>
                 <Slider
                   value={[speed]}
@@ -256,7 +254,7 @@ export function Teleprompter({
                 />
               </div>
 
-              <div className="flex w-full items-center gap-2">
+              <div className="flex w-full max-w-72 items-center gap-2">
                 <span className="w-20 text-sm">Text Size</span>
                 <Slider
                   value={[fontSize]}
@@ -269,7 +267,7 @@ export function Teleprompter({
                 />
               </div>
 
-              <div className="flex w-full items-center gap-2">
+              <div className="flex w-full max-w-72 items-center gap-2">
                 <span className="text-sm">Margin</span>
                 <Slider
                   value={[margin]}
@@ -286,8 +284,8 @@ export function Teleprompter({
         </div>
 
         {/* Sliders */}
-        <div className="hidden w-full justify-between gap-4 sm:flex">
-          <div className="flex w-full items-center gap-2">
+        <div className="hidden w-full gap-6 sm:flex">
+          <div className="flex w-full max-w-72 items-center gap-2">
             <span className="text-sm">Speed</span>
             <Slider
               value={[speed]}
@@ -300,7 +298,7 @@ export function Teleprompter({
             />
           </div>
 
-          <div className="flex w-full items-center gap-2">
+          <div className="flex w-full max-w-72 items-center gap-2">
             <span className="w-20 text-sm">Text Size</span>
             <Slider
               value={[fontSize]}
@@ -313,7 +311,7 @@ export function Teleprompter({
             />
           </div>
 
-          <div className="flex w-full items-center gap-2">
+          <div className="flex w-full max-w-72 items-center gap-2">
             <span className="text-sm">Margin</span>
             <Slider
               value={[margin]}

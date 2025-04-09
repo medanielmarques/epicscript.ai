@@ -59,6 +59,16 @@ export function Teleprompter({
     animationRef.current = requestAnimationFrame(scroll)
   }
 
+  const scrollUp = () => {
+    if (!containerRef.current) return
+    containerRef.current.scrollTop -= speed * 5
+  }
+
+  const scrollDown = () => {
+    if (!containerRef.current) return
+    containerRef.current.scrollTop += speed * 5
+  }
+
   useEffect(() => {
     if (isPlaying) {
       animationRef.current = requestAnimationFrame(scroll)
@@ -84,10 +94,14 @@ export function Teleprompter({
           }
           break
         case "ArrowUp":
-          setFontSize((prev) => Math.min(prev + 2, 72))
+          if (!isAutoMode) {
+            scrollUp()
+          }
           break
         case "ArrowDown":
-          setFontSize((prev) => Math.max(prev - 2, 16))
+          if (!isAutoMode) {
+            scrollDown()
+          }
           break
         case "ArrowLeft":
           setSpeed((prev) => Math.max(prev - 0.5, 0.5))
@@ -100,7 +114,7 @@ export function Teleprompter({
 
     window.addEventListener("keydown", handleKeyPress)
     return () => window.removeEventListener("keydown", handleKeyPress)
-  }, [isAutoMode])
+  }, [isAutoMode, setIsPlaying])
 
   const handleSpeedChange = (values: number[]) => {
     const newSpeed = values[0]

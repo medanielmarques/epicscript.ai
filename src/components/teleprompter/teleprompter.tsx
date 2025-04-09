@@ -50,6 +50,8 @@ export function Teleprompter({
   const [isAutoMode, setIsAutoMode] = useState(false)
 
   const containerRef = useRef<HTMLDivElement>(null)
+  const animationFrameRef = useRef<number>()
+  const lastTimeRef = useRef<number>()
 
   const scrollUp = () => {
     if (!containerRef.current) return
@@ -61,12 +63,34 @@ export function Teleprompter({
     containerRef.current.scrollTop += speed
   }
 
+  const animate = (timestamp: number) => {
+    if (!lastTimeRef.current) {
+      lastTimeRef.current = timestamp
+    }
+
+    const deltaTime = timestamp - lastTimeRef.current
+    if (deltaTime >= 1000 / 60) {
+      // Cap at 60fps
+      scrollDown()
+      lastTimeRef.current = timestamp
+    }
+
+    if (isPlaying && isAutoMode) {
+      animationFrameRef.current = requestAnimationFrame(animate)
+    }
+  }
+
   useEffect(() => {
     if (isPlaying && isAutoMode) {
-      const scrollInterval = setInterval(scrollDown, 50) // More frequent updates for smoother scrolling
-      return () => clearInterval(scrollInterval)
+      lastTimeRef.current = undefined
+      animationFrameRef.current = requestAnimationFrame(animate)
+      return () => {
+        if (animationFrameRef.current) {
+          cancelAnimationFrame(animationFrameRef.current)
+        }
+      }
     }
-  }, [isPlaying, isAutoMode, scrollDown])
+  }, [isPlaying, isAutoMode])
 
   useEffect(() => {
     if (isAutoMode) return

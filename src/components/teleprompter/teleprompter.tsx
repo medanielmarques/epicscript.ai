@@ -53,13 +53,20 @@ export function Teleprompter({
 
   const scrollUp = () => {
     if (!containerRef.current) return
-    containerRef.current.scrollTop -= speed * 5
+    containerRef.current.scrollTop -= speed
   }
 
   const scrollDown = () => {
     if (!containerRef.current) return
-    containerRef.current.scrollTop += speed * 5
+    containerRef.current.scrollTop += speed
   }
+
+  useEffect(() => {
+    if (isPlaying && isAutoMode) {
+      const scrollInterval = setInterval(scrollDown, 50) // More frequent updates for smoother scrolling
+      return () => clearInterval(scrollInterval)
+    }
+  }, [isPlaying, isAutoMode, scrollDown])
 
   useEffect(() => {
     if (isAutoMode) return
@@ -80,14 +87,7 @@ export function Teleprompter({
 
     window.addEventListener("keydown", handleKeyPress)
     return () => window.removeEventListener("keydown", handleKeyPress)
-  }, [setIsPlaying, isAutoMode])
-
-  useEffect(() => {
-    if (isAutoMode) {
-      const interval = setInterval(scrollDown, 1000)
-      return () => clearInterval(interval)
-    }
-  }, [isAutoMode])
+  }, [setIsPlaying, isAutoMode, scrollDown, scrollUp])
 
   const handleSpeedChange = (values: number[]) => {
     const newSpeed = values[0]
@@ -140,7 +140,7 @@ export function Teleprompter({
               <TooltipTrigger asChild>
                 <Button
                   variant="ghost"
-                  onClick={() => setIsAutoMode(!isAutoMode)}
+                  onClick={() => setIsAutoMode((prev) => !prev)}
                   data-testid="teleprompter-auto-mode-button"
                   className="w-12"
                 >
@@ -315,7 +315,7 @@ export function Teleprompter({
 
       {/* Text Display */}
       <div
-        className="overflow-hidden bg-background"
+        className="h-[calc(100vh-200px)] overflow-hidden bg-background"
         data-testid="teleprompter-container"
       >
         <div

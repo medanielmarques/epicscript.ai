@@ -35,6 +35,7 @@ I wanna make Epic Script the goto app for content creation, working as an assist
 - Never remove comments from the code.
 - Never create components inside other components\
 - Never use barrel exports
+- Never change random pieces of copy language, unless I explicitly ask you to do that
 
 # About the user
 

@@ -33,7 +33,9 @@ I wanna make Epic Script the goto app for content creation, working as an assist
 - If you are unsure about something, ask the user.
 - Never modify the original shadcn components under src/components/ui. If you need to change something, call the original component and modify it passing className prop.
 - Never remove comments from the code.
-- Never create components inside other components
+- Never create components inside other components\
+- Never use barrel exports
+- Never change random pieces of copy language, unless I explicitly ask you to do that
 
 # About the user
 

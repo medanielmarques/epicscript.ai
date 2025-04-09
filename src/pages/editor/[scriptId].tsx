@@ -3,6 +3,7 @@ import { Header } from "@/components/editor/header"
 import { SuggestionMenu } from "@/components/editor/suggestion-menu"
 import { WordCount } from "@/components/editor/word-count"
 import { Sidebar } from "@/components/sidebar"
+import { Teleprompter } from "@/components/teleprompter/teleprompter"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
 import { useScriptEditor } from "@/hooks/use-script-editor"
@@ -11,12 +12,15 @@ import { api } from "@/utils/api"
 import { useSession } from "@supabase/auth-helpers-react"
 import { EditorContent } from "@tiptap/react"
 import { useRouter } from "next/router"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 
 export default function EditorPage() {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
   const session = useSession()
+
+  const [isTeleprompterActive, setIsTeleprompterActive] = useState(false)
+  const [isTeleprompterPlaying, setIsTeleprompterPlaying] = useState(false)
 
   const {
     data: script,
@@ -78,8 +82,19 @@ export default function EditorPage() {
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">
-      <Header editor={editor} script={script} isReadOnly={isReadOnly} />
-      {!isReadOnly && <FloatingEditorMenu editor={editor} />}
+      <Header
+        editor={editor}
+        script={script}
+        isReadOnly={isReadOnly}
+        isTeleprompterActive={isTeleprompterActive}
+        isTeleprompterPlaying={isTeleprompterPlaying}
+        onTeleprompterToggle={() =>
+          setIsTeleprompterActive(!isTeleprompterActive)
+        }
+      />
+      {!isReadOnly && !isTeleprompterActive && (
+        <FloatingEditorMenu editor={editor} />
+      )}
 
       {/* Main container */}
       <div className="flex overflow-hidden">
@@ -88,20 +103,30 @@ export default function EditorPage() {
           {/* Editor container */}
           <div className="overflow-y-auto scrollbar-hide">
             <div>
-              <EditorContent
-                editor={editor}
-                data-testid="editor-content"
-                className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
-              />
-
-              {!isReadOnly && isVisible && (
-                <SuggestionMenu
-                  isLoading={isSuggestionsLoading}
-                  onAccept={handleAccept}
-                  onReject={handleReject}
-                  onTryAgain={handleTryAgain}
-                  position={position}
+              {isTeleprompterActive ? (
+                <Teleprompter
+                  content={editor?.getText() ?? ""}
+                  isPlaying={isTeleprompterPlaying}
+                  setIsPlaying={setIsTeleprompterPlaying}
                 />
+              ) : (
+                <>
+                  <EditorContent
+                    editor={editor}
+                    data-testid="editor-content"
+                    className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
+                  />
+
+                  {!isReadOnly && isVisible && (
+                    <SuggestionMenu
+                      isLoading={isSuggestionsLoading}
+                      onAccept={handleAccept}
+                      onReject={handleReject}
+                      onTryAgain={handleTryAgain}
+                      position={position}
+                    />
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -113,16 +138,20 @@ export default function EditorPage() {
             </div>
           )} */}
 
-          <div className="flex w-full max-w-[800px] items-center justify-start px-3 py-3">
-            <WordCount editor={editor} />
-          </div>
+          {!isTeleprompterActive && (
+            <div className="flex w-full max-w-[800px] items-center justify-start px-3 py-3">
+              <WordCount editor={editor} />
+            </div>
+          )}
         </div>
 
-        <Sidebar
-          initialCollapsed={Boolean(script?.isSidebarCollapsed)}
-          editor={editor}
-          isReadOnly={isReadOnly}
-        />
+        {!isTeleprompterActive && (
+          <Sidebar
+            initialCollapsed={Boolean(script?.isSidebarCollapsed)}
+            editor={editor}
+            isReadOnly={isReadOnly}
+          />
+        )}
       </div>
     </div>
   )

@@ -123,7 +123,7 @@ export default function HomePage() {
         </section>
 
         {/* Testimonials Section */}
-        <section className="container py-20">
+        {/* <section className="container py-20">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-bold">What our users say</h2>
             <p className="text-xl text-muted-foreground">
@@ -147,7 +147,7 @@ export default function HomePage() {
               role="Content Producer"
             />
           </div>
-        </section>
+        </section> */}
 
         {/* CTA Section */}
         <section className="container py-20">

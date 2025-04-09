@@ -5,18 +5,20 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
-import { Script } from "@/types/script"
+import { cn } from "@/lib/utils"
+import { type Script } from "@/types/script"
 import { api } from "@/utils/api"
-import { Editor } from "@tiptap/react"
-import { Copy, Globe, Loader2, LockKeyhole, Menu, Share2 } from "lucide-react"
+import { type Editor } from "@tiptap/react"
+import {
+  Copy,
+  Globe,
+  Loader2,
+  LockKeyhole,
+  Menu,
+  Share2,
+  Tv,
+} from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
@@ -25,15 +27,25 @@ type HeaderProps = {
   editor: Editor | null
   script: Script | null | undefined
   isReadOnly?: boolean
+  isTeleprompterPlaying?: boolean
+  isTeleprompterActive?: boolean
+  onTeleprompterToggle?: () => void
 }
 
-export function Header({ editor, script, isReadOnly }: HeaderProps) {
+export function Header({
+  editor,
+  script,
+  isReadOnly,
+  isTeleprompterPlaying = false,
+  isTeleprompterActive = false,
+  onTeleprompterToggle,
+}: HeaderProps) {
   const router = useRouter()
   const utils = api.useUtils()
 
   const { mutate: updateScript } = api.script.update.useMutation({
     onSuccess: () => {
-      utils.script.get.invalidate()
+      void utils.script.get.invalidate()
     },
   })
 
@@ -46,7 +58,12 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
   }, [script?.title])
 
   return (
-    <div className="border-b bg-background">
+    <div
+      className={cn(
+        "border-b bg-background transition-opacity duration-300",
+        isTeleprompterPlaying && "hidden",
+      )}
+    >
       <div className="px-2 py-2 sm:px-6">
         <div className="flex items-center justify-between">
           <div className="flex w-full max-w-md items-center gap-2">
@@ -61,6 +78,16 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
               readOnly={isReadOnly}
             />
           </div>
+
+          <Button
+            variant={isTeleprompterActive ? "default" : "ghost"}
+            size="icon"
+            onClick={onTeleprompterToggle}
+            data-testid="toggle-teleprompter"
+            className="h-8 w-10 sm:hidden"
+          >
+            <Tv className="h-4 w-4" />
+          </Button>
 
           <Popover>
             <PopoverTrigger asChild className="sm:hidden">
@@ -97,18 +124,29 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
           <div className="hidden items-center gap-1 sm:flex sm:gap-2">
             {!isReadOnly && (
               <>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => router.push("/scripts/folder/home")}
-                  data-testid="back-to-scripts"
-                >
-                  My scripts
-                </Button>
+                <Link href="/scripts/folder/home">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    data-testid="back-to-scripts"
+                  >
+                    My scripts
+                  </Button>
+                </Link>
 
                 <ShareButton script={script} />
               </>
             )}
+
+            <Button
+              variant={isTeleprompterActive ? "default" : "ghost"}
+              size="sm"
+              onClick={onTeleprompterToggle}
+              data-testid="toggle-teleprompter"
+            >
+              <Tv className="mr-2 h-4 w-4" />
+              Teleprompter
+            </Button>
 
             <ExportMenu editor={editor} title={title} />
 
@@ -128,7 +166,7 @@ function ShareButton({ script }: { script: Script | null | undefined }) {
   const { mutate: updateScript, isPending: isUpdatingScript } =
     api.script.update.useMutation({
       onSuccess: () => {
-        utils.script.get.invalidate()
+        void utils.script.get.invalidate()
       },
     })
 
@@ -140,7 +178,7 @@ function ShareButton({ script }: { script: Script | null | undefined }) {
   const handleCopyLink = () => {
     if (!script?.id) return
     const link = `${window.location.origin}/editor/${script.id}`
-    navigator.clipboard.writeText(link)
+    void navigator.clipboard.writeText(link)
   }
 
   return (

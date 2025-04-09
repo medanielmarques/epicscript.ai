@@ -16,8 +16,6 @@ import { DotsHorizontalIcon } from "@radix-ui/react-icons"
 import {
   AlignCenter,
   AlignLeft,
-  Circle,
-  CircleOff,
   FlipHorizontal,
   FlipVertical,
   Pause,
@@ -45,19 +43,13 @@ export function Teleprompter({
   const [speed, setSpeed] = useState(2) // pixels per second
   const [fontSize, setFontSize] = useState(32)
   const [margin, setMargin] = useState(5)
+
   const [isMirrored, setIsMirrored] = useState(false)
   const [isVerticalMirrored, setIsVerticalMirrored] = useState(false)
   const [isTextCentered, setIsTextCentered] = useState(false)
   const [isAutoMode, setIsAutoMode] = useState(false)
+
   const containerRef = useRef<HTMLDivElement>(null)
-  const animationRef = useRef<number>()
-
-  const scroll = () => {
-    if (!containerRef.current) return
-
-    containerRef.current.scrollTop += speed / 60 // 60fps
-    animationRef.current = requestAnimationFrame(scroll)
-  }
 
   const scrollUp = () => {
     if (!containerRef.current) return
@@ -70,51 +62,32 @@ export function Teleprompter({
   }
 
   useEffect(() => {
-    if (isPlaying) {
-      animationRef.current = requestAnimationFrame(scroll)
-    } else {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current)
-      }
-    }
+    if (isAutoMode) return
 
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current)
-      }
-    }
-  }, [isPlaying, speed])
-
-  useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
       switch (e.code) {
         case "Space":
-          if (!isAutoMode) {
-            setIsPlaying((prev) => !prev)
-          }
+          scrollDown()
           break
         case "ArrowUp":
-          if (!isAutoMode) {
-            scrollUp()
-          }
+          scrollUp()
           break
         case "ArrowDown":
-          if (!isAutoMode) {
-            scrollDown()
-          }
-          break
-        case "ArrowLeft":
-          setSpeed((prev) => Math.max(prev - 0.5, 0.5))
-          break
-        case "ArrowRight":
-          setSpeed((prev) => Math.min(prev + 0.5, 10))
+          scrollDown()
           break
       }
     }
 
     window.addEventListener("keydown", handleKeyPress)
     return () => window.removeEventListener("keydown", handleKeyPress)
-  }, [isAutoMode, setIsPlaying])
+  }, [setIsPlaying, isAutoMode])
+
+  useEffect(() => {
+    if (isAutoMode) {
+      const interval = setInterval(scrollDown, 1000)
+      return () => clearInterval(interval)
+    }
+  }, [isAutoMode])
 
   const handleSpeedChange = (values: number[]) => {
     const newSpeed = values[0]

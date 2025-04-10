@@ -8,6 +8,7 @@ import { supabase } from "@/utils/supabase"
 import { Session, SessionContextProvider } from "@supabase/auth-helpers-react"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { GeistSans } from "geist/font/sans"
 import { type AppProps } from "next/app"
 import { Inter } from "next/font/google"
 import Head from "next/head"
@@ -48,7 +49,7 @@ const MyApp = ({ Component, pageProps }: CustomAppProps) => {
         <title>{title}</title>
       </Head>
 
-      <main className={inter.className}>
+      <main className={`${inter.className} ${GeistSans.className}`}>
         <PostHogProvider>
           <SessionContextProvider
             initialSession={pageProps.initialSession as Session | null}

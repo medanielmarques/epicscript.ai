@@ -11,8 +11,12 @@ import {
   Video,
   Wand2,
 } from "lucide-react"
+import { useTheme } from "next-themes"
 
 export default function HomePage() {
+  const { setTheme } = useTheme()
+  setTheme("light")
+
   return (
     <div className="flex min-h-screen flex-col">
       <div className="sticky top-0 border-b bg-background/80 backdrop-blur-sm">
@@ -28,9 +32,9 @@ export default function HomePage() {
             ✨ Revolutionize your content creation
           </Badge>
 
-          <h1 className="mb-6 flex flex-col gap-2 bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-5xl font-bold tracking-tight text-transparent md:text-6xl">
+          <h1 className="mb-6 flex flex-col gap-2 text-5xl font-bold tracking-tight md:text-6xl">
             <span>Your AI Content Creator Companion.</span>
-            <span className="text-indigo-600">From Start to Finish.</span>
+            <span className="">From Start to Finish.</span>
           </h1>
 
           <p className="mb-1 max-w-2xl text-xl text-muted-foreground">

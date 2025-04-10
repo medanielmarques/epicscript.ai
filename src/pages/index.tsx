@@ -45,10 +45,7 @@ export default function HomePage() {
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row">
-            <Button
-              variant="secondary"
-              className="gap-3 rounded-xl bg-indigo-600 px-16 py-7 text-xl font-semibold text-white hover:bg-indigo-700"
-            >
+            <Button className="gap-3 rounded-xl px-16 py-7 text-xl font-semibold">
               Start creating now <Clapperboard className="size-5" />
             </Button>
           </div>
@@ -155,17 +152,17 @@ export default function HomePage() {
 
         {/* CTA Section */}
         <section className="container py-20">
-          <div className="rounded-2xl bg-gradient-to-r from-indigo-500 to-purple-600 px-8 py-16 text-center text-white">
+          <div className="rounded-2xl bg-primary px-8 py-16 text-center text-primary-foreground">
             <h2 className="mb-4 text-3xl font-bold">
               Start creating better content today
             </h2>
             <p className="mb-8 text-xl">
-              Join other creators who are revolutionizing their content creation
+              Join other creators who are changing their content creation
             </p>
+
             <Button
-              size="lg"
               variant="secondary"
-              className="gap-2 bg-white text-indigo-600 hover:bg-white/90"
+              className="gap-3 rounded-xl px-16 py-7 text-xl font-semibold"
             >
               Start creating now <Clapperboard className="size-5" />
             </Button>

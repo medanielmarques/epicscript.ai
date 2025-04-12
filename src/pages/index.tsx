@@ -1,3 +1,4 @@
+import { Demo } from "@/components/landing-page/demo"
 import { SignInButton } from "@/components/landing-page/sign-in-button"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -60,6 +61,8 @@ export default function HomePage() {
             </Button>
           </div>
         </section>
+
+        <Demo />
 
         {/* Features Section */}
         <section className="container py-20">

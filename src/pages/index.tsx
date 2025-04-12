@@ -1,4 +1,4 @@
-import { Header } from "@/components/landing-page/header"
+import { SignInButton } from "@/components/landing-page/sign-in-button"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -20,8 +20,10 @@ export default function HomePage() {
   return (
     <div className="flex min-h-screen flex-col">
       <div className="sticky top-0 border-b bg-background/80 backdrop-blur-sm">
-        <div className="container py-4">
-          <Header />
+        <div className="container flex items-center justify-between py-2">
+          <h1 className="text-2xl font-bold">epicscript</h1>
+
+          <SignInButton />
         </div>
       </div>
 

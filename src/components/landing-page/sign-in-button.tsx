@@ -34,6 +34,7 @@ export function SignInButton() {
           <Button
             onClick={() => session?.user.email && signOut()}
             className="rounded-xl px-6"
+            variant="ghost"
           >
             {session?.user.email ? "Sign out" : "Sign in"}
           </Button>

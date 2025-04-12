@@ -28,19 +28,27 @@ export default function HomePage() {
       <main>
         {/* Hero Section */}
         <section className="container flex flex-col items-center justify-center py-20 text-center">
-          <Badge className="mb-6 px-4 text-sm" variant="outline">
-            ✨ Revolutionize your content creation
+          <Badge
+            className="mb-6 border-primary/30 px-4 text-sm"
+            variant="outline"
+          >
+            ✨ Step up your content creation
           </Badge>
 
-          <h1 className="mb-6 flex flex-col gap-2 text-5xl font-bold tracking-tight md:text-6xl">
-            <span>Your AI Content Creator Companion.</span>
-            <span className="">From Start to Finish.</span>
+          <h1 className="mb-6 flex max-w-5xl flex-col gap-2 text-5xl font-bold tracking-tight md:text-6xl">
+            <span className="font-mono">Research, Write and Record.</span>
           </h1>
 
-          <p className="mb-1 max-w-2xl text-xl text-muted-foreground">
-            Research, write and record, all in one place.
-          </p>
-          <p className="mb-8 max-w-2xl text-xl text-muted-foreground">
+          <h1 className="mb-10 flex max-w-5xl gap-8 text-5xl font-bold tracking-tight md:text-6xl">
+            <span>All in</span>
+
+            <span className="relative inline-block">
+              <span className="relative z-10">one place.</span>
+              <span className="absolute -inset-x-2 bg-ring/90 md:-bottom-0.5 md:h-4" />
+            </span>
+          </h1>
+
+          <p className="mb-12 max-w-3xl text-xl font-medium">
             Save hours of research and writing time with Epic Script.
           </p>
 
@@ -176,7 +184,7 @@ export default function HomePage() {
               <div>
                 <h3 className="mb-4 text-lg font-semibold">Epic Script</h3>
                 <p className="text-sm text-muted-foreground">
-                  Revolutionizing the way creators produce content
+                  Change the way creators produce content
                 </p>
               </div>
               <div>
@@ -225,8 +233,8 @@ function Feature({
 }) {
   return (
     <div className="flex flex-col items-center gap-4 text-center">
-      <div className="rounded-full bg-indigo-100 p-3 dark:bg-indigo-900">
-        <Icon className="h-6 w-6 text-indigo-600 dark:text-indigo-300" />
+      <div className="rounded-full p-3">
+        <Icon className="h-6 w-6" />
       </div>
       <h3 className="text-xl font-semibold">{title}</h3>
       <p className="text-muted-foreground">{description}</p>
@@ -267,7 +275,7 @@ function Step({
 }) {
   return (
     <div className="flex gap-4">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
         {number}
       </div>
       <div>

@@ -143,7 +143,7 @@ export function Teleprompter({
       <div
         className={cn(
           "sticky top-0 flex flex-col items-center gap-4 bg-background p-2 sm:flex-row sm:p-4",
-          isPlaying && "border-b",
+          isPlaying && "border-b opacity-20",
         )}
       >
         {/* Play/Pause / Auto Mode / Mirror / Text Centered */}

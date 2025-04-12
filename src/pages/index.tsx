@@ -15,7 +15,7 @@ import { useTheme } from "next-themes"
 
 export default function HomePage() {
   const { setTheme } = useTheme()
-  setTheme("light")
+  if (typeof window !== "undefined") setTheme("light")
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -36,7 +36,7 @@ export default function HomePage() {
           </Badge>
 
           <h1 className="mb-6 flex max-w-5xl flex-col gap-2 text-5xl font-bold tracking-tight md:text-6xl">
-            <span className="font-mono">Research, Write and Record.</span>
+            <span className="">Research, Write and Record.</span>
           </h1>
 
           <h1 className="mb-10 flex max-w-5xl gap-8 text-5xl font-bold tracking-tight md:text-6xl">

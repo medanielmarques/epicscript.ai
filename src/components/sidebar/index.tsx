@@ -31,7 +31,7 @@ type Tab = {
 const TABS: Tab[] = [
   {
     id: "chat",
-    name: "AI Research",
+    name: "AI Chat",
     mobileName: "Research",
   },
   {

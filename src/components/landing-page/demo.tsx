@@ -6,24 +6,26 @@ import Link from "next/link"
 export function Demo() {
   return (
     <div className="container flex items-center justify-center">
-      <Tabs defaultValue="generate-script">
-        <TabsList className="w-full">
-          <TabsTrigger className="px-6" value="generate-script">
-            1. Generate Script
-          </TabsTrigger>
+      <Tabs defaultValue="generate-script" className="w-full max-w-4xl">
+        <div className="flex justify-center">
+          <TabsList className="mb-1">
+            <TabsTrigger className="px-6" value="generate-script">
+              1. Generate Script
+            </TabsTrigger>
 
-          <TabsTrigger className="px-6" value="research">
-            2. Research
-          </TabsTrigger>
+            <TabsTrigger className="px-6" value="research">
+              2. Research
+            </TabsTrigger>
 
-          <TabsTrigger className="px-6" value="write">
-            3. Write/Adjust
-          </TabsTrigger>
+            <TabsTrigger className="px-6" value="write">
+              3. Write/Adjust
+            </TabsTrigger>
 
-          <TabsTrigger className="px-6" value="record">
-            4. Record
-          </TabsTrigger>
-        </TabsList>
+            <TabsTrigger className="px-6" value="record">
+              4. Record
+            </TabsTrigger>
+          </TabsList>
+        </div>
 
         <TabsContent value="generate-script">
           <DemoVideo

@@ -75,6 +75,10 @@ export const aiRouter = createTRPCRouter({
         analysisType: z
           .enum([AnalysisType.MORE_DEPTH, AnalysisType.OPPOSING_ARGUMENT])
           .optional(), // Opcional pois só é usado com ANALYZE
+        selection: z.object({
+          from: z.number(),
+          to: z.number(),
+        }),
       }),
     )
     .mutation(async ({ ctx, input }) => {

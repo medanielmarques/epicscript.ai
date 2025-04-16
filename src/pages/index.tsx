@@ -13,13 +13,40 @@ import {
   Wand2,
 } from "lucide-react"
 import { useTheme } from "next-themes"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+
+function useTypewriter(text: string, speed: number = 150) {
+  const [displayText, setDisplayText] = useState("")
+  const [isComplete, setIsComplete] = useState(false)
+
+  useEffect(() => {
+    setDisplayText("")
+    setIsComplete(false)
+    let i = 0
+
+    const timer = setInterval(() => {
+      if (i <= text.length) {
+        setDisplayText(text.slice(0, i))
+        i++
+        if (i > text.length) {
+          setIsComplete(true)
+          clearInterval(timer)
+        }
+      }
+    }, speed)
+
+    return () => clearInterval(timer)
+  }, [text, speed])
+
+  return { text: displayText, isComplete }
+}
 
 export default function HomePage() {
   const { setTheme } = useTheme()
   // if (typeof window !== "undefined") setTheme("light")
 
   const [isSignButtonOpen, setIsSignButtonOpen] = useState(false)
+  const { text: typewriterText, isComplete } = useTypewriter("One Place.")
 
   function handleSignButtonOpen() {
     setIsSignButtonOpen((prev) => !prev)
@@ -55,9 +82,11 @@ export default function HomePage() {
           <h1 className="mb-10 flex max-w-5xl gap-8 text-5xl font-bold tracking-tight md:text-6xl">
             <span>All in</span>
 
-            <span className="relative inline-block">
-              <span className="relative z-10">one place.</span>
-              <span className="absolute -inset-x-2 bg-ring/90 md:-bottom-0.5 md:h-4" />
+            <span className="relative inline-flex">
+              <span className="relative">{typewriterText}</span>
+              {isComplete && (
+                <span className="absolute -inset-x-2 bg-ring/25 md:-bottom-0.5 md:h-4" />
+              )}
             </span>
           </h1>
 

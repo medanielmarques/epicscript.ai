@@ -1,5 +1,7 @@
+import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
+import Link from "next/link"
 
 export function Demo() {
   return (
@@ -45,10 +47,23 @@ export function Demo() {
         </TabsContent>
 
         <TabsContent value="record">
-          <DemoVideo
-            videoUrl="https://www.loom.com/embed/56f78506adcc450eb151382337243e15?sid=4ec89f71-159f-4e47-9a83-9d637c88ef19"
-            className="pb-[73.36%]"
-          />
+          <div className="flex flex-col gap-8">
+            <DemoVideo
+              videoUrl="https://www.loom.com/embed/56f78506adcc450eb151382337243e15?sid=4ec89f71-159f-4e47-9a83-9d637c88ef19"
+              className="pb-[73.36%]"
+            />
+
+            <div className="flex justify-center">
+              <Link
+                href="https://epicscri.pt/editor/pffwbrfaheyx"
+                target="_blank"
+              >
+                <Button className="px-16 py-6 text-lg font-semibold">
+                  See it for yourself!
+                </Button>
+              </Link>
+            </div>
+          </div>
         </TabsContent>
       </Tabs>
     </div>

@@ -13,10 +13,17 @@ import {
   Wand2,
 } from "lucide-react"
 import { useTheme } from "next-themes"
+import { useState } from "react"
 
 export default function HomePage() {
   const { setTheme } = useTheme()
-  if (typeof window !== "undefined") setTheme("light")
+  // if (typeof window !== "undefined") setTheme("light")
+
+  const [isSignButtonOpen, setIsSignButtonOpen] = useState(false)
+
+  function handleSignButtonOpen() {
+    setIsSignButtonOpen((prev) => !prev)
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -24,7 +31,10 @@ export default function HomePage() {
         <div className="container flex items-center justify-between py-2">
           <h1 className="text-2xl font-bold">epicscript</h1>
 
-          <SignInButton />
+          <SignInButton
+            isSignButtonOpen={isSignButtonOpen}
+            handleSignButtonOpen={handleSignButtonOpen}
+          />
         </div>
       </div>
 
@@ -56,7 +66,10 @@ export default function HomePage() {
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row">
-            <Button className="gap-3 rounded-xl px-16 py-7 text-xl font-semibold">
+            <Button
+              className="gap-3 rounded-xl px-16 py-7 text-xl font-semibold"
+              onClick={handleSignButtonOpen}
+            >
               Start creating now <Clapperboard className="size-5" />
             </Button>
           </div>

@@ -42,8 +42,7 @@ export function SuggestionMenu({
     <div className="flex items-center gap-2">
       <Button
         size="lg"
-        variant="secondary"
-        className="h-8 bg-indigo-600 px-4 text-white hover:bg-indigo-700 dark:bg-indigo-600 dark:hover:bg-indigo-700"
+        className="h-8 px-4"
         onClick={onAccept}
         data-testid="ai-commands-accept"
       >

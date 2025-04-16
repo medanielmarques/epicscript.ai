@@ -62,7 +62,8 @@ export default function HomePage() {
           </h1>
 
           <p className="mb-12 max-w-3xl text-xl font-medium">
-            Save hours of research and writing time with Epic Script.
+            Transform your content creation with AI-powered research and writing
+            tools that save you hours of work.
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row">

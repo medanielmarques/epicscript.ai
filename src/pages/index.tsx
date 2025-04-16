@@ -90,16 +90,6 @@ export default function HomePage() {
           </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <Feature
-              icon={Brain}
-              title="Smart Search"
-              description="Chat with AI that understands your script and helps with relevant searches instantly"
-            />
-            <Feature
-              icon={Wand2}
-              title="Script Generation"
-              description="Create complete scripts or receive smart suggestions while writing"
-            />
-            <Feature
               icon={Share2}
               title="Team Collaboration"
               description="Share your scripts and receive feedback from your team in real time"
@@ -109,42 +99,11 @@ export default function HomePage() {
               title="Production Notes"
               description="Visual, audio and engagement tips to improve your content"
             />
-            <Feature
-              icon={Clock}
-              title="Time Saving"
-              description="Reduce the time spent on research and writing"
-            />
+
             <Feature
               icon={Video}
               title="Flexible Export"
               description="Export your scripts in various formats for different platforms"
-            />
-          </div>
-        </section>
-
-        {/* How It Works Section */}
-        <section className="container py-20">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold">How it works</h2>
-            <p className="text-xl text-muted-foreground">
-              Three simple steps to transform your ideas into quality content
-            </p>
-          </div>
-          <div className="mx-auto flex max-w-2xl flex-col gap-8">
-            <Step
-              number={1}
-              title="Search with AI"
-              description="Use our AI assistant to search and organize relevant information for your content"
-            />
-            <Step
-              number={2}
-              title="Write your script"
-              description="Create your script with the help of AI, which suggests improvements and complements your ideas"
-            />
-            <Step
-              number={3}
-              title="Produce and share"
-              description="Receive production tips, export in various formats and collaborate with your team"
             />
           </div>
         </section>

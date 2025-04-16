@@ -39,8 +39,8 @@ export function Demo() {
 
         <TabsContent value="write">
           <DemoVideo
-            videoUrl="https://www.loom.com/embed/56f78506adcc450eb151382337243e15?sid=4ec89f71-159f-4e47-9a83-9d637c88ef19"
-            className="pb-[73.36%]"
+            videoUrl="https://www.loom.com/embed/4de845cb786b4f09be6102cb204bde58?sid=343c77b5-9e43-4d30-89fb-7564f6c5923b"
+            className="pb-[72.09%]"
           />
         </TabsContent>
 

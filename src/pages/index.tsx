@@ -108,32 +108,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Testimonials Section */}
-        {/* <section className="container py-20">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold">What our users say</h2>
-            <p className="text-xl text-muted-foreground">
-              Content creators who transformed their production with Epic Script
-            </p>
-          </div>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            <Testimonial
-              quote="Reduced by half the time I spent researching for my videos. The AI really understands the context of what I'm creating."
-              author="Ana Silva"
-              role="YouTuber Tech"
-            />
-            <Testimonial
-              quote="The production tips are an incredible differentiator. Helped me a lot to improve the quality of my videos."
-              author="Pedro Santos"
-              role="Educational Content Creator"
-            />
-            <Testimonial
-              quote="The collaboration with my team became much easier. Now everyone has access to the script and can contribute."
-              author="Mariana Costa"
-              role="Content Producer"
-            />
-          </div>
-        </section> */}
+        {/* Testimonials Section will go here */}
 
         {/* CTA Section */}
         <section className="container py-20">
@@ -155,43 +130,9 @@ export default function HomePage() {
         </section>
 
         {/* Footer */}
-        <footer className="border-t">
-          <div className="container py-12">
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              <div>
-                <h3 className="mb-4 text-lg font-semibold">Epic Script</h3>
-                <p className="text-sm text-muted-foreground">
-                  Change the way creators produce content
-                </p>
-              </div>
-              <div>
-                <h3 className="mb-4 text-lg font-semibold">Product</h3>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>Features</li>
-                  <li>Prices</li>
-                  <li>FAQ</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="mb-4 text-lg font-semibold">Company</h3>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>About us</li>
-                  <li>Blog</li>
-                  <li>Contact</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="mb-4 text-lg font-semibold">Legal</h3>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>Terms of Use</li>
-                  <li>Privacy</li>
-                  <li>Cookies</li>
-                </ul>
-              </div>
-            </div>
-            <div className="mt-8 border-t pt-8 text-center text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Epic Script. All rights reserved.
-            </div>
+        <footer className="container border-t pb-12">
+          <div className="mt-8 pt-8 text-center text-sm text-muted-foreground">
+            © {new Date().getFullYear()} Epic Script. All rights reserved.
           </div>
         </footer>
       </main>
@@ -215,50 +156,6 @@ function Feature({
       </div>
       <h3 className="text-xl font-semibold">{title}</h3>
       <p className="text-muted-foreground">{description}</p>
-    </div>
-  )
-}
-
-function Testimonial({
-  quote,
-  author,
-  role,
-}: {
-  quote: string
-  author: string
-  role: string
-}) {
-  return (
-    <Card className="relative overflow-hidden">
-      <CardContent className="flex flex-col gap-4 p-6">
-        <p className="text-lg text-muted-foreground">&ldquo;{quote}&rdquo;</p>
-        <div>
-          <p className="font-semibold">{author}</p>
-          <p className="text-sm text-muted-foreground">{role}</p>
-        </div>
-      </CardContent>
-    </Card>
-  )
-}
-
-function Step({
-  number,
-  title,
-  description,
-}: {
-  number: number
-  title: string
-  description: string
-}) {
-  return (
-    <div className="flex gap-4">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
-        {number}
-      </div>
-      <div>
-        <h3 className="font-semibold">{title}</h3>
-        <p className="text-muted-foreground">{description}</p>
-      </div>
     </div>
   )
 }

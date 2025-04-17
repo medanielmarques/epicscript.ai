@@ -9,19 +9,19 @@ export function Demo() {
       <Tabs defaultValue="generate-script" className="w-full max-w-4xl">
         <div className="flex justify-center">
           <TabsList className="mb-1">
-            <TabsTrigger className="px-6" value="generate-script">
+            <TabsTrigger className="px-6 text-base" value="generate-script">
               1. Generate Script
             </TabsTrigger>
 
-            <TabsTrigger className="px-6" value="research">
+            <TabsTrigger className="px-6 text-base" value="research">
               2. Research
             </TabsTrigger>
 
-            <TabsTrigger className="px-6" value="write">
+            <TabsTrigger className="px-6 text-base" value="write">
               3. Write/Adjust
             </TabsTrigger>
 
-            <TabsTrigger className="px-6" value="record">
+            <TabsTrigger className="px-6 text-base" value="record">
               4. Record
             </TabsTrigger>
           </TabsList>

@@ -2,7 +2,13 @@ import { Demo } from "@/components/landing-page/demo"
 import { SignInButton } from "@/components/landing-page/sign-in-button"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import {
   Brain,
   Clapperboard,
@@ -85,14 +91,14 @@ export default function HomePage() {
             <span className="relative inline-flex">
               <span className="relative">{typewriterText}</span>
               {isComplete && (
-                <span className="absolute -inset-x-2 bg-ring/25 md:-bottom-0.5 md:h-4" />
+                <span className="absolute -inset-x-2 bg-emerald-500/30 md:-bottom-0.5 md:h-4" />
               )}
             </span>
           </h1>
 
-          <p className="mb-12 max-w-3xl text-xl font-medium">
-            Transform your content creation with AI-powered research and writing
-            tools that save you hours of work.
+          <p className="mb-12 max-w-3xl text-xl font-medium leading-relaxed">
+            Transform your content creation with AI-powered research, writing
+            and recording tools that saves you hours of work.
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row">
@@ -110,14 +116,14 @@ export default function HomePage() {
         {/* Features Section */}
         <section className="container py-20">
           <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold">
-              Everything you need to create exceptional content
-            </h2>
-            <p className="text-xl text-muted-foreground">
-              Powerful tools that transform your ideas into scripts
-              professionals
+            <h2 className="mb-4 text-4xl font-bold">Why Epic Script?</h2>
+            <p className="text-xl leading-relaxed">
+              Tired of switching between all kinds of different tools to create
+              your content? Epic Script is the one-stop solution for all your
+              content creation needs.
             </p>
           </div>
+
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <Feature
               icon={Share2}

@@ -73,7 +73,7 @@ export default function HomePage() {
 
       <main>
         {/* Hero Section */}
-        <section className="container flex flex-col items-center justify-center py-20 text-center">
+        <section className="container flex flex-col items-center justify-center py-10 text-center md:py-20">
           <Badge
             className="mb-6 border-primary/30 px-4 text-sm"
             variant="outline"
@@ -81,11 +81,11 @@ export default function HomePage() {
             ✨ Step up your content creation
           </Badge>
 
-          <h1 className="mb-6 flex max-w-5xl flex-col gap-2 text-5xl font-bold tracking-tight md:text-6xl">
+          <h1 className="mb-3 flex max-w-5xl flex-col gap-2 text-4xl font-bold tracking-tight md:mb-6 md:text-6xl">
             <span className="">Research, Write and Record.</span>
           </h1>
 
-          <h1 className="mb-10 flex max-w-5xl gap-8 text-5xl font-bold tracking-tight md:text-6xl">
+          <h1 className="mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-bold tracking-tight md:flex-row md:gap-4 md:gap-8 md:text-6xl">
             <span>All in</span>
 
             <span className="relative inline-flex">

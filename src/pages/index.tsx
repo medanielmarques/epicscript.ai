@@ -59,7 +59,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="mx-auto flex min-h-screen max-w-7xl flex-col">
       <div className="sticky top-0 bg-background/80 backdrop-blur-sm">
         <div className="container flex items-center justify-between py-2">
           <h1 className="text-2xl font-bold">epicscript</h1>
@@ -85,7 +85,7 @@ export default function HomePage() {
             <span className="">Research, Write and Record.</span>
           </h1>
 
-          <h1 className="mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-bold tracking-tight md:flex-row md:gap-4 md:gap-8 md:text-6xl">
+          <h1 className="mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-bold tracking-tight sm:flex-row md:gap-8 md:text-6xl">
             <span>All in</span>
 
             <span className="relative inline-flex">
@@ -164,7 +164,7 @@ export default function HomePage() {
         {/* Testimonials Section will go here */}
 
         {/* CTA Section */}
-        <section className="container py-20">
+        <section className="mx-auto px-4 py-20">
           <div className="rounded-2xl bg-primary px-4 py-12 text-center text-primary-foreground md:px-8 md:py-16">
             <h2 className="mb-4 text-2xl font-bold md:text-3xl">
               Start creating better content today
@@ -176,7 +176,7 @@ export default function HomePage() {
 
             <Button
               variant="secondary"
-              className="gap-3 rounded-xl px-8 py-7 text-base font-semibold md:px-16 md:text-xl"
+              className="gap-3 rounded-xl px-6 py-7 text-base font-semibold md:px-16 md:text-xl"
             >
               Start creating now <Clapperboard className="size-5" />
             </Button>

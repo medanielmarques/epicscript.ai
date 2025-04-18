@@ -205,11 +205,11 @@ function Feature({
 }) {
   return (
     <Card className="max-w-lg p-4">
-      <img
+      {/* <img
         src={imageUrl}
         alt="Script Generation"
         className="h-48 w-full rounded-2xl object-cover"
-      />
+      /> */}
 
       <CardHeader>
         <CardTitle>{title}</CardTitle>

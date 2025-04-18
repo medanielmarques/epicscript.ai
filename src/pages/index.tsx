@@ -103,7 +103,7 @@ export default function HomePage() {
 
           <div className="flex flex-col gap-4 sm:flex-row">
             <Button
-              className="gap-3 rounded-xl px-16 py-7 text-xl font-semibold"
+              className="gap-3 rounded-xl px-8 py-7 text-base font-semibold md:px-16 md:text-xl"
               onClick={handleSignButtonOpen}
             >
               Start creating now <Clapperboard className="size-5" />
@@ -165,17 +165,18 @@ export default function HomePage() {
 
         {/* CTA Section */}
         <section className="container py-20">
-          <div className="rounded-2xl bg-primary px-8 py-16 text-center text-primary-foreground">
-            <h2 className="mb-4 text-3xl font-bold">
+          <div className="rounded-2xl bg-primary px-4 py-12 text-center text-primary-foreground md:px-8 md:py-16">
+            <h2 className="mb-4 text-2xl font-bold md:text-3xl">
               Start creating better content today
             </h2>
-            <p className="mb-8 text-xl">
+
+            <p className="mb-8 text-lg md:text-xl">
               Join other creators who are changing their content creation
             </p>
 
             <Button
               variant="secondary"
-              className="gap-3 rounded-xl px-16 py-7 text-xl font-semibold"
+              className="gap-3 rounded-xl px-8 py-7 text-base font-semibold md:px-16 md:text-xl"
             >
               Start creating now <Clapperboard className="size-5" />
             </Button>

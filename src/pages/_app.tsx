@@ -8,16 +8,11 @@ import { supabase } from "@/utils/supabase"
 import { Session, SessionContextProvider } from "@supabase/auth-helpers-react"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { GeistMono } from "geist/font/mono"
 import { type AppProps } from "next/app"
-import { Inter } from "next/font/google"
 import Head from "next/head"
 import posthog from "posthog-js"
 import { PostHogProvider } from "posthog-js/react"
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-})
 
 const isProduction = process.env.NODE_ENV === "production"
 const isE2ETest = Boolean(process.env.NEXT_PUBLIC_IS_E2E_TEST)
@@ -48,7 +43,7 @@ const MyApp = ({ Component, pageProps }: CustomAppProps) => {
         <title>{title}</title>
       </Head>
 
-      <main className={inter.className}>
+      <main className={GeistMono.className}>
         <PostHogProvider>
           <SessionContextProvider
             initialSession={pageProps.initialSession as Session | null}

@@ -15,6 +15,7 @@ const config = {
     locales: ["en"],
     defaultLocale: "en",
   },
+  transpilePackages: ["geist"],
 }
 
 export default withSentryConfig(config, {

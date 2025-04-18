@@ -27,7 +27,7 @@ export function WritingStyleSelect({
 }: WritingStyleSelectProps) {
   return (
     <Select value={value} onValueChange={onValueChange}>
-      <SelectTrigger className="w-64" data-testid="writing-style-select">
+      <SelectTrigger className="w-80" data-testid="writing-style-select">
         <SelectValue>✍️ Writing Style: {value}</SelectValue>
       </SelectTrigger>
       <SelectContent>

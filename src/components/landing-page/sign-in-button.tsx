@@ -11,7 +11,13 @@ import { PaperPlaneIcon } from "@radix-ui/react-icons"
 import { useSession } from "@supabase/auth-helpers-react"
 import { useState } from "react"
 
-export function SignInButton() {
+export function SignInButton({
+  isSignButtonOpen = false,
+  handleSignButtonOpen,
+}: {
+  isSignButtonOpen: boolean
+  handleSignButtonOpen: () => void
+}) {
   const session = useSession()
   const { toast } = useToast()
   const [email, setEmail] = useState("")
@@ -29,11 +35,12 @@ export function SignInButton() {
 
   return (
     <div className="flex gap-2">
-      <Popover>
+      <Popover open={isSignButtonOpen} onOpenChange={handleSignButtonOpen}>
         <PopoverTrigger asChild>
           <Button
             onClick={() => session?.user.email && signOut()}
-            className="rounded-xl bg-indigo-600 px-6 text-white hover:bg-indigo-700"
+            className="rounded-xl px-6"
+            variant="ghost"
           >
             {session?.user.email ? "Sign out" : "Sign in"}
           </Button>

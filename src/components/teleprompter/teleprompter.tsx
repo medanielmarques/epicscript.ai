@@ -143,7 +143,7 @@ export function Teleprompter({
       <div
         className={cn(
           "sticky top-0 flex flex-col items-center gap-4 bg-background p-2 sm:flex-row sm:p-4",
-          isPlaying && "border-b",
+          isPlaying && "border-b opacity-20",
         )}
       >
         {/* Play/Pause / Auto Mode / Mirror / Text Centered */}
@@ -310,7 +310,7 @@ export function Teleprompter({
           </div>
 
           <div className="flex w-full max-w-72 items-center gap-2">
-            <span className="w-20 text-sm">Text Size</span>
+            <span className="w-32 text-sm">Text Size</span>
             <Slider
               value={[fontSize]}
               onValueChange={handleFontSizeChange}
@@ -345,7 +345,7 @@ export function Teleprompter({
         <div
           ref={containerRef}
           className={cn(
-            "h-full overflow-y-auto p-2 leading-loose sm:p-8",
+            "h-full overflow-y-auto p-2 leading-loose scrollbar-hide sm:p-8",
             isMirrored && "scale-x-[-1]",
             isVerticalMirrored && "scale-y-[-1]",
             isTextCentered && "text-center",

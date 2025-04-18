@@ -52,8 +52,19 @@ export async function sendMessage({
     if (env.NODE_ENV === "development") {
       await new Promise((resolve) => setTimeout(resolve, 2000))
 
-      const mockedMessage =
-        "Mocked assistant message. Mocked assistant message. Mocked assistant message. Mocked assistant message. Mocked assistant message. Mocked assistant message"
+      const mockedMessage = `To start a TV show review effectively, follow these steps:
+
+1. **Hook the Reader**: Begin with an engaging quote, an intriguing question, or a bold statement about the show.
+
+2. **Introduce the Show**: Provide essential details like the title, genre, and creators. Mention any significant backstory or context that sets the stage.
+
+3. **Brief Overview**: Summarize the plot without giving away major spoilers. Highlight the central themes or ideas.
+
+4. **Set Expectations**: Let your audience know if you’ll be discussing specific aspects such as characters, direction, or cinematography.
+
+Example start: "In a world where time travel is a mere fantasy, 'Time's Edge' twists reality with its intricate plot and compelling characters. Created by visionary director Jane Doe, this sci-fi thriller beckons viewers to ponder the ethical dilemmas of altering fate. But does it deliver on its promises?"
+
+Feel free to adapt these suggestions to fit your style!`
       onToken(mockedMessage)
 
       await db.insert(messages).values({

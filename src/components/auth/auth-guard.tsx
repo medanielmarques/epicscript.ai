@@ -28,7 +28,11 @@ export function AuthGuard({ children }: AuthGuardProps) {
 
       if (!session && isProtectedRoute) {
         void router.push("/")
-      } else if (session && router.pathname === "/") {
+      } else if (
+        process.env.NODE_ENV !== "development" &&
+        session &&
+        router.pathname === "/"
+      ) {
         void router.push("/scripts/folder/home")
       }
     }

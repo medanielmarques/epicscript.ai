@@ -13,7 +13,7 @@ const LoadingMark = Mark.create({
   addAttributes() {
     return {
       class: {
-        default: "animate-pulse opacity-50",
+        default: "opacity-50",
       },
     }
   },

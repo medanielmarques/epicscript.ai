@@ -60,7 +60,7 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="sticky top-0 border-b bg-background/80 backdrop-blur-sm">
+      <div className="sticky top-0 bg-background/80 backdrop-blur-sm">
         <div className="container flex items-center justify-between py-2">
           <h1 className="text-2xl font-bold">epicscript</h1>
 
@@ -126,20 +126,37 @@ export default function HomePage() {
 
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             <Feature
-              icon={Share2}
-              title="Team Collaboration"
-              description="Share your scripts and receive feedback from your team in real time"
+              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              title="Script Generation"
+              description="Generate scripts optimized for retention and views"
             />
             <Feature
-              icon={FileText}
-              title="Production Notes"
-              description="Visual, audio and engagement tips to improve your content"
+              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              title="AI Chat"
+              description="Epic Script AI understands your script and helps with relevant information instantly"
             />
 
             <Feature
-              icon={Video}
-              title="Flexible Export"
+              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              title="Teleprompter"
+              description="Need to change something at the last minute? Our built-in teleprompter got you"
+            />
+
+            <Feature
+              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              title="Export"
               description="Export your scripts in various formats for different platforms"
+            />
+            <Feature
+              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              title="Share"
+              description="Share your scripts and receive feedback from your team in real time"
+            />
+
+            <Feature
+              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              title="Production Notes"
+              description="Visual, audio and engagement tips to improve your content"
             />
           </div>
         </section>
@@ -177,21 +194,29 @@ export default function HomePage() {
 }
 
 function Feature({
-  icon: Icon,
+  imageUrl,
   title,
   description,
 }: {
-  icon: any
+  imageUrl: string
   title: string
   description: string
 }) {
   return (
-    <div className="flex flex-col items-center gap-4 text-center">
-      <div className="rounded-full p-3">
-        <Icon className="h-6 w-6" />
-      </div>
-      <h3 className="text-xl font-semibold">{title}</h3>
-      <p className="text-muted-foreground">{description}</p>
-    </div>
+    <Card className="max-w-lg p-4">
+      <img
+        src={imageUrl}
+        alt="Script Generation"
+        className="h-48 w-full rounded-2xl object-cover"
+      />
+
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+      </CardHeader>
+
+      <CardContent>
+        <p>{description}</p>
+      </CardContent>
+    </Card>
   )
 }

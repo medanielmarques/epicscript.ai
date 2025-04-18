@@ -6,22 +6,28 @@ import Link from "next/link"
 export function Demo() {
   return (
     <div className="container flex items-center justify-center">
-      <Tabs defaultValue="generate-script" className="w-full max-w-4xl">
+      <Tabs
+        defaultValue="generate-script"
+        className="hidden w-full max-w-4xl sm:block"
+      >
         <div className="flex justify-center">
           <TabsList className="mb-1">
-            <TabsTrigger className="px-6 text-base" value="generate-script">
+            <TabsTrigger
+              className="px-4 md:px-6 md:text-base"
+              value="generate-script"
+            >
               1. Generate Script
             </TabsTrigger>
 
-            <TabsTrigger className="px-6 text-base" value="research">
+            <TabsTrigger className="px-4 md:px-6 md:text-base" value="research">
               2. Research
             </TabsTrigger>
 
-            <TabsTrigger className="px-6 text-base" value="write">
+            <TabsTrigger className="px-4 md:px-6 md:text-base" value="write">
               3. Write/Adjust
             </TabsTrigger>
 
-            <TabsTrigger className="px-6 text-base" value="record">
+            <TabsTrigger className="px-4 md:px-6 md:text-base" value="record">
               4. Record
             </TabsTrigger>
           </TabsList>
@@ -61,7 +67,7 @@ export function Demo() {
                 href="https://epicscri.pt/editor/pffwbrfaheyx"
                 target="_blank"
               >
-                <Button className="px-16 py-6 text-lg font-semibold">
+                <Button className="px-8 py-6 text-lg font-semibold md:px-16">
                   See it for yourself!
                 </Button>
               </Link>
@@ -69,7 +75,79 @@ export function Demo() {
           </div>
         </TabsContent>
       </Tabs>
+
+      <DemoMobile />
     </div>
+  )
+}
+
+export function DemoMobile() {
+  return (
+    <Tabs defaultValue="generate-script" className="w-full max-w-4xl sm:hidden">
+      <div className="flex flex-col">
+        <TabsList className="mb-1 gap-1">
+          <TabsTrigger className="w-full text-sm" value="generate-script">
+            1. Generate Script
+          </TabsTrigger>
+
+          <TabsTrigger className="w-full text-sm" value="research">
+            2. Research
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsList>
+          <TabsTrigger className="w-full text-sm" value="write">
+            3. Write/Adjust
+          </TabsTrigger>
+
+          <TabsTrigger className="w-full text-sm" value="record">
+            4. Record
+          </TabsTrigger>
+        </TabsList>
+      </div>
+
+      <TabsContent value="generate-script">
+        <DemoVideo
+          videoUrl="https://www.loom.com/embed/be268ae3373e4ed1960bfb4d33c39e73?sid=0d7064ec-0964-424e-aaff-c7f664144543"
+          className="pb-[71.2%]"
+          autoplay={false}
+        />
+      </TabsContent>
+
+      <TabsContent value="research">
+        <DemoVideo
+          videoUrl="https://www.loom.com/embed/be4b919a8f474d69ad4e277360c00be0?sid=5f84efeb-4bea-4ebc-803e-e7512555829f"
+          className="pb-[71.24%]"
+        />
+      </TabsContent>
+
+      <TabsContent value="write">
+        <DemoVideo
+          videoUrl="https://www.loom.com/embed/4de845cb786b4f09be6102cb204bde58?sid=343c77b5-9e43-4d30-89fb-7564f6c5923b"
+          className="pb-[72.09%]"
+        />
+      </TabsContent>
+
+      <TabsContent value="record">
+        <div className="flex flex-col gap-8">
+          <DemoVideo
+            videoUrl="https://www.loom.com/embed/56f78506adcc450eb151382337243e15?sid=4ec89f71-159f-4e47-9a83-9d637c88ef19"
+            className="pb-[73.36%]"
+          />
+
+          <div className="flex justify-center">
+            <Link
+              href="https://epicscri.pt/editor/pffwbrfaheyx"
+              target="_blank"
+            >
+              <Button className="py-6 text-lg font-semibold md:px-16">
+                See it for yourself!
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </TabsContent>
+    </Tabs>
   )
 }
 
@@ -91,4 +169,24 @@ function DemoVideo({
       />
     </div>
   )
+}
+
+{
+  /* <div className={cn("relative h-0", className)}>
+      <iframe
+        src={`${videoUrl}&autoplay=${autoplay}&hide_share=true&hide_title=true&hide_owner=true&hideEmbedTopBar=true`}
+        allowFullScreen
+        className="absolute left-0 top-0 h-full w-full"
+      />
+    </div> */
+}
+
+{
+  /* <div className={className}>
+      <iframe
+        src={`${videoUrl}&autoplay=${autoplay}&hide_share=true&hide_title=true&hide_owner=true&hideEmbedTopBar=true`}
+        allowFullScreen
+        className="h-screen max-h-[637px] w-full max-w-[896px]"
+      />
+    </div> */
 }

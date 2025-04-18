@@ -30,7 +30,8 @@ export function Demo() {
         <TabsContent value="generate-script">
           <DemoVideo
             videoUrl="https://www.loom.com/embed/be268ae3373e4ed1960bfb4d33c39e73?sid=0d7064ec-0964-424e-aaff-c7f664144543"
-            className="pb-[71.24%]"
+            className="pb-[71.2%]"
+            autoplay={false}
           />
         </TabsContent>
 
@@ -75,14 +76,16 @@ export function Demo() {
 function DemoVideo({
   videoUrl,
   className,
+  autoplay = true,
 }: {
   videoUrl: string
   className: string
+  autoplay?: boolean
 }) {
   return (
     <div className={cn("relative h-0", className)}>
       <iframe
-        src={`${videoUrl}&autoplay=true&hide_share=true&hide_title=true&hide_owner=true&hideEmbedTopBar=true`}
+        src={`${videoUrl}&autoplay=${autoplay}&hide_share=true&hide_title=true&hide_owner=true&hideEmbedTopBar=true`}
         allowFullScreen
         className="absolute left-0 top-0 h-full w-full"
       />

@@ -116,8 +116,10 @@ export default function HomePage() {
         {/* Features Section */}
         <section className="container py-20">
           <div className="mb-12 text-center">
-            <h2 className="mb-4 text-4xl font-bold">Why Epic Script?</h2>
-            <p className="text-xl leading-relaxed">
+            <h2 className="mb-4 text-3xl font-bold md:text-4xl">
+              Why Epic Script?
+            </h2>
+            <p className="text-lg leading-relaxed md:text-xl">
               Tired of switching between all kinds of different tools to create
               your content? Epic Script is the one-stop solution for all your
               content creation needs.
@@ -205,11 +207,11 @@ function Feature({
 }) {
   return (
     <Card className="max-w-lg p-4">
-      {/* <img
+      <img
         src={imageUrl}
         alt="Script Generation"
         className="h-48 w-full rounded-2xl object-cover"
-      /> */}
+      />
 
       <CardHeader>
         <CardTitle>{title}</CardTitle>

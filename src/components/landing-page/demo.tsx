@@ -85,25 +85,33 @@ export function DemoMobile() {
   return (
     <Tabs defaultValue="generate-script" className="w-full max-w-4xl sm:hidden">
       <div className="flex flex-col">
-        <TabsList className="mb-1 gap-1">
-          <TabsTrigger className="w-full text-sm" value="generate-script">
-            1. Generate Script
-          </TabsTrigger>
+        <div className="mb-1 flex w-full gap-1">
+          <TabsList className="w-1/2">
+            <TabsTrigger className="w-full text-xs" value="generate-script">
+              1. Generate Script
+            </TabsTrigger>
+          </TabsList>
 
-          <TabsTrigger className="w-full text-sm" value="research">
-            2. Research
-          </TabsTrigger>
-        </TabsList>
+          <TabsList className="w-1/2">
+            <TabsTrigger className="w-full text-xs" value="research">
+              2. Research
+            </TabsTrigger>
+          </TabsList>
+        </div>
 
-        <TabsList>
-          <TabsTrigger className="w-full text-sm" value="write">
-            3. Write/Adjust
-          </TabsTrigger>
+        <div className="flex w-full gap-1">
+          <TabsList className="w-1/2">
+            <TabsTrigger className="w-full text-xs" value="write">
+              3. Write/Adjust
+            </TabsTrigger>
+          </TabsList>
 
-          <TabsTrigger className="w-full text-sm" value="record">
-            4. Record
-          </TabsTrigger>
-        </TabsList>
+          <TabsList className="w-1/2">
+            <TabsTrigger className="w-full text-xs" value="record">
+              4. Record
+            </TabsTrigger>
+          </TabsList>
+        </div>
       </div>
 
       <TabsContent value="generate-script">

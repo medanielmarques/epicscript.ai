@@ -81,7 +81,7 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
 
                 <Textarea
                   id="instructions"
-                  placeholder="Write a script for a video about the history of the internet"
+                  placeholder="Write a script about the history of the internet"
                   className="max-h-[400px] min-h-[140px] bg-white dark:bg-background"
                   value={instructions}
                   onChange={handleTextChange}
@@ -111,7 +111,7 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
                     <Card
                       key={cat}
                       className={cn(
-                        "flex cursor-pointer items-center justify-between bg-white p-3 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800",
+                        "flex cursor-pointer items-center justify-between bg-white p-3 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-secondary",
                         category === cat && "border-gray-500 bg-gray-100",
                       )}
                       onClick={() => handleClickCategory(cat)}

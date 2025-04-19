@@ -142,12 +142,15 @@ function SectionCard({ note }: { note: ProductionNote }) {
             <TabsTrigger value="visual" className="flex-1">
               Visual
             </TabsTrigger>
+
             <TabsTrigger value="audio" className="flex-1">
               Audio
             </TabsTrigger>
+
             <TabsTrigger value="delivery" className="flex-1">
               Delivery
             </TabsTrigger>
+
             <TabsTrigger value="engagement" className="flex-1">
               Engagement
             </TabsTrigger>

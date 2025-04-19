@@ -421,9 +421,8 @@ function ChatItem({
   return (
     <div
       className={cn(
-        "flex w-full cursor-pointer items-center justify-between p-2 hover:bg-gray-100 dark:hover:bg-neutral-600",
-        isSelected &&
-          "bg-gray-100 dark:bg-neutral-700 dark:hover:bg-neutral-600",
+        "flex w-full cursor-pointer items-center justify-between p-2 hover:bg-muted/40",
+        isSelected && "bg-muted hover:bg-muted",
       )}
       onClick={() => onSelect(chat)}
       onMouseOver={() => setIsHovered(true)}
@@ -439,7 +438,7 @@ function ChatItem({
           autoFocus
         />
       ) : (
-        <span className="max-w-full truncate font-medium text-gray-700 dark:text-neutral-200 sm:max-w-[240px]">
+        <span className="max-w-full truncate font-medium sm:max-w-[240px]">
           {chat.title}
         </span>
       )}
@@ -448,7 +447,7 @@ function ChatItem({
         <div className="flex gap-1">
           <Button
             variant="ghost"
-            className="h-6 w-6 p-0 hover:bg-gray-200 dark:hover:bg-neutral-700"
+            className="h-6 w-6 p-0"
             size="icon"
             onClick={(e) => {
               e.stopPropagation()
@@ -464,7 +463,7 @@ function ChatItem({
 
           <Button
             variant="ghost"
-            className="h-6 w-6 p-0 hover:bg-gray-200 hover:text-red-500 dark:hover:bg-neutral-700"
+            className="h-6 w-6 p-0 hover:text-red-500"
             size="icon"
             onClick={(e) => {
               e.stopPropagation()
@@ -475,9 +474,7 @@ function ChatItem({
           </Button>
         </div>
       ) : (
-        <span className="text-xs text-gray-400">
-          {getRelativeTime(chat.createdAt)}
-        </span>
+        <span className="text-xs">{getRelativeTime(chat.createdAt)}</span>
       )}
     </div>
   )
@@ -618,7 +615,7 @@ function MessageList({
                   <div className="flex items-center">
                     <Button
                       variant="ghost"
-                      className="gap-1 py-0 hover:bg-gray-200 dark:hover:bg-neutral-800"
+                      className="gap-1 py-0 hover:bg-muted-foreground/10"
                       onClick={() => {
                         if (editor) {
                           editor.commands.insertContent(msg.content)
@@ -631,7 +628,7 @@ function MessageList({
 
                     <Button
                       variant="ghost"
-                      className="gap-1 py-0 hover:bg-gray-200 dark:hover:bg-neutral-800"
+                      className="gap-1 py-0 hover:bg-muted-foreground/10"
                       onClick={() => navigator.clipboard.writeText(msg.content)}
                     >
                       <Copy className="h-4 w-4" />

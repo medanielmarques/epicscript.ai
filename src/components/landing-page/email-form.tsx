@@ -1,3 +1,4 @@
+import { Input } from "@/components/ui/input"
 import { useToast } from "@/hooks/use-toast"
 import { api } from "@/utils/api"
 import { useState } from "react"
@@ -47,11 +48,11 @@ export function EmailForm() {
       onSubmit={handleSubmit}
       className="mx-auto mt-8 flex max-w-md flex-col gap-4 sm:flex-row"
     >
-      <input
+      <Input
         name="email"
         type="email"
         placeholder="Your best e-mail"
-        className="flex-1 rounded-lg border border-neutral-300 bg-white/80 px-4 py-3 shadow-sm backdrop-blur-sm focus:outline-none focus:ring-2 dark:border-neutral-700 dark:bg-black/30"
+        className="flex-1 rounded-lg border px-4 py-3 shadow-sm backdrop-blur-sm focus:outline-none focus:ring-2"
         required
       />
       <SubmitButton isPending={isPending} />

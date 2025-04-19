@@ -194,7 +194,7 @@ function TableRowItem({
                   className={cn(
                     "!h-16 !max-h-16 cursor-pointer font-medium",
                     droppableSnapshot.isDraggingOver &&
-                      "!h-16 !max-h-16 bg-gray-100 dark:bg-neutral-800",
+                      "!h-16 !max-h-16 bg-muted",
                   )}
                   onClick={() => onItemClick(item.id, item.itemType)}
                 >

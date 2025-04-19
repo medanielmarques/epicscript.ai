@@ -256,7 +256,7 @@ function MobileSidebar({
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-[90%] max-w-[520px] p-0 sm:w-[520px] sm:max-w-[520px]"
+        className="w-[90%] p-0 sm:w-[520px] sm:max-w-[520px]"
         closeButton={false}
       >
         <SheetDescription className="sr-only">Sidebar</SheetDescription>

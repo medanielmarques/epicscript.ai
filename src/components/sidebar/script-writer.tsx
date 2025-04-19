@@ -82,7 +82,7 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
                 <Textarea
                   id="instructions"
                   placeholder="Write a script about the history of the internet"
-                  className="max-h-[400px] min-h-[140px] bg-background"
+                  className="max-h-[400px] min-h-[140px] bg-background text-sm sm:text-base"
                   value={instructions}
                   onChange={handleTextChange}
                 />

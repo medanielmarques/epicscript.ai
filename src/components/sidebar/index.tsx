@@ -188,7 +188,7 @@ function SidebarContent({
               variant="ghost"
               size="icon"
               onClick={handleToggleSidebar}
-              className="hidden rounded-full text-gray-500 dark:text-gray-400 sm:flex"
+              className="hidden rounded-full text-muted-foreground sm:flex"
             >
               {isSidebarCollapsed ? (
                 <ChevronsLeft className="size-5" />
@@ -214,8 +214,7 @@ function SidebarContent({
                 onClick={() => handleTabClick(tab.id)}
                 className={cn(
                   "flex h-9 items-center gap-2 text-xs sm:text-sm",
-                  activeTab === tab.id &&
-                    "py-0 font-bold text-black hover:text-black dark:text-white",
+                  activeTab === tab.id && "py-0 font-bold",
                 )}
               >
                 <SidebarIcon tab={tab} active={activeTab === tab.id} />
@@ -250,7 +249,7 @@ function MobileSidebar({
         <Button
           variant="ghost"
           size="icon"
-          className="rounded-full text-gray-500 dark:text-gray-400 xl:hidden"
+          className="rounded-full text-muted-foreground xl:hidden"
         >
           <ChevronsLeft className="size-5" />
         </Button>
@@ -258,6 +257,7 @@ function MobileSidebar({
       <SheetContent
         side="right"
         className="w-[90%] max-w-[520px] p-0 sm:w-[520px] sm:max-w-[520px]"
+        closeButton={false}
       >
         <SheetDescription className="sr-only">Sidebar</SheetDescription>
         <SheetTitle className="sr-only">Sidebar</SheetTitle>

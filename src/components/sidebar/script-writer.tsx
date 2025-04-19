@@ -74,7 +74,7 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
               <div className="mb-12">
                 <label
                   htmlFor="instructions"
-                  className="mb-2 block text-base font-semibold text-gray-900 dark:text-gray-100"
+                  className="mb-2 block text-base font-semibold"
                 >
                   What are you writing today?
                 </label>
@@ -82,7 +82,7 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
                 <Textarea
                   id="instructions"
                   placeholder="Write a script about the history of the internet"
-                  className="max-h-[400px] min-h-[140px] bg-white dark:bg-background"
+                  className="max-h-[400px] min-h-[140px] bg-background"
                   value={instructions}
                   onChange={handleTextChange}
                 />
@@ -103,7 +103,7 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
 
               {/* Categories section */}
               <div>
-                <h3 className="mb-4 font-semibold text-gray-900 dark:text-gray-100">
+                <h3 className="mb-4 font-semibold">
                   Not sure what to write? Choose a category
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
@@ -111,14 +111,12 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
                     <Card
                       key={cat}
                       className={cn(
-                        "flex cursor-pointer items-center justify-between bg-white p-3 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-secondary",
-                        category === cat && "border-gray-500 bg-gray-100",
+                        "flex cursor-pointer items-center justify-between p-3 transition-colors",
+                        category === cat && "border-muted-foreground bg-muted",
                       )}
                       onClick={() => handleClickCategory(cat)}
                     >
-                      <span className="text-sm font-medium text-gray-700 dark:text-gray-100">
-                        {cat}
-                      </span>
+                      <span className="text-sm font-medium">{cat}</span>
                     </Card>
                   ))}
                 </div>

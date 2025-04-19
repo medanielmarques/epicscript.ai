@@ -91,7 +91,7 @@ export default function HomePage() {
             <span className="relative inline-flex">
               <span className="relative">{typewriterText}</span>
               {isComplete && (
-                <span className="absolute -inset-x-2 bg-emerald-500/30 md:-bottom-0.5 md:h-4" />
+                <span className="absolute -inset-x-2 -bottom-0.5 h-3 bg-emerald-500/30 md:-bottom-0.5 md:h-4" />
               )}
             </span>
           </h1>

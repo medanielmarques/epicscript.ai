@@ -357,6 +357,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
           <div className="flex gap-2 py-2 text-sm sm:p-4 sm:text-base">
             <Input
               placeholder="What's Batman's height?"
+              className="text-sm sm:text-base"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               onKeyDown={handleKeyDownSendMessage}

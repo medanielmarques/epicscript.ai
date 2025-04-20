@@ -63,7 +63,7 @@ export function ProductionNotes({ editor }: { editor: Editor | null }) {
 
   return (
     <div className="flex h-screen w-full flex-col bg-background sm:w-[520px]">
-      <div className="flex items-center justify-between gap-4 border-b p-4">
+      <div className="flex flex-col items-center justify-between gap-4 border-b p-4 pt-2">
         <p className="text-center text-xs text-muted-foreground sm:text-sm">
           Production notes for you and your team
         </p>
@@ -72,7 +72,7 @@ export function ProductionNotes({ editor }: { editor: Editor | null }) {
           <Button
             variant="outline"
             size="sm"
-            className="w-[197px]"
+            className="w-full"
             onClick={handleUpsertProductionNotes}
             disabled={isPendingUpsertProductionNotes}
           >
@@ -90,7 +90,7 @@ export function ProductionNotes({ editor }: { editor: Editor | null }) {
 
       {productionNotes && productionNotes[0]?.content ? (
         <ScrollArea className="h-[calc(100vh-160px)] pb-6">
-          <div className="space-y-4 p-4">
+          <div className="max-w-full space-y-4 p-4">
             {(productionNotes[0].content as ProductionNote[]).map(
               (note, index) => (
                 <SectionCard key={index} note={note} />
@@ -139,23 +139,55 @@ function SectionCard({ note }: { note: ProductionNote }) {
 
       <CardContent>
         <Tabs defaultValue="visual" className="w-full">
-          <TabsList className="w-full">
-            <TabsTrigger value="visual" className="text-xs">
+          {/* Desktop */}
+          <TabsList className="hidden w-full sm:inline-flex">
+            <TabsTrigger value="visual" className="px-6">
               Visual
             </TabsTrigger>
 
-            <TabsTrigger value="audio" className="text-xs">
+            <TabsTrigger value="audio" className="px-6">
               Audio
             </TabsTrigger>
 
-            <TabsTrigger value="delivery" className="text-xs">
+            <TabsTrigger value="delivery" className="px-6">
               Delivery
             </TabsTrigger>
 
-            <TabsTrigger value="engagement" className="text-xs">
+            <TabsTrigger value="engagement" className="px-6">
               Engagement
             </TabsTrigger>
           </TabsList>
+
+          {/* Mobile */}
+          <div className="flex flex-col sm:hidden">
+            <div className="mb-1 flex w-full gap-1">
+              <TabsList className="w-1/2">
+                <TabsTrigger className="w-full text-xs" value="visual">
+                  Visual
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsList className="w-1/2">
+                <TabsTrigger className="w-full text-xs" value="audio">
+                  Audio
+                </TabsTrigger>
+              </TabsList>
+            </div>
+
+            <div className="flex w-full gap-1">
+              <TabsList className="w-1/2">
+                <TabsTrigger className="w-full text-xs" value="delivery">
+                  Delivery
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsList className="w-1/2">
+                <TabsTrigger className="w-full text-xs" value="engagement">
+                  Engagement
+                </TabsTrigger>
+              </TabsList>
+            </div>
+          </div>
 
           <TabsContent value="visual" className="space-y-4 pt-4">
             <div>

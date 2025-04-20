@@ -64,7 +64,7 @@ export function ProductionNotes({ editor }: { editor: Editor | null }) {
   return (
     <div className="flex h-screen w-full flex-col bg-background sm:w-[520px]">
       <div className="flex items-center justify-between gap-4 border-b p-4">
-        <p className="text-center text-sm text-muted-foreground">
+        <p className="text-center text-xs text-muted-foreground sm:text-sm">
           Production notes for you and your team
         </p>
 
@@ -136,22 +136,23 @@ function SectionCard({ note }: { note: ProductionNote }) {
       <CardHeader>
         <CardTitle className="text-lg">{note.section}</CardTitle>
       </CardHeader>
+
       <CardContent>
         <Tabs defaultValue="visual" className="w-full">
           <TabsList className="w-full">
-            <TabsTrigger value="visual" className="flex-1">
+            <TabsTrigger value="visual" className="text-xs">
               Visual
             </TabsTrigger>
 
-            <TabsTrigger value="audio" className="flex-1">
+            <TabsTrigger value="audio" className="text-xs">
               Audio
             </TabsTrigger>
 
-            <TabsTrigger value="delivery" className="flex-1">
+            <TabsTrigger value="delivery" className="text-xs">
               Delivery
             </TabsTrigger>
 
-            <TabsTrigger value="engagement" className="flex-1">
+            <TabsTrigger value="engagement" className="text-xs">
               Engagement
             </TabsTrigger>
           </TabsList>

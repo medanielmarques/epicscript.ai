@@ -434,7 +434,7 @@ function ChatItem({
           value={editingTitle}
           onChange={(e) => onEditingTitleChange(e.target.value)}
           onKeyDown={(e) => onEditKeyDown(e, chat)}
-          className="h-7 w-full sm:w-[240px]"
+          className="h-7"
           onClick={(e) => e.stopPropagation()}
           autoFocus
         />

@@ -126,37 +126,37 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto grid w-full place-items-center gap-8 lg:grid-cols-2">
             <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              imageUrl="/yeah.png"
               title="Script Generation"
               description="Generate scripts optimized for retention and views"
             />
             <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              imageUrl="/yeah.png"
               title="AI Chat"
               description="Epic Script AI understands your script and helps with relevant information instantly"
             />
 
             <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              imageUrl="/yeah.png"
               title="Teleprompter"
               description="Need to change something at the last minute? Our built-in teleprompter got you"
             />
 
             <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              imageUrl="/yeah.png"
               title="Export"
               description="Export your scripts in various formats for different platforms"
             />
             <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              imageUrl="/yeah.png"
               title="Share"
               description="Share your scripts and receive feedback from your team in real time"
             />
 
             <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
+              imageUrl="/yeah.png"
               title="Production Notes"
               description="Visual, audio and engagement tips to improve your content"
             />
@@ -167,7 +167,7 @@ export default function HomePage() {
 
         {/* CTA Section */}
         <section className="mx-auto px-4 py-20">
-          <div className="rounded-2xl bg-primary px-4 py-12 text-center text-primary-foreground md:px-8 md:py-16">
+          <div className="rounded-2xl bg-primary/80 px-4 py-12 text-center text-primary-foreground md:px-8 md:py-16">
             <h2 className="mb-4 text-2xl font-bold md:text-3xl">
               Start creating better content today
             </h2>
@@ -206,11 +206,11 @@ function Feature({
   description: string
 }) {
   return (
-    <Card className="max-w-lg p-4">
+    <Card className="max-w-xl bg-secondary/50 p-4">
       <img
         src={imageUrl}
         alt="Script Generation"
-        className="h-48 w-full rounded-2xl object-cover"
+        className="w-full rounded-2xl object-cover"
       />
 
       <CardHeader>

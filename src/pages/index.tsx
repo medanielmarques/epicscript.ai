@@ -128,7 +128,7 @@ export default function HomePage() {
 
           <div className="mx-auto grid w-full place-items-center gap-8 lg:grid-cols-2">
             <Feature
-              imageUrl="/yeah.png"
+              imageUrl="/yeah2.png"
               title="Script Generation"
               description="Generate scripts optimized for retention and views"
             />
@@ -207,11 +207,11 @@ function Feature({
 }) {
   return (
     <Card className="max-w-xl bg-secondary/50 p-4">
-      <img
+      {/* <img
         src={imageUrl}
         alt="Script Generation"
         className="w-full rounded-2xl object-cover"
-      />
+      /> */}
 
       <CardHeader>
         <CardTitle>{title}</CardTitle>

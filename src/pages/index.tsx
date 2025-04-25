@@ -2,22 +2,8 @@ import { Demo } from "@/components/landing-page/demo"
 import { SignInButton } from "@/components/landing-page/sign-in-button"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  Brain,
-  Clapperboard,
-  Clock,
-  FileText,
-  Share2,
-  Video,
-  Wand2,
-} from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Clapperboard } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
 
@@ -119,6 +105,7 @@ export default function HomePage() {
             <h2 className="mb-4 text-3xl font-bold md:text-4xl">
               Why Epic Script?
             </h2>
+
             <p className="text-lg leading-relaxed md:text-xl">
               Tired of switching between all kinds of different tools to create
               your content? Epic Script is the one-stop solution for all your
@@ -126,39 +113,24 @@ export default function HomePage() {
             </p>
           </div>
 
+          <h2 className="mb-12 text-center text-3xl font-bold md:text-4xl">
+            And more...
+          </h2>
+
           <div className="mx-auto grid w-full place-items-center gap-8 lg:grid-cols-2">
             <Feature
-              imageUrl="/yeah2.png"
-              title="Script Generation"
-              description="Generate scripts optimized for retention and views"
-            />
-            <Feature
-              imageUrl="/yeah.png"
-              title="AI Chat"
-              description="Epic Script AI understands your script and helps with relevant information instantly"
+              title="Production Notes"
+              description="Visual, audio and engagement tips to improve your content"
             />
 
             <Feature
-              imageUrl="/yeah.png"
-              title="Teleprompter"
-              description="Need to change something at the last minute? Our built-in teleprompter got you"
-            />
-
-            <Feature
-              imageUrl="/yeah.png"
               title="Export"
               description="Export your scripts in various formats for different platforms"
             />
-            <Feature
-              imageUrl="/yeah.png"
-              title="Share"
-              description="Share your scripts and receive feedback from your team in real time"
-            />
 
             <Feature
-              imageUrl="/yeah.png"
-              title="Production Notes"
-              description="Visual, audio and engagement tips to improve your content"
+              title="Share"
+              description="Share your scripts and receive feedback from your team in real time"
             />
           </div>
         </section>
@@ -197,22 +169,14 @@ export default function HomePage() {
 }
 
 function Feature({
-  imageUrl,
   title,
   description,
 }: {
-  imageUrl: string
   title: string
   description: string
 }) {
   return (
-    <Card className="max-w-xl bg-secondary/50 p-4">
-      {/* <img
-        src={imageUrl}
-        alt="Script Generation"
-        className="w-full rounded-2xl object-cover"
-      /> */}
-
+    <Card className="max-w-xl p-4">
       <CardHeader>
         <CardTitle>{title}</CardTitle>
       </CardHeader>

@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { cn } from "@/lib/utils"
 import Link from "next/link"
 
 export function Demo() {
@@ -142,7 +141,7 @@ function DemoVideo({
 }) {
   return (
     <div className="">
-      <video controls={false} autoPlay={autoplay}>
+      <video controls={false} autoPlay={autoplay} loop>
         <source src={videoUrl} type="video/webm" />
       </video>
     </div>

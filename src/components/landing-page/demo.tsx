@@ -10,7 +10,7 @@ export function Demo() {
         className="hidden w-full max-w-4xl sm:block"
       >
         <div className="flex justify-center">
-          <TabsList className="mb-1">
+          <TabsList className="mb-3">
             <TabsTrigger
               className="px-4 md:px-6 md:text-base"
               value="generate-script"
@@ -33,20 +33,20 @@ export function Demo() {
         </div>
 
         <TabsContent value="generate-script">
-          <DemoVideo videoUrl="/demo/epicscript - 1. Generate script.webm" />
+          <DemoVideo videoUrl="/demo/generate-script.webm" />
         </TabsContent>
 
         <TabsContent value="research">
-          <DemoVideo videoUrl="/demo/epicscript - 2. Research.webm" />
+          <DemoVideo videoUrl="/demo/research.webm" />
         </TabsContent>
 
         <TabsContent value="write">
-          <DemoVideo videoUrl="/demo/epicscript - 3. Write.webm" />
+          <DemoVideo videoUrl="/demo/write.webm" />
         </TabsContent>
 
         <TabsContent value="record">
           <div className="flex flex-col gap-8">
-            <DemoVideo videoUrl="/demo/epicscript - 4. Record.webm" />
+            <DemoVideo videoUrl="/demo/record.webm" />
 
             <div className="flex justify-center">
               <Link
@@ -101,20 +101,20 @@ export function DemoMobile() {
       </div>
 
       <TabsContent value="generate-script">
-        <DemoVideo videoUrl="/demo/epicscript - 1. Generate script.webm" />
+        <DemoVideo videoUrl="/demo/generate-script.webm" />
       </TabsContent>
 
       <TabsContent value="research">
-        <DemoVideo videoUrl="/demo/research.mp4" />
+        <DemoVideo videoUrl="/demo/research.webm" />
       </TabsContent>
 
       <TabsContent value="write">
-        <DemoVideo videoUrl="/demo/write.mp4" />
+        <DemoVideo videoUrl="/demo/write.webm" />
       </TabsContent>
 
       <TabsContent value="record">
         <div className="flex flex-col gap-8">
-          <DemoVideo videoUrl="/demo/record.mp4" />
+          <DemoVideo videoUrl="/demo/record.webm" />
 
           <div className="flex justify-center">
             <Link
@@ -140,8 +140,14 @@ function DemoVideo({
   autoplay?: boolean
 }) {
   return (
-    <div className="">
-      <video controls={false} autoPlay={autoplay} loop>
+    <div className="rounded-2xl bg-primary/20">
+      <video
+        className="rounded-2xl bg-cover object-cover p-px"
+        controls={false}
+        autoPlay={autoplay}
+        loop
+        muted
+      >
         <source src={videoUrl} type="video/webm" />
       </video>
     </div>

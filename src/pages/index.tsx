@@ -1,6 +1,5 @@
 import { Demo } from "@/components/landing-page/demo"
 import { SignInButton } from "@/components/landing-page/sign-in-button"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Clapperboard } from "lucide-react"
@@ -60,18 +59,11 @@ export default function HomePage() {
       <main>
         {/* Hero Section */}
         <section className="container flex flex-col items-center justify-center py-10 text-center md:py-20">
-          <Badge
-            className="mb-6 border-primary/30 px-4 text-sm"
-            variant="outline"
-          >
-            ✨ Step up your content creation
-          </Badge>
-
-          <h1 className="mb-3 flex max-w-5xl flex-col gap-2 text-4xl font-bold tracking-tight md:mb-6 md:text-6xl">
+          <h1 className="mb-3 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight md:mb-6 md:text-6xl">
             <span className="">Research, Write and Record.</span>
           </h1>
 
-          <h1 className="mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-bold tracking-tight sm:flex-row md:gap-8 md:text-6xl">
+          <h1 className="mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight sm:flex-row md:gap-8 md:text-6xl">
             <span>All in</span>
 
             <span className="relative inline-flex">
@@ -102,18 +94,33 @@ export default function HomePage() {
         {/* Features Section */}
         <section className="container py-20">
           <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-bold md:text-4xl">
+            <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
               Why Epic Script?
             </h2>
 
-            <p className="text-lg leading-relaxed md:text-xl">
+            <p className="text-lg leading-normal md:text-xl">
               Tired of switching between all kinds of different tools to create
               your content? Epic Script is the one-stop solution for all your
               content creation needs.
             </p>
           </div>
 
-          <h2 className="mb-12 text-center text-3xl font-bold md:text-4xl">
+          <div className="mb-12 text-center">
+            <div className="flex flex-col gap-4 lg:flex-row lg:gap-8">
+              <div className="flex items-center justify-center">
+                <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
+                  Generate scripts optimized for
+                  <span className="text-primary"> retention and views</span>
+                </h2>
+              </div>
+
+              <div className="mx-auto w-full">
+                <FeatureVideo videoUrl="/demo/generate-script.webm" />
+              </div>
+            </div>
+          </div>
+
+          <h2 className="mb-12 text-center text-3xl font-extrabold md:text-4xl">
             And more...
           </h2>
 
@@ -164,6 +171,28 @@ export default function HomePage() {
           </div>
         </footer>
       </main>
+    </div>
+  )
+}
+
+function FeatureVideo({
+  videoUrl,
+  autoplay = true,
+}: {
+  videoUrl: string
+  autoplay?: boolean
+}) {
+  return (
+    <div className="rounded-full">
+      <video
+        className="rounded-2xl bg-cover object-cover"
+        controls={false}
+        autoPlay={autoplay}
+        loop
+        muted
+      >
+        <source src={videoUrl} type="video/webm" />
+      </video>
     </div>
   )
 }

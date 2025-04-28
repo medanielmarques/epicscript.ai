@@ -33,8 +33,21 @@ function useTypewriter(text: string, speed: number = 150) {
 }
 
 export default function HomePage() {
-  const { setTheme } = useTheme()
-  // if (typeof window !== "undefined") setTheme("light")
+  const { setTheme, theme } = useTheme()
+
+  useEffect(() => {
+    // Store the current theme
+    const previousTheme = theme
+    // Force light theme
+    setTheme("light")
+
+    // Restore the previous theme when component unmounts
+    return () => {
+      if (previousTheme) {
+        setTheme(previousTheme)
+      }
+    }
+  }, [])
 
   const [isSignButtonOpen, setIsSignButtonOpen] = useState(false)
   const { text: typewriterText, isComplete } = useTypewriter("One Place.")
@@ -115,7 +128,7 @@ export default function HomePage() {
               </div>
 
               <div className="mx-auto w-full">
-                <FeatureVideo videoUrl="/demo/generate-script.webm" />
+                <FeatureVideo videoUrl="/features/generate-script.mp4" />
               </div>
             </div>
           </div>
@@ -183,15 +196,15 @@ function FeatureVideo({
   autoplay?: boolean
 }) {
   return (
-    <div className="rounded-full">
+    <div className="rounded-2xl bg-primary/20">
       <video
-        className="rounded-2xl bg-cover object-cover"
+        className="rounded-2xl bg-cover object-cover p-px"
         controls={false}
         autoPlay={autoplay}
         loop
         muted
       >
-        <source src={videoUrl} type="video/webm" />
+        <source src={videoUrl} type="video/mp4" />
       </video>
     </div>
   )

@@ -110,6 +110,10 @@ export function Sidebar({
     }
   }, [script, initialCollapsed])
 
+  useEffect(() => {
+    setActiveTab(isReadOnly ? "production-notes" : "chat")
+  }, [isReadOnly])
+
   return (
     <>
       <MobileSidebar
@@ -204,29 +208,28 @@ function SidebarContent({
               isSidebarCollapsed && !isMobileSidebarOpen && "hidden",
             )}
           >
-            {TABS.filter((tab) =>
-              isReadOnly ? tab.id === "production-notes" : true,
-            ).map((tab) => (
-              <Button
-                key={tab.id}
-                variant="ghost"
-                size="default"
-                onClick={() => handleTabClick(tab.id)}
-                className={cn(
-                  "flex h-9 items-center gap-2 text-xs sm:text-sm",
-                  activeTab === tab.id && "py-0 font-bold",
-                )}
-              >
-                <SidebarIcon tab={tab} active={activeTab === tab.id} />
-                <span className="hidden sm:block">{tab.name}</span>
-                <span className="block sm:hidden">{tab.mobileName}</span>
-              </Button>
-            ))}
+            {!isReadOnly &&
+              TABS.map((tab) => (
+                <Button
+                  key={tab.id}
+                  variant="ghost"
+                  size="default"
+                  onClick={() => handleTabClick(tab.id)}
+                  className={cn(
+                    "flex h-9 items-center gap-2 text-xs sm:text-sm",
+                    activeTab === tab.id && "py-0 font-bold",
+                  )}
+                >
+                  <SidebarIcon tab={tab} active={activeTab === tab.id} />
+                  <span className="hidden sm:block">{tab.name}</span>
+                  <span className="block sm:hidden">{tab.mobileName}</span>
+                </Button>
+              ))}
           </div>
         </div>
 
         {(!isSidebarCollapsed || isMobileSidebarOpen) &&
-          getSidebarComponent(activeTab, editor)}
+          getSidebarComponent({ activeTab, editor, isReadOnly })}
       </div>
     </div>
   )
@@ -275,12 +278,20 @@ function DesktopSidebar({ children }: DesktopSidebarProps) {
   return <div className="hidden xl:block">{children}</div>
 }
 
-function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
+function getSidebarComponent({
+  activeTab,
+  editor,
+  isReadOnly,
+}: {
+  activeTab: Tab["id"]
+  editor: Editor | null
+  isReadOnly: boolean
+}) {
   switch (activeTab) {
     case "chat":
       return <Chat editor={editor} />
     case "production-notes":
-      return <ProductionNotes editor={editor} />
+      return <ProductionNotes editor={editor} isReadOnly={isReadOnly} />
     case "script-writer":
       return <ScriptWriter editor={editor} />
   }

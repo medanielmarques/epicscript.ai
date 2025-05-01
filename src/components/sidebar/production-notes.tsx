@@ -32,7 +32,13 @@ type ProductionNote = {
   }
 }
 
-export function ProductionNotes({ editor }: { editor: Editor | null }) {
+export function ProductionNotes({
+  editor,
+  isReadOnly,
+}: {
+  editor: Editor | null
+  isReadOnly: boolean
+}) {
   const scriptId = useScriptId()
   const utils = api.useUtils()
   const { data: productionNotes } = api.productionNotes.get.useQuery(
@@ -111,19 +117,21 @@ export function ProductionNotes({ editor }: { editor: Editor | null }) {
             No production notes found
           </span>
 
-          <Button
-            variant="outline"
-            size="sm"
-            className="w-full sm:w-96"
-            onClick={handleUpsertProductionNotes}
-            disabled={isPendingUpsertProductionNotes}
-          >
-            {isPendingUpsertProductionNotes ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            ) : (
-              "Create notes"
-            )}
-          </Button>
+          {!isReadOnly && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full sm:w-96"
+              onClick={handleUpsertProductionNotes}
+              disabled={isPendingUpsertProductionNotes}
+            >
+              {isPendingUpsertProductionNotes ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                "Create notes"
+              )}
+            </Button>
+          )}
         </div>
       )}
     </div>

@@ -47,6 +47,7 @@ export const scriptContextRouter = createTRPCRouter({
             "Humorous",
             "Authoritative",
             "Empathetic",
+            "Default",
           ])
           .optional(),
       }),

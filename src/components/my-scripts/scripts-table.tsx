@@ -32,7 +32,6 @@ import {
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
-import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd"
 import { Edit, Folder, NotebookPen, Trash2 } from "lucide-react"
 import { useRouter } from "next/router"
 import { useState } from "react"
@@ -65,11 +64,6 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
       onSuccess: () => onRefresh(),
     })
 
-  const changeFolderParentFolderMutation =
-    api.folders.changeParentFolder.useMutation({
-      onSuccess: () => onRefresh(),
-    })
-
   const handleItemClick = (id: string, type: ItemType) => {
     if (type === "script") {
       router.push(`/editor/${id}`)
@@ -82,83 +76,33 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
     updateScriptStatusMutation.mutate({ id: scriptId, status })
   }
 
-  const handleDragEnd = (result: any) => {
-    if (!result.destination) return
-
-    const { draggableId, destination, source } = result
-    const destinationFolderId =
-      destination.droppableId === "home" ? null : destination.droppableId
-
-    if (destinationFolderId === source.droppableId) return
-
-    const item = items.find((item) => item.id === draggableId)
-    if (!item) return
-
-    const destinationItem = items.find(
-      (item) => item.id === destinationFolderId,
-    )
-    if (
-      destinationFolderId &&
-      (destinationItem?.itemType === "script" ||
-        draggableId === destinationFolderId)
-    )
-      return
-
-    if (item.itemType === "script") {
-      changeScriptParentFolderMutation.mutate({
-        scriptId: draggableId,
-        folderId: destinationFolderId,
-      })
-    } else {
-      if (destinationFolderId && destinationItem?.itemType === "folder") {
-        changeFolderParentFolderMutation.mutate({
-          folderId: draggableId,
-          parentFolderId: destinationFolderId,
-        })
-      }
-    }
-  }
-
   return (
-    <DragDropContext onDragEnd={handleDragEnd}>
-      <Droppable droppableId={folderId} mode="standard" isDropDisabled>
-        {(droppableProvided, droppableSnapshot) => (
-          <div
-            ref={droppableProvided.innerRef}
-            {...droppableProvided.droppableProps}
-          >
-            <div className="rounded-md border">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead className="hidden sm:table-cell">
-                      Status
-                    </TableHead>
-                    <TableHead className="hidden md:table-cell">
-                      Last Modified
-                    </TableHead>
-                    <TableHead className="w-[100px]"></TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {items.map((item, index) => (
-                    <TableRowItem
-                      key={item.id}
-                      item={item}
-                      index={index}
-                      onStatusChange={handleStatusChange}
-                      onItemClick={handleItemClick}
-                    />
-                  ))}
-                  {droppableProvided.placeholder}
-                </TableBody>
-              </Table>
-            </div>
-          </div>
-        )}
-      </Droppable>
-    </DragDropContext>
+    <div className="rounded-md border">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead className="hidden sm:table-cell">Status</TableHead>
+            <TableHead className="hidden md:table-cell">
+              Last Modified
+            </TableHead>
+            <TableHead className="w-[100px]"></TableHead>
+          </TableRow>
+        </TableHeader>
+
+        <TableBody>
+          {items.map((item, index) => (
+            <TableRowItem
+              key={item.id}
+              item={item}
+              index={index}
+              onStatusChange={handleStatusChange}
+              onItemClick={handleItemClick}
+            />
+          ))}
+        </TableBody>
+      </Table>
+    </div>
   )
 }
 
@@ -174,66 +118,40 @@ function TableRowItem({
   onItemClick: (id: string, type: ItemType) => void
 }) {
   return (
-    <Draggable key={item.id} draggableId={item.id} index={index}>
-      {(provided, snapshot) => (
-        <TableRow
-          ref={provided.innerRef}
-          {...provided.draggableProps}
-          {...provided.dragHandleProps}
-          className={cn(
-            snapshot.isDragging &&
-              "!h-16 !max-h-16 items-center justify-between",
-          )}
+    <TableRow>
+      {item.itemType === "folder" ? (
+        <TableCell
+          className={cn("!h-16 !max-h-16 cursor-pointer font-medium")}
+          onClick={() => onItemClick(item.id, item.itemType)}
         >
-          {item.itemType === "folder" ? (
-            <Droppable droppableId={item.id}>
-              {(droppableProvided, droppableSnapshot) => (
-                <TableCell
-                  ref={droppableProvided.innerRef}
-                  {...droppableProvided.droppableProps}
-                  className={cn(
-                    "!h-16 !max-h-16 cursor-pointer font-medium",
-                    droppableSnapshot.isDraggingOver &&
-                      "!h-16 !max-h-16 bg-muted",
-                  )}
-                  onClick={() => onItemClick(item.id, item.itemType)}
-                >
-                  {droppableProvided.placeholder}
-                  <div className="flex items-center gap-2 sm:gap-4">
-                    <Folder className="size-[14px]" />
-                    <span className="truncate">{item.name}</span>
-                  </div>
-                </TableCell>
-              )}
-            </Droppable>
-          ) : (
-            <TableCell onClick={() => onItemClick(item.id, item.itemType)}>
-              <div className="flex items-center gap-2 sm:gap-4">
-                <NotebookPen className="size-[14px]" />
-                <span className="truncate">{item.name}</span>
-              </div>
-            </TableCell>
-          )}
-
-          <StatusCell item={item} onStatusChange={onStatusChange} />
-
-          <TableCell className="hidden md:table-cell">
-            {item.updatedAt
-              ? new Date(item.updatedAt).toLocaleDateString(
-                  navigator.language,
-                  {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  },
-                )
-              : "-"}
-          </TableCell>
-
-          <ActionButtons item={item} />
-        </TableRow>
+          <div className="flex items-center gap-2 sm:gap-4">
+            <Folder className="size-[14px]" />
+            <span className="truncate">{item.name}</span>
+          </div>
+        </TableCell>
+      ) : (
+        <TableCell onClick={() => onItemClick(item.id, item.itemType)}>
+          <div className="flex items-center gap-2 sm:gap-4">
+            <NotebookPen className="size-[14px]" />
+            <span className="truncate">{item.name}</span>
+          </div>
+        </TableCell>
       )}
-    </Draggable>
+
+      <StatusCell item={item} onStatusChange={onStatusChange} />
+
+      <TableCell className="hidden md:table-cell">
+        {item.updatedAt
+          ? new Date(item.updatedAt).toLocaleDateString(navigator.language, {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+            })
+          : "-"}
+      </TableCell>
+
+      <ActionButtons item={item} />
+    </TableRow>
   )
 }
 
@@ -281,30 +199,35 @@ function StatusCell({
           >
             Draft
           </SelectItem>
+
           <SelectItem
             value="reviewed"
             className="text-blue-600 dark:text-blue-400"
           >
             Reviewed
           </SelectItem>
+
           <SelectItem
             value="finished"
             className="text-green-600 dark:text-green-400"
           >
             Finished
           </SelectItem>
+
           <SelectItem
             value="recorded"
             className="text-purple-600 dark:text-purple-400"
           >
             Recorded
           </SelectItem>
+
           <SelectItem
             value="edited"
             className="text-orange-600 dark:text-orange-400"
           >
             Edited
           </SelectItem>
+
           <SelectItem
             value="published"
             className="text-teal-600 dark:text-teal-400"

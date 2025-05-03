@@ -83,7 +83,7 @@ export default function ScriptsFoldersPage() {
             {folderId !== "home" && (
               <BreadcrumbItem className="text-sm">
                 <ChevronRight className="h-3 w-3 text-muted-foreground" />
-                <BreadcrumbLink className="cursor-pointer">
+                <BreadcrumbLink>
                   {folderContent?.currentFolder?.name}
                 </BreadcrumbLink>
               </BreadcrumbItem>

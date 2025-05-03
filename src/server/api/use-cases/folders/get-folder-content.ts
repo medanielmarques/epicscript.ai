@@ -9,7 +9,6 @@ type FolderContent = {
   name: string | null
   status: string | null
   updatedAt: Date | null
-  parentId?: string | null
 }
 
 type GetFolderContentResponse = {
@@ -18,7 +17,6 @@ type GetFolderContentResponse = {
     | {
         id: string
         name: string | null
-        parentId: string | null
       }
     | null
     | undefined
@@ -37,11 +35,7 @@ export async function getFolderContent({
     // Primeiro, busca a pasta atual para pegar o parentId e nome, pra compor o breadcrumb
     const currentFolder = !isHomeFolder
       ? await db
-          .select({
-            id: folders.id,
-            name: folders.name,
-            parentId: folders.parentId,
-          })
+          .select({ id: folders.id, name: folders.name })
           .from(folders)
           .where(and(eq(folders.userId, userId), eq(folders.id, folderId)))
           .then((rows) => rows[0])
@@ -67,25 +61,19 @@ export async function getFolderContent({
         ),
       )
 
-    const subfolders = await db
-      .select({
-        itemType: sql<"folder">`'folder'`.as("item_type"),
-        id: folders.id,
-        name: folders.name,
-        status: sql<null>`null`.as("status"),
-        updatedAt: folders.updatedAt,
-        parentId: folders.parentId,
-      })
-      .from(folders)
-      .where(
-        and(
-          eq(folders.userId, userId),
-          isHomeFolder
-            ? isNull(folders.parentId)
-            : eq(folders.parentId, folderId),
-          isNull(folders.deletedAt),
-        ),
-      )
+    // Se for home, traz as pastas, caso contrário, não traz nada
+    const subfolders = isHomeFolder
+      ? await db
+          .select({
+            itemType: sql<"folder">`'folder'`.as("item_type"),
+            id: folders.id,
+            name: folders.name,
+            status: sql<null>`null`.as("status"),
+            updatedAt: folders.updatedAt,
+          })
+          .from(folders)
+          .where(and(eq(folders.userId, userId), isNull(folders.deletedAt)))
+      : []
 
     const decryptedScripts =
       scriptsInFolder.length > 0

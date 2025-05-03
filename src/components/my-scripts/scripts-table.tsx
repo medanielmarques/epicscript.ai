@@ -67,6 +67,8 @@ export function ScriptsAndFoldersTable({
     updateScriptStatusMutation.mutate({ id: scriptId, status })
   }
 
+  const folders = items.filter((item) => item.itemType === "folder")
+
   return (
     <div className="rounded-md border">
       <Table>
@@ -87,6 +89,7 @@ export function ScriptsAndFoldersTable({
               key={item.id}
               item={item}
               onStatusChange={handleStatusChange}
+              folders={folders}
             />
           ))}
         </TableBody>
@@ -98,9 +101,11 @@ export function ScriptsAndFoldersTable({
 function TableRowItem({
   item,
   onStatusChange,
+  folders,
 }: {
   item: Item
   onStatusChange: (id: string, status: string) => void
+  folders: Item[]
 }) {
   return (
     <TableRow>
@@ -137,7 +142,7 @@ function TableRowItem({
       </TableCell>
 
       <div className="flex justify-end">
-        <ActionButtons item={item} />
+        <ActionButtons item={item} folders={folders} />
       </div>
     </TableRow>
   )
@@ -228,11 +233,13 @@ function StatusCell({
   )
 }
 
-function ActionButtons({ item }: { item: Item }) {
+function ActionButtons({ item, folders }: { item: Item; folders: Item[] }) {
   return (
     <TableCell>
       <div className="flex items-center gap-2">
-        {item.itemType === "script" && <MoveToFolderDialog />}
+        {item.itemType === "script" && (
+          <MoveToFolderDialog script={item} folders={folders} />
+        )}
 
         <RenameDialog item={item} />
 
@@ -242,7 +249,13 @@ function ActionButtons({ item }: { item: Item }) {
   )
 }
 
-function MoveToFolderDialog() {
+function MoveToFolderDialog({
+  script,
+  folders,
+}: {
+  script: Item
+  folders: Item[]
+}) {
   const [isMoveToFolderDialogOpen, setIsMoveToFolderDialogOpen] =
     useState(false)
 

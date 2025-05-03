@@ -89,7 +89,6 @@ export function ScriptsAndFoldersTable({
               key={item.id}
               item={item}
               onStatusChange={handleStatusChange}
-              folders={folders}
             />
           ))}
         </TableBody>
@@ -101,11 +100,9 @@ export function ScriptsAndFoldersTable({
 function TableRowItem({
   item,
   onStatusChange,
-  folders,
 }: {
   item: Item
   onStatusChange: (id: string, status: string) => void
-  folders: Item[]
 }) {
   return (
     <TableRow>
@@ -142,7 +139,7 @@ function TableRowItem({
       </TableCell>
 
       <div className="flex justify-end">
-        <ActionButtons item={item} folders={folders} />
+        <ActionButtons item={item} />
       </div>
     </TableRow>
   )
@@ -233,13 +230,11 @@ function StatusCell({
   )
 }
 
-function ActionButtons({ item, folders }: { item: Item; folders: Item[] }) {
+function ActionButtons({ item }: { item: Item }) {
   return (
     <TableCell>
       <div className="flex items-center gap-2">
-        {item.itemType === "script" && (
-          <MoveToFolderDialog script={item} folders={folders} />
-        )}
+        {item.itemType === "script" && <MoveToFolderDialog script={item} />}
 
         <RenameDialog item={item} />
 
@@ -249,13 +244,7 @@ function ActionButtons({ item, folders }: { item: Item; folders: Item[] }) {
   )
 }
 
-function MoveToFolderDialog({
-  script,
-  folders,
-}: {
-  script: Item
-  folders: Item[]
-}) {
+function MoveToFolderDialog({ script }: { script: Item }) {
   const router = useRouter()
   const folderId = router.query.id as string
 
@@ -263,14 +252,20 @@ function MoveToFolderDialog({
     useState(false)
 
   const { data: folderContent } = api.folders.getFolderContent.useQuery(
-    { folderId },
+    { folderId: "home" },
     { refetchOnWindowFocus: false },
+  )
+
+  const folders = folderContent?.items?.filter(
+    (item) => item.itemType === "folder",
   )
 
   function getCurrentFolder() {
     if (folderId === "home") return "Home"
 
-    return folderContent?.currentFolder?.name
+    const currentFolder = folders?.find((item) => item.id === folderId)
+
+    return currentFolder?.name
   }
 
   return (
@@ -306,6 +301,10 @@ function MoveToFolderDialog({
             Current location: {getCurrentFolder()}
           </DialogDescription>
         </DialogHeader>
+
+        <div>
+          {folders?.map((folder) => <div key={folder.id}>{folder.name}</div>)}
+        </div>
 
         <DialogFooter>
           <Button

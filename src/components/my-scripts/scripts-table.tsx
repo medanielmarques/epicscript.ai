@@ -249,20 +249,6 @@ function ActionButtons({ item }: { item: Item }) {
     utils.folders.getFolderContent.invalidate()
   }
 
-  const updateFolderMutation = api.folders.update.useMutation({
-    onSuccess: () => {
-      invalidateFolderContent()
-      setIsRenameDialogOpen(false)
-    },
-  })
-
-  const updateScriptMutation = api.script.update.useMutation({
-    onSuccess: () => {
-      invalidateFolderContent()
-      setIsRenameDialogOpen(false)
-    },
-  })
-
   const deleteFolderMutation = api.folders.delete.useMutation({
     onSuccess: () => invalidateFolderContent(),
   })
@@ -271,26 +257,12 @@ function ActionButtons({ item }: { item: Item }) {
     onSuccess: () => invalidateFolderContent(),
   })
 
-  const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false)
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
   const [isMoveToFolderDialogOpen, setIsMoveToFolderDialogOpen] =
     useState(false)
 
-  const [newName, setNewName] = useState(item.name ?? "")
-  const isLoadingRename =
-    updateFolderMutation.isPending || updateScriptMutation.isPending
   const isLoadingDelete =
     deleteFolderMutation.isPending || deleteScriptMutation.isPending
-
-  const handleRename = () => {
-    if (!newName) return
-
-    if (item.itemType === "folder") {
-      updateFolderMutation.mutate({ id: item.id, name: newName })
-    } else {
-      updateScriptMutation.mutate({ id: item.id, title: newName })
-    }
-  }
 
   const handleDelete = () => {
     if (item.itemType === "folder") {
@@ -300,143 +272,19 @@ function ActionButtons({ item }: { item: Item }) {
     }
   }
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter") handleRename()
-  }
-
   return (
     <TableCell>
       <div className="flex items-center gap-2">
         {/* Move to folder */}
         {item.itemType === "script" && (
-          <Dialog
+          <MoveToFolderDialog
             open={isMoveToFolderDialogOpen}
             onOpenChange={setIsMoveToFolderDialogOpen}
-          >
-            <TooltipProvider delayDuration={0}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <DialogTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      className="h-8 w-8 p-0 hover:bg-accent-foreground/10 hover:text-accent-foreground dark:hover:bg-accent-foreground/20"
-                      data-testid="delete-button"
-                    >
-                      <FolderInput className="h-4 w-4" />
-                    </Button>
-                  </DialogTrigger>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Move to folder</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Move to folder</DialogTitle>
-                <DialogDescription>
-                  Select a folder to move this script to.
-                </DialogDescription>
-              </DialogHeader>
-              <DialogFooter>
-                <Button
-                  variant="ghost"
-                  onClick={() => setIsDeleteDialogOpen(false)}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  variant="destructive"
-                  onClick={handleDelete}
-                  className="w-20"
-                  data-testid="confirm-delete-button"
-                  disabled={isLoadingDelete}
-                >
-                  {isLoadingDelete ? (
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                  ) : (
-                    "Delete"
-                  )}
-                </Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
+          />
         )}
 
         {/* Rename */}
-        <Dialog open={isRenameDialogOpen} onOpenChange={setIsRenameDialogOpen}>
-          <TooltipProvider delayDuration={0}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <DialogTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => {
-                      setNewName(item.name ?? "")
-                      setIsRenameDialogOpen(true)
-                    }}
-                    className="h-8 w-8 hover:bg-accent-foreground/10 hover:text-accent-foreground dark:hover:bg-accent-foreground/20"
-                    disabled={isLoadingRename}
-                  >
-                    <Edit className="h-4 w-4" />
-                  </Button>
-                </DialogTrigger>
-              </TooltipTrigger>
-
-              <TooltipContent>
-                <p>Rename</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>
-                Rename {item.itemType === "folder" ? "folder" : "script"}
-              </DialogTitle>
-              <DialogDescription>
-                Enter a new name for this {item.itemType}.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="py-4">
-              <Input
-                value={newName}
-                onChange={(e) => setNewName(e.target.value)}
-                onKeyDown={handleKeyDown}
-                autoFocus
-                placeholder={
-                  item.itemType === "folder" ? "Folder name" : "Script name"
-                }
-                data-testid="rename-input"
-                disabled={isLoadingRename}
-              />
-            </div>
-            <DialogFooter>
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setNewName(item.name ?? "")
-                  setIsRenameDialogOpen(false)
-                }}
-                disabled={isLoadingRename}
-              >
-                Cancel
-              </Button>
-              <Button
-                onClick={() => void handleRename()}
-                data-testid="confirm-rename-button"
-                disabled={isLoadingRename}
-                className="w-20"
-              >
-                {isLoadingRename ? (
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                ) : (
-                  "Rename"
-                )}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        <RenameDialog item={item} />
 
         {/* Delete */}
         <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
@@ -492,5 +340,177 @@ function ActionButtons({ item }: { item: Item }) {
         </Dialog>
       </div>
     </TableCell>
+  )
+}
+
+function MoveToFolderDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+}) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DialogTrigger asChild>
+              <Button
+                variant="ghost"
+                className="h-8 w-8 p-0 hover:bg-accent-foreground/10 hover:text-accent-foreground dark:hover:bg-accent-foreground/20"
+                data-testid="delete-button"
+              >
+                <FolderInput className="h-4 w-4" />
+              </Button>
+            </DialogTrigger>
+          </TooltipTrigger>
+
+          <TooltipContent>
+            <p>Move to folder</p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Move to folder</DialogTitle>
+
+          <DialogDescription>
+            Select a folder to move this script to.
+          </DialogDescription>
+        </DialogHeader>
+
+        <DialogFooter>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+            Cancel
+          </Button>
+          <Button
+            variant="destructive"
+            onClick={() => onOpenChange(false)}
+            className="w-20"
+            data-testid="confirm-delete-button"
+          >
+            Move
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function RenameDialog({ item }: { item: Item }) {
+  const utils = api.useUtils()
+
+  const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false)
+  const [newName, setNewName] = useState(item.name ?? "")
+
+  function invalidateFolderContent() {
+    utils.folders.getFolderContent.invalidate()
+  }
+
+  const updateFolderMutation = api.folders.update.useMutation({
+    onSuccess: () => {
+      invalidateFolderContent()
+      setIsRenameDialogOpen(false)
+    },
+  })
+
+  const updateScriptMutation = api.script.update.useMutation({
+    onSuccess: () => {
+      invalidateFolderContent()
+      setIsRenameDialogOpen(false)
+    },
+  })
+
+  const isLoadingRename =
+    updateFolderMutation.isPending || updateScriptMutation.isPending
+
+  const handleRename = () => {
+    if (!newName) return
+
+    if (item.itemType === "folder") {
+      updateFolderMutation.mutate({ id: item.id, name: newName })
+    } else {
+      updateScriptMutation.mutate({ id: item.id, title: newName })
+    }
+  }
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") handleRename()
+  }
+
+  return (
+    <Dialog open={isRenameDialogOpen} onOpenChange={setIsRenameDialogOpen}>
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DialogTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => {
+                  setNewName(item.name ?? "")
+                  setIsRenameDialogOpen(true)
+                }}
+                className="h-8 w-8 hover:bg-accent-foreground/10 hover:text-accent-foreground dark:hover:bg-accent-foreground/20"
+                disabled={isLoadingRename}
+              >
+                <Edit className="h-4 w-4" />
+              </Button>
+            </DialogTrigger>
+          </TooltipTrigger>
+
+          <TooltipContent>
+            <p>Rename</p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>
+            Rename {item.itemType === "folder" ? "folder" : "script"}
+          </DialogTitle>
+          <DialogDescription>
+            Enter a new name for this {item.itemType}.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="py-4">
+          <Input
+            value={newName}
+            onChange={(e) => setNewName(e.target.value)}
+            onKeyDown={handleKeyDown}
+            autoFocus
+            placeholder={
+              item.itemType === "folder" ? "Folder name" : "Script name"
+            }
+            data-testid="rename-input"
+            disabled={isLoadingRename}
+          />
+        </div>
+        <DialogFooter>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setNewName(item.name ?? "")
+              setIsRenameDialogOpen(false)
+            }}
+            disabled={isLoadingRename}
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={() => void handleRename()}
+            data-testid="confirm-rename-button"
+            disabled={isLoadingRename}
+            className="w-20"
+          >
+            {isLoadingRename ? (
+              <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+            ) : (
+              "Rename"
+            )}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   )
 }

@@ -92,9 +92,9 @@ export default function ScriptsFoldersPage() {
 
           {/* Actions */}
           <div className="flex w-full flex-col items-center justify-between gap-4 sm:flex-row">
-            <div className="w-full max-w-xl">
+            <div className="max-w-auto w-full sm:max-w-xs">
               <Input
-                placeholder="Search scripts and folders..."
+                placeholder="Search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full text-xs sm:text-sm"

@@ -243,94 +243,14 @@ function StatusCell({
 }
 
 function ActionButtons({ item }: { item: Item }) {
-  const utils = api.useUtils()
-
-  function invalidateFolderContent() {
-    utils.folders.getFolderContent.invalidate()
-  }
-
-  const deleteFolderMutation = api.folders.delete.useMutation({
-    onSuccess: () => invalidateFolderContent(),
-  })
-
-  const deleteScriptMutation = api.script.delete.useMutation({
-    onSuccess: () => invalidateFolderContent(),
-  })
-
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
-
-  const isLoadingDelete =
-    deleteFolderMutation.isPending || deleteScriptMutation.isPending
-
-  const handleDelete = () => {
-    if (item.itemType === "folder") {
-      deleteFolderMutation.mutate({ id: item.id })
-    } else {
-      deleteScriptMutation.mutate({ id: item.id })
-    }
-  }
-
   return (
     <TableCell>
       <div className="flex items-center gap-2">
-        {/* Move to folder */}
         {item.itemType === "script" && <MoveToFolderDialog />}
 
-        {/* Rename */}
         <RenameDialog item={item} />
 
-        {/* Delete */}
-        <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-          <TooltipProvider delayDuration={0}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <DialogTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/20"
-                    data-testid="delete-button"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </DialogTrigger>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Delete</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Are you sure?</DialogTitle>
-              <DialogDescription>
-                {item.itemType === "folder"
-                  ? "This folder and all its content (scripts and subfolders) will be permanently deleted."
-                  : "This script will be permanently deleted."}
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <Button
-                variant="ghost"
-                onClick={() => setIsDeleteDialogOpen(false)}
-              >
-                Cancel
-              </Button>
-              <Button
-                variant="destructive"
-                onClick={handleDelete}
-                className="w-20"
-                data-testid="confirm-delete-button"
-                disabled={isLoadingDelete}
-              >
-                {isLoadingDelete ? (
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                ) : (
-                  "Delete"
-                )}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        <DeleteDialog item={item} />
       </div>
     </TableCell>
   )
@@ -500,6 +420,89 @@ function RenameDialog({ item }: { item: Item }) {
               <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
             ) : (
               "Rename"
+            )}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function DeleteDialog({ item }: { item: Item }) {
+  const utils = api.useUtils()
+
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
+
+  function invalidateFolderContent() {
+    utils.folders.getFolderContent.invalidate()
+  }
+
+  const deleteFolderMutation = api.folders.delete.useMutation({
+    onSuccess: () => invalidateFolderContent(),
+  })
+
+  const deleteScriptMutation = api.script.delete.useMutation({
+    onSuccess: () => invalidateFolderContent(),
+  })
+
+  const isLoadingDelete =
+    deleteFolderMutation.isPending || deleteScriptMutation.isPending
+
+  const handleDelete = () => {
+    item.itemType === "folder"
+      ? deleteFolderMutation.mutate(item)
+      : deleteScriptMutation.mutate(item)
+  }
+
+  return (
+    <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DialogTrigger asChild>
+              <Button
+                variant="ghost"
+                className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/20"
+                data-testid="delete-button"
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            </DialogTrigger>
+          </TooltipTrigger>
+
+          <TooltipContent>
+            <p>Delete</p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Are you sure?</DialogTitle>
+
+          <DialogDescription>
+            {item.itemType === "folder"
+              ? "This folder and all the scripts inside will be permanently deleted."
+              : "This script will be permanently deleted."}
+          </DialogDescription>
+        </DialogHeader>
+
+        <DialogFooter>
+          <Button variant="ghost" onClick={() => setIsDeleteDialogOpen(false)}>
+            Cancel
+          </Button>
+
+          <Button
+            variant="destructive"
+            onClick={handleDelete}
+            className="w-20"
+            data-testid="confirm-delete-button"
+            disabled={isLoadingDelete}
+          >
+            {isLoadingDelete ? (
+              <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+            ) : (
+              "Delete"
             )}
           </Button>
         </DialogFooter>

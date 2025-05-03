@@ -32,7 +32,7 @@ import {
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
-import { Edit, Folder, NotebookPen, Trash2 } from "lucide-react"
+import { Edit, Folder, FolderInput, NotebookPen, Trash2 } from "lucide-react"
 import { useRouter } from "next/router"
 import { useState } from "react"
 
@@ -150,7 +150,9 @@ function TableRowItem({
           : "-"}
       </TableCell>
 
-      <ActionButtons item={item} />
+      <div className="flex justify-end">
+        <ActionButtons item={item} />
+      </div>
     </TableRow>
   )
 }
@@ -271,6 +273,9 @@ function ActionButtons({ item }: { item: Item }) {
 
   const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false)
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
+  const [isMoveToFolderDialogOpen, setIsMoveToFolderDialogOpen] =
+    useState(false)
+
   const [newName, setNewName] = useState(item.name ?? "")
   const isLoadingRename =
     updateFolderMutation.isPending || updateScriptMutation.isPending
@@ -302,8 +307,65 @@ function ActionButtons({ item }: { item: Item }) {
   return (
     <TableCell>
       <div className="flex items-center gap-2">
+        {/* Move to folder */}
+        {item.itemType === "script" && (
+          <Dialog
+            open={isMoveToFolderDialogOpen}
+            onOpenChange={setIsMoveToFolderDialogOpen}
+          >
+            <TooltipProvider delayDuration={0}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <DialogTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      className="h-8 w-8 p-0 hover:bg-accent-foreground/10 hover:text-accent-foreground dark:hover:bg-accent-foreground/20"
+                      data-testid="delete-button"
+                    >
+                      <FolderInput className="h-4 w-4" />
+                    </Button>
+                  </DialogTrigger>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Move to folder</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Move to folder</DialogTitle>
+                <DialogDescription>
+                  Select a folder to move this script to.
+                </DialogDescription>
+              </DialogHeader>
+              <DialogFooter>
+                <Button
+                  variant="ghost"
+                  onClick={() => setIsDeleteDialogOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="destructive"
+                  onClick={handleDelete}
+                  className="w-20"
+                  data-testid="confirm-delete-button"
+                  disabled={isLoadingDelete}
+                >
+                  {isLoadingDelete ? (
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                  ) : (
+                    "Delete"
+                  )}
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        )}
+
+        {/* Rename */}
         <Dialog open={isRenameDialogOpen} onOpenChange={setIsRenameDialogOpen}>
-          <TooltipProvider>
+          <TooltipProvider delayDuration={0}>
             <Tooltip>
               <TooltipTrigger asChild>
                 <DialogTrigger asChild>
@@ -314,13 +376,14 @@ function ActionButtons({ item }: { item: Item }) {
                       setNewName(item.name ?? "")
                       setIsRenameDialogOpen(true)
                     }}
-                    className="h-8 w-8"
+                    className="h-8 w-8 hover:bg-accent-foreground/10 hover:text-accent-foreground dark:hover:bg-accent-foreground/20"
                     disabled={isLoadingRename}
                   >
                     <Edit className="h-4 w-4" />
                   </Button>
                 </DialogTrigger>
               </TooltipTrigger>
+
               <TooltipContent>
                 <p>Rename</p>
               </TooltipContent>
@@ -375,6 +438,7 @@ function ActionButtons({ item }: { item: Item }) {
           </DialogContent>
         </Dialog>
 
+        {/* Delete */}
         <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
           <TooltipProvider delayDuration={0}>
             <Tooltip>

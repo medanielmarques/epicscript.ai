@@ -1,5 +1,5 @@
 import { Header } from "@/components/my-scripts/header"
-import { ScriptsTable } from "@/components/my-scripts/scripts-table"
+import { ScriptsAndFoldersTable } from "@/components/my-scripts/scripts-table"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -90,6 +90,7 @@ export default function ScriptsFoldersPage() {
             )}
           </Breadcrumb>
 
+          {/* Actions */}
           <div className="flex w-full flex-col items-center justify-between gap-4 sm:flex-row">
             <div className="w-full max-w-xl">
               <Input
@@ -143,7 +144,7 @@ export default function ScriptsFoldersPage() {
             <p className="text-muted-foreground">Create your first script!</p>
           </div>
         ) : (
-          <ScriptsTable
+          <ScriptsAndFoldersTable
             items={filteredContent}
             onRefresh={refetchFolderContent}
           />

@@ -47,12 +47,15 @@ type Item = {
   updatedAt?: Date | null
 }
 
-type ScriptsTableProps = {
+type ScriptsAndFoldersTableProps = {
   items: Item[]
   onRefresh: () => void
 }
 
-export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
+export function ScriptsAndFoldersTable({
+  items,
+  onRefresh,
+}: ScriptsAndFoldersTableProps) {
   const router = useRouter()
   const folderId = (router.query.id as string) ?? "home"
 
@@ -277,12 +280,16 @@ function MoveToFolderDialog() {
         </DialogHeader>
 
         <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+          <Button
+            variant="ghost"
+            onClick={() => setIsMoveToFolderDialogOpen(false)}
+          >
             Cancel
           </Button>
+
           <Button
             variant="destructive"
-            onClick={() => onOpenChange(false)}
+            onClick={() => setIsMoveToFolderDialogOpen(false)}
             className="w-20"
             data-testid="confirm-delete-button"
           >

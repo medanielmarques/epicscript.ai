@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import { ChevronRight, Folder, Loader2, PlusCircle } from "lucide-react"
+import Link from "next/link"
 import { useRouter } from "next/router"
 import { useState } from "react"
 
@@ -43,8 +44,6 @@ export default function ScriptsFoldersPage() {
     },
   })
 
-  const utils = api.useContext()
-
   const handleCreateScript = () => {
     createScriptMutation.mutate({
       title: "New Script",
@@ -70,13 +69,12 @@ export default function ScriptsFoldersPage() {
           <Breadcrumb className="mb-4 flex items-center gap-1">
             <BreadcrumbItem className="text-sm">
               <BreadcrumbLink
-                onClick={() => router.push("/scripts/folder/home")}
                 className={cn(
                   "cursor-pointer",
                   folderId === "home" ? "font-bold" : "text-muted-foreground",
                 )}
               >
-                Home
+                <Link href="/scripts/folder/home">Home</Link>
               </BreadcrumbLink>
             </BreadcrumbItem>
 

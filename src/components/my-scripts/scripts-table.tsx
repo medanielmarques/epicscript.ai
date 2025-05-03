@@ -256,8 +256,22 @@ function MoveToFolderDialog({
   script: Item
   folders: Item[]
 }) {
+  const router = useRouter()
+  const folderId = router.query.id as string
+
   const [isMoveToFolderDialogOpen, setIsMoveToFolderDialogOpen] =
     useState(false)
+
+  const { data: folderContent } = api.folders.getFolderContent.useQuery(
+    { folderId },
+    { refetchOnWindowFocus: false },
+  )
+
+  function getCurrentFolder() {
+    if (folderId === "home") return "Home"
+
+    return folderContent?.currentFolder?.name
+  }
 
   return (
     <Dialog
@@ -283,12 +297,13 @@ function MoveToFolderDialog({
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
+
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Move to folder</DialogTitle>
+          <DialogTitle>Move "{script.name}"</DialogTitle>
 
           <DialogDescription>
-            Select a folder to move this script to.
+            Current location: {getCurrentFolder()}
           </DialogDescription>
         </DialogHeader>
 

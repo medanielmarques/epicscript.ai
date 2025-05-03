@@ -33,6 +33,7 @@ import {
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import { Edit, Folder, FolderInput, NotebookPen, Trash2 } from "lucide-react"
+import Link from "next/link"
 import { useRouter } from "next/router"
 import { useState } from "react"
 
@@ -59,19 +60,6 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
     onSuccess: () => onRefresh(),
   })
 
-  const changeScriptParentFolderMutation =
-    api.script.changeParentFolder.useMutation({
-      onSuccess: () => onRefresh(),
-    })
-
-  const handleItemClick = (id: string, type: ItemType) => {
-    if (type === "script") {
-      router.push(`/editor/${id}`)
-    } else {
-      router.push(`/scripts/folder/${id}`)
-    }
-  }
-
   const handleStatusChange = (scriptId: string, status: string) => {
     updateScriptStatusMutation.mutate({ id: scriptId, status })
   }
@@ -91,13 +79,11 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
         </TableHeader>
 
         <TableBody>
-          {items.map((item, index) => (
+          {items.map((item) => (
             <TableRowItem
               key={item.id}
               item={item}
-              index={index}
               onStatusChange={handleStatusChange}
-              onItemClick={handleItemClick}
             />
           ))}
         </TableBody>
@@ -108,33 +94,30 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
 
 function TableRowItem({
   item,
-  index,
   onStatusChange,
-  onItemClick,
 }: {
   item: Item
-  index: number
   onStatusChange: (id: string, status: string) => void
-  onItemClick: (id: string, type: ItemType) => void
 }) {
   return (
     <TableRow>
       {item.itemType === "folder" ? (
-        <TableCell
-          className={cn("!h-16 !max-h-16 cursor-pointer font-medium")}
-          onClick={() => onItemClick(item.id, item.itemType)}
-        >
-          <div className="flex items-center gap-2 sm:gap-4">
-            <Folder className="size-[14px]" />
-            <span className="truncate">{item.name}</span>
-          </div>
+        <TableCell className={cn("!h-16 !max-h-16 cursor-pointer font-medium")}>
+          <Link href={`/scripts/folder/${item.id}`}>
+            <div className="flex items-center gap-2 sm:gap-4">
+              <Folder className="size-[14px]" />
+              <span className="truncate">{item.name}</span>
+            </div>
+          </Link>
         </TableCell>
       ) : (
-        <TableCell onClick={() => onItemClick(item.id, item.itemType)}>
-          <div className="flex items-center gap-2 sm:gap-4">
-            <NotebookPen className="size-[14px]" />
-            <span className="truncate">{item.name}</span>
-          </div>
+        <TableCell>
+          <Link href={`/editor/${item.id}`}>
+            <div className="flex items-center gap-2 sm:gap-4">
+              <NotebookPen className="size-[14px]" />
+              <span className="truncate">{item.name}</span>
+            </div>
+          </Link>
         </TableCell>
       )}
 
@@ -318,7 +301,7 @@ function RenameDialog({ item }: { item: Item }) {
   const [newName, setNewName] = useState(item.name ?? "")
 
   function invalidateFolderContent() {
-    utils.folders.getFolderContent.invalidate()
+    void utils.folders.getFolderContent.invalidate()
   }
 
   const updateFolderMutation = api.folders.update.useMutation({
@@ -434,7 +417,7 @@ function DeleteDialog({ item }: { item: Item }) {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
 
   function invalidateFolderContent() {
-    utils.folders.getFolderContent.invalidate()
+    void utils.folders.getFolderContent.invalidate()
   }
 
   const deleteFolderMutation = api.folders.delete.useMutation({

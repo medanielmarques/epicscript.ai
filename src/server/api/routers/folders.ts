@@ -4,7 +4,6 @@ import { createFolder } from "@/server/api/use-cases/folders/create-folder"
 import { deleteFolder } from "@/server/api/use-cases/folders/delete-folder"
 import { getFolderContent } from "@/server/api/use-cases/folders/get-folder-content"
 import { updateFolder } from "@/server/api/use-cases/folders/update-folder"
-import { changeScriptParentFolder } from "@/server/api/use-cases/script/change-script-parent-folder"
 import { z } from "zod"
 
 export const foldersRouter = createTRPCRouter({
@@ -46,12 +45,5 @@ export const foldersRouter = createTRPCRouter({
     .mutation(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "folder.delete")
       return deleteFolder(input)
-    }),
-
-  changeScriptParentFolder: protectedProcedure
-    .input(z.object({ scriptId: z.string(), folderId: z.string().nullable() }))
-    .mutation(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.user.id, "script.changeParentFolder")
-      return changeScriptParentFolder(input)
     }),
 })

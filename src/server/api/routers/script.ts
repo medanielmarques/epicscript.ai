@@ -55,12 +55,7 @@ export const scriptRouter = createTRPCRouter({
     }),
 
   changeParentFolder: protectedProcedure
-    .input(
-      z.object({
-        scriptId: z.string(),
-        folderId: z.string().nullable(),
-      }),
-    )
+    .input(z.object({ scriptId: z.string(), folderId: z.string().nullable() }))
     .mutation(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "script.changeParentFolder")
       return changeScriptParentFolder(input)

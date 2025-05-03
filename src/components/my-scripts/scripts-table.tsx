@@ -258,8 +258,6 @@ function ActionButtons({ item }: { item: Item }) {
   })
 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
-  const [isMoveToFolderDialogOpen, setIsMoveToFolderDialogOpen] =
-    useState(false)
 
   const isLoadingDelete =
     deleteFolderMutation.isPending || deleteScriptMutation.isPending
@@ -276,12 +274,7 @@ function ActionButtons({ item }: { item: Item }) {
     <TableCell>
       <div className="flex items-center gap-2">
         {/* Move to folder */}
-        {item.itemType === "script" && (
-          <MoveToFolderDialog
-            open={isMoveToFolderDialogOpen}
-            onOpenChange={setIsMoveToFolderDialogOpen}
-          />
-        )}
+        {item.itemType === "script" && <MoveToFolderDialog />}
 
         {/* Rename */}
         <RenameDialog item={item} />
@@ -343,15 +336,15 @@ function ActionButtons({ item }: { item: Item }) {
   )
 }
 
-function MoveToFolderDialog({
-  open,
-  onOpenChange,
-}: {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}) {
+function MoveToFolderDialog() {
+  const [isMoveToFolderDialogOpen, setIsMoveToFolderDialogOpen] =
+    useState(false)
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog
+      open={isMoveToFolderDialogOpen}
+      onOpenChange={setIsMoveToFolderDialogOpen}
+    >
       <TooltipProvider delayDuration={0}>
         <Tooltip>
           <TooltipTrigger asChild>

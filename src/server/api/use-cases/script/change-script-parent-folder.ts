@@ -9,6 +9,10 @@ export async function changeScriptParentFolder({
   scriptId: string
   folderId: string | null
 }) {
+  if (folderId === "home") {
+    folderId = null
+  }
+
   try {
     if (folderId) {
       await db

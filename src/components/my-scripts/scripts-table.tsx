@@ -256,8 +256,20 @@ function MoveToFolderDialog({ script }: { script: Item }) {
     { refetchOnWindowFocus: false },
   )
 
+  const { mutate: moveScriptToFolderMutation } =
+    api.script.changeParentFolder.useMutation({
+      onSuccess: (_data, variables) => {
+        const newFolderId = variables.folderId
+        router.push(`/scripts/folder/${newFolderId}`)
+      },
+    })
+
   const folders = folderContent?.items?.filter(
     (item) => item.itemType === "folder",
+  )
+
+  const foldersWithoutCurrent = folders?.filter(
+    (folder) => folder.id !== folderId,
   )
 
   function getCurrentFolder() {
@@ -303,7 +315,34 @@ function MoveToFolderDialog({ script }: { script: Item }) {
         </DialogHeader>
 
         <div>
-          {folders?.map((folder) => <div key={folder.id}>{folder.name}</div>)}
+          {folderId !== "home" && (
+            <MoveToFolderDialogItem
+              folder={{
+                id: "home",
+                name: "Home",
+                itemType: "folder",
+              }}
+              onMoveToFolder={() =>
+                moveScriptToFolderMutation({
+                  scriptId: script.id,
+                  folderId: "home",
+                })
+              }
+            />
+          )}
+
+          {foldersWithoutCurrent?.map((folder) => (
+            <MoveToFolderDialogItem
+              key={folder.id}
+              folder={folder}
+              onMoveToFolder={() =>
+                moveScriptToFolderMutation({
+                  scriptId: script.id,
+                  folderId: folder.id,
+                })
+              }
+            />
+          ))}
         </div>
 
         <DialogFooter>
@@ -325,6 +364,20 @@ function MoveToFolderDialog({ script }: { script: Item }) {
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  )
+}
+
+function MoveToFolderDialogItem({
+  folder,
+  onMoveToFolder,
+}: {
+  folder: Item
+  onMoveToFolder: () => void
+}) {
+  return (
+    <Button variant="ghost" onClick={onMoveToFolder}>
+      {folder.name}
+    </Button>
   )
 }
 

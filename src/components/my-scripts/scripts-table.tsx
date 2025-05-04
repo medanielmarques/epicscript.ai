@@ -279,11 +279,15 @@ function MoveToFolderDialog({ script }: { script: Item }) {
     return currentFolder?.name
   }
 
+  const handleOpenChange = (open: boolean) => {
+    setIsMoveToFolderDialogOpen(open)
+    if (!open) {
+      setSelectedFolderId("")
+    }
+  }
+
   return (
-    <Dialog
-      open={isMoveToFolderDialogOpen}
-      onOpenChange={setIsMoveToFolderDialogOpen}
-    >
+    <Dialog open={isMoveToFolderDialogOpen} onOpenChange={handleOpenChange}>
       <TooltipProvider delayDuration={0}>
         <Tooltip>
           <TooltipTrigger asChild>

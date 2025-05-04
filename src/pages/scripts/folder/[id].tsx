@@ -69,6 +69,7 @@ export default function ScriptsFoldersPage() {
           <Breadcrumb className="mb-4 flex items-center gap-1">
             <BreadcrumbItem className="text-sm">
               <BreadcrumbLink
+                asChild
                 className={cn(
                   "cursor-pointer",
                   folderId === "home" ? "font-bold" : "text-muted-foreground",

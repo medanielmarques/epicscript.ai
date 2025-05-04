@@ -248,6 +248,7 @@ function MoveToFolderDialog({ script }: { script: Item }) {
 
   const [isMoveToFolderDialogOpen, setIsMoveToFolderDialogOpen] =
     useState(false)
+  const [selectedFolderId, setSelectedFolderId] = useState("")
 
   const { data: folderContent } = api.folders.getFolderContent.useQuery(
     { folderId: "home" },
@@ -335,6 +336,8 @@ function MoveToFolderDialog({ script }: { script: Item }) {
 
               <MoveToFolderDialogItem
                 folder={folder}
+                selectedFolderId={selectedFolderId}
+                setSelectedFolderId={setSelectedFolderId}
                 onMoveToFolder={() =>
                   moveScriptToFolderMutation({
                     scriptId: script.id,
@@ -348,10 +351,22 @@ function MoveToFolderDialog({ script }: { script: Item }) {
 
         <DialogFooter className="mt-8">
           <Button
-            variant="destructive"
+            variant="ghost"
             onClick={() => setIsMoveToFolderDialogOpen(false)}
           >
             Cancel
+          </Button>
+
+          <Button
+            disabled={!selectedFolderId}
+            onClick={() =>
+              moveScriptToFolderMutation({
+                scriptId: script.id,
+                folderId: selectedFolderId,
+              })
+            }
+          >
+            Move
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -361,18 +376,26 @@ function MoveToFolderDialog({ script }: { script: Item }) {
 
 function MoveToFolderDialogItem({
   folder,
+  selectedFolderId,
+  setSelectedFolderId,
   onMoveToFolder,
 }: {
   folder: Item
+  selectedFolderId: string
+  setSelectedFolderId: (id: string) => void
   onMoveToFolder: () => void
 }) {
   const [isHovering, setIsHovering] = useState(false)
 
   return (
     <div
-      className="flex h-10 items-center justify-between gap-2"
+      className={cn(
+        "flex h-10 items-center justify-between gap-2",
+        selectedFolderId === folder.id && "bg-accent-foreground/10",
+      )}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
+      onClick={() => setSelectedFolderId(folder.id)}
     >
       <div className="flex items-center gap-2">
         <Folder className="size-[14px]" />

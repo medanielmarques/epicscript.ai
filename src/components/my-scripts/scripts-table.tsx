@@ -314,7 +314,7 @@ function MoveToFolderDialog({ script }: { script: Item }) {
           </DialogDescription>
         </DialogHeader>
 
-        <div>
+        <div className="flex flex-col gap-2">
           {folderId !== "home" && (
             <MoveToFolderDialogItem
               folder={{
@@ -332,34 +332,28 @@ function MoveToFolderDialog({ script }: { script: Item }) {
           )}
 
           {foldersWithoutCurrent?.map((folder) => (
-            <MoveToFolderDialogItem
-              key={folder.id}
-              folder={folder}
-              onMoveToFolder={() =>
-                moveScriptToFolderMutation({
-                  scriptId: script.id,
-                  folderId: folder.id,
-                })
-              }
-            />
+            <div key={folder.id}>
+              <div className="mx-auto mb-2 h-px w-full bg-border/75" />
+
+              <MoveToFolderDialogItem
+                folder={folder}
+                onMoveToFolder={() =>
+                  moveScriptToFolderMutation({
+                    scriptId: script.id,
+                    folderId: folder.id,
+                  })
+                }
+              />
+            </div>
           ))}
         </div>
 
-        <DialogFooter>
-          <Button
-            variant="ghost"
-            onClick={() => setIsMoveToFolderDialogOpen(false)}
-          >
-            Cancel
-          </Button>
-
+        <DialogFooter className="mt-8">
           <Button
             variant="destructive"
             onClick={() => setIsMoveToFolderDialogOpen(false)}
-            className="w-20"
-            data-testid="confirm-delete-button"
           >
-            Move
+            Cancel
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -374,10 +368,29 @@ function MoveToFolderDialogItem({
   folder: Item
   onMoveToFolder: () => void
 }) {
+  const [isHovering, setIsHovering] = useState(false)
+
   return (
-    <Button variant="ghost" onClick={onMoveToFolder}>
-      {folder.name}
-    </Button>
+    <div
+      className="flex h-10 items-center justify-between gap-2"
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+    >
+      <div className="flex items-center gap-2">
+        <Folder className="size-[14px]" />
+        <span className="truncate">{folder.name}</span>
+      </div>
+
+      {isHovering && (
+        <Button
+          variant="outline"
+          className="h-8 px-3 py-0 text-sm"
+          onClick={onMoveToFolder}
+        >
+          Move
+        </Button>
+      )}
+    </div>
   )
 }
 

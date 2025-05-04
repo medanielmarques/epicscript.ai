@@ -321,12 +321,8 @@ function MoveToFolderDialog({ script }: { script: Item }) {
                 name: "Home",
                 itemType: "folder",
               }}
-              onMoveToFolder={() =>
-                moveScriptToFolderMutation({
-                  scriptId: script.id,
-                  folderId: "home",
-                })
-              }
+              selectedFolderId={selectedFolderId}
+              setSelectedFolderId={setSelectedFolderId}
             />
           )}
 
@@ -338,12 +334,6 @@ function MoveToFolderDialog({ script }: { script: Item }) {
                 folder={folder}
                 selectedFolderId={selectedFolderId}
                 setSelectedFolderId={setSelectedFolderId}
-                onMoveToFolder={() =>
-                  moveScriptToFolderMutation({
-                    scriptId: script.id,
-                    folderId: folder.id,
-                  })
-                }
               />
             </div>
           ))}
@@ -378,39 +368,32 @@ function MoveToFolderDialogItem({
   folder,
   selectedFolderId,
   setSelectedFolderId,
-  onMoveToFolder,
 }: {
   folder: Item
   selectedFolderId: string
   setSelectedFolderId: (id: string) => void
-  onMoveToFolder: () => void
 }) {
-  const [isHovering, setIsHovering] = useState(false)
+  function handleSelectFolder() {
+    if (selectedFolderId === folder.id) {
+      setSelectedFolderId("")
+    } else {
+      setSelectedFolderId(folder.id)
+    }
+  }
 
   return (
     <div
       className={cn(
-        "flex h-10 items-center justify-between gap-2",
-        selectedFolderId === folder.id && "bg-accent-foreground/10",
+        "flex h-10 cursor-pointer items-center justify-between gap-2 rounded-md px-4 hover:bg-muted-foreground/10",
+        selectedFolderId === folder.id &&
+          "bg-muted-foreground/20 hover:bg-muted-foreground/20",
       )}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
-      onClick={() => setSelectedFolderId(folder.id)}
+      onClick={handleSelectFolder}
     >
       <div className="flex items-center gap-2">
         <Folder className="size-[14px]" />
         <span className="truncate">{folder.name}</span>
       </div>
-
-      {isHovering && (
-        <Button
-          variant="outline"
-          className="h-8 px-3 py-0 text-sm"
-          onClick={onMoveToFolder}
-        >
-          Move
-        </Button>
-      )}
     </div>
   )
 }

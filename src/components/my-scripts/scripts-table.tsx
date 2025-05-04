@@ -161,7 +161,7 @@ function StatusCell({
       >
         <SelectTrigger
           className={cn(
-            "w-[100px] border-none text-sm font-medium sm:w-[130px]",
+            "h-8 w-[100px] border-none text-sm font-medium sm:w-[130px]",
             {
               "bg-gray-500/10 text-gray-600 dark:bg-gray-500/20 dark:text-gray-400":
                 item.status === "draft",

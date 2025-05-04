@@ -52,12 +52,12 @@
     --primary-foreground: 30 90% 30%;
     --secondary: 30 20% 25%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 30 20% 25%;
+    --muted: 30 5% 25%;
     --muted-foreground: 30 45% 85%;
     --accent: 30 20% 25%;
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 60% 30%;
-    --destructive-foreground: 0 90% 95%;
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 98%;
     --border: 30 20% 25%;
     --input: 30 20% 25%;
     --ring: 30 50% 80%;

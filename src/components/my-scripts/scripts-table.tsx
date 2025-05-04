@@ -138,9 +138,7 @@ function TableRowItem({
           : "-"}
       </TableCell>
 
-      <div className="flex justify-end">
-        <ActionButtons item={item} />
-      </div>
+      <ActionButtons item={item} />
     </TableRow>
   )
 }
@@ -232,8 +230,8 @@ function StatusCell({
 
 function ActionButtons({ item }: { item: Item }) {
   return (
-    <TableCell>
-      <div className="flex items-center gap-2">
+    <TableCell className="md:table-cell">
+      <div className="flex items-center justify-end gap-2">
         {item.itemType === "script" && <MoveToFolderDialog script={item} />}
 
         <RenameDialog item={item} />

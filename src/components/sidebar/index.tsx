@@ -11,6 +11,10 @@ import {
 } from "@/components/ui/sheet"
 import { useScriptId } from "@/hooks/use-script-id"
 import { cn } from "@/lib/utils"
+import {
+  useIsMobileSidebarOpen,
+  useToggleMobileSidebar,
+} from "@/store/toggle-mobile-sidebar"
 import { api } from "@/utils/api"
 import { type Editor } from "@tiptap/react"
 import {
@@ -61,7 +65,9 @@ export function Sidebar({
 
   const [activeTab, setActiveTab] = useState<Tab["id"]>(initialActiveTab)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(initialCollapsed)
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
+
+  const isMobileSidebarOpen = useIsMobileSidebarOpen()
+  const toggleMobileSidebar = useToggleMobileSidebar()
 
   const scriptId = useScriptId()
 
@@ -95,7 +101,7 @@ export function Sidebar({
   const handleChangeMobileSidebar = () => {
     const isMobileSidebarCollapsed = !isMobileSidebarOpen
 
-    setIsMobileSidebarOpen(isMobileSidebarCollapsed)
+    toggleMobileSidebar()
     setIsSidebarCollapsed(isMobileSidebarCollapsed)
 
     updateScriptMutation.mutate({
@@ -248,7 +254,7 @@ function MobileSidebar({
 }: MobileSidebarProps) {
   return (
     <Sheet open={isMobileSidebarOpen} onOpenChange={handleChangeMobileSidebar}>
-      <SheetTrigger asChild>
+      <SheetTrigger asChild className="hidden sm:block">
         <Button
           variant="ghost"
           size="icon"

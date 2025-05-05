@@ -7,10 +7,12 @@ import {
 } from "@/components/ui/popover"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { cn } from "@/lib/utils"
+import { useToggleMobileSidebar } from "@/store/toggle-mobile-sidebar"
 import { type Script } from "@/types/script"
 import { api } from "@/utils/api"
 import { type Editor } from "@tiptap/react"
 import {
+  ChevronsLeft,
   Copy,
   Globe,
   Loader2,
@@ -20,7 +22,6 @@ import {
   Tv,
 } from "lucide-react"
 import Link from "next/link"
-import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
 
 type HeaderProps = {
@@ -40,7 +41,6 @@ export function Header({
   isTeleprompterActive = false,
   onTeleprompterToggle,
 }: HeaderProps) {
-  const router = useRouter()
   const utils = api.useUtils()
 
   const { mutate: updateScript } = api.script.update.useMutation({
@@ -56,6 +56,8 @@ export function Header({
       setTitle(script.title)
     }
   }, [script?.title])
+
+  const toggleMobileSidebar = useToggleMobileSidebar()
 
   return (
     <div
@@ -92,7 +94,7 @@ export function Header({
           <Popover>
             <PopoverTrigger asChild className="sm:hidden">
               <Button variant="ghost" size="sm">
-                <Menu className="mr-2 h-4 w-4" />
+                <Menu className="h-4 w-4" />
               </Button>
             </PopoverTrigger>
 
@@ -120,6 +122,16 @@ export function Header({
               </div>
             </PopoverContent>
           </Popover>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleMobileSidebar}
+            data-testid="toggle-teleprompter"
+            className="h-8 w-10 sm:hidden"
+          >
+            <ChevronsLeft className="h-4 w-4" />
+          </Button>
 
           <div className="hidden items-center gap-1 sm:flex sm:gap-2">
             {!isReadOnly && (

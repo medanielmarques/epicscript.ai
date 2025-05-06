@@ -12,6 +12,7 @@ import { type Script } from "@/types/script"
 import { api } from "@/utils/api"
 import { type Editor } from "@tiptap/react"
 import {
+  Check,
   ChevronsLeft,
   Copy,
   Globe,
@@ -174,6 +175,7 @@ function ShareButton({ script }: { script: Script | null | undefined }) {
   const utils = api.useUtils()
 
   const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false)
+  const [isCopyingLink, setIsCopyingLink] = useState(false)
 
   const { mutate: updateScript, isPending: isUpdatingScript } =
     api.script.update.useMutation({
@@ -191,6 +193,11 @@ function ShareButton({ script }: { script: Script | null | undefined }) {
     if (!script?.id) return
     const link = `${window.location.origin}/editor/${script.id}`
     void navigator.clipboard.writeText(link)
+
+    setIsCopyingLink(true)
+    setTimeout(() => {
+      setIsCopyingLink(false)
+    }, 4000)
   }
 
   return (
@@ -231,22 +238,26 @@ function ShareButton({ script }: { script: Script | null | undefined }) {
           </span>
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex w-full items-center justify-center">
           <Button
             variant="outline"
-            className="rounded-full px-8"
+            className={cn(
+              "w-full rounded-full px-8",
+              isCopyingLink && "hover:bg-inherit",
+            )}
             onClick={handleCopyLink}
           >
-            <Copy className="mr-2 h-4 w-4" />
-            Copy link
-          </Button>
-
-          <Button
-            variant="default"
-            className="rounded-full px-6"
-            onClick={() => setIsSharePopoverOpen(false)}
-          >
-            Done
+            {isCopyingLink ? (
+              <>
+                <Check className="mr-2 h-4 w-4 animate-bounce text-green-500" />
+                Copied to clipboard
+              </>
+            ) : (
+              <>
+                <Copy className="mr-2 h-4 w-4" />
+                Copy link
+              </>
+            )}
           </Button>
         </div>
       </PopoverContent>

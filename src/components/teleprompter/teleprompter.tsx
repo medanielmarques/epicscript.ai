@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import { DotsHorizontalIcon } from "@radix-ui/react-icons"
+import { GeistSans } from "geist/font/sans"
 import {
   AlignCenter,
   AlignLeft,
@@ -345,6 +346,7 @@ export function Teleprompter({
         <div
           ref={containerRef}
           className={cn(
+            GeistSans.className,
             "h-full overflow-y-auto p-2 leading-loose scrollbar-hide sm:p-8",
             isMirrored && "scale-x-[-1]",
             isVerticalMirrored && "scale-y-[-1]",

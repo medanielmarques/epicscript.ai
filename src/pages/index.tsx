@@ -2,9 +2,17 @@ import { Demo } from "@/components/landing-page/demo"
 import { SignInButton } from "@/components/landing-page/sign-in-button"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
 import { Clapperboard } from "lucide-react"
 import { useTheme } from "next-themes"
+import { Noto_Sans_Mono } from "next/font/google"
 import { useEffect, useState } from "react"
+
+const notoSans = Noto_Sans_Mono({
+  subsets: ["latin"],
+  weight: ["900"],
+  variable: "--font-noto-sans",
+})
 
 function useTypewriter(text: string, speed: number = 150) {
   const [displayText, setDisplayText] = useState("")
@@ -73,10 +81,17 @@ export default function HomePage() {
         {/* Hero Section */}
         <section className="container flex flex-col items-center justify-center py-10 text-center md:py-20">
           <h1 className="mb-3 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight md:mb-6 md:text-6xl">
-            <span className="">Research, Write and Record.</span>
+            <span className={cn(notoSans.className)}>
+              Research, Write and Record.
+            </span>
           </h1>
 
-          <h1 className="mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight sm:flex-row md:gap-8 md:text-6xl">
+          <h1
+            className={cn(
+              notoSans.className,
+              "mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight sm:flex-row md:gap-4 md:text-6xl",
+            )}
+          >
             <span>All in</span>
 
             <span className="relative inline-flex">

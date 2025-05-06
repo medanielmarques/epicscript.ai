@@ -47,7 +47,7 @@ export function Teleprompter({
   const [isMirrored, setIsMirrored] = useState(false)
   const [isVerticalMirrored, setIsVerticalMirrored] = useState(false)
   const [isTextCentered, setIsTextCentered] = useState(false)
-  const [isAutoMode, setIsAutoMode] = useState(false)
+  const [isAutoMode, setIsAutoMode] = useState(true)
 
   const containerRef = useRef<HTMLDivElement>(null)
   const animationFrameRef = useRef<number>()
@@ -172,7 +172,7 @@ export function Teleprompter({
                 </Button>
               </TooltipTrigger>
 
-              <TooltipContent className="flex flex-col gap-2">
+              <TooltipContent className="flex flex-col gap-2 p-6">
                 <b>Auto/Manual Mode</b>
                 <div className="border border-dashed border-gray-300"></div>
                 <p>

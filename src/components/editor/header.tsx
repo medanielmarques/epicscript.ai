@@ -93,7 +93,7 @@ export function Header({
 
           <Popover>
             <PopoverTrigger asChild className="sm:hidden">
-              <Button variant="ghost" size="sm">
+              <Button variant="ghost" size="icon">
                 <Menu className="h-4 w-4" />
               </Button>
             </PopoverTrigger>

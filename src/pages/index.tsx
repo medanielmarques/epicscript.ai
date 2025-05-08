@@ -89,11 +89,10 @@ export default function HomePage() {
           <h1
             className={cn(
               notoSans.className,
-              "mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight sm:flex-row md:gap-4 md:text-6xl",
+              "mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight sm:flex-row md:gap-8 md:text-6xl",
             )}
           >
             <span>All in</span>
-
             <span className="relative inline-flex">
               <span className="relative">{typewriterText}</span>
               {isComplete && (
@@ -103,8 +102,8 @@ export default function HomePage() {
           </h1>
 
           <p className="mb-12 max-w-3xl text-xl font-medium leading-relaxed">
-            Transform your content creation with AI-powered research, writing
-            and recording tools that saves you hours of work.
+            Transform your content creation with our research, writing and
+            recording tools that saves you hours of work for every video.
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row">

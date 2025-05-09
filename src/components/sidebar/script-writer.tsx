@@ -110,10 +110,7 @@ export function ScriptWriter({ editor }: ScriptWriterProps) {
                   {SCRIPT_CATEGORIES.map((cat) => (
                     <Card
                       key={cat}
-                      className={cn(
-                        "flex cursor-pointer items-center justify-between p-3 transition-colors",
-                        category === cat && "border-muted-foreground bg-muted",
-                      )}
+                      className="flex cursor-pointer items-center justify-between p-3 transition-colors hover:border-muted-foreground hover:bg-muted"
                       onClick={() => handleClickCategory(cat)}
                     >
                       <span className="text-sm font-medium">{cat}</span>

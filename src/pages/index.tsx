@@ -1,25 +1,18 @@
 import { Demo } from "@/components/landing-page/demo"
 import { SignInButton } from "@/components/landing-page/sign-in-button"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  Brain,
-  Clapperboard,
-  Clock,
-  FileText,
-  Share2,
-  Video,
-  Wand2,
-} from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { cn } from "@/lib/utils"
+import { Clapperboard } from "lucide-react"
 import { useTheme } from "next-themes"
+import { Noto_Sans_Mono } from "next/font/google"
 import { useEffect, useState } from "react"
+
+const notoSans = Noto_Sans_Mono({
+  subsets: ["latin"],
+  weight: ["900"],
+  variable: "--font-noto-sans",
+})
 
 function useTypewriter(text: string, speed: number = 150) {
   const [displayText, setDisplayText] = useState("")
@@ -48,8 +41,21 @@ function useTypewriter(text: string, speed: number = 150) {
 }
 
 export default function HomePage() {
-  const { setTheme } = useTheme()
-  // if (typeof window !== "undefined") setTheme("light")
+  const { setTheme, theme } = useTheme()
+
+  useEffect(() => {
+    // Store the current theme
+    const previousTheme = theme
+    // Force light theme
+    setTheme("light")
+
+    // Restore the previous theme when component unmounts
+    return () => {
+      if (previousTheme) {
+        setTheme(previousTheme)
+      }
+    }
+  }, [])
 
   const [isSignButtonOpen, setIsSignButtonOpen] = useState(false)
   const { text: typewriterText, isComplete } = useTypewriter("One Place.")
@@ -74,31 +80,30 @@ export default function HomePage() {
       <main>
         {/* Hero Section */}
         <section className="container flex flex-col items-center justify-center py-10 text-center md:py-20">
-          <Badge
-            className="mb-6 border-primary/30 px-4 text-sm"
-            variant="outline"
-          >
-            ✨ Step up your content creation
-          </Badge>
-
-          <h1 className="mb-3 flex max-w-5xl flex-col gap-2 text-4xl font-bold tracking-tight md:mb-6 md:text-6xl">
-            <span className="">Research, Write and Record.</span>
+          <h1 className="mb-3 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight md:mb-6 md:text-6xl">
+            <span className={cn(notoSans.className)}>
+              Research, Write and Record.
+            </span>
           </h1>
 
-          <h1 className="mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-bold tracking-tight sm:flex-row md:gap-8 md:text-6xl">
+          <h1
+            className={cn(
+              notoSans.className,
+              "mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight sm:flex-row md:gap-8 md:text-6xl",
+            )}
+          >
             <span>All in</span>
-
             <span className="relative inline-flex">
               <span className="relative">{typewriterText}</span>
               {isComplete && (
-                <span className="absolute -inset-x-2 bg-emerald-500/30 md:-bottom-0.5 md:h-4" />
+                <span className="absolute -inset-x-2 -bottom-0.5 h-3 bg-emerald-500/30 md:-bottom-0.5 md:h-4" />
               )}
             </span>
           </h1>
 
           <p className="mb-12 max-w-3xl text-xl font-medium leading-relaxed">
-            Transform your content creation with AI-powered research, writing
-            and recording tools that saves you hours of work.
+            Transform your content creation with our research, writing and
+            recording tools that saves you hours of work for every video.
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row">
@@ -116,47 +121,50 @@ export default function HomePage() {
         {/* Features Section */}
         <section className="container py-20">
           <div className="mb-12 text-center">
-            <h2 className="mb-4 text-4xl font-bold">Why Epic Script?</h2>
-            <p className="text-xl leading-relaxed">
+            <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
+              Why Epic Script?
+            </h2>
+
+            <p className="text-lg leading-normal md:text-xl">
               Tired of switching between all kinds of different tools to create
               your content? Epic Script is the one-stop solution for all your
               content creation needs.
             </p>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mb-12 text-center">
+            <div className="flex flex-col gap-4 lg:flex-row lg:gap-8">
+              <div className="flex items-center justify-center">
+                <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
+                  Generate scripts optimized for
+                  <span className="text-primary"> retention and views</span>
+                </h2>
+              </div>
+
+              <div className="mx-auto w-full">
+                <FeatureVideo videoUrl="/features/generate-script.mp4" />
+              </div>
+            </div>
+          </div>
+
+          <h2 className="mb-12 text-center text-3xl font-extrabold md:text-4xl">
+            And more...
+          </h2>
+
+          <div className="mx-auto grid w-full place-items-center gap-8 lg:grid-cols-2">
             <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
-              title="Script Generation"
-              description="Generate scripts optimized for retention and views"
-            />
-            <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
-              title="AI Chat"
-              description="Epic Script AI understands your script and helps with relevant information instantly"
+              title="Production Notes"
+              description="Visual, audio and engagement tips to improve your content"
             />
 
             <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
-              title="Teleprompter"
-              description="Need to change something at the last minute? Our built-in teleprompter got you"
-            />
-
-            <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
               title="Export"
               description="Export your scripts in various formats for different platforms"
             />
-            <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
-              title="Share"
-              description="Share your scripts and receive feedback from your team in real time"
-            />
 
             <Feature
-              imageUrl="https://sample-videos.com/img/Sample-jpg-image-10mb.jpg"
-              title="Production Notes"
-              description="Visual, audio and engagement tips to improve your content"
+              title="Share"
+              description="Share your scripts and receive feedback from your team in real time"
             />
           </div>
         </section>
@@ -165,7 +173,7 @@ export default function HomePage() {
 
         {/* CTA Section */}
         <section className="mx-auto px-4 py-20">
-          <div className="rounded-2xl bg-primary px-4 py-12 text-center text-primary-foreground md:px-8 md:py-16">
+          <div className="rounded-2xl bg-primary/80 px-4 py-12 text-center text-primary-foreground md:px-8 md:py-16">
             <h2 className="mb-4 text-2xl font-bold md:text-3xl">
               Start creating better content today
             </h2>
@@ -194,23 +202,37 @@ export default function HomePage() {
   )
 }
 
+function FeatureVideo({
+  videoUrl,
+  autoplay = true,
+}: {
+  videoUrl: string
+  autoplay?: boolean
+}) {
+  return (
+    <div className="rounded-2xl bg-primary/20">
+      <video
+        className="rounded-2xl bg-cover object-cover p-px"
+        controls={false}
+        autoPlay={autoplay}
+        loop
+        muted
+      >
+        <source src={videoUrl} type="video/mp4" />
+      </video>
+    </div>
+  )
+}
+
 function Feature({
-  imageUrl,
   title,
   description,
 }: {
-  imageUrl: string
   title: string
   description: string
 }) {
   return (
-    <Card className="max-w-lg p-4">
-      {/* <img
-        src={imageUrl}
-        alt="Script Generation"
-        className="h-48 w-full rounded-2xl object-cover"
-      /> */}
-
+    <Card className="max-w-xl p-4">
       <CardHeader>
         <CardTitle>{title}</CardTitle>
       </CardHeader>

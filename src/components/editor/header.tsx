@@ -7,10 +7,13 @@ import {
 } from "@/components/ui/popover"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { cn } from "@/lib/utils"
+import { useToggleMobileSidebar } from "@/store/toggle-mobile-sidebar"
 import { type Script } from "@/types/script"
 import { api } from "@/utils/api"
 import { type Editor } from "@tiptap/react"
 import {
+  Check,
+  ChevronsLeft,
   Copy,
   Globe,
   Loader2,
@@ -20,7 +23,6 @@ import {
   Tv,
 } from "lucide-react"
 import Link from "next/link"
-import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
 
 type HeaderProps = {
@@ -40,7 +42,6 @@ export function Header({
   isTeleprompterActive = false,
   onTeleprompterToggle,
 }: HeaderProps) {
-  const router = useRouter()
   const utils = api.useUtils()
 
   const { mutate: updateScript } = api.script.update.useMutation({
@@ -56,6 +57,8 @@ export function Header({
       setTitle(script.title)
     }
   }, [script?.title])
+
+  const toggleMobileSidebar = useToggleMobileSidebar()
 
   return (
     <div
@@ -91,8 +94,8 @@ export function Header({
 
           <Popover>
             <PopoverTrigger asChild className="sm:hidden">
-              <Button variant="ghost" size="sm">
-                <Menu className="mr-2 h-4 w-4" />
+              <Button variant="ghost" size="icon">
+                <Menu className="h-4 w-4" />
               </Button>
             </PopoverTrigger>
 
@@ -120,6 +123,16 @@ export function Header({
               </div>
             </PopoverContent>
           </Popover>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggleMobileSidebar}
+            data-testid="toggle-teleprompter"
+            className="h-8 w-10 sm:hidden"
+          >
+            <ChevronsLeft className="h-4 w-4" />
+          </Button>
 
           <div className="hidden items-center gap-1 sm:flex sm:gap-2">
             {!isReadOnly && (
@@ -162,6 +175,7 @@ function ShareButton({ script }: { script: Script | null | undefined }) {
   const utils = api.useUtils()
 
   const [isSharePopoverOpen, setIsSharePopoverOpen] = useState(false)
+  const [isCopyingLink, setIsCopyingLink] = useState(false)
 
   const { mutate: updateScript, isPending: isUpdatingScript } =
     api.script.update.useMutation({
@@ -179,6 +193,11 @@ function ShareButton({ script }: { script: Script | null | undefined }) {
     if (!script?.id) return
     const link = `${window.location.origin}/editor/${script.id}`
     void navigator.clipboard.writeText(link)
+
+    setIsCopyingLink(true)
+    setTimeout(() => {
+      setIsCopyingLink(false)
+    }, 4000)
   }
 
   return (
@@ -219,22 +238,26 @@ function ShareButton({ script }: { script: Script | null | undefined }) {
           </span>
         </div>
 
-        <div className="flex items-center justify-between">
+        <div className="flex w-full items-center justify-center">
           <Button
             variant="outline"
-            className="rounded-full px-8"
+            className={cn(
+              "w-full rounded-full px-8",
+              isCopyingLink && "hover:bg-inherit",
+            )}
             onClick={handleCopyLink}
           >
-            <Copy className="mr-2 h-4 w-4" />
-            Copy link
-          </Button>
-
-          <Button
-            variant="default"
-            className="rounded-full px-6"
-            onClick={() => setIsSharePopoverOpen(false)}
-          >
-            Done
+            {isCopyingLink ? (
+              <>
+                <Check className="mr-2 h-4 w-4 animate-bounce text-green-500" />
+                Copied to clipboard
+              </>
+            ) : (
+              <>
+                <Copy className="mr-2 h-4 w-4" />
+                Copy link
+              </>
+            )}
           </Button>
         </div>
       </PopoverContent>

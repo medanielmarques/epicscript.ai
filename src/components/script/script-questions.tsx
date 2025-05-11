@@ -186,14 +186,22 @@ export function ScriptQuestions({
 
   return (
     <div className="flex w-full max-w-[320px] flex-col sm:w-[520px] sm:max-w-lg">
-      <div className="mb-4">
-        <Button
-          variant="ghost"
-          className="gap-1 py-0"
-          onClick={handleChangeShowQuestions}
-        >
-          <ChevronLeft className="h-4 w-4" /> Back
-        </Button>
+      <div className="mb-4 flex flex-col gap-1">
+        <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            className=""
+            onClick={handleChangeShowQuestions}
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+          <h3 className="text-lg font-semibold">{category}</h3>
+        </div>
+
+        <span className="text-sm text-muted-foreground">
+          Answer a few questions to generate your script
+        </span>
       </div>
 
       <div className="space-y-2">

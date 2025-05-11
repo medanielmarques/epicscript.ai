@@ -32,8 +32,8 @@ import {
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
-import { DragDropContext, Draggable, Droppable } from "@hello-pangea/dnd"
-import { Edit, Folder, NotebookPen, Trash2 } from "lucide-react"
+import { Edit, Folder, FolderInput, NotebookPen, Trash2 } from "lucide-react"
+import Link from "next/link"
 import { useRouter } from "next/router"
 import { useState } from "react"
 
@@ -47,12 +47,15 @@ type Item = {
   updatedAt?: Date | null
 }
 
-type ScriptsTableProps = {
+type ScriptsAndFoldersTableProps = {
   items: Item[]
   onRefresh: () => void
 }
 
-export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
+export function ScriptsAndFoldersTable({
+  items,
+  onRefresh,
+}: ScriptsAndFoldersTableProps) {
   const router = useRouter()
   const folderId = (router.query.id as string) ?? "home"
 
@@ -60,180 +63,83 @@ export function ScriptsTable({ items, onRefresh }: ScriptsTableProps) {
     onSuccess: () => onRefresh(),
   })
 
-  const changeScriptParentFolderMutation =
-    api.script.changeParentFolder.useMutation({
-      onSuccess: () => onRefresh(),
-    })
-
-  const changeFolderParentFolderMutation =
-    api.folders.changeParentFolder.useMutation({
-      onSuccess: () => onRefresh(),
-    })
-
-  const handleItemClick = (id: string, type: ItemType) => {
-    if (type === "script") {
-      router.push(`/editor/${id}`)
-    } else {
-      router.push(`/scripts/folder/${id}`)
-    }
-  }
-
   const handleStatusChange = (scriptId: string, status: string) => {
     updateScriptStatusMutation.mutate({ id: scriptId, status })
   }
 
-  const handleDragEnd = (result: any) => {
-    if (!result.destination) return
-
-    const { draggableId, destination, source } = result
-    const destinationFolderId =
-      destination.droppableId === "home" ? null : destination.droppableId
-
-    if (destinationFolderId === source.droppableId) return
-
-    const item = items.find((item) => item.id === draggableId)
-    if (!item) return
-
-    const destinationItem = items.find(
-      (item) => item.id === destinationFolderId,
-    )
-    if (
-      destinationFolderId &&
-      (destinationItem?.itemType === "script" ||
-        draggableId === destinationFolderId)
-    )
-      return
-
-    if (item.itemType === "script") {
-      changeScriptParentFolderMutation.mutate({
-        scriptId: draggableId,
-        folderId: destinationFolderId,
-      })
-    } else {
-      if (destinationFolderId && destinationItem?.itemType === "folder") {
-        changeFolderParentFolderMutation.mutate({
-          folderId: draggableId,
-          parentFolderId: destinationFolderId,
-        })
-      }
-    }
-  }
+  const folders = items.filter((item) => item.itemType === "folder")
 
   return (
-    <DragDropContext onDragEnd={handleDragEnd}>
-      <Droppable droppableId={folderId} mode="standard" isDropDisabled>
-        {(droppableProvided, droppableSnapshot) => (
-          <div
-            ref={droppableProvided.innerRef}
-            {...droppableProvided.droppableProps}
-          >
-            <div className="rounded-md border">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead className="hidden sm:table-cell">
-                      Status
-                    </TableHead>
-                    <TableHead className="hidden md:table-cell">
-                      Last Modified
-                    </TableHead>
-                    <TableHead className="w-[100px]"></TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {items.map((item, index) => (
-                    <TableRowItem
-                      key={item.id}
-                      item={item}
-                      index={index}
-                      onStatusChange={handleStatusChange}
-                      onItemClick={handleItemClick}
-                    />
-                  ))}
-                  {droppableProvided.placeholder}
-                </TableBody>
-              </Table>
-            </div>
-          </div>
-        )}
-      </Droppable>
-    </DragDropContext>
+    <div className="rounded-md border">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead className="hidden sm:table-cell">Status</TableHead>
+            <TableHead className="hidden md:table-cell">
+              Last Modified
+            </TableHead>
+            <TableHead className="w-[100px]"></TableHead>
+          </TableRow>
+        </TableHeader>
+
+        <TableBody>
+          {items.map((item) => (
+            <TableRowItem
+              key={item.id}
+              item={item}
+              onStatusChange={handleStatusChange}
+            />
+          ))}
+        </TableBody>
+      </Table>
+    </div>
   )
 }
 
 function TableRowItem({
   item,
-  index,
   onStatusChange,
-  onItemClick,
 }: {
   item: Item
-  index: number
   onStatusChange: (id: string, status: string) => void
-  onItemClick: (id: string, type: ItemType) => void
 }) {
   return (
-    <Draggable key={item.id} draggableId={item.id} index={index}>
-      {(provided, snapshot) => (
-        <TableRow
-          ref={provided.innerRef}
-          {...provided.draggableProps}
-          {...provided.dragHandleProps}
-          className={cn(
-            snapshot.isDragging &&
-              "!h-16 !max-h-16 items-center justify-between",
-          )}
-        >
-          {item.itemType === "folder" ? (
-            <Droppable droppableId={item.id}>
-              {(droppableProvided, droppableSnapshot) => (
-                <TableCell
-                  ref={droppableProvided.innerRef}
-                  {...droppableProvided.droppableProps}
-                  className={cn(
-                    "!h-16 !max-h-16 cursor-pointer font-medium",
-                    droppableSnapshot.isDraggingOver &&
-                      "!h-16 !max-h-16 bg-gray-100 dark:bg-neutral-800",
-                  )}
-                  onClick={() => onItemClick(item.id, item.itemType)}
-                >
-                  {droppableProvided.placeholder}
-                  <div className="flex items-center gap-2 sm:gap-4">
-                    <Folder className="size-[14px]" />
-                    <span className="truncate">{item.name}</span>
-                  </div>
-                </TableCell>
-              )}
-            </Droppable>
-          ) : (
-            <TableCell onClick={() => onItemClick(item.id, item.itemType)}>
-              <div className="flex items-center gap-2 sm:gap-4">
-                <NotebookPen className="size-[14px]" />
-                <span className="truncate">{item.name}</span>
-              </div>
-            </TableCell>
-          )}
-
-          <StatusCell item={item} onStatusChange={onStatusChange} />
-
-          <TableCell className="hidden md:table-cell">
-            {item.updatedAt
-              ? new Date(item.updatedAt).toLocaleDateString(
-                  navigator.language,
-                  {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  },
-                )
-              : "-"}
-          </TableCell>
-
-          <ActionButtons item={item} />
-        </TableRow>
+    <TableRow>
+      {item.itemType === "folder" ? (
+        <TableCell className={cn("!h-16 !max-h-16 cursor-pointer font-medium")}>
+          <Link href={`/scripts/folder/${item.id}`}>
+            <div className="flex items-center gap-2 sm:gap-4">
+              <Folder className="size-[14px]" />
+              <span className="truncate">{item.name}</span>
+            </div>
+          </Link>
+        </TableCell>
+      ) : (
+        <TableCell>
+          <Link href={`/editor/${item.id}`}>
+            <div className="flex items-center gap-2 sm:gap-4">
+              <NotebookPen className="size-[14px]" />
+              <span className="truncate">{item.name}</span>
+            </div>
+          </Link>
+        </TableCell>
       )}
-    </Draggable>
+
+      <StatusCell item={item} onStatusChange={onStatusChange} />
+
+      <TableCell className="hidden md:table-cell">
+        {item.updatedAt
+          ? new Date(item.updatedAt).toLocaleDateString(navigator.language, {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+            })
+          : "-"}
+      </TableCell>
+
+      <ActionButtons item={item} />
+    </TableRow>
   )
 }
 
@@ -255,7 +161,7 @@ function StatusCell({
       >
         <SelectTrigger
           className={cn(
-            "w-[100px] border-none text-sm font-medium sm:w-[130px]",
+            "h-8 w-[100px] border-none text-sm font-medium sm:w-[130px]",
             {
               "bg-gray-500/10 text-gray-600 dark:bg-gray-500/20 dark:text-gray-400":
                 item.status === "draft",
@@ -281,30 +187,35 @@ function StatusCell({
           >
             Draft
           </SelectItem>
+
           <SelectItem
             value="reviewed"
             className="text-blue-600 dark:text-blue-400"
           >
             Reviewed
           </SelectItem>
+
           <SelectItem
             value="finished"
             className="text-green-600 dark:text-green-400"
           >
             Finished
           </SelectItem>
+
           <SelectItem
             value="recorded"
             className="text-purple-600 dark:text-purple-400"
           >
             Recorded
           </SelectItem>
+
           <SelectItem
             value="edited"
             className="text-orange-600 dark:text-orange-400"
           >
             Edited
           </SelectItem>
+
           <SelectItem
             value="published"
             className="text-teal-600 dark:text-teal-400"
@@ -318,10 +229,187 @@ function StatusCell({
 }
 
 function ActionButtons({ item }: { item: Item }) {
+  return (
+    <TableCell className="md:table-cell">
+      <div className="flex items-center justify-end gap-2">
+        {item.itemType === "script" && <MoveToFolderDialog script={item} />}
+
+        <RenameDialog item={item} />
+
+        <DeleteDialog item={item} />
+      </div>
+    </TableCell>
+  )
+}
+
+function MoveToFolderDialog({ script }: { script: Item }) {
+  const router = useRouter()
+  const folderId = router.query.id as string
+
+  const [isMoveToFolderDialogOpen, setIsMoveToFolderDialogOpen] =
+    useState(false)
+  const [selectedFolderId, setSelectedFolderId] = useState("")
+
+  const { data: folderContent } = api.folders.getFolderContent.useQuery(
+    { folderId: "home" },
+    { refetchOnWindowFocus: false },
+  )
+
+  const { mutate: moveScriptToFolderMutation } =
+    api.script.changeParentFolder.useMutation({
+      onSuccess: (_data, variables) => {
+        const newFolderId = variables.folderId
+        router.push(`/scripts/folder/${newFolderId}`)
+      },
+    })
+
+  const folders = folderContent?.items?.filter(
+    (item) => item.itemType === "folder",
+  )
+
+  const foldersWithoutCurrent = folders?.filter(
+    (folder) => folder.id !== folderId,
+  )
+
+  function getCurrentFolder() {
+    if (folderId === "home") return "Home"
+
+    const currentFolder = folders?.find((item) => item.id === folderId)
+
+    return currentFolder?.name
+  }
+
+  const handleOpenChange = (open: boolean) => {
+    setIsMoveToFolderDialogOpen(open)
+    if (!open) {
+      setSelectedFolderId("")
+    }
+  }
+
+  return (
+    <Dialog open={isMoveToFolderDialogOpen} onOpenChange={handleOpenChange}>
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DialogTrigger asChild>
+              <Button
+                variant="ghost"
+                className="h-8 w-8 p-0 hover:bg-accent-foreground/10 hover:text-accent-foreground dark:hover:bg-accent-foreground/20"
+                data-testid="delete-button"
+              >
+                <FolderInput className="h-4 w-4" />
+              </Button>
+            </DialogTrigger>
+          </TooltipTrigger>
+
+          <TooltipContent>
+            <p>Move to folder</p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Move "{script.name}"</DialogTitle>
+
+          <DialogDescription>
+            Current location: {getCurrentFolder()}
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="flex flex-col gap-2">
+          {folderId !== "home" && (
+            <MoveToFolderDialogItem
+              folder={{
+                id: "home",
+                name: "Home",
+                itemType: "folder",
+              }}
+              selectedFolderId={selectedFolderId}
+              setSelectedFolderId={setSelectedFolderId}
+            />
+          )}
+
+          {foldersWithoutCurrent?.map((folder) => (
+            <div key={folder.id}>
+              <div className="mx-auto mb-2 h-px w-full bg-border/75" />
+
+              <MoveToFolderDialogItem
+                folder={folder}
+                selectedFolderId={selectedFolderId}
+                setSelectedFolderId={setSelectedFolderId}
+              />
+            </div>
+          ))}
+        </div>
+
+        <DialogFooter className="mt-8">
+          <Button
+            variant="ghost"
+            onClick={() => setIsMoveToFolderDialogOpen(false)}
+          >
+            Cancel
+          </Button>
+
+          <Button
+            disabled={!selectedFolderId}
+            onClick={() =>
+              moveScriptToFolderMutation({
+                scriptId: script.id,
+                folderId: selectedFolderId,
+              })
+            }
+          >
+            Move
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function MoveToFolderDialogItem({
+  folder,
+  selectedFolderId,
+  setSelectedFolderId,
+}: {
+  folder: Item
+  selectedFolderId: string
+  setSelectedFolderId: (id: string) => void
+}) {
+  function handleSelectFolder() {
+    if (selectedFolderId === folder.id) {
+      setSelectedFolderId("")
+    } else {
+      setSelectedFolderId(folder.id)
+    }
+  }
+
+  return (
+    <div
+      className={cn(
+        "flex h-10 cursor-pointer items-center justify-between gap-2 rounded-md px-4 hover:bg-muted-foreground/10",
+        selectedFolderId === folder.id &&
+          "bg-muted-foreground/20 hover:bg-muted-foreground/20",
+      )}
+      onClick={handleSelectFolder}
+    >
+      <div className="flex items-center gap-2">
+        <Folder className="size-[14px]" />
+        <span className="truncate">{folder.name}</span>
+      </div>
+    </div>
+  )
+}
+
+function RenameDialog({ item }: { item: Item }) {
   const utils = api.useUtils()
 
+  const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false)
+  const [newName, setNewName] = useState(item.name ?? "")
+
   function invalidateFolderContent() {
-    utils.folders.getFolderContent.invalidate()
+    void utils.folders.getFolderContent.invalidate()
   }
 
   const updateFolderMutation = api.folders.update.useMutation({
@@ -338,21 +426,8 @@ function ActionButtons({ item }: { item: Item }) {
     },
   })
 
-  const deleteFolderMutation = api.folders.delete.useMutation({
-    onSuccess: () => invalidateFolderContent(),
-  })
-
-  const deleteScriptMutation = api.script.delete.useMutation({
-    onSuccess: () => invalidateFolderContent(),
-  })
-
-  const [isRenameDialogOpen, setIsRenameDialogOpen] = useState(false)
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
-  const [newName, setNewName] = useState(item.name ?? "")
   const isLoadingRename =
     updateFolderMutation.isPending || updateScriptMutation.isPending
-  const isLoadingDelete =
-    deleteFolderMutation.isPending || deleteScriptMutation.isPending
 
   const handleRename = () => {
     if (!newName) return
@@ -363,147 +438,166 @@ function ActionButtons({ item }: { item: Item }) {
       updateScriptMutation.mutate({ id: item.id, title: newName })
     }
   }
-
-  const handleDelete = () => {
-    if (item.itemType === "folder") {
-      deleteFolderMutation.mutate({ id: item.id })
-    } else {
-      deleteScriptMutation.mutate({ id: item.id })
-    }
-  }
-
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") handleRename()
   }
 
   return (
-    <TableCell>
-      <div className="flex items-center gap-2">
-        <Dialog open={isRenameDialogOpen} onOpenChange={setIsRenameDialogOpen}>
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <DialogTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => {
-                      setNewName(item.name ?? "")
-                      setIsRenameDialogOpen(true)
-                    }}
-                    className="h-8 w-8"
-                    disabled={isLoadingRename}
-                  >
-                    <Edit className="h-4 w-4" />
-                  </Button>
-                </DialogTrigger>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Rename</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>
-                Rename {item.itemType === "folder" ? "folder" : "script"}
-              </DialogTitle>
-              <DialogDescription>
-                Enter a new name for this {item.itemType}.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="py-4">
-              <Input
-                value={newName}
-                onChange={(e) => setNewName(e.target.value)}
-                onKeyDown={handleKeyDown}
-                autoFocus
-                placeholder={
-                  item.itemType === "folder" ? "Folder name" : "Script name"
-                }
-                data-testid="rename-input"
-                disabled={isLoadingRename}
-              />
-            </div>
-            <DialogFooter>
+    <Dialog open={isRenameDialogOpen} onOpenChange={setIsRenameDialogOpen}>
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DialogTrigger asChild>
               <Button
                 variant="ghost"
+                size="icon"
                 onClick={() => {
                   setNewName(item.name ?? "")
-                  setIsRenameDialogOpen(false)
+                  setIsRenameDialogOpen(true)
                 }}
+                className="h-8 w-8 hover:bg-accent-foreground/10 hover:text-accent-foreground dark:hover:bg-accent-foreground/20"
                 disabled={isLoadingRename}
               >
-                Cancel
+                <Edit className="h-4 w-4" />
               </Button>
-              <Button
-                onClick={() => void handleRename()}
-                data-testid="confirm-rename-button"
-                disabled={isLoadingRename}
-                className="w-20"
-              >
-                {isLoadingRename ? (
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                ) : (
-                  "Rename"
-                )}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+            </DialogTrigger>
+          </TooltipTrigger>
 
-        <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-          <TooltipProvider delayDuration={0}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <DialogTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/20"
-                    data-testid="delete-button"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </DialogTrigger>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Delete</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Are you sure?</DialogTitle>
-              <DialogDescription>
-                {item.itemType === "folder"
-                  ? "This folder and all its content (scripts and subfolders) will be permanently deleted."
-                  : "This script will be permanently deleted."}
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
+          <TooltipContent>
+            <p>Rename</p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>
+            Rename {item.itemType === "folder" ? "folder" : "script"}
+          </DialogTitle>
+          <DialogDescription>
+            Enter a new name for this {item.itemType}.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="py-4">
+          <Input
+            value={newName}
+            onChange={(e) => setNewName(e.target.value)}
+            onKeyDown={handleKeyDown}
+            autoFocus
+            placeholder={
+              item.itemType === "folder" ? "Folder name" : "Script name"
+            }
+            data-testid="rename-input"
+            disabled={isLoadingRename}
+          />
+        </div>
+        <DialogFooter>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setNewName(item.name ?? "")
+              setIsRenameDialogOpen(false)
+            }}
+            disabled={isLoadingRename}
+          >
+            Cancel
+          </Button>
+          <Button
+            onClick={() => void handleRename()}
+            data-testid="confirm-rename-button"
+            disabled={isLoadingRename}
+            className="w-20"
+          >
+            {isLoadingRename ? (
+              <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+            ) : (
+              "Rename"
+            )}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function DeleteDialog({ item }: { item: Item }) {
+  const utils = api.useUtils()
+
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
+
+  function invalidateFolderContent() {
+    void utils.folders.getFolderContent.invalidate()
+  }
+
+  const deleteFolderMutation = api.folders.delete.useMutation({
+    onSuccess: () => invalidateFolderContent(),
+  })
+
+  const deleteScriptMutation = api.script.delete.useMutation({
+    onSuccess: () => invalidateFolderContent(),
+  })
+
+  const isLoadingDelete =
+    deleteFolderMutation.isPending || deleteScriptMutation.isPending
+
+  const handleDelete = () => {
+    item.itemType === "folder"
+      ? deleteFolderMutation.mutate(item)
+      : deleteScriptMutation.mutate(item)
+  }
+
+  return (
+    <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <DialogTrigger asChild>
               <Button
                 variant="ghost"
-                onClick={() => setIsDeleteDialogOpen(false)}
+                className="h-8 w-8 p-0 hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/20"
+                data-testid="delete-button"
               >
-                Cancel
+                <Trash2 className="h-4 w-4" />
               </Button>
-              <Button
-                variant="destructive"
-                onClick={handleDelete}
-                className="w-20"
-                data-testid="confirm-delete-button"
-                disabled={isLoadingDelete}
-              >
-                {isLoadingDelete ? (
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                ) : (
-                  "Delete"
-                )}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      </div>
-    </TableCell>
+            </DialogTrigger>
+          </TooltipTrigger>
+
+          <TooltipContent>
+            <p>Delete</p>
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Are you sure?</DialogTitle>
+
+          <DialogDescription>
+            {item.itemType === "folder"
+              ? "This folder and all the scripts inside will be permanently deleted."
+              : "This script will be permanently deleted."}
+          </DialogDescription>
+        </DialogHeader>
+
+        <DialogFooter>
+          <Button variant="ghost" onClick={() => setIsDeleteDialogOpen(false)}>
+            Cancel
+          </Button>
+
+          <Button
+            variant="destructive"
+            onClick={handleDelete}
+            className="w-20"
+            data-testid="confirm-delete-button"
+            disabled={isLoadingDelete}
+          >
+            {isLoadingDelete ? (
+              <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+            ) : (
+              "Delete"
+            )}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   )
 }

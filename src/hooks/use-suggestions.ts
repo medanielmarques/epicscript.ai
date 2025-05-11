@@ -96,6 +96,9 @@ export function useSuggestions(editor: Editor | null) {
 
     if (!node) return
 
+    // Don't trigger on headings
+    if (node.type.name.startsWith("heading")) return
+
     const paragraph = node.textContent
     setCurrentParagraph(paragraph)
     setOriginalFrom(from)
@@ -124,6 +127,9 @@ export function useSuggestions(editor: Editor | null) {
 
       const node = editor.state.doc.resolve(from).parent
       if (!node || !node.textContent.trim()) return // Don't trigger on empty paragraphs
+
+      // Don't trigger on headings
+      if (node.type.name.startsWith("heading")) return
 
       const currentContent = node.textContent
       const nodeStart = editor.state.doc.resolve(from).start()

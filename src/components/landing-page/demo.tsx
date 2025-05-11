@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { cn } from "@/lib/utils"
 import Link from "next/link"
 
 export function Demo() {
@@ -11,7 +10,7 @@ export function Demo() {
         className="hidden w-full max-w-4xl sm:block"
       >
         <div className="flex justify-center">
-          <TabsList className="mb-1">
+          <TabsList className="mb-3">
             <TabsTrigger
               className="px-4 md:px-6 md:text-base"
               value="generate-script"
@@ -34,33 +33,20 @@ export function Demo() {
         </div>
 
         <TabsContent value="generate-script">
-          <DemoVideo
-            videoUrl="https://www.loom.com/embed/be268ae3373e4ed1960bfb4d33c39e73?sid=0d7064ec-0964-424e-aaff-c7f664144543"
-            className="pb-[71.2%]"
-            autoplay={false}
-          />
+          <DemoVideo videoUrl="/demo/generate-script.webm" />
         </TabsContent>
 
         <TabsContent value="research">
-          <DemoVideo
-            videoUrl="https://www.loom.com/embed/be4b919a8f474d69ad4e277360c00be0?sid=5f84efeb-4bea-4ebc-803e-e7512555829f"
-            className="pb-[71.24%]"
-          />
+          <DemoVideo videoUrl="/demo/research.webm" />
         </TabsContent>
 
         <TabsContent value="write">
-          <DemoVideo
-            videoUrl="https://www.loom.com/embed/4de845cb786b4f09be6102cb204bde58?sid=343c77b5-9e43-4d30-89fb-7564f6c5923b"
-            className="pb-[72.09%]"
-          />
+          <DemoVideo videoUrl="/demo/write.webm" />
         </TabsContent>
 
         <TabsContent value="record">
           <div className="flex flex-col gap-8">
-            <DemoVideo
-              videoUrl="https://www.loom.com/embed/56f78506adcc450eb151382337243e15?sid=4ec89f71-159f-4e47-9a83-9d637c88ef19"
-              className="pb-[73.36%]"
-            />
+            <DemoVideo videoUrl="/demo/record.webm" />
 
             <div className="flex justify-center">
               <Link
@@ -115,33 +101,20 @@ export function DemoMobile() {
       </div>
 
       <TabsContent value="generate-script">
-        <DemoVideo
-          videoUrl="https://www.loom.com/embed/be268ae3373e4ed1960bfb4d33c39e73?sid=0d7064ec-0964-424e-aaff-c7f664144543"
-          className="pb-[71.2%]"
-          autoplay={false}
-        />
+        <DemoVideo videoUrl="/demo/generate-script.webm" />
       </TabsContent>
 
       <TabsContent value="research">
-        <DemoVideo
-          videoUrl="https://www.loom.com/embed/be4b919a8f474d69ad4e277360c00be0?sid=5f84efeb-4bea-4ebc-803e-e7512555829f"
-          className="pb-[71.24%]"
-        />
+        <DemoVideo videoUrl="/demo/research.webm" />
       </TabsContent>
 
       <TabsContent value="write">
-        <DemoVideo
-          videoUrl="https://www.loom.com/embed/4de845cb786b4f09be6102cb204bde58?sid=343c77b5-9e43-4d30-89fb-7564f6c5923b"
-          className="pb-[72.09%]"
-        />
+        <DemoVideo videoUrl="/demo/write.webm" />
       </TabsContent>
 
       <TabsContent value="record">
         <div className="flex flex-col gap-8">
-          <DemoVideo
-            videoUrl="https://www.loom.com/embed/56f78506adcc450eb151382337243e15?sid=4ec89f71-159f-4e47-9a83-9d637c88ef19"
-            className="pb-[73.36%]"
-          />
+          <DemoVideo videoUrl="/demo/record.webm" />
 
           <div className="flex justify-center">
             <Link
@@ -161,40 +134,22 @@ export function DemoMobile() {
 
 function DemoVideo({
   videoUrl,
-  className,
   autoplay = true,
 }: {
   videoUrl: string
-  className: string
   autoplay?: boolean
 }) {
   return (
-    <div className={cn("relative h-0", className)}>
-      <iframe
-        src={`${videoUrl}&autoplay=${autoplay}&hide_share=true&hide_title=true&hide_owner=true&hideEmbedTopBar=true`}
-        allowFullScreen
-        className="absolute left-0 top-0 h-full w-full"
-      />
+    <div className="rounded-2xl bg-primary/20">
+      <video
+        className="rounded-2xl bg-cover object-cover p-px"
+        controls={false}
+        autoPlay={autoplay}
+        loop
+        muted
+      >
+        <source src={videoUrl} type="video/webm" />
+      </video>
     </div>
   )
-}
-
-{
-  /* <div className={cn("relative h-0", className)}>
-      <iframe
-        src={`${videoUrl}&autoplay=${autoplay}&hide_share=true&hide_title=true&hide_owner=true&hideEmbedTopBar=true`}
-        allowFullScreen
-        className="absolute left-0 top-0 h-full w-full"
-      />
-    </div> */
-}
-
-{
-  /* <div className={className}>
-      <iframe
-        src={`${videoUrl}&autoplay=${autoplay}&hide_share=true&hide_title=true&hide_owner=true&hideEmbedTopBar=true`}
-        allowFullScreen
-        className="h-screen max-h-[637px] w-full max-w-[896px]"
-      />
-    </div> */
 }

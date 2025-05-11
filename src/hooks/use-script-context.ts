@@ -117,11 +117,26 @@ export function useScriptContext({
   useEffect(() => {
     if (context) {
       setInstructions(context.instructions ?? "")
+    }
+  }, [context?.instructions])
+
+  useEffect(() => {
+    if (context) {
       setCategory(context.category as ScriptCategory)
+    }
+  }, [context?.category])
+
+  useEffect(() => {
+    if (context) {
       setWritingStyle(context.writingStyle as WritingStyle)
+    }
+  }, [context?.writingStyle])
+
+  useEffect(() => {
+    if (context) {
       setShowQuestions(context.showQuestions ?? false)
     }
-  }, [context])
+  }, [context?.showQuestions])
 
   const handleInstructionsChange = (value: string) => {
     setInstructions(value)

@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import { DotsHorizontalIcon } from "@radix-ui/react-icons"
+import { GeistSans } from "geist/font/sans"
 import {
   AlignCenter,
   AlignLeft,
@@ -47,7 +48,7 @@ export function Teleprompter({
   const [isMirrored, setIsMirrored] = useState(false)
   const [isVerticalMirrored, setIsVerticalMirrored] = useState(false)
   const [isTextCentered, setIsTextCentered] = useState(false)
-  const [isAutoMode, setIsAutoMode] = useState(false)
+  const [isAutoMode, setIsAutoMode] = useState(true)
 
   const containerRef = useRef<HTMLDivElement>(null)
   const animationFrameRef = useRef<number>()
@@ -172,7 +173,7 @@ export function Teleprompter({
                 </Button>
               </TooltipTrigger>
 
-              <TooltipContent className="flex flex-col gap-2">
+              <TooltipContent className="flex flex-col gap-2 p-6">
                 <b>Auto/Manual Mode</b>
                 <div className="border border-dashed border-gray-300"></div>
                 <p>
@@ -345,6 +346,7 @@ export function Teleprompter({
         <div
           ref={containerRef}
           className={cn(
+            GeistSans.className,
             "h-full overflow-y-auto p-2 leading-loose scrollbar-hide sm:p-8",
             isMirrored && "scale-x-[-1]",
             isVerticalMirrored && "scale-y-[-1]",

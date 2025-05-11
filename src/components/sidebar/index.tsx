@@ -11,6 +11,10 @@ import {
 } from "@/components/ui/sheet"
 import { useScriptId } from "@/hooks/use-script-id"
 import { cn } from "@/lib/utils"
+import {
+  useIsMobileSidebarOpen,
+  useToggleMobileSidebar,
+} from "@/store/toggle-mobile-sidebar"
 import { api } from "@/utils/api"
 import { type Editor } from "@tiptap/react"
 import {
@@ -61,7 +65,9 @@ export function Sidebar({
 
   const [activeTab, setActiveTab] = useState<Tab["id"]>(initialActiveTab)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(initialCollapsed)
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false)
+
+  const isMobileSidebarOpen = useIsMobileSidebarOpen()
+  const toggleMobileSidebar = useToggleMobileSidebar()
 
   const scriptId = useScriptId()
 
@@ -95,7 +101,7 @@ export function Sidebar({
   const handleChangeMobileSidebar = () => {
     const isMobileSidebarCollapsed = !isMobileSidebarOpen
 
-    setIsMobileSidebarOpen(isMobileSidebarCollapsed)
+    toggleMobileSidebar()
     setIsSidebarCollapsed(isMobileSidebarCollapsed)
 
     updateScriptMutation.mutate({
@@ -109,6 +115,10 @@ export function Sidebar({
       setIsSidebarCollapsed(script.isSidebarCollapsed ?? initialCollapsed)
     }
   }, [script, initialCollapsed])
+
+  useEffect(() => {
+    setActiveTab(isReadOnly ? "production-notes" : "chat")
+  }, [isReadOnly])
 
   return (
     <>
@@ -188,7 +198,7 @@ function SidebarContent({
               variant="ghost"
               size="icon"
               onClick={handleToggleSidebar}
-              className="hidden rounded-full text-gray-500 dark:text-gray-400 sm:flex"
+              className="hidden rounded-full text-muted-foreground sm:flex"
             >
               {isSidebarCollapsed ? (
                 <ChevronsLeft className="size-5" />
@@ -204,30 +214,28 @@ function SidebarContent({
               isSidebarCollapsed && !isMobileSidebarOpen && "hidden",
             )}
           >
-            {TABS.filter((tab) =>
-              isReadOnly ? tab.id === "production-notes" : true,
-            ).map((tab) => (
-              <Button
-                key={tab.id}
-                variant="ghost"
-                size="default"
-                onClick={() => handleTabClick(tab.id)}
-                className={cn(
-                  "flex h-9 items-center gap-2 text-xs sm:text-sm",
-                  activeTab === tab.id &&
-                    "py-0 font-bold text-black hover:text-black dark:text-white",
-                )}
-              >
-                <SidebarIcon tab={tab} active={activeTab === tab.id} />
-                <span className="hidden sm:block">{tab.name}</span>
-                <span className="block sm:hidden">{tab.mobileName}</span>
-              </Button>
-            ))}
+            {!isReadOnly &&
+              TABS.map((tab) => (
+                <Button
+                  key={tab.id}
+                  variant="ghost"
+                  size="default"
+                  onClick={() => handleTabClick(tab.id)}
+                  className={cn(
+                    "flex h-9 items-center gap-2 text-xs sm:text-sm",
+                    activeTab === tab.id && "py-0 font-bold",
+                  )}
+                >
+                  <SidebarIcon tab={tab} active={activeTab === tab.id} />
+                  <span className="hidden sm:block">{tab.name}</span>
+                  <span className="block sm:hidden">{tab.mobileName}</span>
+                </Button>
+              ))}
           </div>
         </div>
 
         {(!isSidebarCollapsed || isMobileSidebarOpen) &&
-          getSidebarComponent(activeTab, editor)}
+          getSidebarComponent({ activeTab, editor, isReadOnly })}
       </div>
     </div>
   )
@@ -246,18 +254,19 @@ function MobileSidebar({
 }: MobileSidebarProps) {
   return (
     <Sheet open={isMobileSidebarOpen} onOpenChange={handleChangeMobileSidebar}>
-      <SheetTrigger asChild>
+      <SheetTrigger asChild className="hidden sm:block">
         <Button
           variant="ghost"
           size="icon"
-          className="rounded-full text-gray-500 dark:text-gray-400 xl:hidden"
+          className="rounded-full text-muted-foreground xl:hidden"
         >
           <ChevronsLeft className="size-5" />
         </Button>
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-[90%] max-w-[520px] p-0 sm:w-[520px] sm:max-w-[520px]"
+        className="w-[90%] p-0 sm:w-[520px] sm:max-w-[520px]"
+        closeButton={false}
       >
         <SheetDescription className="sr-only">Sidebar</SheetDescription>
         <SheetTitle className="sr-only">Sidebar</SheetTitle>
@@ -275,12 +284,20 @@ function DesktopSidebar({ children }: DesktopSidebarProps) {
   return <div className="hidden xl:block">{children}</div>
 }
 
-function getSidebarComponent(activeTab: Tab["id"], editor: Editor | null) {
+function getSidebarComponent({
+  activeTab,
+  editor,
+  isReadOnly,
+}: {
+  activeTab: Tab["id"]
+  editor: Editor | null
+  isReadOnly: boolean
+}) {
   switch (activeTab) {
     case "chat":
       return <Chat editor={editor} />
     case "production-notes":
-      return <ProductionNotes editor={editor} />
+      return <ProductionNotes editor={editor} isReadOnly={isReadOnly} />
     case "script-writer":
       return <ScriptWriter editor={editor} />
   }

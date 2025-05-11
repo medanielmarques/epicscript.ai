@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils"
 import { Mark } from "@tiptap/core"
 import Bold from "@tiptap/extension-bold"
 import Italic from "@tiptap/extension-italic"
@@ -5,6 +6,7 @@ import Strike from "@tiptap/extension-strike"
 import Underline from "@tiptap/extension-underline"
 import { Extension, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
+import { GeistSans } from "geist/font/sans"
 import { useEffect } from "react"
 
 const LoadingMark = Mark.create({
@@ -52,8 +54,10 @@ export function useScriptEditor({
     content: "Start writing",
     editorProps: {
       attributes: {
-        class:
+        class: cn(
+          GeistSans.className,
           "prose prose-lg dark:prose-invert [&_ol]:list-decimal text-base sm:text-lg [&_ul]:list-disc w-full sm:w-[600px] md:w-[800px] max-w-[800px] mx-auto focus:outline-none min-h-screen py-6 px-2 sm:px-6",
+        ),
       },
     },
     autofocus: false,

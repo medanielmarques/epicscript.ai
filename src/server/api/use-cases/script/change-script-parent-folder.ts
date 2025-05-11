@@ -9,17 +9,26 @@ export async function changeScriptParentFolder({
   scriptId: string
   folderId: string | null
 }) {
+  if (folderId === "home") {
+    folderId = null
+  }
+
   try {
     if (folderId) {
       await db
         .update(scriptFolders)
         .set({ folderId })
         .where(eq(scriptFolders.scriptId, scriptId))
+    } else {
+      await db
+        .update(scriptFolders)
+        .set({ folderId: null })
+        .where(eq(scriptFolders.scriptId, scriptId))
     }
 
     return { success: true }
   } catch (error) {
-    console.error(`Error moving script to folder ${folderId}:`, error)
+    console.error(`Error changing script parent folder ${scriptId}:`, error)
     throw error
   }
 }

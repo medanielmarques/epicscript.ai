@@ -77,8 +77,8 @@ export function QuestionCard({
                     className={cn(
                       "font-semibold",
                       answer
-                        ? "text-gray-700 dark:text-gray-200"
-                        : "text-gray-500 dark:text-gray-400",
+                        ? "text-muted-foreground"
+                        : "text-muted-foreground/70",
                     )}
                   >
                     {question.title}
@@ -96,7 +96,7 @@ export function QuestionCard({
 
               {answer && !isExpanded && (
                 <div className="ml-7">
-                  <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                  <p className="mt-1 text-sm text-muted-foreground/70">
                     {answer.slice(0, 30)}
                     {answer.length > 30 ? "..." : ""}
                   </p>
@@ -109,7 +109,7 @@ export function QuestionCard({
         <CollapsibleContent>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <p className="text-sm text-gray-800 dark:text-gray-200">
+              <p className="text-sm text-muted-foreground">
                 {question.question}
               </p>
               <Textarea
@@ -126,7 +126,7 @@ export function QuestionCard({
                 <Badge
                   key={index}
                   variant="secondary"
-                  className="h-9 cursor-pointer rounded-lg bg-gray-100 text-sm font-medium text-gray-800 hover:bg-gray-200 hover:text-gray-800 dark:bg-zinc-600 dark:text-gray-200 dark:hover:bg-zinc-700 dark:hover:text-gray-200"
+                  className="h-9 cursor-pointer rounded-lg text-sm font-medium"
                   onClick={() => {
                     const currentAnswer = answer || ""
                     const newAnswer = currentAnswer

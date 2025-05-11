@@ -52,8 +52,19 @@ export default function ScriptsFoldersPage() {
   }
 
   const handleCreateFolder = () => {
+    const folders = folderContent?.items
+      ?.filter((item) => item.itemType === "folder")
+      .map((folder) => folder.name)
+
+    let folderName = "New Folder"
+    let counter = 1
+    while (folders?.includes(folderName)) {
+      folderName = `New Folder (${counter})`
+      counter++
+    }
+
     createFolderMutation.mutate({
-      name: "New Folder",
+      name: folderName,
     })
   }
 

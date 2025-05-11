@@ -173,7 +173,7 @@ export default function HomePage() {
 
         {/* CTA Section */}
         <section className="mx-auto px-4 py-20">
-          <div className="rounded-2xl bg-primary/80 px-4 py-12 text-center text-primary-foreground md:px-8 md:py-16">
+          <div className="rounded-2xl bg-primary px-4 py-12 text-center text-primary-foreground md:px-8 md:py-16">
             <h2 className="mb-4 text-2xl font-bold md:text-3xl">
               Start creating better content today
             </h2>

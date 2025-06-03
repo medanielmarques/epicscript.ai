@@ -8,7 +8,6 @@ import {
   timestamp,
   unique,
 } from "drizzle-orm/pg-core"
-import type { PgColumn } from "drizzle-orm/pg-core"
 import { customAlphabet } from "nanoid"
 
 const alphabet = "abcdefghijklmnopqrstuvwxyz"

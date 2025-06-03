@@ -27,6 +27,8 @@ export const messageRoleEnum = pgEnum("message_role", ["user", "assistant"])
 export const users = pgTable("users", {
   id: text("id").primaryKey(),
   email: text("email").notNull(),
+  name: text("name"),
+  avatarUrl: text("avatar_url"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

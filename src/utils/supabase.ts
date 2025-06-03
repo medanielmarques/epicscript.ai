@@ -3,17 +3,28 @@ import { createPagesBrowserClient } from "@supabase/auth-helpers-nextjs"
 export const supabase = createPagesBrowserClient()
 
 function getBaseUrl() {
-  return process.env.NEXT_PUBLIC_BASE_URL
+  let url =
+    process?.env?.NEXT_PUBLIC_BASE_URL ??
+    process?.env?.NEXT_PUBLIC_VERCEL_BRANCH_URL
+  url = url?.startsWith("http") ? url : `https://${url}`
+  url = url?.endsWith("/") ? url : `${url}/`
+  return url
 }
 
-export async function signInWithMagicLink(email: string) {
-  const redirectUrl = `${getBaseUrl()}/scripts/folder/home`
-
-  await supabase.auth.signInWithOtp({
-    email,
+export async function signInWithDiscord() {
+  await supabase.auth.signInWithOAuth({
+    provider: "discord",
     options: {
-      shouldCreateUser: true,
-      emailRedirectTo: redirectUrl,
+      redirectTo: getBaseUrl() + "/scripts/folder/home",
+    },
+  })
+}
+
+export async function signInWithGoogle() {
+  await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: getBaseUrl() + "/scripts/folder/home",
     },
   })
 }

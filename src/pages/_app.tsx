@@ -11,6 +11,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import { GeistMono } from "geist/font/mono"
 import { type AppProps } from "next/app"
 import Head from "next/head"
+import { useRouter } from "next/router"
 import posthog from "posthog-js"
 import { PostHogProvider } from "posthog-js/react"
 
@@ -27,8 +28,27 @@ if (readyToTrackAnalyticsInProd) {
   })
 }
 
-const title =
-  process.env.NODE_ENV === "development" ? "EpicScript (dev)" : "EpicScript"
+function getTitle(pathname: string) {
+  let baseTitle = "Epic Script"
+
+  if (pathname.startsWith("/scripts/folder/")) {
+    baseTitle = `${baseTitle} - Folders`
+  }
+
+  if (pathname.startsWith("/editor/")) {
+    baseTitle = `${baseTitle} - Editor`
+  }
+
+  if (process.env.NODE_ENV === "development") {
+    return `${baseTitle} (dev)`
+  }
+
+  if (process.env.NEXT_PUBLIC_VERCEL_ENV === "preview") {
+    return `${baseTitle} (preview)`
+  }
+
+  return baseTitle
+}
 
 interface CustomAppProps extends AppProps {
   pageProps: {
@@ -37,10 +57,12 @@ interface CustomAppProps extends AppProps {
 }
 
 const MyApp = ({ Component, pageProps }: CustomAppProps) => {
+  const router = useRouter()
+
   return (
     <>
       <Head>
-        <title>{title}</title>
+        <title>{getTitle(router.pathname)}</title>
       </Head>
 
       <main className={GeistMono.className}>

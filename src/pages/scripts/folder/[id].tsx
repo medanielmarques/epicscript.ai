@@ -45,15 +45,37 @@ export default function ScriptsFoldersPage() {
   })
 
   const handleCreateScript = () => {
+    const scripts = folderContent?.items
+      ?.filter((item) => item.itemType === "script")
+      .map((script) => script.name)
+
+    let scriptName = "New Script"
+    let counter = 1
+    while (scripts?.includes(scriptName)) {
+      scriptName = `New Script (${counter})`
+      counter++
+    }
+
     createScriptMutation.mutate({
-      title: "New Script",
+      title: scriptName,
       folderId,
     })
   }
 
   const handleCreateFolder = () => {
+    const folders = folderContent?.items
+      ?.filter((item) => item.itemType === "folder")
+      .map((folder) => folder.name)
+
+    let folderName = "New Folder"
+    let counter = 1
+    while (folders?.includes(folderName)) {
+      folderName = `New Folder (${counter})`
+      counter++
+    }
+
     createFolderMutation.mutate({
-      name: "New Folder",
+      name: folderName,
     })
   }
 

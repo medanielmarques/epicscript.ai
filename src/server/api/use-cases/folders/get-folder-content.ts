@@ -83,7 +83,7 @@ export async function getFolderContent({
           }))
         : []
 
-    const allContent = [...subfolders, ...decryptedScripts]
+    const allContent = [...decryptedScripts, ...subfolders]
 
     return {
       items: allContent,

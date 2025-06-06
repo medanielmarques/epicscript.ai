@@ -1,5 +1,5 @@
+import { Demo } from "@/components/landing-page/demo"
 import { SignInButton } from "@/components/landing-page/sign-in-button"
-import { VideoPreview } from "@/components/landing-page/video-preview"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
@@ -77,24 +77,6 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* <div className="box-sizing: content-box; max-height: 80vh; max-height: 80svh; width: 100%; aspect-ratio: 1.7777777777777777; padding: 40px 0 40px 0; relative">
-        <iframe
-          src="https://app.supademo.com/embed/cmaem198s0t7m4s1bwhzcw2d1?embed_v=2"
-          loading="lazy"
-          title="Supademo Demo"
-          allow="clipboard-write"
-          frameBorder="0"
-          allowFullScreen
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-          }}
-        ></iframe>
-      </div> */}
-
       <main>
         {/* Hero Section */}
         <section className="container flex flex-col items-center justify-center py-10 text-center md:py-20">
@@ -120,8 +102,8 @@ export default function HomePage() {
           </h1>
 
           <p className="mb-12 max-w-3xl text-xl font-medium leading-relaxed">
-            Transform your content creation with our research, writing and
-            recording tools that saves you hours of work for every video.
+            Leverage the power of AI while maintaining full control of your
+            creative process. Save hours in the process.
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row">
@@ -134,35 +116,74 @@ export default function HomePage() {
           </div>
         </section>
 
-        <div className="container">
-          <VideoPreview />
-        </div>
+        <section className="container mb-20">
+          <Demo />
+        </section>
 
         {/* Features Section */}
-        <section className="container py-20">
+        <section className="container py-10">
           <div className="mb-12 text-center">
             <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
               Why Epic Script?
             </h2>
 
+            <p className="mb-6 text-lg leading-normal md:text-xl">
+              Tired of switching between{" "}
+              <span className="font-bold text-primary underline">
+                countless tools
+              </span>{" "}
+              to create your content? Epic Script is the one-stop solution for
+              all your content creation needs.
+            </p>
+
             <p className="text-lg leading-normal md:text-xl">
-              Tired of switching between all kinds of different tools to create
-              your content? Epic Script is the one-stop solution for all your
-              content creation needs.
+              With epicscript, you still have{" "}
+              <span className="font-bold text-primary underline">
+                full control
+              </span>{" "}
+              of your creative process. You can always edit the script, add your
+              own voice and have AI assist you whenever you{" "}
+              <span className="font-bold text-primary underline">
+                need inspiration
+              </span>
+              .
             </p>
           </div>
 
-          <div className="mb-12 text-center">
-            <div className="flex flex-col gap-4 lg:flex-row lg:gap-8">
-              <div className="flex items-center justify-center">
-                <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
-                  Generate scripts optimized for
-                  <span className="text-primary"> retention and views</span>
-                </h2>
-              </div>
+          <h2 className="mb-4 text-center text-3xl font-extrabold md:text-4xl">
+            Don't believe me? See for yourself.
+          </h2>
 
+          <div className="mb-12 text-center">
+            <div className="">
               <div className="mx-auto w-full">
-                <FeatureVideo videoUrl="/features/generate-script.mp4" />
+                <div
+                  style={{
+                    position: "relative",
+                    boxSizing: "content-box",
+                    // maxHeight: "80vh",
+                    maxHeight: "80svh",
+                    width: "100%",
+                    aspectRatio: "1.7777777777777777",
+                    padding: "40px 0 40px 0",
+                  }}
+                >
+                  <iframe
+                    src="https://app.supademo.com/embed/cmaem198s0t7m4s1bwhzcw2d1?embed_v=2"
+                    loading="lazy"
+                    title="Supademo Demo"
+                    allow="clipboard-write"
+                    frameBorder="0"
+                    allowFullScreen
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      width: "100%",
+                      height: "100%",
+                    }}
+                  />
+                </div>
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
-import { Demo } from "@/components/landing-page/demo"
 import { SignInButton } from "@/components/landing-page/sign-in-button"
+import { VideoPreview } from "@/components/landing-page/video-preview"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
@@ -77,6 +77,24 @@ export default function HomePage() {
         </div>
       </div>
 
+      {/* <div className="box-sizing: content-box; max-height: 80vh; max-height: 80svh; width: 100%; aspect-ratio: 1.7777777777777777; padding: 40px 0 40px 0; relative">
+        <iframe
+          src="https://app.supademo.com/embed/cmaem198s0t7m4s1bwhzcw2d1?embed_v=2"
+          loading="lazy"
+          title="Supademo Demo"
+          allow="clipboard-write"
+          frameBorder="0"
+          allowFullScreen
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+          }}
+        ></iframe>
+      </div> */}
+
       <main>
         {/* Hero Section */}
         <section className="container flex flex-col items-center justify-center py-10 text-center md:py-20">
@@ -116,7 +134,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <Demo />
+        <div className="container">
+          <VideoPreview />
+        </div>
 
         {/* Features Section */}
         <section className="container py-20">

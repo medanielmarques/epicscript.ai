@@ -43,10 +43,9 @@ function useTypewriter(text: string, speed: number = 150) {
 export default function HomePage() {
   const { setTheme, theme } = useTheme()
 
+  // Force light theme
   useEffect(() => {
-    // Store the current theme
     const previousTheme = theme
-    // Force light theme
     setTheme("light")
 
     // Restore the previous theme when component unmounts
@@ -102,7 +101,7 @@ export default function HomePage() {
           </h1>
 
           <p className="mb-12 max-w-3xl text-xl font-medium leading-relaxed">
-            Leverage the power of AI while maintaining full control of your
+            Leverage the power of AI while maintaining full control over your
             creative process. Save hours in the process.
           </p>
 
@@ -141,8 +140,8 @@ export default function HomePage() {
               <span className="font-bold text-primary underline">
                 full control
               </span>{" "}
-              of your creative process. You can always edit the script, add your
-              own voice and have AI assist you whenever you{" "}
+              over your creative process. You can always edit the script, add
+              your own voice and have AI assist you whenever you{" "}
               <span className="font-bold text-primary underline">
                 need inspiration
               </span>
@@ -150,8 +149,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          <h2 className="mb-4 text-center text-3xl font-extrabold md:text-4xl">
-            Don't believe me? See for yourself.
+          <h2 className="mb-4 text-center text-3xl font-extrabold md:text-3xl">
+            Don't believe me? See it for yourself.
           </h2>
 
           <div className="mb-12 text-center">
@@ -192,7 +191,7 @@ export default function HomePage() {
             And more...
           </h2>
 
-          <div className="mx-auto grid w-full place-items-center gap-8 lg:grid-cols-2">
+          <div className="mx-auto grid w-full place-items-center gap-8 lg:grid-cols-3">
             <Feature
               title="Production Notes"
               description="Visual, audio and engagement tips to improve your content"

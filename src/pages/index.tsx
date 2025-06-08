@@ -160,19 +160,17 @@ export default function HomePage() {
                   style={{
                     position: "relative",
                     boxSizing: "content-box",
-                    // maxHeight: "80vh",
                     maxHeight: "80svh",
                     width: "100%",
                     aspectRatio: "1.7777777777777777",
-                    padding: "40px 0 40px 0",
+                    padding: "40px 0",
                   }}
                 >
                   <iframe
-                    src="https://app.supademo.com/embed/cmaem198s0t7m4s1bwhzcw2d1?embed_v=2"
+                    src="https://app.supademo.com/embed/cmbmb1tjh9optsn1rcz3uhmkc?embed_v=2"
                     loading="lazy"
                     title="Supademo Demo"
                     allow="clipboard-write"
-                    frameBorder="0"
                     allowFullScreen
                     style={{
                       position: "absolute",

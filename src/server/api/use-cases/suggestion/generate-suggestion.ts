@@ -11,7 +11,7 @@ export async function generateSuggestion(text: string) {
       return {
         success: true,
         suggestion:
-          "This is a test suggestion for a longer paragraph that is more natural and relevant to the current paragraph. It should be longer and more detailed. And it should be a good suggestion for the current paragraph.",
+          "With each season, it deepens its mythos, expanding from small-town mystery to epic interdimensional war. What started as a quiet homage has become a cultural phenomenon that shaped a generation's taste for genre TV.",
       }
     }
 

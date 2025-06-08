@@ -37,7 +37,9 @@ export function SignInButton({
   return (
     <Dialog open={isSignButtonOpen} onOpenChange={handleSignButtonOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost">Sign In</Button>
+        <Button variant="ghost" className="text-base">
+          Sign In
+        </Button>
       </DialogTrigger>
 
       <DialogContent closeButton={false}>

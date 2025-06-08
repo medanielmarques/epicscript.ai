@@ -15,7 +15,8 @@ type AskAIMockParams = {
 
 export const MOCK_RESPONSES = {
   SUMMARIZE:
-    "This is a summarized version of your text, highlighting the key points in a concise manner.",
+    "When it first hit Netflix, many thought it was just another teen drama, util it redefined digital storytelling.",
+  // "This is a summarized version of your text, highlighting the key points in a concise manner.",
   SIMPLIFY: {
     FUNNY: "Here's your text in a more casual and funny way!",
     CASUAL: "Here's your text in a more casual and friendly way!",

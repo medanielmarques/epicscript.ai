@@ -101,7 +101,7 @@ export default function HomePage() {
           </h1>
 
           <p className="mb-12 max-w-3xl text-xl font-medium leading-relaxed">
-            Leverage the power of AI while maintaining full control over your
+            Create faster with AI while maintaining full control over your
             creative process. Save hours in the process.
           </p>
 

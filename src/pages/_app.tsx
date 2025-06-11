@@ -1,5 +1,6 @@
 import { AuthGuard } from "@/components/auth/auth-guard"
 import { ErrorBoundary } from "@/components/error-boundary"
+import { MetaTags } from "@/components/meta-tags"
 import { ThemeProvider } from "@/components/ui/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import "@/styles/globals.css"
@@ -56,14 +57,10 @@ interface CustomAppProps extends AppProps {
   }
 }
 
-const MyApp = ({ Component, pageProps }: CustomAppProps) => {
-  const router = useRouter()
-
+const MyApp = ({ Component, pageProps, router }: CustomAppProps) => {
   return (
     <>
-      <Head>
-        <title>{getTitle(router.pathname)}</title>
-      </Head>
+      <MetaTags title={getTitle(router.pathname)} url={router.asPath} />
 
       <main className={GeistMono.className}>
         <PostHogProvider>

@@ -1,5 +1,6 @@
 import { Demo } from "@/components/landing-page/demo"
 import { SignInButton } from "@/components/landing-page/sign-in-button"
+import { MetaTags } from "@/components/meta-tags"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
@@ -65,188 +66,196 @@ export default function HomePage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-7xl flex-col">
-      <div className="sticky top-0 bg-background/80 backdrop-blur-sm">
-        <div className="container flex items-center justify-between py-2">
-          <h1 className="text-2xl font-bold">epicscript</h1>
+    <>
+      <MetaTags
+        title="Epic Script | Research, Write and Record. All in One Place."
+        description="Create faster with AI while maintaining full control over your creative process. Save hours in the process."
+        type="website"
+      />
 
-          <div className="flex items-center gap-2">
-            <SignInButton
-              isSignButtonOpen={isSignButtonOpen}
-              handleSignButtonOpen={handleSignButtonOpen}
-            />
+      <div className="mx-auto flex min-h-screen max-w-7xl flex-col">
+        <div className="sticky top-0 bg-background/80 backdrop-blur-sm">
+          <div className="container flex items-center justify-between py-2">
+            <h1 className="text-2xl font-bold">epicscript</h1>
 
-            {/* Colocar link do dub.sh */}
-            <Button variant="outline" asChild>
-              <Link href="https://x.com/medanielmarques" target="_blank">
-                By @medanielmarques
-              </Link>
-            </Button>
+            <div className="flex items-center gap-2">
+              <SignInButton
+                isSignButtonOpen={isSignButtonOpen}
+                handleSignButtonOpen={handleSignButtonOpen}
+              />
+
+              {/* Colocar link do dub.sh */}
+              <Button variant="outline" asChild>
+                <Link href="https://x.com/medanielmarques" target="_blank">
+                  By @medanielmarques
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <main>
-        {/* Hero Section */}
-        <section className="container flex flex-col items-center justify-center py-10 text-center md:py-20">
-          <h1 className="mb-3 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight md:mb-6 md:text-6xl">
-            <span className={cn(notoSans.className)}>
-              Research, Write and Record.
-            </span>
-          </h1>
+        <main>
+          {/* Hero Section */}
+          <section className="container flex flex-col items-center justify-center py-10 text-center md:py-20">
+            <h1 className="mb-3 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight md:mb-6 md:text-6xl">
+              <span className={cn(notoSans.className)}>
+                Research, Write and Record.
+              </span>
+            </h1>
 
-          <h1
-            className={cn(
-              notoSans.className,
-              "mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight sm:flex-row md:gap-8 md:text-6xl",
-            )}
-          >
-            <span>All in</span>
-            <span className="relative inline-flex">
-              <span className="relative">{typewriterText}</span>
-              {isComplete && (
-                <span className="absolute -inset-x-2 -bottom-0.5 h-3 bg-emerald-500/30 md:-bottom-0.5 md:h-4" />
+            <h1
+              className={cn(
+                notoSans.className,
+                "mb-10 flex max-w-5xl flex-col gap-2 text-4xl font-extrabold tracking-tight sm:flex-row md:gap-8 md:text-6xl",
               )}
-            </span>
-          </h1>
-
-          <p className="mb-12 max-w-3xl text-xl font-medium leading-relaxed">
-            Create faster with AI while maintaining full control over your
-            creative process. Save hours in the process.
-          </p>
-
-          <div className="flex flex-col gap-4 sm:flex-row">
-            <Button
-              className="gap-3 rounded-xl px-8 py-7 text-base font-semibold md:px-16 md:text-xl"
-              onClick={handleSignButtonOpen}
             >
-              Start creating now <Clapperboard className="size-5" />
-            </Button>
-          </div>
-        </section>
+              <span>All in</span>
+              <span className="relative inline-flex">
+                <span className="relative">{typewriterText}</span>
+                {isComplete && (
+                  <span className="absolute -inset-x-2 -bottom-0.5 h-3 bg-emerald-500/30 md:-bottom-0.5 md:h-4" />
+                )}
+              </span>
+            </h1>
 
-        <section className="container mb-20">
-          <Demo />
-        </section>
+            <p className="mb-12 max-w-3xl text-xl font-medium leading-relaxed">
+              Create faster with AI while maintaining full control over your
+              creative process. Save hours in the process.
+            </p>
 
-        {/* Features Section */}
-        <section className="container py-10">
-          <div className="mb-12 text-center">
-            <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
-              Why Epic Script?
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Button
+                className="gap-3 rounded-xl px-8 py-7 text-base font-semibold md:px-16 md:text-xl"
+                onClick={handleSignButtonOpen}
+              >
+                Start creating now <Clapperboard className="size-5" />
+              </Button>
+            </div>
+          </section>
+
+          <section className="container mb-20">
+            <Demo />
+          </section>
+
+          {/* Features Section */}
+          <section className="container py-10">
+            <div className="mb-12 text-center">
+              <h2 className="mb-4 text-3xl font-extrabold md:text-4xl">
+                Why Epic Script?
+              </h2>
+
+              <p className="mb-6 text-lg leading-normal md:text-xl">
+                Tired of switching between{" "}
+                <span className="font-bold text-primary underline">
+                  countless tools
+                </span>{" "}
+                to create your content? Epic Script is the one-stop solution for
+                all your content creation needs.
+              </p>
+
+              <p className="text-lg leading-normal md:text-xl">
+                With epicscript, you still have{" "}
+                <span className="font-bold text-primary underline">
+                  full control
+                </span>{" "}
+                over your creative process. You can always edit the script, add
+                your own voice and have AI assist you whenever you{" "}
+                <span className="font-bold text-primary underline">
+                  need inspiration
+                </span>
+                .
+              </p>
+            </div>
+
+            <h2 className="mb-4 text-center text-3xl font-extrabold md:text-3xl">
+              Don't believe me? See it for yourself.
             </h2>
 
-            <p className="mb-6 text-lg leading-normal md:text-xl">
-              Tired of switching between{" "}
-              <span className="font-bold text-primary underline">
-                countless tools
-              </span>{" "}
-              to create your content? Epic Script is the one-stop solution for
-              all your content creation needs.
-            </p>
-
-            <p className="text-lg leading-normal md:text-xl">
-              With epicscript, you still have{" "}
-              <span className="font-bold text-primary underline">
-                full control
-              </span>{" "}
-              over your creative process. You can always edit the script, add
-              your own voice and have AI assist you whenever you{" "}
-              <span className="font-bold text-primary underline">
-                need inspiration
-              </span>
-              .
-            </p>
-          </div>
-
-          <h2 className="mb-4 text-center text-3xl font-extrabold md:text-3xl">
-            Don't believe me? See it for yourself.
-          </h2>
-
-          <div className="mb-12 text-center">
-            <div className="">
-              <div className="mx-auto w-full">
-                <div
-                  style={{
-                    position: "relative",
-                    boxSizing: "content-box",
-                    maxHeight: "80svh",
-                    width: "100%",
-                    aspectRatio: "1.7777777777777777",
-                    padding: "40px 0",
-                  }}
-                >
-                  <iframe
-                    src="https://app.supademo.com/embed/cmbmb1tjh9optsn1rcz3uhmkc?embed_v=2"
-                    loading="lazy"
-                    title="Supademo Demo"
-                    allow="clipboard-write"
-                    allowFullScreen
+            <div className="mb-12 text-center">
+              <div className="">
+                <div className="mx-auto w-full">
+                  <div
                     style={{
-                      position: "absolute",
-                      top: 0,
-                      left: 0,
+                      position: "relative",
+                      boxSizing: "content-box",
+                      maxHeight: "80svh",
                       width: "100%",
-                      height: "100%",
+                      aspectRatio: "1.7777777777777777",
+                      padding: "40px 0",
                     }}
-                  />
+                  >
+                    <iframe
+                      src="https://app.supademo.com/embed/cmbmb1tjh9optsn1rcz3uhmkc?embed_v=2"
+                      loading="lazy"
+                      title="Supademo Demo"
+                      allow="clipboard-write"
+                      allowFullScreen
+                      style={{
+                        position: "absolute",
+                        top: 0,
+                        left: 0,
+                        width: "100%",
+                        height: "100%",
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <h2 className="mb-12 text-center text-3xl font-extrabold md:text-4xl">
-            And more...
-          </h2>
-
-          <div className="mx-auto grid w-full place-items-center gap-8 lg:grid-cols-3">
-            <Feature
-              title="Production Notes"
-              description="Visual, audio and engagement tips to improve your content"
-            />
-
-            <Feature
-              title="Export"
-              description="Export your scripts in various formats for different platforms"
-            />
-
-            <Feature
-              title="Share"
-              description="Share your scripts and receive feedback from your team in real time"
-            />
-          </div>
-        </section>
-
-        {/* Testimonials Section will go here */}
-
-        {/* CTA Section */}
-        <section className="mx-auto px-4 py-20">
-          <div className="rounded-2xl bg-primary px-4 py-12 text-center text-primary-foreground md:px-8 md:py-16">
-            <h2 className="mb-4 text-2xl font-bold md:text-3xl">
-              Start creating better content today
+            <h2 className="mb-12 text-center text-3xl font-extrabold md:text-4xl">
+              And more...
             </h2>
 
-            <p className="mb-8 text-lg md:text-xl">
-              Join other creators who are changing their content creation
-            </p>
+            <div className="mx-auto grid w-full place-items-center gap-8 lg:grid-cols-3">
+              <Feature
+                title="Production Notes"
+                description="Visual, audio and engagement tips to improve your content"
+              />
 
-            <Button
-              variant="secondary"
-              className="gap-3 rounded-xl px-6 py-7 text-base font-semibold md:px-16 md:text-xl"
-            >
-              Start creating now <Clapperboard className="size-5" />
-            </Button>
-          </div>
-        </section>
+              <Feature
+                title="Export"
+                description="Export your scripts in various formats for different platforms"
+              />
 
-        {/* Footer */}
-        <footer className="container border-t pb-12">
-          <div className="mt-8 pt-8 text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Epic Script. All rights reserved.
-          </div>
-        </footer>
-      </main>
-    </div>
+              <Feature
+                title="Share"
+                description="Share your scripts and receive feedback from your team in real time"
+              />
+            </div>
+          </section>
+
+          {/* Testimonials Section will go here */}
+
+          {/* CTA Section */}
+          <section className="mx-auto px-4 py-20">
+            <div className="rounded-2xl bg-primary px-4 py-12 text-center text-primary-foreground md:px-8 md:py-16">
+              <h2 className="mb-4 text-2xl font-bold md:text-3xl">
+                Start creating better content today
+              </h2>
+
+              <p className="mb-8 text-lg md:text-xl">
+                Join other creators who are changing their content creation
+              </p>
+
+              <Button
+                variant="secondary"
+                className="gap-3 rounded-xl px-6 py-7 text-base font-semibold md:px-16 md:text-xl"
+              >
+                Start creating now <Clapperboard className="size-5" />
+              </Button>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer className="container border-t pb-12">
+            <div className="mt-8 pt-8 text-center text-sm text-muted-foreground">
+              © {new Date().getFullYear()} Epic Script. All rights reserved.
+            </div>
+          </footer>
+        </main>
+      </div>
+    </>
   )
 }
 

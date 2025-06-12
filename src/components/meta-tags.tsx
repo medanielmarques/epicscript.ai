@@ -11,7 +11,7 @@ type MetaTagsProps = {
 
 export function MetaTags({
   title,
-  description = "Write better scripts faster with AI. Epic Script is your AI-powered writing assistant for content creators.",
+  description = "Research, Write and Record. All in One Place.",
   image = `${getBaseUrl()}/epicscript-og.png`,
   type = "website",
   url,
@@ -21,7 +21,6 @@ export function MetaTags({
   return (
     <Head>
       <title>{title}</title>
-
       {/* Open Graph */}
       <meta property="og:site_name" content="Epic Script" />
       <meta property="og:title" content={title} />

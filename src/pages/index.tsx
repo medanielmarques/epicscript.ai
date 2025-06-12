@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { Clapperboard } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Noto_Sans_Mono } from "next/font/google"
+import Link from "next/link"
 import { useEffect, useState } from "react"
 
 const notoSans = Noto_Sans_Mono({
@@ -69,10 +70,19 @@ export default function HomePage() {
         <div className="container flex items-center justify-between py-2">
           <h1 className="text-2xl font-bold">epicscript</h1>
 
-          <SignInButton
-            isSignButtonOpen={isSignButtonOpen}
-            handleSignButtonOpen={handleSignButtonOpen}
-          />
+          <div className="flex items-center gap-2">
+            <SignInButton
+              isSignButtonOpen={isSignButtonOpen}
+              handleSignButtonOpen={handleSignButtonOpen}
+            />
+
+            {/* Colocar link do dub.sh */}
+            <Button variant="outline" asChild>
+              <Link href="https://x.com/medanielmarques" target="_blank">
+                By @medanielmarques
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
 

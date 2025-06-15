@@ -86,7 +86,7 @@ export default function HomePage() {
 
               {/* Colocar link do dub.sh */}
               <Button variant="outline" asChild>
-                <Link href="https://x.com/medanielmarques" target="_blank">
+                <Link href="https://dub.sh/danieltwitter" target="_blank">
                   By @medanielmarques
                 </Link>
               </Button>

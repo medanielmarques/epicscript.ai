@@ -22,13 +22,7 @@ export function Header() {
 
         <div className="flex items-center gap-0 sm:gap-2">
           <Button variant="ghost">
-            <Link
-              href="https://epicscript.featurebase.app"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Roadmap
-            </Link>
+            <Link href="/roadmap">Product Roadmap</Link>
           </Button>
 
           <Button variant="ghost" onClick={handleSignOut}>

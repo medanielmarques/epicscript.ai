@@ -84,8 +84,7 @@ export default function HomePage() {
                 handleSignButtonOpen={handleSignButtonOpen}
               />
 
-              {/* Colocar link do dub.sh */}
-              <Button variant="outline" asChild>
+              <Button variant="outline" className="hidden sm:block" asChild>
                 <Link href="https://dub.sh/danieltwitter" target="_blank">
                   By @medanielmarques
                 </Link>
@@ -167,12 +166,12 @@ export default function HomePage() {
               </p>
             </div>
 
-            <h2 className="mb-4 text-center text-3xl font-extrabold md:text-3xl">
-              Don't believe me? See it for yourself.
-            </h2>
+            <div className="hidden md:block">
+              <h2 className="mb-4 text-center text-3xl font-extrabold md:text-3xl">
+                See it for yourself:
+              </h2>
 
-            <div className="mb-12 text-center">
-              <div className="">
+              <div className="mb-12 text-center">
                 <div className="mx-auto w-full">
                   <div
                     style={{
@@ -247,9 +246,14 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* Footer */}
-          <footer className="container border-t pb-12">
-            <div className="mt-8 pt-8 text-center text-sm text-muted-foreground">
+          <footer className="container flex flex-col items-center justify-center gap-6 border-t p-8">
+            <Button variant="outline" className="sm:hidden" asChild>
+              <Link href="https://dub.sh/danieltwitter" target="_blank">
+                By @medanielmarques
+              </Link>
+            </Button>
+
+            <div className="text-center text-sm text-muted-foreground">
               © {new Date().getFullYear()} Epic Script. All rights reserved.
             </div>
           </footer>

@@ -27,7 +27,7 @@ export function Demo() {
           </Button>
         </>
       ) : (
-        <video className="rounded-2xl" autoPlay muted>
+        <video className="rounded-2xl" autoPlay muted controls>
           <source src="/demo/demo.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>

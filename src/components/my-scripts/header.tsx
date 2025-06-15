@@ -21,7 +21,7 @@ export function Header() {
         </Link>
 
         <div className="flex items-center gap-0 sm:gap-2">
-          <Button variant="ghost">
+          <Button variant="ghost" className="hidden md:block">
             <Link href="/roadmap">Product Roadmap</Link>
           </Button>
 

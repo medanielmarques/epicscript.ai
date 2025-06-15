@@ -21,7 +21,7 @@ export default function RoadmapPage() {
             EpicScript
           </Link>
 
-          <h1 className="text-2xl font-bold">Product Roadmap</h1>
+          <h1 className="hidden text-xl font-bold md:block">Product Roadmap</h1>
 
           <div className="flex items-center gap-0 sm:gap-2">
             <Button variant="ghost">
@@ -36,8 +36,8 @@ export default function RoadmapPage() {
         </div>
       </header>
 
-      <div className="flex flex-col items-center justify-center gap-4 py-12">
-        <p>
+      <div className="flex flex-col items-center justify-center gap-4 px-4 py-12">
+        <p className="text-center">
           Let me know how I can improve Epic Script. Also see what I'm working
           on right now.
         </p>

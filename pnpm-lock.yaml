@@ -92,6 +92,9 @@ dependencies:
   '@tiptap/extension-paragraph':
     specifier: ^2.9.1
     version: 2.9.1(@tiptap/core@2.10.0)
+  '@tiptap/extension-placeholder':
+    specifier: ^2.14.0
+    version: 2.14.0(@tiptap/core@2.10.0)(@tiptap/pm@2.9.1)
   '@tiptap/extension-strike':
     specifier: ^2.10.3
     version: 2.10.3(@tiptap/core@2.10.0)
@@ -3437,6 +3440,16 @@ packages:
       '@tiptap/core': ^2.7.0
     dependencies:
       '@tiptap/core': 2.9.1(@tiptap/pm@2.9.1)
+    dev: false
+
+  /@tiptap/extension-placeholder@2.14.0(@tiptap/core@2.10.0)(@tiptap/pm@2.9.1):
+    resolution: {integrity: sha512-xzfjHvuukbch4i5O/5uyS2K2QgNEaMKi6e6GExTTgVwnFjKfJmgTqee33tt5JCqSItBvtSZlU3SX/vpiaIof+w==}
+    peerDependencies:
+      '@tiptap/core': ^2.7.0
+      '@tiptap/pm': ^2.7.0
+    dependencies:
+      '@tiptap/core': 2.10.0(@tiptap/pm@2.9.1)
+      '@tiptap/pm': 2.9.1
     dev: false
 
   /@tiptap/extension-strike@2.10.3(@tiptap/core@2.10.0):

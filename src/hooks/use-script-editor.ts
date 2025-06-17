@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils"
 import { Mark } from "@tiptap/core"
 import Bold from "@tiptap/extension-bold"
 import Italic from "@tiptap/extension-italic"
+import Placeholder from "@tiptap/extension-placeholder"
 import Strike from "@tiptap/extension-strike"
 import Underline from "@tiptap/extension-underline"
 import { Extension, useEditor } from "@tiptap/react"
@@ -45,13 +46,13 @@ export function useScriptEditor({
         italic: false,
         strike: false,
       }),
+      Placeholder.configure(),
       Bold,
       Italic,
       Strike,
       Underline,
       LoadingMark,
     ] as Extension[],
-    content: "Start writing",
     editorProps: {
       attributes: {
         class: cn(

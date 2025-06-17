@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+.ProseMirror > :first-child.is-empty::before {
+  content: "Start writing...";
+  color: #808080;
+  position: absolute;
+}
+
 @layer base {
   :root {
     --background: 0 0% 98%;

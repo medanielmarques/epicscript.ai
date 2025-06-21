@@ -68,7 +68,6 @@ export default function HomePage() {
   return (
     <>
       <MetaTags
-        title="Epic Script | Research, Write and Record. All in One Place."
         description="Create faster with AI while maintaining full control over your creative process. Save hours in the process."
         type="website"
       />

@@ -1,3 +1,4 @@
+import { MetaTags } from "@/components/meta-tags"
 import { Header } from "@/components/my-scripts/header"
 import { ScriptsAndFoldersTable } from "@/components/my-scripts/scripts-table"
 import {
@@ -85,6 +86,7 @@ export default function ScriptsFoldersPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <MetaTags />
       <Header />
       <main className="container mx-auto">
         <div className="mb-6 mt-4">

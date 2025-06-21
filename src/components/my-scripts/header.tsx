@@ -17,7 +17,7 @@ export function Header() {
     <header className="border-b border-border bg-background">
       <div className="mx-auto flex h-16 items-center justify-between px-4 sm:container">
         <Link href="/" className="text-xl font-bold">
-          EpicScript
+          epicscript
         </Link>
 
         <div className="flex items-center gap-0 sm:gap-2">

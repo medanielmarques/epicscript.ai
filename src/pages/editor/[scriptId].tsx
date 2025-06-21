@@ -2,6 +2,7 @@ import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { Header } from "@/components/editor/header"
 import { SuggestionMenu } from "@/components/editor/suggestion-menu"
 import { WordCount } from "@/components/editor/word-count"
+import { MetaTags } from "@/components/meta-tags"
 import { Sidebar } from "@/components/sidebar"
 import { Teleprompter } from "@/components/teleprompter/teleprompter"
 import { useAutoSave } from "@/hooks/use-auto-save"
@@ -82,6 +83,7 @@ export default function EditorPage() {
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">
+      <MetaTags />
       <Header
         editor={editor}
         script={script}

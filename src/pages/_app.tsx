@@ -10,8 +10,6 @@ import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { GeistMono } from "geist/font/mono"
 import { type AppProps } from "next/app"
-import Head from "next/head"
-import { useRouter } from "next/router"
 import posthog from "posthog-js"
 import { PostHogProvider } from "posthog-js/react"
 
@@ -26,28 +24,6 @@ if (readyToTrackAnalyticsInProd) {
     api_host: "/ingest",
     ui_host: "https://us.posthog.com",
   })
-}
-
-function getTitle(pathname: string) {
-  let baseTitle = "Epic Script"
-
-  if (pathname.startsWith("/scripts/folder/")) {
-    baseTitle = `${baseTitle} - Folders`
-  }
-
-  if (pathname.startsWith("/editor/")) {
-    baseTitle = `${baseTitle} - Editor`
-  }
-
-  if (process.env.NODE_ENV === "development") {
-    return `${baseTitle} (dev)`
-  }
-
-  if (process.env.NEXT_PUBLIC_VERCEL_ENV === "preview") {
-    return `${baseTitle} (preview)`
-  }
-
-  return baseTitle
 }
 
 interface CustomAppProps extends AppProps {

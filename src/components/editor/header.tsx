@@ -60,6 +60,12 @@ export function Header({
 
   const toggleMobileSidebar = useToggleMobileSidebar()
 
+  function handleUpdateTitle() {
+    if (!script?.id || !title || title === script.title) return
+
+    updateScript({ id: script.id, title })
+  }
+
   return (
     <div
       className={cn(
@@ -75,7 +81,7 @@ export function Header({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              onBlur={() => updateScript({ id: script?.id ?? "", title })}
+              onBlur={() => handleUpdateTitle()}
               placeholder="Document title"
               className="w-full min-w-[100px] max-w-full grow bg-background font-medium text-foreground outline-none"
               readOnly={isReadOnly}

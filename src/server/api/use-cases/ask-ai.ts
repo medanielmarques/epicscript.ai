@@ -86,7 +86,7 @@ export const askAI = async ({
   try {
     const completion = await openai.chat.completions.create({
       messages: [{ role: "user", content: finalPrompt }],
-      model: "gpt-4o-mini-2024-07-18",
+      model: "gpt-4.1-nano-2025-04-14",
       max_tokens: MAX_OUTPUT_TOKENS,
       temperature: 0.7,
       user: userId,

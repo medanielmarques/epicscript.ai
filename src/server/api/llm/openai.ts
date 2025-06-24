@@ -7,6 +7,6 @@ if (!process.env.OPENAI_API_KEY) {
 export const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
   defaultHeaders: {
-    "OpenAI-Beta": "gpt-4o-mini-2024-07-18",
+    "OpenAI-Beta": "gpt-4.1-nano-2025-04-14",
   },
 })

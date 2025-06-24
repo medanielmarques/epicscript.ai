@@ -65,7 +65,7 @@ I wanna make Epic Script the goto app for content creation, working as an assist
 - I'm using @/ to refer to the src folder.
 - I'm using data-testid to test the components.
 - I'm using playwright to run the e2e tests.
-- I'm always using gpt-4o-mini-2024-07-18.
+- I'm always using gpt-4.1-nano-2025-04-14.
 
 # Design
 

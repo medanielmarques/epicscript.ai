@@ -1,4 +1,4 @@
-import { WritingStyle } from "@/types/script"
+import { type WritingStyle } from "@/types/script"
 
 export function generateScriptFromAnswersPrompt({
   questionsAndAnswers,

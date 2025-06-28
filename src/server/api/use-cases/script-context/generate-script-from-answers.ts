@@ -1,5 +1,4 @@
 import { anthropic } from "@/server/api/llm/anthropic-client"
-import { openai } from "@/server/api/llm/openai"
 import { generateScriptFromAnswersPrompt } from "@/server/api/llm/prompts/generate-script-from-answers-prompt"
 import { generateScriptFromAnswersMock } from "@/server/api/mocks/generate-script-from-answers-mock"
 import { db } from "@/server/db"
@@ -47,70 +46,67 @@ export async function generateScriptFromAnswers({
       instructions,
     })
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4.1-nano-2025-04-14",
-      messages: [
-        {
-          role: "system",
-          content: prompt,
-        },
-      ],
-      response_format: { type: "json_object" },
-      temperature: 0.7,
-    })
-
-    const anthropicResponse = await anthropic.messages.create({
+    const response = await anthropic.messages.create({
       model: "claude-4-sonnet-20250514",
-      messages: [{ role: "user", content: prompt }],
-      temperature: 0.5,
-      max_tokens: 1000,
+      messages: [{ role: "user", content: "hello world" }],
+      temperature: 0.7,
+      max_tokens: 5,
     })
 
-    const claudeScript = anthropicResponse?.content?.[0]?.text ?? ""
+    console.log("response", response)
 
-    if (!claudeScript) {
-      throw new Error("Anthropic response was empty")
-    }
+    // Extract text content from Anthropic response
+    const textContent = response.content
+      .filter((block) => block.type === "text")
+      .map((block) => block.text)
+      .join("")
 
-    console.log("claudeScript", claudeScript)
+    console.log("textContent", textContent)
 
-    const content = response.choices[0]?.message?.content
-
-    if (!content) {
+    if (!textContent) {
       throw new TRPCError({
         code: "INTERNAL_SERVER_ERROR",
-        message: "Failed to generate script - No content returned from OpenAI",
+        message:
+          "Failed to generate script - No content returned from Anthropic",
       })
     }
 
     try {
-      const result = JSON.parse(content) as GenerateScriptResponse
+      // Remove markdown code blocks if present
+      const result = textContent
+        .replace(/^```json\s*/, "")
+        .replace(/\s*```$/, "")
+        .trim()
 
-      // Validate the response structure
-      if (
-        !result.summary ||
-        !result.script ||
-        !result.script.title ||
-        !Array.isArray(result.script.paragraphs)
-      ) {
-        console.error("Invalid response structure:", result)
-        throw new TRPCError({
-          code: "INTERNAL_SERVER_ERROR",
-          message: "Failed to generate script - Invalid response structure",
-        })
+      // // Validate the response structure
+      // if (
+      //   !result.summary ||
+      //   !result.script ||
+      //   !result.script.title ||
+      //   !Array.isArray(result.script.paragraphs)
+      // ) {
+      //   console.error("Invalid response structure:", result)
+      //   throw new TRPCError({
+      //     code: "INTERNAL_SERVER_ERROR",
+      //     message: "Failed to generate script - Invalid response structure",
+      //   })
+      // }
+
+      // await db
+      //   .update(scriptContext)
+      //   .set({
+      //     summary: result.summary,
+      //     updatedAt: new Date(),
+      //   })
+      //   .where(eq(scriptContext.scriptId, scriptId))
+
+      return {
+        summary: "hello world",
+        title: "hello world",
+        paragraphs: [result],
       }
-
-      await db
-        .update(scriptContext)
-        .set({
-          summary: result.summary,
-          updatedAt: new Date(),
-        })
-        .where(eq(scriptContext.scriptId, scriptId))
-
-      return result.script
     } catch (parseError) {
-      console.error("Failed to parse OpenAI response:", content)
+      console.error("Failed to parse Anthropic response:", textContent)
       console.error("Parse error:", parseError)
       throw new TRPCError({
         code: "INTERNAL_SERVER_ERROR",

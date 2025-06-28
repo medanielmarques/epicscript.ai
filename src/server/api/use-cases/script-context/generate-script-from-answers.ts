@@ -1,11 +1,8 @@
 import { anthropic } from "@/server/api/llm/anthropic-client"
 import { generateScriptFromAnswersPrompt } from "@/server/api/llm/prompts/generate-script-from-answers-prompt"
 import { generateScriptFromAnswersMock } from "@/server/api/mocks/generate-script-from-answers-mock"
-import { db } from "@/server/db"
-import { scriptContext } from "@/server/db/schema"
 import { type WritingStyle } from "@/types/script"
 import { TRPCError } from "@trpc/server"
-import { eq } from "drizzle-orm"
 
 type GenerateScriptInput = {
   scriptId: string
@@ -48,20 +45,16 @@ export async function generateScriptFromAnswers({
 
     const response = await anthropic.messages.create({
       model: "claude-4-sonnet-20250514",
-      messages: [{ role: "user", content: "hello world" }],
+      messages: [{ role: "user", content: prompt }],
       temperature: 0.7,
-      max_tokens: 5,
+      max_tokens: 700,
     })
-
-    console.log("response", response)
 
     // Extract text content from Anthropic response
     const textContent = response.content
       .filter((block) => block.type === "text")
-      .map((block) => block.text)
+      .map((block) => (block as any).text)
       .join("")
-
-    console.log("textContent", textContent)
 
     if (!textContent) {
       throw new TRPCError({
@@ -72,45 +65,37 @@ export async function generateScriptFromAnswers({
     }
 
     try {
-      // Remove markdown code blocks if present
-      const result = textContent
-        .replace(/^```json\s*/, "")
-        .replace(/\s*```$/, "")
-        .trim()
+      // Extract title and script content
+      const titleMatch = textContent.match(/TITLE:\s*(.+?)(?:\n|---SCRIPT---)/s)
+      const title = titleMatch?.[1]?.trim() || "Generated Script"
 
-      // // Validate the response structure
-      // if (
-      //   !result.summary ||
-      //   !result.script ||
-      //   !result.script.title ||
-      //   !Array.isArray(result.script.paragraphs)
-      // ) {
-      //   console.error("Invalid response structure:", result)
-      //   throw new TRPCError({
-      //     code: "INTERNAL_SERVER_ERROR",
-      //     message: "Failed to generate script - Invalid response structure",
-      //   })
-      // }
+      // Extract script content after ---SCRIPT---
+      const scriptParts = textContent.split("---SCRIPT---")
+      const scriptContent =
+        scriptParts.length > 1 ? scriptParts[1] || "" : textContent
 
-      // await db
-      //   .update(scriptContext)
-      //   .set({
-      //     summary: result.summary,
-      //     updatedAt: new Date(),
-      //   })
-      //   .where(eq(scriptContext.scriptId, scriptId))
+      // Split content by paragraph delimiter
+      const paragraphs = scriptContent
+        .split("---PARAGRAPH---")
+        .map((paragraph) => paragraph.trim())
+        .filter((paragraph) => paragraph.length > 0)
+
+      if (paragraphs.length === 0) {
+        throw new TRPCError({
+          code: "INTERNAL_SERVER_ERROR",
+          message: "Failed to generate script - No paragraphs found",
+        })
+      }
 
       return {
-        summary: "hello world",
-        title: "hello world",
-        paragraphs: [result],
+        paragraphs: paragraphs,
       }
     } catch (parseError) {
       console.error("Failed to parse Anthropic response:", textContent)
       console.error("Parse error:", parseError)
       throw new TRPCError({
         code: "INTERNAL_SERVER_ERROR",
-        message: "Failed to generate script - Invalid JSON response",
+        message: "Failed to generate script - Could not parse response",
       })
     }
   } catch (error) {

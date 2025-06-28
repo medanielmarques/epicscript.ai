@@ -114,21 +114,24 @@ The script should be well-structured, engaging, and ready for recording. Each pa
 
 The script should feel like a continuous, engaging conversation that naturally progresses through your points while maintaining professional quality and exceeding viewer expectations at every turn.
 
-Remember: The title should create expectations that the content can exceed. Don't make promises that won't be fulfilled in the content.
-
 ## OUTPUT FORMAT
 
-Please generate a response in JSON format with the following structure:
-{
-  "summary": "A brief summary of the video's main points and goals",
-  "script": {
-    "title": "An engaging title that creates curiosity but that the content can exceed",
-    "paragraphs": [
-      "First paragraph",
-      "Second paragraph",
-      "etc..."
-    ]
-  }
-}
+Please generate a response formatted like: "---SCRIPT---", then each paragraph separated by "---PARAGRAPH---".
+
+Example format:
+
+---SCRIPT---
+
+First paragraph content here.
+
+---PARAGRAPH---
+
+Second paragraph content here.
+
+---PARAGRAPH---
+
+Third paragraph content here.
+
+Make sure each paragraph represents a natural pause in speech and flows well for video content.
 `
 }

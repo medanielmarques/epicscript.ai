@@ -21,7 +21,6 @@ import {
   ChevronsRight,
   MessageSquare,
   PenLine,
-  Video,
 } from "lucide-react"
 import { useEffect, useState } from "react"
 

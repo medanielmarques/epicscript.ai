@@ -1,5 +1,4 @@
 import { Chat } from "@/components/sidebar/chat"
-import { ProductionNotes } from "@/components/sidebar/production-notes"
 import { ScriptWriter } from "@/components/sidebar/script-writer"
 import { Button } from "@/components/ui/button"
 import {
@@ -27,9 +26,9 @@ import {
 import { useEffect, useState } from "react"
 
 type Tab = {
-  id: "chat" | "script-writer" | "production-notes"
+  id: "chat" | "script-writer"
   name: string
-  mobileName: "Research" | "Writer" | "Notes"
+  mobileName: "Research" | "Writer"
 }
 
 const TABS: Tab[] = [
@@ -42,11 +41,6 @@ const TABS: Tab[] = [
     id: "script-writer",
     name: "Script Writer",
     mobileName: "Writer",
-  },
-  {
-    id: "production-notes",
-    name: "Production Notes",
-    mobileName: "Notes",
   },
 ]
 
@@ -61,7 +55,7 @@ export function Sidebar({
   editor,
   isReadOnly,
 }: SidebarProps) {
-  const initialActiveTab = isReadOnly ? "production-notes" : "chat"
+  const initialActiveTab = isReadOnly ? "chat" : "script-writer"
 
   const [activeTab, setActiveTab] = useState<Tab["id"]>(initialActiveTab)
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(initialCollapsed)
@@ -117,7 +111,7 @@ export function Sidebar({
   }, [script, initialCollapsed])
 
   useEffect(() => {
-    setActiveTab(isReadOnly ? "production-notes" : "chat")
+    setActiveTab(isReadOnly ? "chat" : "script-writer")
   }, [isReadOnly])
 
   return (
@@ -296,8 +290,6 @@ function getSidebarComponent({
   switch (activeTab) {
     case "chat":
       return <Chat editor={editor} />
-    case "production-notes":
-      return <ProductionNotes editor={editor} isReadOnly={isReadOnly} />
     case "script-writer":
       return <ScriptWriter editor={editor} />
   }
@@ -316,11 +308,6 @@ function SidebarIcon({ tab, active = false }: { tab: Tab; active: boolean }) {
     case "script-writer":
       return (
         <PenLine className="size-5" fill={active ? "currentColor" : "none"} />
-      )
-
-    case "production-notes":
-      return (
-        <Video className="size-5" fill={active ? "currentColor" : "none"} />
       )
   }
 }

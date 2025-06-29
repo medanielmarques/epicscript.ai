@@ -207,11 +207,6 @@ export default function HomePage() {
 
             <div className="mx-auto grid w-full place-items-center gap-8 lg:grid-cols-3">
               <Feature
-                title="Production Notes"
-                description="Visual, audio and engagement tips to improve your content"
-              />
-
-              <Feature
                 title="Export"
                 description="Export your scripts in various formats for different platforms"
               />

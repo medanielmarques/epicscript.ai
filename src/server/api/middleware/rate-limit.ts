@@ -54,11 +54,6 @@ const RATE_LIMITS = {
     limit: 30,
     windowInSeconds: 60,
   },
-
-  "production-notes.create": { limit: 30, windowInSeconds: 60 },
-  "production-notes.get": { limit: 30, windowInSeconds: 60 },
-  "production-notes.update": { limit: 30, windowInSeconds: 60 },
-  "production-notes.delete": { limit: 30, windowInSeconds: 60 },
 } as const
 
 export async function checkRateLimit(

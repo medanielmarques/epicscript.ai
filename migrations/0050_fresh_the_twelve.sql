@@ -1,1 +1,1 @@
-DROP TABLE "production_notes";
+DROP TABLE IF EXISTS "production_notes";

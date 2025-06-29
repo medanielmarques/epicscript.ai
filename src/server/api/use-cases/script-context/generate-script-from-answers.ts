@@ -65,16 +65,10 @@ export async function generateScriptFromAnswers({
     }
 
     try {
-      // Extract title and script content
-      const titleMatch = textContent.match(/TITLE:\s*(.+?)(?:\n|---SCRIPT---)/s)
-      const title = titleMatch?.[1]?.trim() || "Generated Script"
-
-      // Extract script content after ---SCRIPT---
       const scriptParts = textContent.split("---SCRIPT---")
       const scriptContent =
-        scriptParts.length > 1 ? scriptParts[1] || "" : textContent
+        scriptParts.length > 1 ? scriptParts[1] ?? "" : textContent
 
-      // Split content by paragraph delimiter
       const paragraphs = scriptContent
         .split("---PARAGRAPH---")
         .map((paragraph) => paragraph.trim())

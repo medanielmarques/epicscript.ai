@@ -18,7 +18,6 @@ const RATE_LIMITS = {
   "scriptContext.update": { limit: 30, windowInSeconds: 60 },
   "scriptContext.getAnswers": { limit: 15, windowInSeconds: 60 },
   "scriptContext.updateQuestionAnswer": { limit: 30, windowInSeconds: 60 },
-  "scriptContext.suggestScriptCategory": { limit: 10, windowInSeconds: 60 },
 
   "folder.create": { limit: 30, windowInSeconds: 60 },
   "folder.getFolderContent": { limit: 30, windowInSeconds: 60 },

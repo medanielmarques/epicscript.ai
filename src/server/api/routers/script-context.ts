@@ -3,7 +3,6 @@ import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
 import { generateScriptFromAnswers } from "@/server/api/use-cases/script-context/generate-script-from-answers"
 import { getAnswers } from "@/server/api/use-cases/script-context/get-answers"
 import { getScriptContext } from "@/server/api/use-cases/script-context/get-script-context"
-import { suggestScriptCategory } from "@/server/api/use-cases/script-context/suggest-script-category"
 import { updateQuestionAnswer } from "@/server/api/use-cases/script-context/update-question-answer"
 import { updateScriptContext } from "@/server/api/use-cases/script-context/update-script-context"
 import { z } from "zod"
@@ -108,12 +107,5 @@ export const scriptContextRouter = createTRPCRouter({
       )
 
       return generateScriptFromAnswers(input)
-    }),
-
-  suggestScriptCategory: protectedProcedure
-    .input(z.object({ scriptId: z.string(), instructions: z.string() }))
-    .mutation(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.user.id, "scriptContext.suggestScriptCategory")
-      return suggestScriptCategory(input)
     }),
 })

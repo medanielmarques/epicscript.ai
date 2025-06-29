@@ -14,23 +14,16 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
 import { getRelativeTime } from "@/lib/get-relative-date"
 import { cn } from "@/lib/utils"
 import { useChatStore } from "@/store/chat"
 import { type Chat, type Message } from "@/types/chat"
 import { api } from "@/utils/api"
-import { Editor } from "@tiptap/react"
+import { type Editor } from "@tiptap/react"
 import {
   ArrowUp,
   Check,
   Copy,
-  FileText,
   GalleryVerticalEnd,
   Loader2,
   Pencil,
@@ -54,7 +47,6 @@ export function Chat({ editor }: { editor: Editor | null }) {
     title: string
   } | null>(null)
   const {
-    chat,
     messages,
     isLoading,
     currentChatId,
@@ -82,7 +74,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
 
   useEffect(() => {
     if (currentChatData) {
-      setChat(currentChatData.chat as Chat)
+      setChat(currentChatData.chat)
       setMessages(currentChatData.messages as Message[])
     }
   }, [currentChatData, setChat, setMessages])
@@ -124,7 +116,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
   const createChatMutation = api.chat.create.useMutation({
     onSuccess: async (chat) => {
       if (!chat) return
-      utils.chat.list.invalidate({ scriptId })
+      void utils.chat.list.invalidate({ scriptId })
       handleChatSelect({
         id: chat.id,
         title: "New Chat",
@@ -134,13 +126,13 @@ export function Chat({ editor }: { editor: Editor | null }) {
 
   const updateChatMutation = api.chat.update.useMutation({
     onSuccess: () => {
-      utils.chat.list.invalidate({ scriptId })
+      void utils.chat.list.invalidate({ scriptId })
     },
   })
 
   const deleteChatMutation = api.chat.delete.useMutation({
     onSuccess: () => {
-      utils.chat.list.invalidate({ scriptId })
+      void utils.chat.list.invalidate({ scriptId })
     },
   })
 
@@ -183,7 +175,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
           setIsLoading(false)
           clearStreamingMessage()
           setPendingMessage("")
-          utils.chat.get.invalidate({ id: currentChatId ?? "" })
+          void utils.chat.get.invalidate({ id: currentChatId ?? "" })
         }
       },
     },
@@ -199,7 +191,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
   const handleKeyDownSendMessage = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault()
-      handleSendMessage()
+      void handleSendMessage()
     }
   }
 
@@ -228,15 +220,12 @@ export function Chat({ editor }: { editor: Editor | null }) {
     chat: { id: string; title: string },
   ) => {
     if (e.key === "Enter") {
-      handleUpdateChat(chat)
+      void handleUpdateChat(chat)
     } else if (e.key === "Escape") {
       setEditingChatId(null)
       setEditingTitle("")
     }
   }
-
-  const shouldShowUserSummary =
-    chat?.userTopicsSummary && chat.userTopicsSummary.length > 0
 
   return (
     <div className="flex h-screen w-full flex-col sm:w-[520px] sm:max-w-[520px]">
@@ -270,7 +259,7 @@ export function Chat({ editor }: { editor: Editor | null }) {
               </div>
 
               <ChatList
-                chats={chats || []}
+                chats={chats ?? []}
                 currentChatId={currentChatId}
                 editingChatId={editingChatId}
                 editingTitle={editingTitle}
@@ -283,39 +272,6 @@ export function Chat({ editor }: { editor: Editor | null }) {
             </div>
           </PopoverContent>
         </Popover>
-
-        {shouldShowUserSummary ? (
-          <Popover>
-            <PopoverTrigger asChild disabled={!shouldShowUserSummary}>
-              <Button variant="ghost" className="gap-2">
-                <FileText className="h-4 w-4" /> Chat summary
-              </Button>
-            </PopoverTrigger>
-
-            <PopoverContent>
-              {shouldShowUserSummary &&
-                chat?.userTopicsSummary.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-            </PopoverContent>
-          </Popover>
-        ) : (
-          <TooltipProvider delayDuration={0}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <div>
-                  <Button variant="ghost" className="gap-2" disabled>
-                    <FileText className="h-4 w-4" /> Chat summary
-                  </Button>
-                </div>
-              </TooltipTrigger>
-
-              <TooltipContent>
-                <p>Chat summary will be available after a few more messages</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        )}
       </div>
 
       {chats?.length === 0 && (
@@ -542,8 +498,8 @@ function DeleteDialog({ chat, onClose, onConfirm }: DeleteDialogProps) {
         <DialogHeader>
           <DialogTitle>Delete Chat</DialogTitle>
           <DialogDescription>
-            Are you sure you want to delete "{chat?.title}"? This action cannot
-            be undone.
+            Are you sure you want to delete {chat?.title}? This action cannot be
+            undone.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>

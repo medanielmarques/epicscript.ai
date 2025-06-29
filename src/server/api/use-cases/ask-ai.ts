@@ -1,4 +1,5 @@
 import { env } from "@/env"
+import { openai } from "@/server/api/llm/openai"
 import { askAIMock } from "@/server/api/mocks/ask-ai-mock"
 import {
   AnalysisType,
@@ -6,13 +7,7 @@ import {
   SimplificationStyle,
 } from "@/server/api/routers/ai"
 import { TRPCError } from "@trpc/server"
-import { OpenAI } from "openai"
 
-const openai = new OpenAI({
-  apiKey: env.OPENAI_API_KEY,
-})
-
-// Constantes para limites de tokens
 const MAX_INPUT_TOKENS = 1000
 const MAX_OUTPUT_TOKENS = 1000
 
@@ -61,7 +56,7 @@ export const askAI = async ({
   analysisType,
   userId,
 }: AskAIParams): Promise<string> => {
-  if (env.NODE_ENV === "development" || Boolean(env.IS_E2E_TEST)) {
+  if (env.NODE_ENV === "development") {
     await new Promise((resolve) => setTimeout(resolve, 2000))
     return askAIMock({ prompt, text, type, style, analysisType, userId })
   }

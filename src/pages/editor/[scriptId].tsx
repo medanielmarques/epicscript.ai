@@ -147,7 +147,7 @@ export default function EditorPage() {
           )}
         </div>
 
-        {!isTeleprompterActive && (
+        {!isTeleprompterActive && !isReadOnly && (
           <Sidebar
             initialCollapsed={Boolean(script?.isSidebarCollapsed)}
             editor={editor}

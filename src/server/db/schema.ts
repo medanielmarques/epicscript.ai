@@ -75,7 +75,7 @@ export const scripts = pgTable("scripts", {
 })
 
 export const rateLimits = pgTable("rate_limits", {
-  id: text("id").primaryKey().$default(nanoid()),
+  id: uuid("id").primaryKey().defaultRandom(),
   userId: text("user_id").notNull(),
   endpoint: text("endpoint").notNull(),
   timestamp: timestamp("timestamp").defaultNow().notNull(),
@@ -84,7 +84,7 @@ export const rateLimits = pgTable("rate_limits", {
 export const scriptContext = pgTable(
   "script_context",
   {
-    id: text("id").primaryKey().$default(nanoid()),
+    id: uuid("id").primaryKey().defaultRandom(),
     scriptId: text("script_id")
       .notNull()
       .references(() => scripts.id, { onDelete: "cascade" }),
@@ -109,7 +109,7 @@ export const scriptContext = pgTable(
 export const scriptContextAnswers = pgTable(
   "script_context_answers",
   {
-    id: text("id").primaryKey().$default(nanoid()),
+    id: uuid("id").primaryKey().defaultRandom(),
     scriptId: text("script_id")
       .notNull()
       .references(() => scripts.id, { onDelete: "cascade" }),
@@ -132,7 +132,7 @@ export const scriptContextAnswers = pgTable(
 )
 
 export const chats = pgTable("chats", {
-  id: text("id").primaryKey().$default(nanoid()),
+  id: uuid("id").primaryKey().defaultRandom(),
   scriptId: text("script_id").notNull(),
   title: text("title").notNull(),
   aiContextSummary: text("ai_context_summary"),
@@ -147,8 +147,8 @@ export const chats = pgTable("chats", {
 })
 
 export const messages = pgTable("messages", {
-  id: text("id").primaryKey().$default(nanoid()),
-  chatId: text("chat_id")
+  id: uuid("id").primaryKey().defaultRandom(),
+  chatId: uuid("chat_id")
     .notNull()
     .references(() => chats.id, { onDelete: "cascade" }),
   role: text("role", { enum: ["user", "assistant"] }).notNull(),

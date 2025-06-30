@@ -372,6 +372,13 @@
       "when": 1751324185046,
       "tag": "0052_mysterious_rick_jones",
       "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "6",
+      "when": 1751326384115,
+      "tag": "0053_alter-tables-ids-from-text-to-uuid",
+      "breakpoints": true
     }
   ]
 }

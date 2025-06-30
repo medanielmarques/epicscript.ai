@@ -117,8 +117,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mb-12 max-w-3xl text-xl font-medium leading-relaxed">
-              Create faster with AI while maintaining full control over your
-              creative process. Save hours in the process.
+              Create faster with AI while still owning your creative process.
+              Save hours of work.
             </p>
 
             <div className="flex flex-col gap-4 sm:flex-row">

@@ -3,7 +3,6 @@ import {
   boolean,
   integer,
   json,
-  pgEnum,
   pgTable,
   text,
   timestamp,
@@ -14,17 +13,6 @@ import { customAlphabet } from "nanoid"
 
 const alphabet = "abcdefghijklmnopqrstuvwxyz"
 const nanoid = (defaultLength = 20) => customAlphabet(alphabet, defaultLength)
-
-export const scriptStatusEnum = pgEnum("script_status", [
-  "draft",
-  "reviewed",
-  "finished",
-  "recorded",
-  "edited",
-  "published",
-])
-
-export const messageRoleEnum = pgEnum("message_role", ["user", "assistant"])
 
 export const users = pgTable("users", {
   id: text("id").primaryKey(),
@@ -74,7 +62,9 @@ export const scripts = pgTable("scripts", {
   userId: text("user_id").notNull(),
   title: text("title"),
   content: json("content"),
-  status: scriptStatusEnum("status").default("draft"),
+  status: text("status", {
+    enum: ["draft", "reviewed", "finished", "recorded", "edited", "published"],
+  }).default("draft"),
   isSidebarCollapsed: boolean("is_sidebar_collapsed").default(false),
   isPublic: boolean("is_public").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -161,7 +151,7 @@ export const messages = pgTable("messages", {
   chatId: text("chat_id")
     .notNull()
     .references(() => chats.id, { onDelete: "cascade" }),
-  role: messageRoleEnum("role").notNull(),
+  role: text("role", { enum: ["user", "assistant"] }).notNull(),
   content: text("content").notNull(),
   context: json("context"), // Optional context like script content, paragraph, etc
   createdAt: timestamp("created_at").defaultNow().notNull(),

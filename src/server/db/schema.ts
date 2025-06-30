@@ -1,3 +1,4 @@
+import { relations } from "drizzle-orm"
 import {
   boolean,
   integer,
@@ -7,6 +8,7 @@ import {
   text,
   timestamp,
   unique,
+  uuid,
 } from "drizzle-orm/pg-core"
 import { customAlphabet } from "nanoid"
 
@@ -167,3 +169,121 @@ export const messages = pgTable("messages", {
     .defaultNow()
     .$onUpdate(() => new Date()),
 })
+
+export const plans = pgTable("plans", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+export const planPeriods = pgTable("plan_periods", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  planId: uuid("plan_id")
+    .references(() => plans.id)
+    .notNull(),
+  period: text("period", { enum: ["monthly", "annual"] }).notNull(),
+  price: integer("price").notNull(),
+  currency: text("currency").notNull().default("usd"),
+  credits: integer("credits").notNull(),
+  discountPercent: integer("discount_percent"), // for yearly plans
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+export const subscriptions = pgTable("subscriptions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id")
+    .references(() => users.id)
+    .notNull(),
+  planPeriodId: uuid("plan_period_id")
+    .references(() => planPeriods.id)
+    .notNull(),
+  renewsAt: timestamp("renews_at").notNull(),
+  status: text("status", {
+    enum: ["trial", "active", "past_due", "canceled"],
+  })
+    .default("active")
+    .notNull(),
+  cancelAtPeriodEnd: boolean("cancel_at_period_end").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+export const creditLedger = pgTable("credit_ledger", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id")
+    .references(() => users.id)
+    .notNull(),
+  delta: integer("delta").notNull(), // + or – credits
+  reason: text("reason", {
+    enum: [
+      "trial_start",
+      "subscription_renewal",
+      "script_generation",
+      "refund",
+      "admin_adjustment",
+    ],
+  }).notNull(),
+  relatedJobId: uuid("related_job_id"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+export const jobs = pgTable("jobs", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id")
+    .references(() => users.id)
+    .notNull(),
+  promptTokens: integer("prompt_tokens"), // Tokens sent to the model
+  completionTokens: integer("completion_tokens"), // Tokens received from the model
+  creditsCharged: integer("credits_charged"), // filled after generation
+  status: text("status", {
+    enum: ["pending", "running", "succeeded", "failed"],
+  })
+    .default("pending")
+    .notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+export const planRelations = relations(plans, ({ many }) => ({
+  periods: many(planPeriods),
+}))
+
+export const planPeriodRelations = relations(planPeriods, ({ one }) => ({
+  plan: one(plans, {
+    fields: [planPeriods.planId],
+    references: [plans.id],
+  }),
+}))
+
+export const subscriptionRelations = relations(subscriptions, ({ one }) => ({
+  planPeriod: one(planPeriods, {
+    fields: [subscriptions.planPeriodId],
+    references: [planPeriods.id],
+  }),
+  user: one(users, {
+    fields: [subscriptions.userId],
+    references: [users.id],
+  }),
+}))
+
+export const ledgerRelations = relations(creditLedger, ({ one }) => ({
+  user: one(users, { fields: [creditLedger.userId], references: [users.id] }),
+}))
+
+export const jobRelations = relations(jobs, ({ one }) => ({
+  user: one(users, { fields: [jobs.userId], references: [users.id] }),
+}))

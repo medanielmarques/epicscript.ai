@@ -3,6 +3,7 @@ import {
   boolean,
   integer,
   json,
+  pgEnum,
   pgTable,
   text,
   timestamp,
@@ -62,9 +63,15 @@ export const scripts = pgTable("scripts", {
   userId: text("user_id").notNull(),
   title: text("title"),
   content: json("content"),
-  status: text("status", {
-    enum: ["draft", "reviewed", "finished", "recorded", "edited", "published"],
-  }).default("draft"),
+  status: pgEnum("script_status", [
+    "draft",
+    "reviewed",
+    "finished",
+    "recorded",
+    "edited",
+  ])("status")
+    .default("draft")
+    .notNull(),
   isSidebarCollapsed: boolean("is_sidebar_collapsed").default(false),
   isPublic: boolean("is_public").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -151,7 +158,7 @@ export const messages = pgTable("messages", {
   chatId: uuid("chat_id")
     .notNull()
     .references(() => chats.id, { onDelete: "cascade" }),
-  role: text("role", { enum: ["user", "assistant"] }).notNull(),
+  role: pgEnum("message_role", ["user", "assistant"])("role").notNull(),
   content: text("content").notNull(),
   context: json("context"), // Optional context like script content, paragraph, etc
   createdAt: timestamp("created_at").defaultNow().notNull(),

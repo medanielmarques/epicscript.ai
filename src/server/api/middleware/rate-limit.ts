@@ -60,7 +60,10 @@ export async function checkRateLimit(
   userId: string,
   endpoint: RateLimitedEndpoint,
 ) {
-  if (env.NODE_ENV === "development" && process.env.VERCEL_ENV === "preview")
+  if (
+    env.NODE_ENV === "development" &&
+    process.env.NEXT_PUBLIC_VERCEL_ENV === "preview"
+  )
     return
 
   const config = RATE_LIMITS[endpoint]

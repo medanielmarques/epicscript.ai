@@ -1,0 +1,2 @@
+CREATE INDEX IF NOT EXISTS "idx_ledger_user_id_created_at" ON "credit_ledger" ("user_id","created_at");--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "idx_jobs_user_id_created_at" ON "jobs" ("user_id","created_at");

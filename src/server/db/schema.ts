@@ -1,6 +1,7 @@
 import { relations } from "drizzle-orm"
 import {
   boolean,
+  index,
   integer,
   json,
   pgEnum,
@@ -214,46 +215,68 @@ export const subscriptions = pgTable("subscriptions", {
     .$onUpdate(() => new Date()),
 })
 
-export const creditLedger = pgTable("credit_ledger", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: text("user_id")
-    .references(() => users.id)
-    .notNull(),
-  delta: integer("delta").notNull(), // + or – credits
-  reason: text("reason", {
-    enum: [
-      "trial_start",
-      "subscription_renewal",
-      "script_generation",
-      "refund",
-      "admin_adjustment",
-    ],
-  }).notNull(),
-  relatedJobId: uuid("related_job_id"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-})
+export const creditLedger = pgTable(
+  "credit_ledger",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .references(() => users.id)
+      .notNull(),
+    delta: integer("delta").notNull(), // + or – credits
+    reason: text("reason", {
+      enum: [
+        "trial_start",
+        "subscription_renewal",
+        "script_generation",
+        "refund",
+        "admin_adjustment",
+      ],
+    }).notNull(),
+    relatedJobId: uuid("related_job_id"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => {
+    return {
+      idxLedgerUserIdCreatedAt: index("idx_ledger_user_id_created_at").on(
+        table.userId,
+        table.createdAt,
+      ),
+    }
+  },
+)
 
-export const jobs = pgTable("jobs", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: text("user_id")
-    .references(() => users.id)
-    .notNull(),
-  promptTokens: integer("prompt_tokens"), // Tokens sent to the model
-  completionTokens: integer("completion_tokens"), // Tokens received from the model
-  creditsCharged: integer("credits_charged"), // filled after generation
-  status: text("status", {
-    enum: ["pending", "running", "succeeded", "failed"],
-  })
-    .default("pending")
-    .notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-})
+export const jobs = pgTable(
+  "jobs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .references(() => users.id)
+      .notNull(),
+    promptTokens: integer("prompt_tokens"), // Tokens sent to the model
+    completionTokens: integer("completion_tokens"), // Tokens received from the model
+    creditsCharged: integer("credits_charged"), // filled after generation
+    status: text("status", {
+      enum: ["pending", "running", "succeeded", "failed"],
+    })
+      .default("pending")
+      .notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => {
+    return {
+      idxJobsUserIdCreatedAt: index("idx_jobs_user_id_created_at").on(
+        table.userId,
+        table.createdAt,
+      ),
+    }
+  },
+)
 
 export const planRelations = relations(plans, ({ many }) => ({
   periods: many(planPeriods),

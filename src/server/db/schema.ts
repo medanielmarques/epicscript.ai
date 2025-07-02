@@ -331,10 +331,7 @@ export const creditLedger = pgTable(
   },
   (table) => {
     return {
-      idxLedgerUserIdCreatedAt: index("idx_ledger_user_id_created_at").on(
-        table.userId,
-        table.createdAt,
-      ),
+      idxLedgerUserId: index("idx_ledger_user_id").on(table.userId),
     }
   },
 )

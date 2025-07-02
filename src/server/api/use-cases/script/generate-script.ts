@@ -1,6 +1,6 @@
 import { anthropic } from "@/server/api/llm/anthropic-client"
 import { db } from "@/server/db"
-import { creditLedger, jobs } from "@/server/db/schema"
+import { creditLedger, jobs, scripts } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
 import { eq, sql } from "drizzle-orm"
 
@@ -30,7 +30,7 @@ export async function generateScript({
     })
   }
 
-  console.log(balance, "balance")
+  console.log("balance -> ", balance)
 
   const [job] = await db
     .insert(jobs)
@@ -48,7 +48,7 @@ export async function generateScript({
     })
   }
 
-  console.log(job, "running job")
+  console.log("running job -> ", job.id)
 
   const script = await anthropic.messages.create({
     model: "claude-4-sonnet-20250514",
@@ -57,7 +57,14 @@ export async function generateScript({
     max_tokens: 1,
   })
 
-  console.log(script, "script")
+  console.log("script -> ", script)
+
+  await db
+    .update(scripts)
+    .set({
+      content: script.content,
+    })
+    .where(eq(scripts.id, scriptId))
 
   await db
     .update(jobs)

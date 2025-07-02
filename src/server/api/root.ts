@@ -1,5 +1,6 @@
 import { aiRouter } from "@/server/api/routers/ai"
 import { chatRouter } from "@/server/api/routers/chat"
+import { creditsRouter } from "@/server/api/routers/credits"
 import { foldersRouter } from "@/server/api/routers/folders"
 import { scriptRouter } from "@/server/api/routers/script"
 import { scriptContextRouter } from "@/server/api/routers/script-context"
@@ -20,6 +21,7 @@ export const appRouter = createTRPCRouter({
   scriptContext: scriptContextRouter,
   folders: foldersRouter,
   chat: chatRouter,
+  credits: creditsRouter,
 })
 
 // export type definition of API

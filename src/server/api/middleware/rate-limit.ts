@@ -55,6 +55,11 @@ const RATE_LIMITS = {
     limit: 30,
     windowInSeconds: 60,
   },
+
+  "credits.listUserCredits": {
+    limit: 10,
+    windowInSeconds: 60,
+  },
 } as const
 
 export async function checkRateLimit(

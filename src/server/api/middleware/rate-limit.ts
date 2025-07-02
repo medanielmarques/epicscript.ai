@@ -18,7 +18,6 @@ const RATE_LIMITS = {
   "scriptContext.update": { limit: 30, windowInSeconds: 60 },
   "scriptContext.getAnswers": { limit: 15, windowInSeconds: 60 },
   "scriptContext.updateQuestionAnswer": { limit: 30, windowInSeconds: 60 },
-  "scriptContext.suggestScriptCategory": { limit: 10, windowInSeconds: 60 },
 
   "folder.create": { limit: 30, windowInSeconds: 60 },
   "folder.getFolderContent": { limit: 30, windowInSeconds: 60 },
@@ -55,19 +54,13 @@ const RATE_LIMITS = {
     limit: 30,
     windowInSeconds: 60,
   },
-
-  "production-notes.create": { limit: 30, windowInSeconds: 60 },
-  "production-notes.get": { limit: 30, windowInSeconds: 60 },
-  "production-notes.update": { limit: 30, windowInSeconds: 60 },
-  "production-notes.delete": { limit: 30, windowInSeconds: 60 },
 } as const
 
 export async function checkRateLimit(
   userId: string,
   endpoint: RateLimitedEndpoint,
 ) {
-  if (Boolean(env.IS_E2E_TEST) || Boolean(env.NODE_ENV === "development"))
-    return
+  if (env.NODE_ENV !== "production") return
 
   const config = RATE_LIMITS[endpoint]
   if (!config) return

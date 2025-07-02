@@ -117,8 +117,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mb-12 max-w-3xl text-xl font-medium leading-relaxed">
-              Create faster with AI while maintaining full control over your
-              creative process. Save hours in the process.
+              Create faster with AI while still owning your creative process.
+              Save hours of work.
             </p>
 
             <div className="flex flex-col gap-4 sm:flex-row">
@@ -206,11 +206,6 @@ export default function HomePage() {
             </h2>
 
             <div className="mx-auto grid w-full place-items-center gap-8 lg:grid-cols-3">
-              <Feature
-                title="Production Notes"
-                description="Visual, audio and engagement tips to improve your content"
-              />
-
               <Feature
                 title="Export"
                 description="Export your scripts in various formats for different platforms"

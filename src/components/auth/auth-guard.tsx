@@ -15,8 +15,6 @@ export function AuthGuard({ children }: AuthGuardProps) {
   const router = useRouter()
 
   useEffect(() => {
-    if (Boolean(env.NEXT_PUBLIC_IS_E2E_TEST)) return
-
     const checkAuth = async () => {
       const {
         data: { session },

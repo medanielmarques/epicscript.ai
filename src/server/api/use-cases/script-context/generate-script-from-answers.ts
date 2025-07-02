@@ -1,11 +1,8 @@
-import { openai } from "@/server/api/llm/openai"
+import { anthropic } from "@/server/api/llm/anthropic-client"
 import { generateScriptFromAnswersPrompt } from "@/server/api/llm/prompts/generate-script-from-answers-prompt"
 import { generateScriptFromAnswersMock } from "@/server/api/mocks/generate-script-from-answers-mock"
-import { db } from "@/server/db"
-import { scriptContext } from "@/server/db/schema"
-import { WritingStyle } from "@/types/script"
+import { type WritingStyle } from "@/types/script"
 import { TRPCError } from "@trpc/server"
-import { eq } from "drizzle-orm"
 
 type GenerateScriptInput = {
   scriptId: string
@@ -28,16 +25,16 @@ export async function generateScriptFromAnswers({
   writingStyle,
   instructions,
 }: GenerateScriptInput) {
-  if (process.env.NODE_ENV === "development") {
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+  // if (process.env.NODE_ENV === "development") {
+  //   await new Promise((resolve) => setTimeout(resolve, 1000))
 
-    await db
-      .update(scriptContext)
-      .set({ summary: generateScriptFromAnswersMock.summary })
-      .where(eq(scriptContext.scriptId, scriptId))
+  //   await db
+  //     .update(scriptContext)
+  //     .set({ summary: generateScriptFromAnswersMock.summary })
+  //     .where(eq(scriptContext.scriptId, scriptId))
 
-    return generateScriptFromAnswersMock.script
-  }
+  //   return generateScriptFromAnswersMock.script
+  // }
 
   try {
     const prompt = generateScriptFromAnswersPrompt({
@@ -46,59 +43,53 @@ export async function generateScriptFromAnswers({
       instructions,
     })
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4.1-nano-2025-04-14",
-      messages: [
-        {
-          role: "system",
-          content: prompt,
-        },
-      ],
-      response_format: { type: "json_object" },
+    const response = await anthropic.messages.create({
+      model: "claude-4-sonnet-20250514",
+      messages: [{ role: "user", content: prompt }],
       temperature: 0.7,
+      max_tokens: 700,
     })
 
-    const content = response.choices[0]?.message?.content
+    // Extract text content from Anthropic response
+    const textContent = response.content
+      .filter((block) => block.type === "text")
+      .map((block) => (block as any).text)
+      .join("")
 
-    if (!content) {
+    if (!textContent) {
       throw new TRPCError({
         code: "INTERNAL_SERVER_ERROR",
-        message: "Failed to generate script - No content returned from OpenAI",
+        message:
+          "Failed to generate script - No content returned from Anthropic",
       })
     }
 
     try {
-      const result = JSON.parse(content) as GenerateScriptResponse
+      const scriptParts = textContent.split("---SCRIPT---")
+      const scriptContent =
+        scriptParts.length > 1 ? scriptParts[1] ?? "" : textContent
 
-      // Validate the response structure
-      if (
-        !result.summary ||
-        !result.script ||
-        !result.script.title ||
-        !Array.isArray(result.script.paragraphs)
-      ) {
-        console.error("Invalid response structure:", result)
+      const paragraphs = scriptContent
+        .split("---PARAGRAPH---")
+        .map((paragraph) => paragraph.trim())
+        .filter((paragraph) => paragraph.length > 0)
+
+      if (paragraphs.length === 0) {
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
-          message: "Failed to generate script - Invalid response structure",
+          message: "Failed to generate script - No paragraphs found",
         })
       }
 
-      await db
-        .update(scriptContext)
-        .set({
-          summary: result.summary,
-          updatedAt: new Date(),
-        })
-        .where(eq(scriptContext.scriptId, scriptId))
-
-      return result.script
+      return {
+        paragraphs: paragraphs,
+      }
     } catch (parseError) {
-      console.error("Failed to parse OpenAI response:", content)
+      console.error("Failed to parse Anthropic response:", textContent)
       console.error("Parse error:", parseError)
       throw new TRPCError({
         code: "INTERNAL_SERVER_ERROR",
-        message: "Failed to generate script - Invalid JSON response",
+        message: "Failed to generate script - Could not parse response",
       })
     }
   } catch (error) {

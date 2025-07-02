@@ -14,10 +14,9 @@ import posthog from "posthog-js"
 import { PostHogProvider } from "posthog-js/react"
 
 const isProduction = process.env.NODE_ENV === "production"
-const isE2ETest = Boolean(process.env.NEXT_PUBLIC_IS_E2E_TEST)
 
 const readyToTrackAnalyticsInProd =
-  isProduction && !isE2ETest && typeof window !== "undefined"
+  isProduction && typeof window !== "undefined"
 
 if (readyToTrackAnalyticsInProd) {
   posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {

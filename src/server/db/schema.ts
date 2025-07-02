@@ -59,6 +59,17 @@ export const scriptFolders = pgTable(
   },
 )
 
+export const scriptFoldersRelations = relations(scriptFolders, ({ one }) => ({
+  script: one(scripts, {
+    fields: [scriptFolders.scriptId],
+    references: [scripts.id],
+  }),
+  folder: one(folders, {
+    fields: [scriptFolders.folderId],
+    references: [folders.id],
+  }),
+}))
+
 export const scripts = pgTable("scripts", {
   id: text("id").primaryKey().$default(nanoid(12)),
   userId: text("user_id").notNull(),
@@ -139,6 +150,13 @@ export const scriptContextAnswers = pgTable(
   },
 )
 
+export const scriptContextRelations = relations(scriptContext, ({ one }) => ({
+  script: one(scripts, {
+    fields: [scriptContext.scriptId],
+    references: [scripts.id],
+  }),
+}))
+
 export const chats = pgTable("chats", {
   id: uuid("id").primaryKey().defaultRandom(),
   scriptId: text("script_id").notNull(),
@@ -168,6 +186,13 @@ export const messages = pgTable("messages", {
     .$onUpdate(() => new Date()),
 })
 
+export const messageRelations = relations(messages, ({ one }) => ({
+  chat: one(chats, {
+    fields: [messages.chatId],
+    references: [chats.id],
+  }),
+}))
+
 export const plans = pgTable("plans", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),
@@ -177,6 +202,10 @@ export const plans = pgTable("plans", {
     .defaultNow()
     .$onUpdate(() => new Date()),
 })
+
+export const planRelations = relations(plans, ({ many }) => ({
+  periods: many(planPeriods),
+}))
 
 export const planPeriods = pgTable("plan_periods", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -193,6 +222,14 @@ export const planPeriods = pgTable("plan_periods", {
     .defaultNow()
     .$onUpdate(() => new Date()),
 })
+
+export const planPeriodRelations = relations(planPeriods, ({ one, many }) => ({
+  plan: one(plans, {
+    fields: [planPeriods.planId],
+    references: [plans.id],
+  }),
+  subscriptions: many(subscriptions),
+}))
 
 export const subscriptions = pgTable("subscriptions", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -215,6 +252,17 @@ export const subscriptions = pgTable("subscriptions", {
     .$onUpdate(() => new Date()),
 })
 
+export const subscriptionRelations = relations(subscriptions, ({ one }) => ({
+  planPeriod: one(planPeriods, {
+    fields: [subscriptions.planPeriodId],
+    references: [planPeriods.id],
+  }),
+  user: one(users, {
+    fields: [subscriptions.userId],
+    references: [users.id],
+  }),
+}))
+
 export const creditLedger = pgTable(
   "credit_ledger",
   {
@@ -232,7 +280,7 @@ export const creditLedger = pgTable(
         "admin_adjustment",
       ],
     }).notNull(),
-    relatedJobId: uuid("related_job_id"),
+    relatedJobId: uuid("related_job_id").references(() => jobs.id),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")
       .defaultNow()
@@ -247,6 +295,14 @@ export const creditLedger = pgTable(
     }
   },
 )
+
+export const creditLedgerRelations = relations(creditLedger, ({ one }) => ({
+  user: one(users, { fields: [creditLedger.userId], references: [users.id] }),
+  relatedJob: one(jobs, {
+    fields: [creditLedger.relatedJobId],
+    references: [jobs.id],
+  }),
+}))
 
 export const jobs = pgTable(
   "jobs",
@@ -278,32 +334,10 @@ export const jobs = pgTable(
   },
 )
 
-export const planRelations = relations(plans, ({ many }) => ({
-  periods: many(planPeriods),
-}))
-
-export const planPeriodRelations = relations(planPeriods, ({ one }) => ({
-  plan: one(plans, {
-    fields: [planPeriods.planId],
-    references: [plans.id],
-  }),
-}))
-
-export const subscriptionRelations = relations(subscriptions, ({ one }) => ({
-  planPeriod: one(planPeriods, {
-    fields: [subscriptions.planPeriodId],
-    references: [planPeriods.id],
-  }),
-  user: one(users, {
-    fields: [subscriptions.userId],
-    references: [users.id],
-  }),
-}))
-
-export const ledgerRelations = relations(creditLedger, ({ one }) => ({
-  user: one(users, { fields: [creditLedger.userId], references: [users.id] }),
-}))
-
 export const jobRelations = relations(jobs, ({ one }) => ({
   user: one(users, { fields: [jobs.userId], references: [users.id] }),
+  creditLedger: one(creditLedger, {
+    fields: [jobs.id],
+    references: [creditLedger.relatedJobId],
+  }),
 }))

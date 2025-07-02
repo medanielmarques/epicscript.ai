@@ -25,10 +25,12 @@ export const scriptRouter = createTRPCRouter({
     }),
 
   // Generate a script with AI
-  generate: protectedProcedure.mutation(async ({ ctx }) => {
-    await checkRateLimit(ctx.user.id, "script.generate")
-    return generateScript({ userId: ctx.user.id })
-  }),
+  generate: protectedProcedure
+    .input(z.object({ scriptId: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      await checkRateLimit(ctx.user.id, "script.generate")
+      return generateScript({ ...input, userId: ctx.user.id })
+    }),
 
   update: protectedProcedure
     .input(

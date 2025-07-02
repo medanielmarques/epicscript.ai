@@ -27,16 +27,24 @@ export const users = pgTable("users", {
     .$onUpdate(() => new Date()),
 })
 
-export const folders = pgTable("folders", {
-  id: text("id").primaryKey().$default(nanoid(12)),
-  userId: text("user_id").notNull(),
-  name: text("name").notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-  deletedAt: timestamp("deleted_at"),
-})
+export const folders = pgTable(
+  "folders",
+  {
+    id: text("id").primaryKey().$default(nanoid(12)),
+    userId: text("user_id").notNull(),
+    name: text("name").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+    deletedAt: timestamp("deleted_at"),
+  },
+  (table) => {
+    return {
+      idxFolderUserId: index("idx_folder_user_id").on(table.userId),
+    }
+  },
+)
 
 export const scriptFolders = pgTable(
   "script_folders",
@@ -55,6 +63,11 @@ export const scriptFolders = pgTable(
   (table) => {
     return {
       pk: unique().on(table.scriptId, table.folderId),
+      idxScriptFolderUserId: index("idx_script_folder_user_id").on(
+        table.scriptId,
+        table.folderId,
+        table.userId,
+      ),
     }
   },
 )
@@ -70,35 +83,57 @@ export const scriptFoldersRelations = relations(scriptFolders, ({ one }) => ({
   }),
 }))
 
-export const scripts = pgTable("scripts", {
-  id: text("id").primaryKey().$default(nanoid(12)),
-  userId: text("user_id").notNull(),
-  title: text("title"),
-  content: json("content"),
-  status: pgEnum("script_status", [
-    "draft",
-    "reviewed",
-    "finished",
-    "recorded",
-    "edited",
-  ])("status")
-    .default("draft")
-    .notNull(),
-  isSidebarCollapsed: boolean("is_sidebar_collapsed").default(false),
-  isPublic: boolean("is_public").default(false).notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-  deletedAt: timestamp("deleted_at"),
-})
+export const scripts = pgTable(
+  "scripts",
+  {
+    id: text("id").primaryKey().$default(nanoid(12)),
+    userId: text("user_id").notNull(),
+    title: text("title"),
+    content: json("content"),
+    status: pgEnum("script_status", [
+      "draft",
+      "reviewed",
+      "finished",
+      "recorded",
+      "edited",
+    ])("status")
+      .default("draft")
+      .notNull(),
+    isSidebarCollapsed: boolean("is_sidebar_collapsed").default(false),
+    isPublic: boolean("is_public").default(false).notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+    deletedAt: timestamp("deleted_at"),
+  },
+  (table) => {
+    return {
+      idxScriptUserId: index("idx_script_user_id").on(table.userId),
+      idxScriptUserIdStatus: index("idx_script_user_id_status").on(
+        table.userId,
+        table.status,
+      ),
+    }
+  },
+)
 
-export const rateLimits = pgTable("rate_limits", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: text("user_id").notNull(),
-  endpoint: text("endpoint").notNull(),
-  timestamp: timestamp("timestamp").defaultNow().notNull(),
-})
+export const rateLimits = pgTable(
+  "rate_limits",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id").notNull(),
+    endpoint: text("endpoint").notNull(),
+    timestamp: timestamp("timestamp").defaultNow().notNull(),
+  },
+  (table) => {
+    return {
+      idxRateLimitUserIdEndpointTimestamp: index(
+        "idx_rate_limit_user_id_endpoint_timestamp",
+      ).on(table.userId, table.endpoint, table.timestamp),
+    }
+  },
+)
 
 export const scriptContext = pgTable(
   "script_context",
@@ -157,20 +192,28 @@ export const scriptContextRelations = relations(scriptContext, ({ one }) => ({
   }),
 }))
 
-export const chats = pgTable("chats", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  scriptId: text("script_id").notNull(),
-  title: text("title").notNull(),
-  aiContextSummary: text("ai_context_summary"),
-  userTopicsSummary: json("user_topics_summary"),
-  messagesSinceLastSummary: integer("messages_since_last_summary")
-    .default(0)
-    .notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-})
+export const chats = pgTable(
+  "chats",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    scriptId: text("script_id").notNull(),
+    title: text("title").notNull(),
+    aiContextSummary: text("ai_context_summary"),
+    userTopicsSummary: json("user_topics_summary"),
+    messagesSinceLastSummary: integer("messages_since_last_summary")
+      .default(0)
+      .notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => {
+    return {
+      idxChatScriptId: index("idx_chat_script_id").on(table.scriptId),
+    }
+  },
+)
 
 export const messages = pgTable("messages", {
   id: uuid("id").primaryKey().defaultRandom(),

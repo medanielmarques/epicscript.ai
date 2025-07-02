@@ -6,8 +6,6 @@
  * TL;DR - This is where all the tRPC server stuff is created and plugged in. The pieces you will
  * need to use are documented accordingly near the end.
  */
-import { env } from "@/env"
-import { db } from "@/server/db"
 import { getUserFromContext } from "@/utils/serverUser"
 import * as Sentry from "@sentry/nextjs"
 import { type User } from "@supabase/supabase-js"
@@ -25,7 +23,6 @@ import { ZodError } from "zod"
  */
 
 export type Context = {
-  db: typeof db
   user: User | undefined
 }
 
@@ -41,9 +38,11 @@ type CreateContextOptions = Record<string, never>
  *
  * @see https://create.t3.gg/en/usage/trpc#-serverapitrpcts
  */
-const createInnerTRPCContext = (_opts: CreateContextOptions, user?: User) => {
+const createInnerTRPCContext = (
+  _opts: CreateContextOptions,
+  user: User | null,
+) => {
   return {
-    db,
     user,
   }
 }

@@ -1,6 +1,7 @@
 import { relations } from "drizzle-orm"
 import {
   boolean,
+  index,
   integer,
   json,
   pgEnum,
@@ -26,16 +27,24 @@ export const users = pgTable("users", {
     .$onUpdate(() => new Date()),
 })
 
-export const folders = pgTable("folders", {
-  id: text("id").primaryKey().$default(nanoid(12)),
-  userId: text("user_id").notNull(),
-  name: text("name").notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-  deletedAt: timestamp("deleted_at"),
-})
+export const folders = pgTable(
+  "folders",
+  {
+    id: text("id").primaryKey().$default(nanoid(12)),
+    userId: text("user_id").notNull(),
+    name: text("name").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+    deletedAt: timestamp("deleted_at"),
+  },
+  (table) => {
+    return {
+      idxFolderUserId: index("idx_folder_user_id").on(table.userId),
+    }
+  },
+)
 
 export const scriptFolders = pgTable(
   "script_folders",
@@ -54,39 +63,77 @@ export const scriptFolders = pgTable(
   (table) => {
     return {
       pk: unique().on(table.scriptId, table.folderId),
+      idxScriptFolderUserId: index("idx_script_folder_user_id").on(
+        table.scriptId,
+        table.folderId,
+        table.userId,
+      ),
     }
   },
 )
 
-export const scripts = pgTable("scripts", {
-  id: text("id").primaryKey().$default(nanoid(12)),
-  userId: text("user_id").notNull(),
-  title: text("title"),
-  content: json("content"),
-  status: pgEnum("script_status", [
-    "draft",
-    "reviewed",
-    "finished",
-    "recorded",
-    "edited",
-  ])("status")
-    .default("draft")
-    .notNull(),
-  isSidebarCollapsed: boolean("is_sidebar_collapsed").default(false),
-  isPublic: boolean("is_public").default(false).notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-  deletedAt: timestamp("deleted_at"),
-})
+export const scriptFoldersRelations = relations(scriptFolders, ({ one }) => ({
+  script: one(scripts, {
+    fields: [scriptFolders.scriptId],
+    references: [scripts.id],
+  }),
+  folder: one(folders, {
+    fields: [scriptFolders.folderId],
+    references: [folders.id],
+  }),
+}))
 
-export const rateLimits = pgTable("rate_limits", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: text("user_id").notNull(),
-  endpoint: text("endpoint").notNull(),
-  timestamp: timestamp("timestamp").defaultNow().notNull(),
-})
+export const scripts = pgTable(
+  "scripts",
+  {
+    id: text("id").primaryKey().$default(nanoid(12)),
+    userId: text("user_id").notNull(),
+    title: text("title"),
+    content: json("content"),
+    status: pgEnum("script_status", [
+      "draft",
+      "reviewed",
+      "finished",
+      "recorded",
+      "edited",
+    ])("status")
+      .default("draft")
+      .notNull(),
+    isSidebarCollapsed: boolean("is_sidebar_collapsed").default(false),
+    isPublic: boolean("is_public").default(false).notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+    deletedAt: timestamp("deleted_at"),
+  },
+  (table) => {
+    return {
+      idxScriptUserId: index("idx_script_user_id").on(table.userId),
+      idxScriptUserIdStatus: index("idx_script_user_id_status").on(
+        table.userId,
+        table.status,
+      ),
+    }
+  },
+)
+
+export const rateLimits = pgTable(
+  "rate_limits",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id").notNull(),
+    endpoint: text("endpoint").notNull(),
+    timestamp: timestamp("timestamp").defaultNow().notNull(),
+  },
+  (table) => {
+    return {
+      idxRateLimitUserIdEndpointTimestamp: index(
+        "idx_rate_limit_user_id_endpoint_timestamp",
+      ).on(table.userId, table.endpoint, table.timestamp),
+    }
+  },
+)
 
 export const scriptContext = pgTable(
   "script_context",
@@ -138,20 +185,35 @@ export const scriptContextAnswers = pgTable(
   },
 )
 
-export const chats = pgTable("chats", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  scriptId: text("script_id").notNull(),
-  title: text("title").notNull(),
-  aiContextSummary: text("ai_context_summary"),
-  userTopicsSummary: json("user_topics_summary"),
-  messagesSinceLastSummary: integer("messages_since_last_summary")
-    .default(0)
-    .notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-})
+export const scriptContextRelations = relations(scriptContext, ({ one }) => ({
+  script: one(scripts, {
+    fields: [scriptContext.scriptId],
+    references: [scripts.id],
+  }),
+}))
+
+export const chats = pgTable(
+  "chats",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    scriptId: text("script_id").notNull(),
+    title: text("title").notNull(),
+    aiContextSummary: text("ai_context_summary"),
+    userTopicsSummary: json("user_topics_summary"),
+    messagesSinceLastSummary: integer("messages_since_last_summary")
+      .default(0)
+      .notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => {
+    return {
+      idxChatScriptId: index("idx_chat_script_id").on(table.scriptId),
+    }
+  },
+)
 
 export const messages = pgTable("messages", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -167,6 +229,13 @@ export const messages = pgTable("messages", {
     .$onUpdate(() => new Date()),
 })
 
+export const messageRelations = relations(messages, ({ one }) => ({
+  chat: one(chats, {
+    fields: [messages.chatId],
+    references: [chats.id],
+  }),
+}))
+
 export const plans = pgTable("plans", {
   id: uuid("id").primaryKey().defaultRandom(),
   name: text("name").notNull(),
@@ -176,6 +245,10 @@ export const plans = pgTable("plans", {
     .defaultNow()
     .$onUpdate(() => new Date()),
 })
+
+export const planRelations = relations(plans, ({ many }) => ({
+  periods: many(planPeriods),
+}))
 
 export const planPeriods = pgTable("plan_periods", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -192,6 +265,14 @@ export const planPeriods = pgTable("plan_periods", {
     .defaultNow()
     .$onUpdate(() => new Date()),
 })
+
+export const planPeriodRelations = relations(planPeriods, ({ one, many }) => ({
+  plan: one(plans, {
+    fields: [planPeriods.planId],
+    references: [plans.id],
+  }),
+  subscriptions: many(subscriptions),
+}))
 
 export const subscriptions = pgTable("subscriptions", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -214,58 +295,6 @@ export const subscriptions = pgTable("subscriptions", {
     .$onUpdate(() => new Date()),
 })
 
-export const creditLedger = pgTable("credit_ledger", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: text("user_id")
-    .references(() => users.id)
-    .notNull(),
-  delta: integer("delta").notNull(), // + or – credits
-  reason: text("reason", {
-    enum: [
-      "trial_start",
-      "subscription_renewal",
-      "script_generation",
-      "refund",
-      "admin_adjustment",
-    ],
-  }).notNull(),
-  relatedJobId: uuid("related_job_id"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-})
-
-export const jobs = pgTable("jobs", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  userId: text("user_id")
-    .references(() => users.id)
-    .notNull(),
-  promptTokens: integer("prompt_tokens"), // Tokens sent to the model
-  completionTokens: integer("completion_tokens"), // Tokens received from the model
-  creditsCharged: integer("credits_charged"), // filled after generation
-  status: text("status", {
-    enum: ["pending", "running", "succeeded", "failed"],
-  })
-    .default("pending")
-    .notNull(),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => new Date()),
-})
-
-export const planRelations = relations(plans, ({ many }) => ({
-  periods: many(planPeriods),
-}))
-
-export const planPeriodRelations = relations(planPeriods, ({ one }) => ({
-  plan: one(plans, {
-    fields: [planPeriods.planId],
-    references: [plans.id],
-  }),
-}))
-
 export const subscriptionRelations = relations(subscriptions, ({ one }) => ({
   planPeriod: one(planPeriods, {
     fields: [subscriptions.planPeriodId],
@@ -277,10 +306,78 @@ export const subscriptionRelations = relations(subscriptions, ({ one }) => ({
   }),
 }))
 
-export const ledgerRelations = relations(creditLedger, ({ one }) => ({
+export const creditLedger = pgTable(
+  "credit_ledger",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .references(() => users.id)
+      .notNull(),
+    delta: integer("delta").notNull(), // + or – credits
+    reason: text("reason", {
+      enum: [
+        "trial_start",
+        "subscription_renewal",
+        "script_generation",
+        "refund",
+        "admin_adjustment",
+      ],
+    }).notNull(),
+    relatedJobId: uuid("related_job_id").references(() => jobs.id),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => {
+    return {
+      idxLedgerUserId: index("idx_ledger_user_id").on(table.userId),
+    }
+  },
+)
+
+export const creditLedgerRelations = relations(creditLedger, ({ one }) => ({
   user: one(users, { fields: [creditLedger.userId], references: [users.id] }),
+  relatedJob: one(jobs, {
+    fields: [creditLedger.relatedJobId],
+    references: [jobs.id],
+  }),
 }))
+
+export const jobs = pgTable(
+  "jobs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .references(() => users.id)
+      .notNull(),
+    promptTokens: integer("prompt_tokens"), // Tokens sent to the model
+    completionTokens: integer("completion_tokens"), // Tokens received from the model
+    creditsCharged: integer("credits_charged"), // filled after generation
+    status: text("status", {
+      enum: ["pending", "running", "succeeded", "failed"],
+    })
+      .default("pending")
+      .notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+      .defaultNow()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => {
+    return {
+      idxJobsUserIdCreatedAt: index("idx_jobs_user_id_created_at").on(
+        table.userId,
+        table.createdAt,
+      ),
+    }
+  },
+)
 
 export const jobRelations = relations(jobs, ({ one }) => ({
   user: one(users, { fields: [jobs.userId], references: [users.id] }),
+  creditLedger: one(creditLedger, {
+    fields: [jobs.id],
+    references: [creditLedger.relatedJobId],
+  }),
 }))

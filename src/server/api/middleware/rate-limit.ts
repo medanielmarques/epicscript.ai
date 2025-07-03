@@ -8,6 +8,7 @@ type RateLimitedEndpoint = keyof typeof RATE_LIMITS
 
 const RATE_LIMITS = {
   "script.create": { limit: 10, windowInSeconds: 60 },
+  "script.generate": { limit: 1, windowInSeconds: 60 },
   "script.get": { limit: 10, windowInSeconds: 60 },
   "script.update": { limit: 30, windowInSeconds: 60 },
   "script.delete": { limit: 30, windowInSeconds: 60 },
@@ -54,13 +55,20 @@ const RATE_LIMITS = {
     limit: 30,
     windowInSeconds: 60,
   },
+
+  "credits.listUserCredits": {
+    limit: 10,
+    windowInSeconds: 60,
+  },
 } as const
 
 export async function checkRateLimit(
   userId: string,
   endpoint: RateLimitedEndpoint,
 ) {
-  if (env.NODE_ENV !== "production") return
+  if (env.NODE_ENV !== "development" && process.env.VERCEL_ENV === "preview") {
+    return
+  }
 
   const config = RATE_LIMITS[endpoint]
   if (!config) return

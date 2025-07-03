@@ -7,11 +7,13 @@ import {
 import { changeScriptParentFolder } from "@/server/api/use-cases/script/change-script-parent-folder"
 import { createScript } from "@/server/api/use-cases/script/create-script"
 import { deleteScript } from "@/server/api/use-cases/script/delete-script"
+import { generateScript } from "@/server/api/use-cases/script/generate-script"
 import { getScript } from "@/server/api/use-cases/script/get-script"
 import { updateScript } from "@/server/api/use-cases/script/update-script"
 import { z } from "zod"
 
 export const scriptRouter = createTRPCRouter({
+  // Create a script line in the DB
   create: protectedProcedure
     .input(z.object({ title: z.string().optional(), folderId: z.string() }))
     .mutation(async ({ input, ctx }) => {
@@ -20,6 +22,14 @@ export const scriptRouter = createTRPCRouter({
         userId: ctx.user.id,
         ...input,
       })
+    }),
+
+  // Generate a script with AI
+  generate: protectedProcedure
+    .input(z.object({ scriptId: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      await checkRateLimit(ctx.user.id, "script.generate")
+      return generateScript({ ...input, userId: ctx.user.id })
     }),
 
   update: protectedProcedure

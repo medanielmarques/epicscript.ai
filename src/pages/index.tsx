@@ -4,6 +4,7 @@ import { MetaTags } from "@/components/meta-tags"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
+import { PricingCard } from "@/pages/pricing"
 import { Clapperboard } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Noto_Sans_Mono } from "next/font/google"
@@ -16,7 +17,7 @@ const notoSans = Noto_Sans_Mono({
   variable: "--font-noto-sans",
 })
 
-function useTypewriter(text: string, speed: number = 150) {
+function useTypewriter(text: string, speed = 150) {
   const [displayText, setDisplayText] = useState("")
   const [isComplete, setIsComplete] = useState(false)
 
@@ -217,6 +218,8 @@ export default function HomePage() {
               />
             </div>
           </section>
+
+          <PricingCard />
 
           {/* Testimonials Section will go here */}
 

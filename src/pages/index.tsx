@@ -247,6 +247,30 @@ export default function HomePage() {
               </Link>
             </Button>
 
+            <div className="flex flex-col items-center gap-3">
+              <h3 className="text-sm font-semibold text-foreground">Legal</h3>
+              <div className="flex flex-col items-center gap-2">
+                <Link
+                  href="/privacy-policy"
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Privacy Policy
+                </Link>
+                <Link
+                  href="/terms-and-conditions"
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Terms of Service
+                </Link>
+                <Link
+                  href="/refund-policy"
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Refund Policy
+                </Link>
+              </div>
+            </div>
+
             <div className="text-center text-sm text-muted-foreground">
               © {new Date().getFullYear()} Epic Script. All rights reserved.
             </div>

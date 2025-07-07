@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 export default function TermsAndConditions() {
   return (
     <div className="prose prose-lg mx-auto px-4 py-8">
@@ -7,9 +9,20 @@ export default function TermsAndConditions() {
       </p>
 
       <p>
-        Welcome to Epic Script! These Terms of Service (“Terms”) govern your
-        access to and use of the Epic Script website and all related services
-        (“Service”). By using the Service in any way, you agree to these Terms.
+        These Terms of Service (the “Terms”), in conjunction with our{" "}
+        <Link href="/privacy-policy">Privacy Policy</Link>, constitute the
+        entire Agreement between Daniel Marques (Sole Proprietor Business)
+        (“EpicScript”, “we”, “us”, or “our”) and you (“you”, “your” or the
+        “User”). These Terms govern your use of the epicscript.ai website, the
+        EpicScript web application, and the EpicScript services (collectively,
+        the “Service”). By using the Service, you acknowledge that you have read
+        and agreed to these Terms, so please read them carefully. We may update
+        these Terms from time to time. Unless otherwise required by law, we will
+        notify you before making such changes and give you an opportunity to
+        review them before they go into effect. Once any updated Terms are in
+        effect, you will be bound by them if you continue to use the Service. If
+        you do not agree to our updated Terms, you can delete your account at
+        any time.
       </p>
 
       <h2>1. Eligibility</h2>

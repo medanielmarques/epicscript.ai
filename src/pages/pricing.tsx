@@ -221,6 +221,7 @@ export default function Pricing() {
                     <strong>8-10 scripts</strong> per month
                   </span>
                 </li>
+
                 <li className="flex items-center space-x-3">
                   <svg
                     className="h-5 w-5 flex-shrink-0 text-primary"
@@ -234,8 +235,9 @@ export default function Pricing() {
                       clipRule="evenodd"
                     ></path>
                   </svg>
-                  <span>Everything in Shorts</span>
+                  <span>AI-powered script generation</span>
                 </li>
+
                 <li className="flex items-center space-x-3">
                   <svg
                     className="h-5 w-5 flex-shrink-0 text-primary"
@@ -249,8 +251,9 @@ export default function Pricing() {
                       clipRule="evenodd"
                     ></path>
                   </svg>
-                  <span>Team collaboration</span>
+                  <span>Research assistant</span>
                 </li>
+
                 <li className="flex items-center space-x-3">
                   <svg
                     className="h-5 w-5 flex-shrink-0 text-primary"
@@ -264,7 +267,7 @@ export default function Pricing() {
                       clipRule="evenodd"
                     ></path>
                   </svg>
-                  <span>Priority support</span>
+                  <span>Export in multiple formats</span>
                 </li>
               </ul>
               <Button className="w-full">Get started</Button>
@@ -318,8 +321,9 @@ export default function Pricing() {
                       clipRule="evenodd"
                     ></path>
                   </svg>
-                  <span>Everything in Draft</span>
+                  <span>AI-powered script generation</span>
                 </li>
+
                 <li className="flex items-center space-x-3">
                   <svg
                     className="h-5 w-5 flex-shrink-0 text-primary"
@@ -333,8 +337,9 @@ export default function Pricing() {
                       clipRule="evenodd"
                     ></path>
                   </svg>
-                  <span>Advanced team features</span>
+                  <span>Research assistant</span>
                 </li>
+
                 <li className="flex items-center space-x-3">
                   <svg
                     className="h-5 w-5 flex-shrink-0 text-primary"
@@ -348,7 +353,7 @@ export default function Pricing() {
                       clipRule="evenodd"
                     ></path>
                   </svg>
-                  <span>Custom templates</span>
+                  <span>Export in multiple formats</span>
                 </li>
               </ul>
               <Button className="w-full">Get started</Button>
@@ -402,8 +407,9 @@ export default function Pricing() {
                       clipRule="evenodd"
                     ></path>
                   </svg>
-                  <span>Everything in Storyboard</span>
+                  <span>AI-powered script generation</span>
                 </li>
+
                 <li className="flex items-center space-x-3">
                   <svg
                     className="h-5 w-5 flex-shrink-0 text-primary"
@@ -417,8 +423,9 @@ export default function Pricing() {
                       clipRule="evenodd"
                     ></path>
                   </svg>
-                  <span>Dedicated account manager</span>
+                  <span>Research assistant</span>
                 </li>
+
                 <li className="flex items-center space-x-3">
                   <svg
                     className="h-5 w-5 flex-shrink-0 text-primary"
@@ -432,7 +439,7 @@ export default function Pricing() {
                       clipRule="evenodd"
                     ></path>
                   </svg>
-                  <span>API access</span>
+                  <span>Export in multiple formats</span>
                 </li>
               </ul>
               <Button className="w-full">Get started</Button>
@@ -459,6 +466,32 @@ export default function Pricing() {
           </div>
         </div>
       </section>
+
+      <footer className="container flex flex-col items-center justify-center gap-6 border-t p-8">
+        <div className="flex flex-col items-center gap-3">
+          <h3 className="text-sm font-semibold text-foreground">Legal</h3>
+          <div className="flex flex-col items-center gap-2">
+            <Link
+              href="/privacy-policy"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms-and-conditions"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Terms of Service
+            </Link>
+            <Link
+              href="/refund-policy"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Refund Policy
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }

@@ -79,6 +79,10 @@ export default function HomePage() {
             <h1 className="text-2xl font-bold">epicscript</h1>
 
             <div className="flex items-center gap-2">
+              <Button variant="ghost" className="text-base" asChild>
+                <Link href="/pricing">Pricing</Link>
+              </Button>
+
               <SignInButton
                 isSignButtonOpen={isSignButtonOpen}
                 handleSignButtonOpen={handleSignButtonOpen}

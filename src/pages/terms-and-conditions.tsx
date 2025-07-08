@@ -1,6 +1,23 @@
+import { useTheme } from "next-themes"
 import Link from "next/link"
+import { useEffect } from "react"
 
 export default function TermsAndConditions() {
+  const { setTheme, theme } = useTheme()
+
+  // Force light theme
+  useEffect(() => {
+    const previousTheme = theme
+    setTheme("light")
+
+    // Restore the previous theme when component unmounts
+    return () => {
+      if (previousTheme) {
+        setTheme(previousTheme)
+      }
+    }
+  }, [])
+
   return (
     <div className="prose prose-lg mx-auto px-4 py-8">
       <h1>Epic Script – Terms of Service</h1>

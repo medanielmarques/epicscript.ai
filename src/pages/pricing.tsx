@@ -1,10 +1,26 @@
 import { SignInButton } from "@/components/landing-page/sign-in-button"
 import { MetaTags } from "@/components/meta-tags"
 import { Button } from "@/components/ui/button"
+import { useTheme } from "next-themes"
 import Link from "next/link"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 export default function Pricing() {
+  const { setTheme, theme } = useTheme()
+
+  // Force light theme
+  useEffect(() => {
+    const previousTheme = theme
+    setTheme("light")
+
+    // Restore the previous theme when component unmounts
+    return () => {
+      if (previousTheme) {
+        setTheme(previousTheme)
+      }
+    }
+  }, [])
+
   const [isSignButtonOpen, setIsSignButtonOpen] = useState(false)
 
   function handleSignButtonOpen() {
@@ -231,15 +247,10 @@ export function PricingCard() {
           </div>
 
           {/* Draft Plan */}
-          <div className="relative mx-auto flex max-w-lg flex-col rounded-lg border-2 border-primary bg-card p-6 text-center text-card-foreground shadow-lg xl:p-8">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 transform">
-              <span className="rounded-full bg-primary px-3 py-1 text-sm font-medium text-primary-foreground">
-                Most Popular
-              </span>
-            </div>
+          <div className="mx-auto flex max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
             <h3 className="mb-4 text-2xl font-semibold">Draft</h3>
             <p className="font-light text-muted-foreground sm:text-lg">
-              Ideal for regular content creators
+              Ideal for active content creators
             </p>
             <div className="my-8 flex items-baseline justify-center">
               <span className="mr-2 text-5xl font-extrabold">
@@ -268,7 +279,6 @@ export function PricingCard() {
                   <strong>8-10 scripts</strong> per month
                 </span>
               </li>
-
               <li className="flex items-center space-x-3">
                 <svg
                   className="h-5 w-5 flex-shrink-0 text-primary"
@@ -321,7 +331,12 @@ export function PricingCard() {
           </div>
 
           {/* Storyboard Plan */}
-          <div className="mx-auto flex max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
+          <div className="relative mx-auto flex max-w-lg flex-col rounded-lg border-2 border-primary bg-card p-6 text-center text-card-foreground shadow-lg xl:p-8">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 transform">
+              <span className="rounded-full bg-primary px-3 py-1 text-sm font-medium text-primary-foreground">
+                Most Popular
+              </span>
+            </div>
             <h3 className="mb-4 text-2xl font-semibold">Storyboard</h3>
             <p className="font-light text-muted-foreground sm:text-lg">
               For growing content teams
@@ -353,6 +368,7 @@ export function PricingCard() {
                   <strong>16-20 scripts</strong> per month
                 </span>
               </li>
+
               <li className="flex items-center space-x-3">
                 <svg
                   className="h-5 w-5 flex-shrink-0 text-primary"

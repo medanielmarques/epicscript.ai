@@ -21,7 +21,16 @@ export default function PrivacyPolicy() {
     <div className="prose prose-lg mx-auto px-4 py-8">
       <h1>Epic Script – Privacy Policy</h1>
       <p>
-        <strong>Last updated:</strong> July 7, 2025
+        <strong>Last updated:</strong> July 9, 2025
+      </p>
+
+      <p>
+        This Privacy Policy describes how DANIEL MARQUES PINTO CONSULTORIA EM
+        TECNOLOGIA DA INFORMACAO LTDA, doing business as EpicScript
+        (“EpicScript”, “we”, “us”, or “our”), collects, uses, and shares your
+        personal information when you use the epicscript.ai website, the
+        EpicScript web application, and related services (collectively, the
+        “Service”).
       </p>
 
       <h2>Information We Collect</h2>

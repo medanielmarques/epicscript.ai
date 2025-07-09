@@ -21,7 +21,13 @@ export default function RefundPolicy() {
     <div className="prose prose-lg mx-auto px-4 py-8">
       <h1>Epic Script – Refund Policy</h1>
       <p>
-        <strong>Last updated:</strong> July 7, 2025
+        <strong>Last updated:</strong> July 9, 2025
+      </p>
+
+      <p>
+        This Refund Policy describes how refunds are handled by DANIEL MARQUES
+        PINTO CONSULTORIA EM TECNOLOGIA DA INFORMACAO LTDA, doing business as
+        EpicScript (“EpicScript”, “we”, “us”, or “our”).
       </p>
 
       <p>

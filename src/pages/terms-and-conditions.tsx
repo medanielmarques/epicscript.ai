@@ -22,24 +22,27 @@ export default function TermsAndConditions() {
     <div className="prose prose-lg mx-auto px-4 py-8">
       <h1>Epic Script – Terms of Service</h1>
       <p>
-        <strong>Last updated:</strong> July 7, 2025
+        <strong>Last updated:</strong> July 9, 2025
       </p>
 
       <p>
         These Terms of Service (the “Terms”), in conjunction with our{" "}
         <Link href="/privacy-policy">Privacy Policy</Link>, constitute the
-        entire Agreement between Daniel Marques (Sole Proprietor Business)
-        (“EpicScript”, “we”, “us”, or “our”) and you (“you”, “your” or the
-        “User”). These Terms govern your use of the epicscript.ai website, the
-        EpicScript web application, and the EpicScript services (collectively,
-        the “Service”). By using the Service, you acknowledge that you have read
-        and agreed to these Terms, so please read them carefully. We may update
-        these Terms from time to time. Unless otherwise required by law, we will
-        notify you before making such changes and give you an opportunity to
-        review them before they go into effect. Once any updated Terms are in
-        effect, you will be bound by them if you continue to use the Service. If
-        you do not agree to our updated Terms, you can delete your account at
-        any time.
+        entire Agreement between DANIEL MARQUES PINTO CONSULTORIA EM TECNOLOGIA
+        DA INFORMACAO LTDA, doing business as EpicScript (“EpicScript”, “we”,
+        “us”, or “our”) and you (“you”, “your” or the “User”). These Terms
+        govern your use of the epicscript.ai website, the EpicScript web
+        application, and the EpicScript services (collectively, the “Service”).
+      </p>
+
+      <p>
+        By using the Service, you acknowledge that you have read and agreed to
+        these Terms, so please read them carefully. We may update these Terms
+        from time to time. Unless otherwise required by law, we will notify you
+        before making such changes and give you an opportunity to review them
+        before they go into effect. Once any updated Terms are in effect, you
+        will be bound by them if you continue to use the Service. If you do not
+        agree to our updated Terms, you can delete your account at any time.
       </p>
 
       <h2>1. Eligibility</h2>

@@ -1,12 +1,20 @@
 import { SignInButton } from "@/components/landing-page/sign-in-button"
 import { MetaTags } from "@/components/meta-tags"
 import { Button } from "@/components/ui/button"
+import {
+  type Environments,
+  type Paddle,
+  initializePaddle,
+} from "@paddle/paddle-js"
 import { useTheme } from "next-themes"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
 export default function Pricing() {
   const { setTheme, theme } = useTheme()
+  const [paddle, setPaddle] = useState<Paddle | null>(null)
+  const [userEmail, setUserEmail] = useState<string | null>(null)
+  const [priceId, setPriceId] = useState<string | null>(null)
 
   // Force light theme
   useEffect(() => {
@@ -26,6 +34,45 @@ export default function Pricing() {
   function handleSignButtonOpen() {
     setIsSignButtonOpen((prev) => !prev)
   }
+
+  useEffect(() => {
+    if (
+      !paddle?.Initialized &&
+      process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN &&
+      process.env.NEXT_PUBLIC_PADDLE_ENV
+    ) {
+      initializePaddle({
+        token: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
+        environment: process.env.NEXT_PUBLIC_PADDLE_ENV as Environments,
+        eventCallback: (event) => {
+          if (event.data && event.name) {
+            handleCheckoutEvents(event.data)
+          }
+        },
+        checkout: {
+          settings: {
+            variant: "one-page",
+            displayMode: "inline",
+            theme: "dark",
+            allowLogout: !userEmail,
+            frameTarget: "paddle-checkout-frame",
+            frameInitialHeight: 450,
+            frameStyle:
+              "width: 100%; background-color: transparent; border: none",
+            successUrl: "/checkout/success",
+          },
+        },
+      }).then(async (paddle) => {
+        if (paddle && priceId) {
+          setPaddle(paddle)
+          paddle.Checkout.open({
+            ...(userEmail && { customer: { email: userEmail } }),
+            items: [{ priceId: priceId, quantity: 1 }],
+          })
+        }
+      })
+    }
+  }, [paddle?.Initialized, priceId, userEmail])
 
   return (
     <div className="bg-background/80">
@@ -103,6 +150,18 @@ export default function Pricing() {
 }
 export function PricingCard() {
   const [isAnnual, setIsAnnual] = useState(true)
+
+  async function handleSubscribe() {
+    const res = await fetch("/api/payments/subscribe", {
+      method: "POST",
+      body: JSON.stringify({
+        planId: "pri_01jznbwc0g2e5tap56rmpc847r",
+      }),
+    })
+
+    const data = await res.json()
+    window.location.href = data.checkout_url // redireciona pro checkout do Paddle
+  }
 
   return (
     <section className="">
@@ -327,7 +386,9 @@ export function PricingCard() {
                 <span>Export in multiple formats</span>
               </li>
             </ul>
-            <Button className="w-full">Get started</Button>
+            <Button className="w-full" onClick={handleSubscribe}>
+              Get started
+            </Button>
           </div>
 
           {/* Storyboard Plan */}

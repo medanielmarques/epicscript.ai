@@ -97,6 +97,11 @@ export default function Pricing() {
             </Link>
           </div>
         </div>
+
+        <div className="w-full border-t pt-4 text-center text-sm text-muted-foreground">
+          © {new Date().getFullYear()} DANIEL MARQUES PINTO CONSULTORIA EM
+          TECNOLOGIA DA INFORMACAO LTDA. All rights reserved.
+        </div>
       </footer>
     </div>
   )

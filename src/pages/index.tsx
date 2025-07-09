@@ -278,8 +278,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="text-center text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Epic Script. All rights reserved.
+            <div className="w-full border-t pt-4 text-center text-sm text-muted-foreground">
+              © {new Date().getFullYear()} DANIEL MARQUES PINTO CONSULTORIA EM
+              TECNOLOGIA DA INFORMACAO LTDA. All rights reserved.
             </div>
           </footer>
         </main>

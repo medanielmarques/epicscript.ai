@@ -11,6 +11,9 @@ dependencies:
   '@paddle/paddle-js':
     specifier: ^1.4.2
     version: 1.4.2
+  '@paddle/paddle-node-sdk':
+    specifier: ^3.0.0
+    version: 3.0.0
   '@radix-ui/react-collapsible':
     specifier: ^1.1.1
     version: 1.1.1(@types/react-dom@18.3.0)(@types/react@18.3.3)(react-dom@18.3.1)(react@18.3.1)
@@ -1661,6 +1664,11 @@ packages:
 
   /@paddle/paddle-js@1.4.2:
     resolution: {integrity: sha512-pY9jYS+g3vk6ecc7GbCsVSuBEo1Yh+hxYE4i2XoY5/ZBAZLuCkQi/80hOmSBkFoaETohOpDmurILlQdgUHUcvw==}
+    dev: false
+
+  /@paddle/paddle-node-sdk@3.0.0:
+    resolution: {integrity: sha512-7wD4qmZxPSG4YZUXppX+qWJjoes6a6Mk6VbhJ9L1Mm+fik/sUj81YrN49kGzmQ1bG/0Mg3pGC3n07CtB+uDuKA==}
+    engines: {node: '>=20'}
     dev: false
 
   /@pkgjs/parseargs@0.11.0:

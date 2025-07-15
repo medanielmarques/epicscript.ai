@@ -3,6 +3,7 @@ import {
   type Paddle,
   initializePaddle,
 } from "@paddle/paddle-js"
+import { useSession } from "@supabase/auth-helpers-react"
 import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
 
@@ -12,7 +13,7 @@ export default function Checkout() {
 
   const [paddle, setPaddle] = useState<Paddle | null>(null)
 
-  const userEmail = "daniel@teste.com.br"
+  const session = useSession()
 
   useEffect(() => {
     if (!paddle?.Initialized && process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN) {
@@ -26,10 +27,10 @@ export default function Checkout() {
         checkout: {
           settings: {
             variant: "one-page",
-            displayMode: "inline", // ← ISSO CRIA O IFRAME
+            displayMode: "inline",
             theme: "light",
-            allowLogout: !userEmail, // O que isso faz?
-            frameTarget: "paddle-checkout-frame", // ← ID do elemento HTML
+            allowLogout: !session?.user?.email,
+            frameTarget: "paddle-checkout-frame",
             frameInitialHeight: 450,
             frameStyle:
               "width: 100%; background-color: transparent; border: none",
@@ -40,13 +41,16 @@ export default function Checkout() {
         if (paddle && priceId) {
           setPaddle(paddle)
           paddle.Checkout.open({
-            ...(userEmail && { customer: { email: userEmail } }),
+            ...(session?.user?.email && {
+              customer: { email: session.user.email },
+            }),
             items: [{ priceId: priceId, quantity: 1 }],
+            customData: { userId: session?.user?.id },
           })
         }
       })
     }
-  }, [priceId, paddle?.Initialized, userEmail])
+  }, [priceId, paddle?.Initialized, session?.user?.email])
 
   return (
     <div

@@ -1,0 +1,1 @@
+ALTER TABLE "plan_periods" RENAME COLUMN "paddle_id" TO "paddle_price_id";

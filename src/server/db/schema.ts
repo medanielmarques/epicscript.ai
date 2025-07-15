@@ -255,9 +255,10 @@ export const planPeriods = pgTable("plan_periods", {
   planId: uuid("plan_id")
     .references(() => plans.id)
     .notNull(),
+  paddleId: text("paddle_id").notNull(),
   period: text("period", { enum: ["monthly", "annual"] }).notNull(),
   price: integer("price").notNull(),
-  currency: text("currency").notNull().default("usd"),
+  currency: text("currency").notNull().default("USD"),
   credits: integer("credits").notNull(),
   discountPercent: integer("discount_percent"), // for yearly plans
   createdAt: timestamp("created_at").defaultNow().notNull(),

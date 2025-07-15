@@ -318,6 +318,7 @@ export const creditLedger = pgTable(
       enum: [
         "trial_start",
         "subscription_renewal",
+        "subscription_creation",
         "script_generation",
         "refund",
         "admin_adjustment",

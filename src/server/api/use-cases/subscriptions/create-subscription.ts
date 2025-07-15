@@ -3,17 +3,22 @@ import { creditLedger, planPeriods, subscriptions } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
+type CreateSubscriptionInput = {
+  paddleSubscriptionId: string
+  userId: string
+  renewsAt: Date
+  status: "trial" | "active" | "past_due" | "canceled"
+  cancelAtPeriodEnd: boolean
+  paddlePriceId: string
+}
+
 export async function createSubscription({
   subscription,
-  paddleId,
 }: {
-  subscription: typeof subscriptions.$inferInsert
-  paddleId: string
+  subscription: CreateSubscriptionInput
 }) {
-  await db.insert(subscriptions).values(subscription)
-
   const planPeriod = await db.query.planPeriods.findFirst({
-    where: eq(planPeriods.paddleId, paddleId),
+    where: eq(planPeriods.paddlePriceId, subscription.paddlePriceId),
   })
 
   if (!planPeriod) {
@@ -22,6 +27,11 @@ export async function createSubscription({
       message: "Plan period not found",
     })
   }
+
+  await db.insert(subscriptions).values({
+    ...subscription,
+    planPeriodId: planPeriod.id,
+  })
 
   await db.insert(creditLedger).values({
     userId: subscription.userId,

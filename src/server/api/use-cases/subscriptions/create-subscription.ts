@@ -1,5 +1,6 @@
 import { db } from "@/server/db"
 import { creditLedger, planPeriods, subscriptions } from "@/server/db/schema"
+import { SubscriptionStatus } from "@paddle/paddle-node-sdk"
 import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
@@ -7,7 +8,7 @@ type CreateSubscriptionInput = {
   paddleSubscriptionId: string
   userId: string
   renewsAt: Date
-  status: "trial" | "active" | "past_due" | "canceled"
+  status: SubscriptionStatus
   cancelAtPeriodEnd: boolean
   paddlePriceId: string
 }

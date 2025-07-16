@@ -1,12 +1,37 @@
 import { env } from "@/env"
 import { getPaddleInstance } from "@/server/api/services/paddle"
 import { createSubscription } from "@/server/api/use-cases/subscriptions/create-subscription"
+import { EventEntity, EventName } from "@paddle/paddle-node-sdk"
 import type { NextApiRequest, NextApiResponse } from "next"
+import type { Readable } from "node:stream"
+
+// EXPORT config to tell Next.js NOT to parse the body
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+}
+
+// Get raw body as string
+async function getRawBody(readable: Readable): Promise<Buffer> {
+  const chunks = []
+  for await (const chunk of readable) {
+    chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk)
+  }
+  return Buffer.concat(chunks)
+}
 
 async function verifyPaddleWebhook(req: NextApiRequest, res: NextApiResponse) {
   const signature = req.headers["paddle-signature"] as string
-  const rawRequestBody = req.body
+  const rawBody = await getRawBody(req)
+  const rawRequestBody = rawBody.toString("utf-8")
   const privateKey = env.PADDLE_NOTIFICATION_WEBHOOK_SECRET
+
+  console.log("#################")
+  console.log("signature -> ", signature)
+  console.log("rawRequestBody -> ", rawRequestBody)
+  console.log("privateKey -> ", privateKey)
+  console.log("#################")
 
   try {
     if (!signature || !rawRequestBody) {
@@ -23,7 +48,7 @@ async function verifyPaddleWebhook(req: NextApiRequest, res: NextApiResponse) {
     const eventName = eventData?.eventType ?? "Unknown event"
 
     if (eventData) {
-      await webhookProcessor.processEvent(eventData)
+      await webhookProcessor(eventData)
     }
 
     return res.status(200).json({ status: 200, eventName })
@@ -33,30 +58,22 @@ async function verifyPaddleWebhook(req: NextApiRequest, res: NextApiResponse) {
   }
 }
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse,
-) {
-  await verifyPaddleWebhook(req, res)
+async function webhookProcessor(eventData: EventEntity) {
+  switch (eventData.eventType) {
+    case EventName.SubscriptionCreated: {
+      const subscription = eventData.data
+      const priceData = subscription.items[0]
 
-  const subscription = req.body.data
-  const priceData = req.body.data.items[0]
+      console.log(subscription)
+      console.log("#################")
+      console.log(priceData)
 
-  console.log(subscription)
-  console.log("#################")
-  console.log(priceData)
+      const userId = (subscription.customData as { userId: string })?.userId
+      const renewsAt = new Date(subscription.nextBilledAt ?? "")
+      const status = subscription.status
+      const cancelAtPeriodEnd = false // Que informação devo usar pra popular isso?
+      const paddlePriceId = priceData?.price?.id ?? ""
 
-  const userId = subscription.custom_data.userId
-  const renewsAt = new Date(subscription.next_billed_at)
-  const status = subscription.status as
-    | "trial"
-    | "active"
-    | "past_due"
-    | "canceled" // get the actual Paddle status Enum
-  const cancelAtPeriodEnd = false // Que informação devo usar pra popular isso?
-
-  switch (req.body.event_type) {
-    case "subscription.created":
       await createSubscription({
         subscription: {
           userId,
@@ -64,28 +81,18 @@ export default async function handler(
           status,
           cancelAtPeriodEnd,
           paddleSubscriptionId: subscription.id,
-          paddlePriceId: priceData.price.id,
+          paddlePriceId,
         },
       })
-
-      break
-
-    case "subscription.updated":
-      // Renove créditos
-      // Atualize status da subscription
-      break
-
-    case "subscription.cancelled":
-      // Atualize status e possivelmente cancele no final do ciclo
-      break
-
-    case "subscription.updated":
-      // Atualize plano, valores, etc
-      break
-
-    default:
-      break
+    }
   }
+}
+
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse,
+) {
+  await verifyPaddleWebhook(req, res)
 
   res.status(200).end("OK")
 }

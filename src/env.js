@@ -20,11 +20,7 @@ export const env = createEnv({
     SUPABASE_SERVICE_ROLE_KEY: z.string(),
 
     PADDLE_API_KEY: z.string(),
-
-    IS_E2E_TEST: z.preprocess(
-      (str) => str === "true",
-      z.boolean().default(false),
-    ),
+    PADDLE_NOTIFICATION_WEBHOOK_SECRET: z.string(),
   },
 
   client: {
@@ -38,11 +34,6 @@ export const env = createEnv({
     NEXT_PUBLIC_PADDLE_ENV: z
       .enum(["sandbox", "production"])
       .default("production"),
-
-    NEXT_PUBLIC_IS_E2E_TEST: z.preprocess(
-      (str) => str === "true",
-      z.boolean().default(false),
-    ),
 
     NEXT_PUBLIC_SENTRY_DSN: z.string(),
   },
@@ -64,6 +55,8 @@ export const env = createEnv({
     SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
 
     PADDLE_API_KEY: process.env.PADDLE_API_KEY,
+    PADDLE_NOTIFICATION_WEBHOOK_SECRET:
+      process.env.PADDLE_NOTIFICATION_WEBHOOK_SECRET,
 
     NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
@@ -74,9 +67,6 @@ export const env = createEnv({
     NEXT_PUBLIC_PADDLE_CLIENT_TOKEN:
       process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
     NEXT_PUBLIC_PADDLE_ENV: process.env.NEXT_PUBLIC_PADDLE_ENV,
-
-    IS_E2E_TEST: process.env.IS_E2E_TEST,
-    NEXT_PUBLIC_IS_E2E_TEST: process.env.NEXT_PUBLIC_IS_E2E_TEST,
 
     NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
   },

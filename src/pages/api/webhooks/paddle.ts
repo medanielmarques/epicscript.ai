@@ -1,12 +1,43 @@
+import { env } from "@/env"
+import { getPaddleInstance } from "@/server/api/services/paddle"
 import { createSubscription } from "@/server/api/use-cases/subscriptions/create-subscription"
 import type { NextApiRequest, NextApiResponse } from "next"
+
+async function verifyPaddleWebhook(req: NextApiRequest, res: NextApiResponse) {
+  const signature = req.headers["paddle-signature"] as string
+  const rawRequestBody = req.body
+  const privateKey = env.PADDLE_NOTIFICATION_WEBHOOK_SECRET
+
+  try {
+    if (!signature || !rawRequestBody) {
+      return res.status(400).json({ error: "Missing signature from header" })
+    }
+
+    const paddle = getPaddleInstance()
+
+    const eventData = await paddle.webhooks.unmarshal(
+      rawRequestBody,
+      privateKey,
+      signature,
+    )
+    const eventName = eventData?.eventType ?? "Unknown event"
+
+    if (eventData) {
+      await webhookProcessor.processEvent(eventData)
+    }
+
+    return res.status(200).json({ status: 200, eventName })
+  } catch (e) {
+    console.log(e)
+    return res.status(500).json({ error: "Internal server error" })
+  }
+}
 
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse,
 ) {
-  // const isValid = verifyPaddleWebhook(req.body) // use assinatura PGP
-  // if (!isValid) return res.status(400).end("Invalid signature")
+  await verifyPaddleWebhook(req, res)
 
   const subscription = req.body.data
   const priceData = req.body.data.items[0]
@@ -39,16 +70,16 @@ export default async function handler(
 
       break
 
-    case "subscription_payment_succeeded":
+    case "subscription.updated":
       // Renove créditos
       // Atualize status da subscription
       break
 
-    case "subscription_cancelled":
+    case "subscription.cancelled":
       // Atualize status e possivelmente cancele no final do ciclo
       break
 
-    case "subscription_updated":
+    case "subscription.updated":
       // Atualize plano, valores, etc
       break
 

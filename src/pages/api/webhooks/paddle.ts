@@ -4,7 +4,7 @@ import { createSubscription } from "@/server/api/use-cases/subscriptions/create-
 import {
   EventEntity,
   EventName,
-  SubscriptionCreatedEvent,
+  SubscriptionActivatedEvent,
 } from "@paddle/paddle-node-sdk"
 import type { NextApiRequest, NextApiResponse } from "next"
 import type { Readable } from "node:stream"
@@ -65,53 +65,36 @@ async function verifyPaddleWebhook(
 
 async function webhookProcessor(eventData: EventEntity) {
   switch (eventData.eventType) {
-    case EventName.SubscriptionCreated: {
-      await subscriptionCreatedEventProcessor(eventData)
+    case EventName.SubscriptionActivated: {
+      await subscriptionActivatedEventProcessor(eventData)
       break
     }
 
     case EventName.SubscriptionUpdated: {
-      // Este evento vai capturar quando uma subscription é agendada para cancelar
       const subscription = eventData.data
-
-      console.log("Subscription updated:", subscription)
 
       const cancelAtPeriodEnd = !!(
         subscription.scheduledChange?.action === "cancel"
       )
 
-      // TODO: Implementar updateSubscription use case
-      console.log("Cancel at period end:", cancelAtPeriodEnd)
       break
     }
 
     case EventName.SubscriptionCanceled: {
-      // Este evento vai capturar quando uma subscription é efetivamente cancelada
       const subscription = eventData.data
 
-      console.log("Subscription canceled:", subscription)
-
-      // TODO: Implementar updateSubscription use case para status = "canceled"
       break
     }
 
     case EventName.SubscriptionPaused: {
-      // Este evento vai capturar quando uma subscription é pausada
       const subscription = eventData.data
 
-      console.log("Subscription paused:", subscription)
-
-      // TODO: Implementar updateSubscription use case para status = "paused"
       break
     }
 
     case EventName.SubscriptionResumed: {
-      // Este evento vai capturar quando uma subscription é retomada
       const subscription = eventData.data
 
-      console.log("Subscription resumed:", subscription)
-
-      // TODO: Implementar updateSubscription use case para status = "active"
       break
     }
 
@@ -121,8 +104,8 @@ async function webhookProcessor(eventData: EventEntity) {
   }
 }
 
-async function subscriptionCreatedEventProcessor(
-  eventData: SubscriptionCreatedEvent,
+async function subscriptionActivatedEventProcessor(
+  eventData: SubscriptionActivatedEvent,
 ) {
   const subscription = eventData.data
   const priceData = subscription.items[0]

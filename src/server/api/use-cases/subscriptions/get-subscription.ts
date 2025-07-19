@@ -5,9 +5,9 @@ import { eq, sql } from "drizzle-orm"
 export async function getSubscription(userId: string): Promise<{
   credits: number
   status: "active" | "trial" | "inactive"
-  createdAt: Date
-  updatedAt: Date
-  cancelAtPeriodEnd: boolean
+  createdAt?: Date
+  updatedAt?: Date | null
+  cancelAtPeriodEnd?: boolean
 }> {
   // retornar:
   // - quantidade de créditos
@@ -22,9 +22,6 @@ export async function getSubscription(userId: string): Promise<{
     return {
       credits: 0,
       status: "inactive",
-      createdAt: new Date(),
-      updatedAt: new Date(),
-      cancelAtPeriodEnd: false,
     }
   }
 
@@ -50,8 +47,8 @@ export async function getSubscription(userId: string): Promise<{
   return {
     credits: creditBalance,
     status,
-    createdAt: subscription.createdAt ?? new Date(),
-    updatedAt: subscription.updatedAt ?? new Date(),
+    createdAt: subscription.createdAt,
+    updatedAt: subscription.updatedAt,
     cancelAtPeriodEnd: subscription.cancelAtPeriodEnd ?? false,
   }
 }

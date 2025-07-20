@@ -1,6 +1,7 @@
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
 import { cancelSubscription } from "@/server/api/use-cases/subscriptions/cancel-subscription"
 import { getSubscription } from "@/server/api/use-cases/subscriptions/get-subscription"
+import { manageSubscription } from "@/server/api/use-cases/subscriptions/manage-subscription"
 import { z } from "zod"
 
 export const subscriptionRouter = createTRPCRouter({
@@ -20,4 +21,8 @@ export const subscriptionRouter = createTRPCRouter({
         // paddleSubscriptionId: input.paddleSubscriptionId,
       })
     }),
+
+  manage: protectedProcedure.query(async ({ ctx }) => {
+    return manageSubscription({ userId: ctx.user.id })
+  }),
 })

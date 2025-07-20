@@ -284,6 +284,7 @@ export const subscriptions = pgTable("subscriptions", {
     .references(() => planPeriods.id)
     .notNull(),
   paddleSubscriptionId: text("paddle_subscription_id").notNull(),
+  paddleCustomerId: text("paddle_customer_id").notNull(),
   renewsAt: timestamp("renews_at").notNull(),
   status: text("status", {
     enum: ["active", "canceled", "past_due", "paused", "trialing"],

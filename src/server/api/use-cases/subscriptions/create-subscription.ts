@@ -6,6 +6,7 @@ import { eq } from "drizzle-orm"
 
 type CreateSubscriptionInput = {
   paddleSubscriptionId: string
+  paddleCustomerId: string
   userId: string
   renewsAt: Date
   status: SubscriptionStatus
@@ -32,6 +33,7 @@ export async function createSubscription({
   await db.insert(subscriptions).values({
     ...subscription,
     planPeriodId: planPeriod.id,
+    paddleCustomerId: subscription.paddleCustomerId,
   })
 
   await db.insert(creditLedger).values({

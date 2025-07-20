@@ -121,6 +121,7 @@ async function subscriptionActivatedEventProcessor(
     subscription.scheduledChange?.action === "cancel"
   )
   const paddlePriceId = priceData?.price?.id ?? ""
+  const paddleCustomerId = subscription.customerId ?? ""
 
   await createSubscription({
     subscription: {
@@ -130,6 +131,7 @@ async function subscriptionActivatedEventProcessor(
       cancelAtPeriodEnd,
       paddleSubscriptionId: subscription.id,
       paddlePriceId,
+      paddleCustomerId,
     },
   })
 }

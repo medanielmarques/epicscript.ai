@@ -12,13 +12,13 @@ export const subscriptionRouter = createTRPCRouter({
   cancel: protectedProcedure
     .input(
       z.object({
-        // paddleSubscriptionId: z.string(),
+        paddleSubscriptionId: z.string(),
       }),
     )
     .mutation(async ({ ctx, input }) => {
       return cancelSubscription({
         userId: ctx.user.id,
-        // paddleSubscriptionId: input.paddleSubscriptionId,
+        paddleSubscriptionId: input.paddleSubscriptionId,
       })
     }),
 

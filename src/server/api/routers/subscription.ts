@@ -1,0 +1,23 @@
+import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
+import { cancelSubscription } from "@/server/api/use-cases/subscriptions/cancel-subscription"
+import { getSubscription } from "@/server/api/use-cases/subscriptions/get-subscription"
+import { z } from "zod"
+
+export const subscriptionRouter = createTRPCRouter({
+  get: protectedProcedure.query(async ({ ctx }) => {
+    return getSubscription(ctx.user.id)
+  }),
+
+  cancel: protectedProcedure
+    .input(
+      z.object({
+        // paddleSubscriptionId: z.string(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      return cancelSubscription({
+        userId: ctx.user.id,
+        // paddleSubscriptionId: input.paddleSubscriptionId,
+      })
+    }),
+})

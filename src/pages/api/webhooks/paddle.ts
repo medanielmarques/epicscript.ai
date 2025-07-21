@@ -24,6 +24,12 @@ export default async function handler(
     await webhookProcessor(eventData)
   }
 
+  console.log("eventType", eventData.eventType)
+  console.log("#################")
+  console.log("data", eventData.data)
+  console.log("#################")
+  console.log("items", eventData.data.items[0])
+
   res.status(200).end("OK")
 }
 
@@ -73,9 +79,9 @@ async function webhookProcessor(eventData: EventEntity) {
     case EventName.SubscriptionUpdated: {
       const subscription = eventData.data
 
-      const cancelAtPeriodEnd = !!(
+      const cancelAtPeriodEnd =
         subscription.scheduledChange?.action === "cancel"
-      )
+      console.log("cancelAtPeriodEnd -> ", cancelAtPeriodEnd)
 
       break
     }
@@ -109,10 +115,6 @@ async function subscriptionActivatedEventProcessor(
 ) {
   const subscription = eventData.data
   const priceData = subscription.items[0]
-
-  console.log(subscription)
-  console.log("#################")
-  console.log(priceData)
 
   const userId = (subscription.customData as { userId: string })?.userId
   const renewsAt = new Date(subscription.nextBilledAt ?? "")

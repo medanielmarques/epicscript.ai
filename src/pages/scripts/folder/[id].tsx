@@ -21,12 +21,6 @@ type BreadcrumbItem = {
 }
 
 export default function ScriptsFoldersPage() {
-  const cancelSubscription = api.subscription.cancel.useMutation({
-    onSuccess: (data) => {
-      console.log(data)
-    },
-  })
-
   const router = useRouter()
   const folderId = (router.query.id as string) ?? "home"
 
@@ -92,8 +86,6 @@ export default function ScriptsFoldersPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Button onClick={() => cancelSubscription.mutate({})}>Cancelar</Button>
-
       <MetaTags />
       <Header />
       <main className="container mx-auto">

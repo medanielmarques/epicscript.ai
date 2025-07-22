@@ -18,6 +18,7 @@ const nanoid = (defaultLength = 20) => customAlphabet(alphabet, defaultLength)
 
 export const users = pgTable("users", {
   id: text("id").primaryKey(),
+  paddleCustomerId: text("paddle_customer_id"),
   email: text("email").notNull(),
   name: text("name"),
   avatarUrl: text("avatar_url"),
@@ -284,7 +285,6 @@ export const subscriptions = pgTable("subscriptions", {
     .references(() => planPeriods.id)
     .notNull(),
   paddleSubscriptionId: text("paddle_subscription_id").notNull(),
-  paddleCustomerId: text("paddle_customer_id").notNull(),
   renewsAt: timestamp("renews_at").notNull(),
   status: text("status", {
     enum: ["active", "canceled", "past_due", "paused", "trialing"],

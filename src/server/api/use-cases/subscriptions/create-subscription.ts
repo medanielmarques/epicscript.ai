@@ -1,5 +1,10 @@
 import { db } from "@/server/db"
-import { creditLedger, planPeriods, subscriptions } from "@/server/db/schema"
+import {
+  creditLedger,
+  planPeriods,
+  subscriptions,
+  users,
+} from "@/server/db/schema"
 import { SubscriptionStatus } from "@paddle/paddle-node-sdk"
 import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
@@ -33,8 +38,12 @@ export async function createSubscription({
   await db.insert(subscriptions).values({
     ...subscription,
     planPeriodId: planPeriod.id,
-    paddleCustomerId: subscription.paddleCustomerId,
   })
+
+  await db
+    .update(users)
+    .set({ paddleCustomerId: subscription.paddleCustomerId })
+    .where(eq(users.id, subscription.userId))
 
   await db.insert(creditLedger).values({
     userId: subscription.userId,

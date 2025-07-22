@@ -1,16 +1,12 @@
 import { db } from "@/server/db"
-import { creditLedger, planPeriods, subscriptions } from "@/server/db/schema"
+import { subscriptions } from "@/server/db/schema"
 import { SubscriptionStatus } from "@paddle/paddle-node-sdk"
-import { TRPCError } from "@trpc/server"
-import { eq } from "drizzle-orm"
 
 type UpdateSubscriptionInput = {
   paddleSubscriptionId: string
-  userId: string
   renewsAt: Date
   status: SubscriptionStatus
   cancelAtPeriodEnd: boolean
-  paddlePriceId: string
 }
 
 export async function updateSubscription({
@@ -18,19 +14,7 @@ export async function updateSubscription({
 }: {
   subscription: UpdateSubscriptionInput
 }) {
-  const planPeriod = await db.query.planPeriods.findFirst({
-    where: eq(planPeriods.paddlePriceId, subscription.paddlePriceId),
-  })
-
-  if (!planPeriod) {
-    throw new TRPCError({
-      code: "INTERNAL_SERVER_ERROR",
-      message: "Plan period not found",
-    })
-  }
-
-  await db.insert(subscriptions).values({
+  await db.update(subscriptions).set({
     ...subscription,
-    planPeriodId: planPeriod.id,
   })
 }

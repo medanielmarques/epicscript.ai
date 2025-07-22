@@ -1,6 +1,7 @@
 import { env } from "@/env"
 import { getPaddleInstance } from "@/server/api/services/paddle"
 import { createSubscription } from "@/server/api/use-cases/subscriptions/create-subscription"
+import { updateSubscription } from "@/server/api/use-cases/subscriptions/update-subscription"
 import {
   EventEntity,
   EventName,
@@ -79,10 +80,16 @@ async function webhookProcessor(eventData: EventEntity) {
     case EventName.SubscriptionUpdated: {
       const subscription = eventData.data
 
-      const cancelAtPeriodEnd =
-        subscription.scheduledChange?.action === "cancel"
-      console.log("cancelAtPeriodEnd -> ", cancelAtPeriodEnd)
+      const isCanceled = subscription.scheduledChange?.action === "cancel"
 
+      await updateSubscription({
+        subscription: {
+          paddleSubscriptionId: subscription.id,
+          cancelAtPeriodEnd: isCanceled,
+          status: subscription.status,
+          renewsAt: new Date(subscription.nextBilledAt ?? ""),
+        },
+      })
       break
     }
 

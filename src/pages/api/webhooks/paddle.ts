@@ -104,6 +104,7 @@ async function webhookProcessor(eventData: EventEntity) {
       break
     }
 
+    // Acho que isso não é necessário
     case EventName.TransactionBilled: {
       await transactionBilledEventProcessor(eventData)
       break
@@ -172,12 +173,10 @@ async function subscriptionPausedEventProcessor(
   const subscription = eventData.data
 
   await updateSubscription({
-    subscription: {
-      paddleSubscriptionId: subscription.id,
-      cancelAtPeriodEnd: false,
-      status: subscription.status,
-      renewsAt: new Date(subscription.nextBilledAt ?? ""),
-    },
+    paddleSubscriptionId: subscription.id,
+    cancelAtPeriodEnd: false,
+    status: subscription.status,
+    renewsAt: new Date(subscription.nextBilledAt ?? ""),
   })
 }
 
@@ -187,12 +186,10 @@ async function subscriptionResumedEventProcessor(
   const subscription = eventData.data
 
   await updateSubscription({
-    subscription: {
-      paddleSubscriptionId: subscription.id,
-      cancelAtPeriodEnd: false,
-      status: subscription.status,
-      renewsAt: new Date(subscription.nextBilledAt ?? ""),
-    },
+    paddleSubscriptionId: subscription.id,
+    cancelAtPeriodEnd: false,
+    status: subscription.status,
+    renewsAt: new Date(subscription.nextBilledAt ?? ""),
   })
 }
 
@@ -208,10 +205,9 @@ async function transactionBilledEventProcessor(
     const userId = customData?.userId
 
     if (!userId) {
-      console.error(
+      throw new Error(
         "No userId found in transaction customData for billing event",
       )
-      return
     }
 
     // Get price ID from transaction items
@@ -219,8 +215,9 @@ async function transactionBilledEventProcessor(
     const paddlePriceId = priceData?.price?.id
 
     if (!paddlePriceId) {
-      console.error("No price ID found in transaction items for billing event")
-      return
+      throw new Error(
+        "No price ID found in transaction items for billing event",
+      )
     }
 
     await subscriptionRenewal({
@@ -242,7 +239,7 @@ async function subscriptionUpdatedEventProcessor(
 
   if (currentPaddlePriceId) {
     // Update the subscription with new plan period
-    await updateSubscriptionWithPlanChange({
+    await updateSubscription({
       paddleSubscriptionId: subscription.id,
       paddlePriceId: currentPaddlePriceId,
       cancelAtPeriodEnd: isCanceled,
@@ -252,12 +249,10 @@ async function subscriptionUpdatedEventProcessor(
   } else {
     // Regular update without plan change
     await updateSubscription({
-      subscription: {
-        paddleSubscriptionId: subscription.id,
-        cancelAtPeriodEnd: isCanceled,
-        status: subscription.status,
-        renewsAt: new Date(subscription.nextBilledAt ?? ""),
-      },
+      paddleSubscriptionId: subscription.id,
+      cancelAtPeriodEnd: isCanceled,
+      status: subscription.status,
+      renewsAt: new Date(subscription.nextBilledAt ?? ""),
     })
   }
 }

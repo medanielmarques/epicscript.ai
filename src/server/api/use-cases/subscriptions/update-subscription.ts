@@ -15,39 +15,38 @@ type UpdateSubscriptionInput = {
 export async function updateSubscription(
   subscription: UpdateSubscriptionInput,
 ) {
-  // FAZER ESSAS OPERACOES EM UMA TRANSAÇÃO
-  // FAZER ESSAS OPERACOES EM UMA TRANSAÇÃO
-  // FAZER ESSAS OPERACOES EM UMA TRANSAÇÃO
-  // FAZER ESSAS OPERACOES EM UMA TRANSAÇÃO
-  // FAZER ESSAS OPERACOES EM UMA TRANSAÇÃO
+  await db.transaction(async (tx) => {
+    let planPeriod: typeof planPeriods.$inferSelect | undefined
 
-  let planPeriod: typeof planPeriods.$inferSelect | undefined
-
-  if (subscription.paddlePriceId) {
-    const planPeriodResult = await db.query.planPeriods.findFirst({
-      where: eq(planPeriods.paddlePriceId, subscription.paddlePriceId),
-    })
-
-    if (planPeriodResult) {
-      planPeriod = planPeriodResult
-
-      await db.insert(creditLedger).values({
-        userId: subscription.userId,
-        delta: planPeriod.price,
-        reason: "subscription_update",
+    if (subscription.paddlePriceId) {
+      const planPeriodResult = await tx.query.planPeriods.findFirst({
+        where: eq(planPeriods.paddlePriceId, subscription.paddlePriceId),
       })
-    }
-  }
 
-  await db
-    .update(subscriptions)
-    .set({
-      ...(planPeriod && { planPeriodId: planPeriod.id }),
-      renewsAt: subscription.renewsAt,
-      status: subscription.status,
-      cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
-    })
-    .where(
-      eq(subscriptions.paddleSubscriptionId, subscription.paddleSubscriptionId),
-    )
+      if (planPeriodResult) {
+        planPeriod = planPeriodResult
+
+        await tx.insert(creditLedger).values({
+          userId: subscription.userId,
+          delta: planPeriod.price,
+          reason: "subscription_update",
+        })
+      }
+    }
+
+    await tx
+      .update(subscriptions)
+      .set({
+        ...(planPeriod && { planPeriodId: planPeriod.id }),
+        renewsAt: subscription.renewsAt,
+        status: subscription.status,
+        cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
+      })
+      .where(
+        eq(
+          subscriptions.paddleSubscriptionId,
+          subscription.paddleSubscriptionId,
+        ),
+      )
+  })
 }

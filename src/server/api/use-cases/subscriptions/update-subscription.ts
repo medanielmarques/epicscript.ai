@@ -1,5 +1,5 @@
 import { db } from "@/server/db"
-import { planPeriods, subscriptions } from "@/server/db/schema"
+import { creditLedger, planPeriods, subscriptions } from "@/server/db/schema"
 import { SubscriptionStatus } from "@paddle/paddle-node-sdk"
 import { eq } from "drizzle-orm"
 
@@ -9,27 +9,40 @@ type UpdateSubscriptionInput = {
   status: SubscriptionStatus
   cancelAtPeriodEnd: boolean
   paddlePriceId?: string
+  userId: string
 }
 
 export async function updateSubscription(
   subscription: UpdateSubscriptionInput,
 ) {
-  let planPeriodId: string | undefined
+  // FAZER ESSAS OPERACOES EM UMA TRANSAÇÃO
+  // FAZER ESSAS OPERACOES EM UMA TRANSAÇÃO
+  // FAZER ESSAS OPERACOES EM UMA TRANSAÇÃO
+  // FAZER ESSAS OPERACOES EM UMA TRANSAÇÃO
+  // FAZER ESSAS OPERACOES EM UMA TRANSAÇÃO
+
+  let planPeriod: typeof planPeriods.$inferSelect | undefined
 
   if (subscription.paddlePriceId) {
-    const planPeriod = await db.query.planPeriods.findFirst({
+    const planPeriodResult = await db.query.planPeriods.findFirst({
       where: eq(planPeriods.paddlePriceId, subscription.paddlePriceId),
     })
 
-    if (planPeriod) {
-      planPeriodId = planPeriod.id
+    if (planPeriodResult) {
+      planPeriod = planPeriodResult
+
+      await db.insert(creditLedger).values({
+        userId: subscription.userId,
+        delta: planPeriod.price,
+        reason: "subscription_update",
+      })
     }
   }
 
   await db
     .update(subscriptions)
     .set({
-      ...(planPeriodId && { planPeriodId }),
+      ...(planPeriod && { planPeriodId: planPeriod.id }),
       renewsAt: subscription.renewsAt,
       status: subscription.status,
       cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,

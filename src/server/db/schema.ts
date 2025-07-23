@@ -322,6 +322,7 @@ export const creditLedger = pgTable(
         "trial_start",
         "subscription_renewal",
         "subscription_creation",
+        "subscription_update",
         "script_generation",
         "refund",
         "admin_adjustment",

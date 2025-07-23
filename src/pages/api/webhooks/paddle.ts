@@ -178,8 +178,10 @@ async function subscriptionPausedEventProcessor(
   eventData: SubscriptionPausedEvent,
 ) {
   const subscription = eventData.data
+  const userId = (subscription.customData as { userId: string })?.userId
 
   await updateSubscription({
+    userId,
     paddleSubscriptionId: subscription.id,
     cancelAtPeriodEnd: false,
     status: subscription.status,
@@ -191,8 +193,10 @@ async function subscriptionResumedEventProcessor(
   eventData: SubscriptionResumedEvent,
 ) {
   const subscription = eventData.data
+  const userId = (subscription.customData as { userId: string })?.userId
 
   await updateSubscription({
+    userId,
     paddleSubscriptionId: subscription.id,
     cancelAtPeriodEnd: false,
     status: subscription.status,
@@ -243,10 +247,12 @@ async function subscriptionUpdatedEventProcessor(
   // Check if this is a plan change (upgrade/downgrade)
   const priceData = subscription.items[0]
   const currentPaddlePriceId = priceData?.price?.id
+  const userId = (subscription.customData as { userId: string })?.userId
 
   if (currentPaddlePriceId) {
     // Update the subscription with new plan period
     await updateSubscription({
+      userId,
       paddleSubscriptionId: subscription.id,
       paddlePriceId: currentPaddlePriceId,
       cancelAtPeriodEnd: isCanceled,
@@ -256,6 +262,7 @@ async function subscriptionUpdatedEventProcessor(
   } else {
     // Regular update without plan change
     await updateSubscription({
+      userId,
       paddleSubscriptionId: subscription.id,
       cancelAtPeriodEnd: isCanceled,
       status: subscription.status,

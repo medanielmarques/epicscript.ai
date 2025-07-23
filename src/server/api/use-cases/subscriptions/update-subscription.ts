@@ -26,9 +26,11 @@ export async function updateSubscription(
       if (planPeriodResult) {
         planPeriod = planPeriodResult
 
+        const credits = planPeriod.credits ?? planPeriod.shortsCredits ?? 0
+
         await tx.insert(creditLedger).values({
           userId: subscription.userId,
-          delta: planPeriod.price,
+          delta: credits,
           reason: "subscription_update",
         })
       }

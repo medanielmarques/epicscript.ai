@@ -1,11 +1,19 @@
 import { env } from "@/env"
 import { getPaddleInstance } from "@/server/api/services/paddle"
+import { cancelSubscription } from "@/server/api/use-cases/subscriptions/cancel-subscription"
 import { createSubscription } from "@/server/api/use-cases/subscriptions/create-subscription"
+import { subscriptionRenewal } from "@/server/api/use-cases/subscriptions/subscription-renewal"
 import { updateSubscription } from "@/server/api/use-cases/subscriptions/update-subscription"
 import {
   EventEntity,
   EventName,
   SubscriptionActivatedEvent,
+  SubscriptionCanceledEvent,
+  SubscriptionPausedEvent,
+  SubscriptionResumedEvent,
+  SubscriptionUpdatedEvent,
+  TransactionBilledEvent,
+  TransactionCompletedEvent,
 } from "@paddle/paddle-node-sdk"
 import type { NextApiRequest, NextApiResponse } from "next"
 import type { Readable } from "node:stream"
@@ -29,7 +37,6 @@ export default async function handler(
   console.log("#################")
   console.log("data", eventData.data)
   console.log("#################")
-  console.log("items", eventData.data.items[0])
 
   res.status(200).end("OK")
 }
@@ -78,36 +85,32 @@ async function webhookProcessor(eventData: EventEntity) {
     }
 
     case EventName.SubscriptionUpdated: {
-      const subscription = eventData.data
-
-      const isCanceled = subscription.scheduledChange?.action === "cancel"
-
-      await updateSubscription({
-        subscription: {
-          paddleSubscriptionId: subscription.id,
-          cancelAtPeriodEnd: isCanceled,
-          status: subscription.status,
-          renewsAt: new Date(subscription.nextBilledAt ?? ""),
-        },
-      })
+      await subscriptionUpdatedEventProcessor(eventData)
       break
     }
 
     case EventName.SubscriptionCanceled: {
-      const subscription = eventData.data
-
+      await subscriptionCanceledEventProcessor(eventData)
       break
     }
 
     case EventName.SubscriptionPaused: {
-      const subscription = eventData.data
-
+      await subscriptionPausedEventProcessor(eventData)
       break
     }
 
     case EventName.SubscriptionResumed: {
-      const subscription = eventData.data
+      await subscriptionResumedEventProcessor(eventData)
+      break
+    }
 
+    case EventName.TransactionBilled: {
+      await transactionBilledEventProcessor(eventData)
+      break
+    }
+
+    case EventName.TransactionCompleted: {
+      await transactionCompletedEventProcessor(eventData)
       break
     }
 
@@ -143,4 +146,134 @@ async function subscriptionActivatedEventProcessor(
       paddleCustomerId,
     },
   })
+}
+
+async function subscriptionCanceledEventProcessor(
+  eventData: SubscriptionCanceledEvent,
+) {
+  const subscription = eventData.data
+  const userId = (subscription.customData as { userId: string })?.userId
+
+  if (!userId) {
+    throw new Error(
+      "No userId found in subscription customData for canceled event",
+    )
+  }
+
+  await cancelSubscription({
+    paddleSubscriptionId: subscription.id,
+    userId,
+  })
+}
+
+async function subscriptionPausedEventProcessor(
+  eventData: SubscriptionPausedEvent,
+) {
+  const subscription = eventData.data
+
+  await updateSubscription({
+    subscription: {
+      paddleSubscriptionId: subscription.id,
+      cancelAtPeriodEnd: false,
+      status: subscription.status,
+      renewsAt: new Date(subscription.nextBilledAt ?? ""),
+    },
+  })
+}
+
+async function subscriptionResumedEventProcessor(
+  eventData: SubscriptionResumedEvent,
+) {
+  const subscription = eventData.data
+
+  await updateSubscription({
+    subscription: {
+      paddleSubscriptionId: subscription.id,
+      cancelAtPeriodEnd: false,
+      status: subscription.status,
+      renewsAt: new Date(subscription.nextBilledAt ?? ""),
+    },
+  })
+}
+
+async function transactionBilledEventProcessor(
+  eventData: TransactionBilledEvent,
+) {
+  // Handle subscription renewals when transaction is billed
+  const transaction = eventData.data
+
+  if (transaction.subscriptionId) {
+    // This is a subscription renewal
+    const customData = transaction.customData as { userId: string } | null
+    const userId = customData?.userId
+
+    if (!userId) {
+      console.error(
+        "No userId found in transaction customData for billing event",
+      )
+      return
+    }
+
+    // Get price ID from transaction items
+    const priceData = transaction.items[0]
+    const paddlePriceId = priceData?.price?.id
+
+    if (!paddlePriceId) {
+      console.error("No price ID found in transaction items for billing event")
+      return
+    }
+
+    await subscriptionRenewal({
+      paddlePriceId,
+      userId,
+    })
+  }
+}
+
+async function subscriptionUpdatedEventProcessor(
+  eventData: SubscriptionUpdatedEvent,
+) {
+  const subscription = eventData.data
+  const isCanceled = subscription.scheduledChange?.action === "cancel"
+
+  // Check if this is a plan change (upgrade/downgrade)
+  const priceData = subscription.items[0]
+  const currentPaddlePriceId = priceData?.price?.id
+
+  if (currentPaddlePriceId) {
+    // Update the subscription with new plan period
+    await updateSubscriptionWithPlanChange({
+      paddleSubscriptionId: subscription.id,
+      paddlePriceId: currentPaddlePriceId,
+      cancelAtPeriodEnd: isCanceled,
+      status: subscription.status,
+      renewsAt: new Date(subscription.nextBilledAt ?? ""),
+    })
+  } else {
+    // Regular update without plan change
+    await updateSubscription({
+      subscription: {
+        paddleSubscriptionId: subscription.id,
+        cancelAtPeriodEnd: isCanceled,
+        status: subscription.status,
+        renewsAt: new Date(subscription.nextBilledAt ?? ""),
+      },
+    })
+  }
+}
+
+async function transactionCompletedEventProcessor(
+  eventData: TransactionCompletedEvent,
+) {
+  // Handle one-time purchases or completed subscription transactions
+  const transaction = eventData.data
+
+  console.log("Transaction completed:", {
+    id: transaction.id,
+    subscriptionId: transaction.subscriptionId,
+    origin: transaction.origin,
+  })
+
+  // For now, just log the event
+  // You can implement additional logic here if needed for one-time purchases
 }

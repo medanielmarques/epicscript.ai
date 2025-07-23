@@ -260,7 +260,8 @@ export const planPeriods = pgTable("plan_periods", {
   period: text("period", { enum: ["monthly", "annual"] }).notNull(),
   price: integer("price").notNull(),
   currency: text("currency").notNull().default("USD"),
-  credits: integer("credits").notNull(),
+  credits: integer("credits"),
+  shortsCredits: integer("shorts_credits"),
   discountPercent: integer("discount_percent"), // for yearly plans
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")

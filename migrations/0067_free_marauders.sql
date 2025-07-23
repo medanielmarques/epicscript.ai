@@ -1,0 +1,1 @@
+ALTER TABLE "plan_periods" DROP COLUMN IF EXISTS "discount_percent";

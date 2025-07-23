@@ -470,6 +470,13 @@
       "when": 1753279111218,
       "tag": "0066_nice_forgotten_one",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "6",
+      "when": 1753280587953,
+      "tag": "0067_free_marauders",
+      "breakpoints": true
     }
   ]
 }

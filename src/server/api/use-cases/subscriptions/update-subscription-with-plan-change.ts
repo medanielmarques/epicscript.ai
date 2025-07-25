@@ -1,13 +1,10 @@
 import { db } from "@/server/db"
 import { creditLedger, planPeriods, subscriptions } from "@/server/db/schema"
-import { SubscriptionStatus } from "@paddle/paddle-node-sdk"
 import { eq } from "drizzle-orm"
 
 type UpdateSubscriptionWithPlanChangeInput = {
   paddleSubscriptionId: string
   renewsAt: Date
-  status: SubscriptionStatus
-  cancelAtPeriodEnd: boolean
   paddlePriceId: string
   userId: string
 }
@@ -36,10 +33,8 @@ export async function updateSubscriptionWithPlanChange(
     await tx
       .update(subscriptions)
       .set({
-        ...(planPeriod && { planPeriodId: planPeriod.id }),
+        planPeriodId: planPeriod.id,
         renewsAt: subscription.renewsAt,
-        status: subscription.status,
-        cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
       })
       .where(
         eq(

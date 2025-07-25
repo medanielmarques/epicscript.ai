@@ -4,6 +4,7 @@ import { cancelSubscription } from "@/server/api/use-cases/subscriptions/cancel-
 import { createSubscription } from "@/server/api/use-cases/subscriptions/create-subscription"
 import { subscriptionRenewal } from "@/server/api/use-cases/subscriptions/subscription-renewal"
 import { updateSubscription } from "@/server/api/use-cases/subscriptions/update-subscription"
+import { updateSubscriptionWithPlanChange } from "@/server/api/use-cases/subscriptions/update-subscription-with-plan-change"
 import {
   EventEntity,
   EventName,
@@ -275,12 +276,24 @@ async function transactionCompletedEventProcessor(
   eventData: TransactionCompletedEvent,
 ) {
   // Handle one-time purchases or completed subscription transactions
-  const transaction = eventData.data
+  const subscription = eventData.data
+  const priceData = subscription.items[0]
 
-  console.log("Transaction completed:", {
-    id: transaction.id,
-    subscriptionId: transaction.subscriptionId,
-    origin: transaction.origin,
+  const userId = (subscription.customData as { userId: string })?.userId
+
+  const currentPaddlePriceId = priceData?.price?.id
+  const paddlePriceId = priceData?.price?.id ?? ""
+  const renewsAt = new Date(subscription.nextBilledAt ?? "")
+
+  if (!userId) {
+    throw new Error("No userId found for transaction.completed event")
+  }
+
+  await updateSubscriptionWithPlanChange({
+    userId,
+    paddleSubscriptionId: subscription.id,
+    paddlePriceId,
+    renewsAt,
   })
 
   // For now, just log the event

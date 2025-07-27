@@ -35,6 +35,8 @@ export async function applySubscriptionPlanChange(
       .set({
         planPeriodId: planPeriod.id,
         renewsAt: subscription.renewsAt,
+        lastPlanChangeAt: null,
+        nextPlanPeriodId: null,
       })
       .where(
         eq(

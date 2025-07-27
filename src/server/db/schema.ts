@@ -292,6 +292,12 @@ export const subscriptions = pgTable("subscriptions", {
     .default("active")
     .notNull(),
   cancelAtPeriodEnd: boolean("cancel_at_period_end").default(false).notNull(),
+  // When the last plan change happened
+  lastPlanChangeAt: timestamp("last_plan_change_at"),
+  // PlanPeriodId of the new plan that will take place in the next cycle
+  nextPlanPeriodId: uuid("next_plan_period_id").references(
+    () => planPeriods.id,
+  ),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

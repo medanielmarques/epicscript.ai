@@ -2,7 +2,7 @@ import { db } from "@/server/db"
 import { creditLedger, planPeriods, subscriptions } from "@/server/db/schema"
 import { eq } from "drizzle-orm"
 
-type UpdateSubscriptionWithPlanChangeInput = {
+type ApplySubscriptionPlanChangeInput = {
   paddleSubscriptionId: string
   renewsAt: Date
   paddlePriceId: string
@@ -10,8 +10,8 @@ type UpdateSubscriptionWithPlanChangeInput = {
 }
 // This use case should ONLY be used to update the subscription on the DAY it ACTUALLY changes
 // Used for upgrades/downgrades/monthly -> annual/annual -> monthly
-export async function updateSubscriptionWithPlanChange(
-  subscription: UpdateSubscriptionWithPlanChangeInput,
+export async function applySubscriptionPlanChange(
+  subscription: ApplySubscriptionPlanChangeInput,
 ) {
   await db.transaction(async (tx) => {
     const planPeriod = await tx.query.planPeriods.findFirst({

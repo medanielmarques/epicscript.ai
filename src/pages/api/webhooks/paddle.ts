@@ -1,10 +1,10 @@
 import { env } from "@/env"
 import { getPaddleInstance } from "@/server/api/services/paddle"
+import { applySubscriptionPlanChange } from "@/server/api/use-cases/subscriptions/apply-subscription-plan-change"
 import { cancelSubscription } from "@/server/api/use-cases/subscriptions/cancel-subscription"
 import { createSubscription } from "@/server/api/use-cases/subscriptions/create-subscription"
 import { subscriptionRenewal } from "@/server/api/use-cases/subscriptions/subscription-renewal"
 import { updateSubscription } from "@/server/api/use-cases/subscriptions/update-subscription"
-import { updateSubscriptionWithPlanChange } from "@/server/api/use-cases/subscriptions/update-subscription-with-plan-change"
 import {
   EventEntity,
   EventName,
@@ -289,7 +289,7 @@ async function transactionCompletedEventProcessor(
     throw new Error("No userId found for transaction.completed event")
   }
 
-  await updateSubscriptionWithPlanChange({
+  await applySubscriptionPlanChange({
     userId,
     paddleSubscriptionId: subscription.id,
     paddlePriceId,

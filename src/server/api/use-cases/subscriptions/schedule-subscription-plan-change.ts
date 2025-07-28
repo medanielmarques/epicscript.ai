@@ -4,11 +4,13 @@ import { planPeriods, subscriptions } from "@/server/db/schema"
 import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
-export async function scheduleSubscriptionPlanChange(
-  subscriptionId: string,
-  userId: string,
-  newPaddlePriceId: string,
-) {
+export async function scheduleSubscriptionPlanChange({
+  subscriptionId,
+  newPlanPeriodId,
+}: {
+  subscriptionId: string
+  newPlanPeriodId: string
+}) {
   const subscription = await db.query.subscriptions.findFirst({
     where: eq(subscriptions.id, subscriptionId),
   })
@@ -31,7 +33,7 @@ export async function scheduleSubscriptionPlanChange(
     })
   }
 
-  if (currentPlan.paddlePriceId === newPaddlePriceId) {
+  if (currentPlan.id === newPlanPeriodId) {
     throw new TRPCError({
       code: "BAD_REQUEST",
       message: "Subscription already has the same plan",
@@ -43,16 +45,27 @@ export async function scheduleSubscriptionPlanChange(
   if (Boolean(subscription.lastPlanChangeAt)) {
     throw new TRPCError({
       code: "BAD_REQUEST",
-      message: "Subscription already has a plan change scheduled",
+      message: "Subscription already has a plan change scheduled in this cycle",
+    })
+  }
+
+  const newPlanPeriod = await db.query.planPeriods.findFirst({
+    where: eq(planPeriods.id, newPlanPeriodId),
+  })
+
+  if (!newPlanPeriod) {
+    throw new TRPCError({
+      code: "NOT_FOUND",
+      message: "New plan period not found",
     })
   }
 
   const paddle = getPaddleInstance()
 
-  await paddle.subscriptions.update(subscriptionId, {
+  await paddle.subscriptions.update(subscription.paddleSubscriptionId, {
     items: [
       {
-        priceId: newPaddlePriceId,
+        priceId: newPlanPeriod.paddlePriceId,
         quantity: 1,
       },
     ],
@@ -63,7 +76,7 @@ export async function scheduleSubscriptionPlanChange(
     .update(subscriptions)
     .set({
       lastPlanChangeAt: new Date(),
-      nextPlanPeriodId: currentPlan.id,
+      nextPlanPeriodId: newPlanPeriodId,
     })
     .where(eq(subscriptions.id, subscriptionId))
 }

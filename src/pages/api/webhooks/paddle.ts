@@ -275,19 +275,19 @@ async function subscriptionUpdatedEventProcessor(
 async function transactionCompletedEventProcessor(
   eventData: TransactionCompletedEvent,
 ) {
-  // Handle one-time purchases or completed subscription transactions
   const subscription = eventData.data
-  const priceData = subscription.items[0]
 
   const userId = (subscription.customData as { userId: string })?.userId
-
-  const currentPaddlePriceId = priceData?.price?.id
-  const paddlePriceId = priceData?.price?.id ?? ""
-  const renewsAt = new Date(subscription.nextBilledAt ?? "")
 
   if (!userId) {
     throw new Error("No userId found for transaction.completed event")
   }
+
+  const priceData = subscription.items[0]
+
+  const currentPaddlePriceId = priceData?.price?.id
+  const paddlePriceId = priceData?.price?.id ?? ""
+  const renewsAt = new Date(subscription.billingPeriod?.endsAt ?? "")
 
   await applySubscriptionPlanChange({
     userId,
@@ -295,7 +295,4 @@ async function transactionCompletedEventProcessor(
     paddlePriceId,
     renewsAt,
   })
-
-  // For now, just log the event
-  // You can implement additional logic here if needed for one-time purchases
 }

@@ -40,7 +40,7 @@ export async function scheduleSubscriptionPlanChange({
     })
   }
 
-  // If it was already changed in this cycle, we can't schedule it again
+  // If the subscription was already changed in this cycle, we can't schedule it again
   // When the actual plan change is applied, the lastPlanChangeAt is set to null
   if (Boolean(subscription.lastPlanChangeAt)) {
     throw new TRPCError({

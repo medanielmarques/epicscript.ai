@@ -6,7 +6,6 @@ import {
   users,
 } from "@/server/db/schema"
 import { SubscriptionStatus } from "@paddle/paddle-node-sdk"
-import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
 type CreateSubscriptionInput = {
@@ -15,7 +14,6 @@ type CreateSubscriptionInput = {
   userId: string
   renewsAt: Date
   status: SubscriptionStatus
-  cancelAtPeriodEnd: boolean
   paddlePriceId: string
 }
 
@@ -29,10 +27,7 @@ export async function createSubscription({
   })
 
   if (!planPeriod) {
-    throw new TRPCError({
-      code: "INTERNAL_SERVER_ERROR",
-      message: "Plan period not found",
-    })
+    throw new Error("Plan period not found")
   }
 
   await db.insert(subscriptions).values({
@@ -40,14 +35,18 @@ export async function createSubscription({
     planPeriodId: planPeriod.id,
   })
 
-  await db
-    .update(users)
-    .set({ paddleCustomerId: subscription.paddleCustomerId })
-    .where(eq(users.id, subscription.userId))
+  const credits = planPeriod.credits ?? planPeriod.shortsCredits ?? 0
 
-  await db.insert(creditLedger).values({
-    userId: subscription.userId,
-    delta: planPeriod.credits,
-    reason: "subscription_creation",
+  await db.transaction(async (tx) => {
+    await tx
+      .update(users)
+      .set({ paddleCustomerId: subscription.paddleCustomerId })
+      .where(eq(users.id, subscription.userId))
+
+    await tx.insert(creditLedger).values({
+      userId: subscription.userId,
+      delta: credits,
+      reason: "subscription_creation",
+    })
   })
 }

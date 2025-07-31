@@ -112,12 +112,6 @@ async function webhookProcessor(eventData: EventEntity) {
       break
     }
 
-    // Acho que isso não é necessário
-    case EventName.TransactionBilled: {
-      await transactionBilledEventProcessor(eventData)
-      break
-    }
-
     case EventName.TransactionCompleted: {
       await transactionCompletedEventProcessor(eventData)
       break
@@ -138,9 +132,6 @@ async function subscriptionActivatedEventProcessor(
   const userId = (subscription.customData as { userId: string })?.userId
   const renewsAt = new Date(subscription.nextBilledAt ?? "")
   const status = subscription.status
-  const cancelAtPeriodEnd = !!(
-    subscription.scheduledChange?.action === "cancel"
-  )
   const paddlePriceId = priceData?.price?.id ?? ""
   const paddleCustomerId = subscription.customerId ?? ""
 
@@ -149,7 +140,6 @@ async function subscriptionActivatedEventProcessor(
       userId,
       renewsAt,
       status,
-      cancelAtPeriodEnd,
       paddleSubscriptionId: subscription.id,
       paddlePriceId,
       paddleCustomerId,

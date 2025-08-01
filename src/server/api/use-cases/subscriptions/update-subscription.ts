@@ -18,6 +18,8 @@ export async function updateSubscription(
   await db.transaction(async (tx) => {
     let planPeriod: typeof planPeriods.$inferSelect | undefined
 
+    // Atualmente é uma lógica de renewal, mas está correto fazer isso aqui?
+    // Lógica tambem nao ta 100% correta, atualmente to verificando se o priceId vem no webhook, e caso sim, adiciono creditos na conta. O que nao faz sentido, pois essa informacao vem em varios contextos diferentes, o que faz creditos serem adicionados em cenários que não deveriam.
     if (subscription.paddlePriceId) {
       const planPeriodResult = await tx.query.planPeriods.findFirst({
         where: eq(planPeriods.paddlePriceId, subscription.paddlePriceId),

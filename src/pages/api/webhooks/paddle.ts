@@ -195,40 +195,6 @@ async function subscriptionResumedEventProcessor(
   })
 }
 
-async function transactionBilledEventProcessor(
-  eventData: TransactionBilledEvent,
-) {
-  // Handle subscription renewals when transaction is billed
-  const transaction = eventData.data
-
-  if (transaction.subscriptionId) {
-    // This is a subscription renewal
-    const customData = transaction.customData as { userId: string } | null
-    const userId = customData?.userId
-
-    if (!userId) {
-      throw new Error(
-        "No userId found in transaction customData for billing event",
-      )
-    }
-
-    // Get price ID from transaction items
-    const priceData = transaction.items[0]
-    const paddlePriceId = priceData?.price?.id
-
-    if (!paddlePriceId) {
-      throw new Error(
-        "No price ID found in transaction items for billing event",
-      )
-    }
-
-    await subscriptionRenewal({
-      paddlePriceId,
-      userId,
-    })
-  }
-}
-
 async function subscriptionUpdatedEventProcessor(
   eventData: SubscriptionUpdatedEvent,
 ) {
@@ -237,29 +203,17 @@ async function subscriptionUpdatedEventProcessor(
 
   // Check if this is a plan change (upgrade/downgrade)
   const priceData = subscription.items[0]
-  const currentPaddlePriceId = priceData?.price?.id
   const userId = (subscription.customData as { userId: string })?.userId
+  const currentPaddlePriceId = priceData?.price?.id
 
-  if (currentPaddlePriceId) {
-    // Update the subscription with new plan period
-    await updateSubscription({
-      userId,
-      paddleSubscriptionId: subscription.id,
-      paddlePriceId: currentPaddlePriceId,
-      cancelAtPeriodEnd: isCanceled,
-      status: subscription.status,
-      renewsAt: new Date(subscription.nextBilledAt ?? ""),
-    })
-  } else {
-    // Regular update without plan change
-    await updateSubscription({
-      userId,
-      paddleSubscriptionId: subscription.id,
-      cancelAtPeriodEnd: isCanceled,
-      status: subscription.status,
-      renewsAt: new Date(subscription.nextBilledAt ?? ""),
-    })
-  }
+  await updateSubscription({
+    userId,
+    paddleSubscriptionId: subscription.id,
+    cancelAtPeriodEnd: isCanceled,
+    paddlePriceId: currentPaddlePriceId,
+    status: subscription.status,
+    renewsAt: new Date(subscription.nextBilledAt ?? ""),
+  })
 }
 
 async function transactionCompletedEventProcessor(

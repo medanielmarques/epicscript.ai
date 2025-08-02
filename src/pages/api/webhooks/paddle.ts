@@ -5,6 +5,8 @@ import { cancelSubscription } from "@/server/api/use-cases/subscriptions/cancel-
 import { createSubscription } from "@/server/api/use-cases/subscriptions/create-subscription"
 import { subscriptionRenewal } from "@/server/api/use-cases/subscriptions/subscription-renewal"
 import { updateSubscription } from "@/server/api/use-cases/subscriptions/update-subscription"
+import { db } from "@/server/db"
+import { subscriptions } from "@/server/db/schema"
 import {
   EventEntity,
   EventName,
@@ -16,6 +18,7 @@ import {
   TransactionBilledEvent,
   TransactionCompletedEvent,
 } from "@paddle/paddle-node-sdk"
+import { and, eq } from "drizzle-orm"
 import type { NextApiRequest, NextApiResponse } from "next"
 import type { Readable } from "node:stream"
 
@@ -217,26 +220,74 @@ async function subscriptionUpdatedEventProcessor(
 }
 
 async function transactionCompletedEventProcessor(
-  eventData: TransactionCompletedEvent,
+  transactionCompletedEvent: TransactionCompletedEvent,
 ) {
-  const subscription = eventData.data
-
+  const subscription = transactionCompletedEvent.data
   const userId = (subscription.customData as { userId: string })?.userId
 
   if (!userId) {
     throw new Error("No userId found for transaction.completed event")
   }
 
-  const priceData = subscription.items[0]
+  const transactionType = await classifyTransactionCompleted(userId)
 
+  const priceData = subscription.items[0]
   const currentPaddlePriceId = priceData?.price?.id
   const paddlePriceId = priceData?.price?.id ?? ""
   const renewsAt = new Date(subscription.billingPeriod?.endsAt ?? "")
 
-  await applySubscriptionPlanChange({
-    userId,
-    paddleSubscriptionId: subscription.id,
-    paddlePriceId,
-    renewsAt,
+  switch (transactionType) {
+    case "new_subscription": {
+      await createSubscription({
+        subscription: {
+          userId,
+          paddleSubscriptionId: subscription.id,
+          paddlePriceId,
+          renewsAt,
+          paddleCustomerId: subscription.customerId ?? "",
+        },
+      })
+      break
+    }
+
+    case "renewal": {
+      await subscriptionRenewal({
+        userId,
+        paddlePriceId,
+      })
+      break
+    }
+
+    case "plan_change": {
+      await applySubscriptionPlanChange({
+        userId,
+        paddleSubscriptionId: subscription.id,
+        paddlePriceId: currentPaddlePriceId ?? "",
+        renewsAt: new Date(subscription.billingPeriod?.endsAt ?? ""),
+      })
+      break
+    }
+  }
+}
+
+async function classifyTransactionCompleted(
+  userId: string,
+): Promise<"new_subscription" | "renewal" | "plan_change"> {
+  const subscriptionFound = await db.query.subscriptions.findFirst({
+    where: and(
+      eq(subscriptions.userId, userId),
+      eq(subscriptions.status, "active"),
+    ),
   })
+
+  if (!subscriptionFound) {
+    return "new_subscription"
+  }
+
+  // Se o nextPlanPeriodId existir, então uma alteração de plano foi agendada anteriormente
+  if (Boolean(subscriptionFound.nextPlanPeriodId)) {
+    return "plan_change"
+  }
+
+  return "renewal"
 }

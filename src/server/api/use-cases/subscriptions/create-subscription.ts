@@ -5,7 +5,6 @@ import {
   subscriptions,
   users,
 } from "@/server/db/schema"
-import { SubscriptionStatus } from "@paddle/paddle-node-sdk"
 import { eq } from "drizzle-orm"
 
 type CreateSubscriptionInput = {
@@ -13,7 +12,6 @@ type CreateSubscriptionInput = {
   paddleCustomerId: string
   userId: string
   renewsAt: Date
-  status: SubscriptionStatus
   paddlePriceId: string
 }
 
@@ -32,6 +30,7 @@ export async function createSubscription({
 
   await db.insert(subscriptions).values({
     ...subscription,
+    status: "active",
     planPeriodId: planPeriod.id,
   })
 

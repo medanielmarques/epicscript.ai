@@ -10,12 +10,10 @@ import { subscriptions } from "@/server/db/schema"
 import {
   EventEntity,
   EventName,
-  SubscriptionActivatedEvent,
   SubscriptionCanceledEvent,
   SubscriptionPausedEvent,
   SubscriptionResumedEvent,
   SubscriptionUpdatedEvent,
-  TransactionBilledEvent,
   TransactionCompletedEvent,
 } from "@paddle/paddle-node-sdk"
 import { and, eq } from "drizzle-orm"
@@ -90,11 +88,6 @@ async function verifyPaddleWebhook(
 
 async function webhookProcessor(eventData: EventEntity) {
   switch (eventData.eventType) {
-    case EventName.SubscriptionActivated: {
-      await subscriptionActivatedEventProcessor(eventData)
-      break
-    }
-
     case EventName.SubscriptionUpdated: {
       await subscriptionUpdatedEventProcessor(eventData)
       break
@@ -124,30 +117,6 @@ async function webhookProcessor(eventData: EventEntity) {
       console.log(`Unhandled event type: ${eventData.eventType}`)
       break
   }
-}
-
-async function subscriptionActivatedEventProcessor(
-  eventData: SubscriptionActivatedEvent,
-) {
-  const subscription = eventData.data
-  const priceData = subscription.items[0]
-
-  const userId = (subscription.customData as { userId: string })?.userId
-  const renewsAt = new Date(subscription.nextBilledAt ?? "")
-  const status = subscription.status
-  const paddlePriceId = priceData?.price?.id ?? ""
-  const paddleCustomerId = subscription.customerId ?? ""
-
-  await createSubscription({
-    subscription: {
-      userId,
-      renewsAt,
-      status,
-      paddleSubscriptionId: subscription.id,
-      paddlePriceId,
-      paddleCustomerId,
-    },
-  })
 }
 
 async function subscriptionCanceledEventProcessor(

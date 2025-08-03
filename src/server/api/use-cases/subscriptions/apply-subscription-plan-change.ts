@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm"
 type ApplySubscriptionPlanChangeInput = {
   paddleSubscriptionId: string
   renewsAt: Date
-  paddlePriceId: string
+  newPaddlePriceId: string
   userId: string
 }
 // This use case should ONLY be used to update the subscription on the DAY it ACTUALLY changes
@@ -15,7 +15,7 @@ export async function applySubscriptionPlanChange(
 ) {
   await db.transaction(async (tx) => {
     const planPeriod = await tx.query.planPeriods.findFirst({
-      where: eq(planPeriods.paddlePriceId, subscription.paddlePriceId),
+      where: eq(planPeriods.paddlePriceId, subscription.newPaddlePriceId),
     })
 
     if (!planPeriod) {

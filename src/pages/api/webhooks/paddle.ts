@@ -202,7 +202,6 @@ async function transactionCompletedEventProcessor(
   const transactionType = await classifyTransactionCompleted(userId)
 
   const priceData = subscription.items[0]
-  const currentPaddlePriceId = priceData?.price?.id
   const paddlePriceId = priceData?.price?.id ?? ""
   const renewsAt = new Date(subscription.billingPeriod?.endsAt ?? "")
 
@@ -232,7 +231,7 @@ async function transactionCompletedEventProcessor(
       await applySubscriptionPlanChange({
         userId,
         paddleSubscriptionId: subscription.id,
-        paddlePriceId: currentPaddlePriceId ?? "",
+        paddlePriceId,
         renewsAt: new Date(subscription.billingPeriod?.endsAt ?? ""),
       })
       break
@@ -243,7 +242,7 @@ async function transactionCompletedEventProcessor(
         userId,
         newPaddleSubscriptionId: subscription.id,
         renewsAt: new Date(subscription.billingPeriod?.endsAt ?? ""),
-        paddlePriceId: currentPaddlePriceId ?? "",
+        paddlePriceId,
       })
       break
     }

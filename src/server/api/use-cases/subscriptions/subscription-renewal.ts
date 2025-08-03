@@ -1,6 +1,5 @@
 import { db } from "@/server/db"
 import { creditLedger, planPeriods } from "@/server/db/schema"
-import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
 export async function subscriptionRenewal({
@@ -15,15 +14,14 @@ export async function subscriptionRenewal({
   })
 
   if (!planPeriod) {
-    throw new TRPCError({
-      code: "INTERNAL_SERVER_ERROR",
-      message: "Plan period not found",
-    })
+    throw new Error("Plan period not found")
   }
+
+  const credits = planPeriod.credits ?? planPeriod.shortsCredits ?? 0
 
   await db.insert(creditLedger).values({
     userId,
-    delta: planPeriod.credits,
+    delta: credits,
     reason: "subscription_renewal",
   })
 }

@@ -3,6 +3,7 @@ import { getPaddleInstance } from "@/server/api/services/paddle"
 import { applySubscriptionPlanChange } from "@/server/api/use-cases/subscriptions/apply-subscription-plan-change"
 import { cancelSubscription } from "@/server/api/use-cases/subscriptions/cancel-subscription"
 import { createSubscription } from "@/server/api/use-cases/subscriptions/create-subscription"
+import { resubscribe } from "@/server/api/use-cases/subscriptions/resubscribe"
 import { subscriptionRenewal } from "@/server/api/use-cases/subscriptions/subscription-renewal"
 import { updateSubscription } from "@/server/api/use-cases/subscriptions/update-subscription"
 import { db } from "@/server/db"
@@ -236,25 +237,36 @@ async function transactionCompletedEventProcessor(
       })
       break
     }
+
+    case "resubscription": {
+      await resubscribe({
+        userId,
+        newPaddleSubscriptionId: subscription.id,
+        renewsAt: new Date(subscription.billingPeriod?.endsAt ?? ""),
+        paddlePriceId: currentPaddlePriceId ?? "",
+      })
+      break
+    }
   }
 }
 
 async function classifyTransactionCompleted(
   userId: string,
-): Promise<"new_subscription" | "renewal" | "plan_change"> {
-  const subscriptionFound = await db.query.subscriptions.findFirst({
-    where: and(
-      eq(subscriptions.userId, userId),
-      eq(subscriptions.status, "active"),
-    ),
+): Promise<"new_subscription" | "renewal" | "plan_change" | "resubscription"> {
+  const subscription = await db.query.subscriptions.findFirst({
+    where: and(eq(subscriptions.userId, userId)),
   })
 
-  if (!subscriptionFound) {
+  if (!subscription) {
     return "new_subscription"
   }
 
+  if (subscription.status === "canceled") {
+    return "resubscription"
+  }
+
   // Se o nextPlanPeriodId existir, então uma alteração de plano foi agendada anteriormente
-  if (Boolean(subscriptionFound.nextPlanPeriodId)) {
+  if (Boolean(subscription.nextPlanPeriodId)) {
     return "plan_change"
   }
 

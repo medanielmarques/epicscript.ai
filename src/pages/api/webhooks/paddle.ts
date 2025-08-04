@@ -12,8 +12,6 @@ import {
   EventEntity,
   EventName,
   SubscriptionCanceledEvent,
-  SubscriptionPausedEvent,
-  SubscriptionResumedEvent,
   SubscriptionUpdatedEvent,
   TransactionCompletedEvent,
 } from "@paddle/paddle-node-sdk"
@@ -99,16 +97,6 @@ async function webhookProcessor(eventData: EventEntity) {
       break
     }
 
-    case EventName.SubscriptionPaused: {
-      await subscriptionPausedEventProcessor(eventData)
-      break
-    }
-
-    case EventName.SubscriptionResumed: {
-      await subscriptionResumedEventProcessor(eventData)
-      break
-    }
-
     case EventName.TransactionCompleted: {
       await transactionCompletedEventProcessor(eventData)
       break
@@ -135,36 +123,6 @@ async function subscriptionCanceledEventProcessor(
   await cancelSubscription({
     paddleSubscriptionId: subscription.id,
     userId,
-  })
-}
-
-async function subscriptionPausedEventProcessor(
-  eventData: SubscriptionPausedEvent,
-) {
-  const subscription = eventData.data
-  const userId = (subscription.customData as { userId: string })?.userId
-
-  await updateSubscription({
-    userId,
-    paddleSubscriptionId: subscription.id,
-    cancelAtPeriodEnd: false,
-    status: subscription.status,
-    renewsAt: new Date(subscription.nextBilledAt ?? ""),
-  })
-}
-
-async function subscriptionResumedEventProcessor(
-  eventData: SubscriptionResumedEvent,
-) {
-  const subscription = eventData.data
-  const userId = (subscription.customData as { userId: string })?.userId
-
-  await updateSubscription({
-    userId,
-    paddleSubscriptionId: subscription.id,
-    cancelAtPeriodEnd: false,
-    status: subscription.status,
-    renewsAt: new Date(subscription.nextBilledAt ?? ""),
   })
 }
 
@@ -231,7 +189,7 @@ async function transactionCompletedEventProcessor(
       await applySubscriptionPlanChange({
         userId,
         paddleSubscriptionId: subscription.id,
-        paddlePriceId,
+        newPaddlePriceId: paddlePriceId,
         renewsAt: new Date(subscription.billingPeriod?.endsAt ?? ""),
       })
       break

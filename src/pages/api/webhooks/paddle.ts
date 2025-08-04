@@ -132,18 +132,16 @@ async function subscriptionUpdatedEventProcessor(
   const subscription = eventData.data
   const isCanceled = subscription.scheduledChange?.action === "cancel"
 
-  // Check if this is a plan change (upgrade/downgrade)
-  const priceData = subscription.items[0]
-  const userId = (subscription.customData as { userId: string })?.userId
-  const currentPaddlePriceId = priceData?.price?.id
+  if (!subscription.id) {
+    throw new Error(
+      "No paddleSubscriptionId found for subscription.updated event",
+    )
+  }
 
   await updateSubscription({
-    userId,
     paddleSubscriptionId: subscription.id,
     cancelAtPeriodEnd: isCanceled,
-    paddlePriceId: currentPaddlePriceId,
     status: subscription.status,
-    renewsAt: new Date(subscription.nextBilledAt ?? ""),
   })
 }
 

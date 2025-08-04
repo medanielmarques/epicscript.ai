@@ -9,7 +9,7 @@ type ApplySubscriptionPlanChangeInput = {
   userId: string
 }
 // This use case should ONLY be used to update the subscription on the DAY it ACTUALLY changes
-// Used for upgrades/downgrades/monthly -> annual/annual -> monthly
+// Used for upgrades/downgrades OR monthly -> annual OR annual -> monthly
 export async function applySubscriptionPlanChange(
   subscription: ApplySubscriptionPlanChangeInput,
 ) {

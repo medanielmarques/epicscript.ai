@@ -284,8 +284,8 @@ export const subscriptions = pgTable("subscriptions", {
   planPeriodId: uuid("plan_period_id")
     .references(() => planPeriods.id)
     .notNull(),
-  paddleSubscriptionId: text("paddle_subscription_id").notNull(),
-  renewsAt: timestamp("renews_at").notNull(),
+  paddleSubscriptionId: text("paddle_subscription_id"),
+  renewsAt: timestamp("renews_at"),
   // Paused and trialing are not relevant for epicscript, but we keep it for type safety parity with Paddle
   status: text("status", {
     enum: ["active", "canceled", "past_due", "paused", "trialing"],

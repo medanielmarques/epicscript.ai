@@ -12,6 +12,7 @@ import {
   EventEntity,
   EventName,
   SubscriptionCanceledEvent,
+  SubscriptionPastDueEvent,
   SubscriptionUpdatedEvent,
   TransactionCompletedEvent,
 } from "@paddle/paddle-node-sdk"
@@ -102,10 +103,32 @@ async function webhookProcessor(eventData: EventEntity) {
       break
     }
 
+    case EventName.SubscriptionPastDue: {
+      await subscriptionPastDueEventProcessor(eventData)
+      break
+    }
+
     default:
       console.log(`Unhandled event type: ${eventData.eventType}`)
       break
   }
+}
+
+async function subscriptionPastDueEventProcessor(
+  eventData: SubscriptionPastDueEvent,
+) {
+  const subscription = eventData.data
+
+  if (!subscription.id) {
+    throw new Error(
+      "No paddleSubscriptionId found for subscription.past_due event",
+    )
+  }
+
+  await updateSubscription({
+    paddleSubscriptionId: subscription.id,
+    status: "past_due",
+  })
 }
 
 async function subscriptionCanceledEventProcessor(
@@ -179,6 +202,7 @@ async function transactionCompletedEventProcessor(
       await subscriptionRenewal({
         userId,
         paddlePriceId,
+        renewsAt,
       })
       break
     }
@@ -205,9 +229,15 @@ async function transactionCompletedEventProcessor(
   }
 }
 
+type TransactionType =
+  | "new_subscription"
+  | "renewal"
+  | "plan_change"
+  | "resubscription"
+
 async function classifyTransactionCompleted(
   userId: string,
-): Promise<"new_subscription" | "renewal" | "plan_change" | "resubscription"> {
+): Promise<TransactionType> {
   const subscription = await db.query.subscriptions.findFirst({
     where: and(eq(subscriptions.userId, userId)),
   })

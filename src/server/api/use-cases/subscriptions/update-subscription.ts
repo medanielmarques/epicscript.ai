@@ -6,13 +6,13 @@ import { eq } from "drizzle-orm"
 type UpdateSubscriptionInput = {
   paddleSubscriptionId: string
   status: SubscriptionStatus
-  cancelAtPeriodEnd: boolean
+  cancelAtPeriodEnd?: boolean
 }
 
 export async function updateSubscription({
   paddleSubscriptionId,
   status,
-  cancelAtPeriodEnd,
+  cancelAtPeriodEnd = false,
 }: UpdateSubscriptionInput) {
   await db.transaction(async (tx) => {
     const subscription = await tx.query.subscriptions.findFirst({

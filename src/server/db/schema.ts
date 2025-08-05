@@ -394,3 +394,42 @@ export const jobRelations = relations(jobs, ({ one }) => ({
     references: [creditLedger.relatedJobId],
   }),
 }))
+
+export const subscriptionHistory = pgTable("subscription_history", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id")
+    .references(() => users.id)
+    .notNull(),
+  subscriptionId: uuid("subscription_id")
+    .references(() => subscriptions.id)
+    .notNull(),
+  paddleSubscriptionId: text("paddle_subscription_id").notNull(),
+  planPeriodId: uuid("plan_period_id").notNull(),
+  startedAt: timestamp("started_at").notNull(),
+  endedAt: timestamp("ended_at"),
+  // Pra saber qual assinatura foi cancelada em "past_due" vs "active"
+  statusAtCancel: text("status_at_cancel", {
+    enum: ["active", "past_due"],
+  })
+    .default("active")
+    .notNull(),
+  wasResubscription: boolean("was_resubscription").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+export const subscriptionHistoryRelations = relations(
+  subscriptionHistory,
+  ({ one }) => ({
+    user: one(users, {
+      fields: [subscriptionHistory.userId],
+      references: [users.id],
+    }),
+    subscription: one(subscriptions, {
+      fields: [subscriptionHistory.subscriptionId],
+      references: [subscriptions.id],
+    }),
+  }),
+)

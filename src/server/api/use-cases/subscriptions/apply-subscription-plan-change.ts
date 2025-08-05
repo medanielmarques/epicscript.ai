@@ -1,5 +1,10 @@
 import { db } from "@/server/db"
-import { creditLedger, planPeriods, subscriptions } from "@/server/db/schema"
+import {
+  creditLedger,
+  planPeriods,
+  subscriptionHistory,
+  subscriptions,
+} from "@/server/db/schema"
 import { eq } from "drizzle-orm"
 
 type ApplySubscriptionPlanChangeInput = {
@@ -14,15 +19,15 @@ export async function applySubscriptionPlanChange(
   subscription: ApplySubscriptionPlanChangeInput,
 ) {
   await db.transaction(async (tx) => {
-    const planPeriod = await tx.query.planPeriods.findFirst({
+    const newPlanPeriod = await tx.query.planPeriods.findFirst({
       where: eq(planPeriods.paddlePriceId, subscription.newPaddlePriceId),
     })
 
-    if (!planPeriod) {
+    if (!newPlanPeriod) {
       throw new Error("Plan period not found")
     }
 
-    const credits = planPeriod.credits ?? planPeriod.shortsCredits ?? 0
+    const credits = newPlanPeriod.credits ?? newPlanPeriod.shortsCredits ?? 0
 
     await tx.insert(creditLedger).values({
       userId: subscription.userId,
@@ -33,7 +38,7 @@ export async function applySubscriptionPlanChange(
     await tx
       .update(subscriptions)
       .set({
-        planPeriodId: planPeriod.id,
+        planPeriodId: newPlanPeriod.id,
         renewsAt: subscription.renewsAt,
         lastPlanChangeAt: null,
         nextPlanPeriodId: null,
@@ -41,6 +46,18 @@ export async function applySubscriptionPlanChange(
       .where(
         eq(
           subscriptions.paddleSubscriptionId,
+          subscription.paddleSubscriptionId,
+        ),
+      )
+
+    await tx
+      .update(subscriptionHistory)
+      .set({
+        planPeriodId: newPlanPeriod.id,
+      })
+      .where(
+        eq(
+          subscriptionHistory.paddleSubscriptionId,
           subscription.paddleSubscriptionId,
         ),
       )

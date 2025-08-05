@@ -410,10 +410,8 @@ export const subscriptionHistory = pgTable("subscription_history", {
   // Pra saber qual assinatura foi cancelada em "past_due" vs "active"
   statusAtCancel: text("status_at_cancel", {
     enum: ["active", "past_due"],
-  })
-    .default("active")
-    .notNull(),
-  wasResubscription: boolean("was_resubscription").default(false).notNull(),
+  }),
+  wasResubscription: boolean("was_resubscription"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()

@@ -2,6 +2,7 @@ import { db } from "@/server/db"
 import {
   creditLedger,
   planPeriods,
+  subscriptionHistory,
   subscriptions,
   users,
 } from "@/server/db/schema"
@@ -16,36 +17,51 @@ type CreateSubscriptionInput = {
 }
 
 export async function createSubscription({
-  subscription,
-}: {
-  subscription: CreateSubscriptionInput
-}) {
+  paddleCustomerId,
+  paddlePriceId,
+  userId,
+  renewsAt,
+  paddleSubscriptionId,
+}: CreateSubscriptionInput) {
   await db.transaction(async (tx) => {
     const planPeriod = await tx.query.planPeriods.findFirst({
-      where: eq(planPeriods.paddlePriceId, subscription.paddlePriceId),
+      where: eq(planPeriods.paddlePriceId, paddlePriceId),
     })
 
     if (!planPeriod) {
       throw new Error("Plan period not found")
     }
 
-    await tx.insert(subscriptions).values({
-      ...subscription,
-      status: "active",
-      planPeriodId: planPeriod.id,
-    })
+    const [subscription] = await tx
+      .insert(subscriptions)
+      .values({
+        paddleSubscriptionId,
+        userId,
+        renewsAt,
+        status: "active",
+        planPeriodId: planPeriod.id,
+      })
+      .returning({ id: subscriptions.id })
 
     const credits = planPeriod.credits ?? planPeriod.shortsCredits ?? 0
 
     await tx
       .update(users)
-      .set({ paddleCustomerId: subscription.paddleCustomerId })
-      .where(eq(users.id, subscription.userId))
+      .set({ paddleCustomerId: paddleCustomerId })
+      .where(eq(users.id, userId))
 
     await tx.insert(creditLedger).values({
-      userId: subscription.userId,
+      userId,
       delta: credits,
       reason: "subscription_creation",
+    })
+
+    await tx.insert(subscriptionHistory).values({
+      userId,
+      subscriptionId: subscription?.id ?? "",
+      paddleSubscriptionId,
+      planPeriodId: planPeriod.id,
+      startedAt: new Date(),
     })
   })
 }

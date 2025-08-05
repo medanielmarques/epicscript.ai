@@ -1,5 +1,10 @@
 import { db } from "@/server/db"
-import { creditLedger, planPeriods, subscriptions } from "@/server/db/schema"
+import {
+  creditLedger,
+  planPeriods,
+  subscriptionHistory,
+  subscriptions,
+} from "@/server/db/schema"
 import { eq } from "drizzle-orm"
 
 export async function resubscribe({
@@ -46,6 +51,15 @@ export async function resubscribe({
       userId: subscription.userId,
       delta: credits,
       reason: "resubscription",
+    })
+
+    await tx.insert(subscriptionHistory).values({
+      userId,
+      subscriptionId: subscription?.id ?? "",
+      paddleSubscriptionId: newPaddleSubscriptionId,
+      planPeriodId: planPeriod.id,
+      startedAt: new Date(),
+      wasResubscription: true,
     })
   })
 }

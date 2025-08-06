@@ -1,15 +1,16 @@
 import { env } from "@/env"
+import * as schema from "@/server/db/schema"
 import { drizzle } from "drizzle-orm/node-postgres"
-import { Pool } from "pg"
+import pg from "pg"
 
-import * as schema from "./schema"
+const { Pool } = pg
 
 /**
  * Cache the database connection in development. This avoids creating a new connection on every HMR
  * update.
  */
 const globalForDb = globalThis as unknown as {
-  pool: Pool | undefined
+  pool: pg.Pool
 }
 
 export const pool =

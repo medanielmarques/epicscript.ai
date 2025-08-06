@@ -15,17 +15,12 @@ export default function Checkout() {
 
   const session = useSession()
 
-  console.log("session", session)
-
   useEffect(() => {
     if (!paddle?.Initialized && process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN) {
-      console.log("Initializing Paddle")
       void initializePaddle({
         token: process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
         environment: process.env.NEXT_PUBLIC_PADDLE_ENV as Environments,
-        eventCallback: (event) => {
-          console.log("Paddle event", event)
-        },
+        eventCallback: () => {},
         checkout: {
           settings: {
             variant: "one-page",

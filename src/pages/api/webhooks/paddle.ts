@@ -178,17 +178,24 @@ async function transactionCompletedEventProcessor(
     throw new Error("No userId found for transaction.completed event")
   }
 
+  if (!subscription.subscriptionId) {
+    throw new Error(
+      "No paddleSubscriptionId found for transaction.completed event",
+    )
+  }
+
   const transactionType = await classifyTransactionCompleted(userId)
 
   const priceData = subscription.items[0]
   const paddlePriceId = priceData?.price?.id ?? ""
   const renewsAt = new Date(subscription.billingPeriod?.endsAt ?? "")
+  const paddleSubscriptionId = subscription.subscriptionId
 
   switch (transactionType) {
     case "new_subscription": {
       await createSubscription({
         userId,
-        paddleSubscriptionId: subscription.id,
+        paddleSubscriptionId,
         paddlePriceId,
         renewsAt,
         paddleCustomerId: subscription.customerId ?? "",
@@ -208,7 +215,7 @@ async function transactionCompletedEventProcessor(
     case "plan_change": {
       await applySubscriptionPlanChange({
         userId,
-        paddleSubscriptionId: subscription.id,
+        paddleSubscriptionId,
         newPaddlePriceId: paddlePriceId,
         renewsAt: new Date(subscription.billingPeriod?.endsAt ?? ""),
       })
@@ -218,7 +225,7 @@ async function transactionCompletedEventProcessor(
     case "resubscription": {
       await resubscribe({
         userId,
-        newPaddleSubscriptionId: subscription.id,
+        newPaddleSubscriptionId: paddleSubscriptionId,
         renewsAt: new Date(subscription.billingPeriod?.endsAt ?? ""),
         paddlePriceId,
       })

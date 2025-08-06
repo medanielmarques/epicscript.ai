@@ -4,7 +4,7 @@ import { useSupabaseClient } from "@supabase/auth-helpers-react"
 import { useRouter } from "next/router"
 import { type ReactNode, useEffect } from "react"
 
-const PROTECTED_ROUTES = ["/scripts"]
+const PROTECTED_ROUTES = ["/scripts", "/checkout"]
 
 type AuthGuardProps = {
   children: ReactNode

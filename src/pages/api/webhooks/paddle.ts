@@ -187,13 +187,11 @@ async function transactionCompletedEventProcessor(
   switch (transactionType) {
     case "new_subscription": {
       await createSubscription({
-        subscription: {
-          userId,
-          paddleSubscriptionId: subscription.id,
-          paddlePriceId,
-          renewsAt,
-          paddleCustomerId: subscription.customerId ?? "",
-        },
+        userId,
+        paddleSubscriptionId: subscription.id,
+        paddlePriceId,
+        renewsAt,
+        paddleCustomerId: subscription.customerId ?? "",
       })
       break
     }

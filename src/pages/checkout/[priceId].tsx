@@ -15,6 +15,8 @@ export default function Checkout() {
 
   const session = useSession()
 
+  console.log("session", session)
+
   useEffect(() => {
     if (!paddle?.Initialized && process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN) {
       console.log("Initializing Paddle")

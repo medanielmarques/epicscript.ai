@@ -24,6 +24,14 @@ export async function createSubscription({
   paddleSubscriptionId,
 }: CreateSubscriptionInput) {
   await db.transaction(async (tx) => {
+    const existingSubscription = await tx.query.subscriptions.findFirst({
+      where: eq(subscriptions.paddleSubscriptionId, paddleSubscriptionId),
+    })
+
+    if (existingSubscription) {
+      throw new Error("Subscription already exists")
+    }
+
     const planPeriod = await tx.query.planPeriods.findFirst({
       where: eq(planPeriods.paddlePriceId, paddlePriceId),
     })

@@ -1,0 +1,1 @@
+ALTER TABLE "plan_periods" ADD COLUMN "paddle_id" text NOT NULL;

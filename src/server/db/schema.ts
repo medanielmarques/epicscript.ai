@@ -18,6 +18,7 @@ const nanoid = (defaultLength = 20) => customAlphabet(alphabet, defaultLength)
 
 export const users = pgTable("users", {
   id: text("id").primaryKey(),
+  paddleCustomerId: text("paddle_customer_id"),
   email: text("email").notNull(),
   name: text("name"),
   avatarUrl: text("avatar_url"),
@@ -255,11 +256,12 @@ export const planPeriods = pgTable("plan_periods", {
   planId: uuid("plan_id")
     .references(() => plans.id)
     .notNull(),
+  paddlePriceId: text("paddle_price_id").notNull(),
   period: text("period", { enum: ["monthly", "annual"] }).notNull(),
   price: integer("price").notNull(),
-  currency: text("currency").notNull().default("usd"),
-  credits: integer("credits").notNull(),
-  discountPercent: integer("discount_percent"), // for yearly plans
+  currency: text("currency").notNull().default("USD"),
+  credits: integer("credits"),
+  shortsCredits: integer("shorts_credits"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()
@@ -282,13 +284,21 @@ export const subscriptions = pgTable("subscriptions", {
   planPeriodId: uuid("plan_period_id")
     .references(() => planPeriods.id)
     .notNull(),
-  renewsAt: timestamp("renews_at").notNull(),
+  paddleSubscriptionId: text("paddle_subscription_id"),
+  renewsAt: timestamp("renews_at"),
+  // Paused and trialing are not relevant for epicscript, but we keep it for type safety parity with Paddle
   status: text("status", {
-    enum: ["trial", "active", "past_due", "canceled"],
+    enum: ["active", "canceled", "past_due", "paused", "trialing"],
   })
     .default("active")
     .notNull(),
   cancelAtPeriodEnd: boolean("cancel_at_period_end").default(false).notNull(),
+  // When the last plan change happened
+  lastPlanChangeAt: timestamp("last_plan_change_at"),
+  // PlanPeriodId of the new plan that will take place in the next cycle
+  nextPlanPeriodId: uuid("next_plan_period_id").references(
+    () => planPeriods.id,
+  ),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()
@@ -318,9 +328,12 @@ export const creditLedger = pgTable(
       enum: [
         "trial_start",
         "subscription_renewal",
+        "subscription_creation",
+        "subscription_update",
         "script_generation",
         "refund",
         "admin_adjustment",
+        "resubscription",
       ],
     }).notNull(),
     relatedJobId: uuid("related_job_id").references(() => jobs.id),
@@ -381,3 +394,40 @@ export const jobRelations = relations(jobs, ({ one }) => ({
     references: [creditLedger.relatedJobId],
   }),
 }))
+
+export const subscriptionHistory = pgTable("subscription_history", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id")
+    .references(() => users.id)
+    .notNull(),
+  subscriptionId: uuid("subscription_id")
+    .references(() => subscriptions.id)
+    .notNull(),
+  paddleSubscriptionId: text("paddle_subscription_id").notNull(),
+  planPeriodId: uuid("plan_period_id").notNull(),
+  startedAt: timestamp("started_at").notNull(),
+  endedAt: timestamp("ended_at"),
+  // Pra saber qual assinatura foi cancelada em "past_due" vs "active"
+  statusAtCancel: text("status_at_cancel", {
+    enum: ["active", "past_due"],
+  }),
+  wasResubscription: boolean("was_resubscription"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+export const subscriptionHistoryRelations = relations(
+  subscriptionHistory,
+  ({ one }) => ({
+    user: one(users, {
+      fields: [subscriptionHistory.userId],
+      references: [users.id],
+    }),
+    subscription: one(subscriptions, {
+      fields: [subscriptionHistory.subscriptionId],
+      references: [subscriptions.id],
+    }),
+  }),
+)

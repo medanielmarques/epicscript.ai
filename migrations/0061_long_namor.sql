@@ -1,0 +1,1 @@
+ALTER TABLE "plan_periods" ALTER COLUMN "currency" SET DEFAULT 'USD';

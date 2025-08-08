@@ -30,8 +30,6 @@ export async function generateScript({
     })
   }
 
-  console.log("balance -> ", balance)
-
   const [job] = await db
     .insert(jobs)
     .values({
@@ -48,16 +46,12 @@ export async function generateScript({
     })
   }
 
-  console.log("running job -> ", job.id)
-
   const script = await anthropic.messages.create({
     model: "claude-4-sonnet-20250514",
     messages: [{ role: "user", content: "Hi" }],
     temperature: 0.7,
     max_tokens: 1,
   })
-
-  console.log("script -> ", script)
 
   await db
     .update(scripts)

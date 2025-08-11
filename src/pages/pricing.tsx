@@ -186,7 +186,9 @@ export function PricingCard() {
         <div className="space-y-8 sm:gap-6 lg:grid lg:grid-cols-4 lg:space-y-0 xl:gap-10">
           {/* Shorts Plan */}
           <div className="mx-auto flex max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
-            <h3 className="mb-4 text-2xl font-semibold">Shorts</h3>
+            <h3 className="mb-4 text-2xl font-semibold">
+              Shorts - COMING SOON
+            </h3>
             <p className="font-light text-muted-foreground sm:text-lg">
               Perfect for short-form content creators
             </p>

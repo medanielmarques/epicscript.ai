@@ -183,94 +183,10 @@ export function PricingCard() {
           </div>
         </div>
 
-        <div className="space-y-8 sm:gap-6 lg:grid lg:grid-cols-4 lg:space-y-0 xl:gap-10">
-          {/* Shorts Plan */}
-          <div className="mx-auto flex max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
-            <h3 className="mb-4 text-2xl font-semibold">
-              Shorts - COMING SOON
-            </h3>
-            <p className="font-light text-muted-foreground sm:text-lg">
-              Perfect for short-form content creators
-            </p>
-            <div className="my-8 flex items-baseline justify-center">
-              <span className="mr-2 text-5xl font-extrabold">
-                ${isAnnual ? "12" : "15"}
-              </span>
-              <span className="text-muted-foreground">/month</span>
-            </div>
-            {isAnnual && (
-              <div className="mb-4 text-sm text-primary">Save 20% annually</div>
-            )}
-            <ul role="list" className="mb-8 space-y-4 text-left">
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>
-                  <strong>30 shorts scripts</strong> per month
-                </span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>AI-powered script generation</span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>Research assistant</span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>Export in multiple formats</span>
-              </li>
-            </ul>
-            <Button className="w-full">Get started</Button>
-          </div>
-
+        <div className="space-y-8 sm:gap-6 lg:grid lg:grid-cols-3 lg:space-y-0 xl:gap-10">
           {/* Draft Plan */}
           <div className="mx-auto flex max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
-            <h3 className="mb-4 text-2xl font-semibold">Draft</h3>
+            <h3 className="mb-4 text-2xl font-semibold">Essentials</h3>
             <p className="font-light text-muted-foreground sm:text-lg">
               Ideal for active content creators
             </p>
@@ -361,7 +277,7 @@ export function PricingCard() {
                 Most Popular
               </span>
             </div>
-            <h3 className="mb-4 text-2xl font-semibold">Storyboard</h3>
+            <h3 className="mb-4 text-2xl font-semibold">Creator</h3>
             <p className="font-light text-muted-foreground sm:text-lg">
               For growing content teams
             </p>
@@ -446,7 +362,7 @@ export function PricingCard() {
 
           {/* Showrunner Plan */}
           <div className="mx-auto flex max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
-            <h3 className="mb-4 text-2xl font-semibold">Showrunner</h3>
+            <h3 className="mb-4 text-2xl font-semibold"> Executive Producer</h3>
             <p className="font-light text-muted-foreground sm:text-lg">
               For professional content studios
             </p>

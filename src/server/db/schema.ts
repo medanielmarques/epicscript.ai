@@ -437,20 +437,24 @@ export const scriptPhaseOutputs = pgTable("script_phase_outputs", {
   scriptId: text("script_id")
     .references(() => scripts.id)
     .notNull(),
-  phase: pgEnum("script_phase", [
-    "research",
-    "outline",
-    "hooks",
-    "draft",
-    "refine",
-    "review",
-  ])("phase")
+  phase: text("script_phase", {
+    enum: ["research", "outline", "hooks", "draft", "refine", "review"],
+  })
     .notNull()
     .default("research"),
-  payloadJson: json("payload_json"),
-  payloadText: text("payload_text"),
+  payloadJson: json("payload_json").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .defaultNow()
     .$onUpdate(() => new Date()),
 })
+
+export const scriptPhaseOutputRelations = relations(
+  scriptPhaseOutputs,
+  ({ one }) => ({
+    script: one(scripts, {
+      fields: [scriptPhaseOutputs.scriptId],
+      references: [scripts.id],
+    }),
+  }),
+)

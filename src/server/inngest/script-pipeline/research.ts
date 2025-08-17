@@ -15,7 +15,7 @@ export const researchFn = inngest.createFunction(
   async ({ event, step }) => {
     const { scriptId } = event.data
 
-    await step.run("research/facts", async () => {
+    const researchFactsPromise = step.run("research/facts", async () => {
       const prompt = getResearchFactsPrompt({
         topic: "test",
         format: "test",
@@ -25,14 +25,14 @@ export const researchFn = inngest.createFunction(
 
       await db.insert(scriptPhaseOutputs).values({
         scriptId,
-        phase: "research",
+        phase: "research/facts",
         payloadJson: { researchFacts },
       })
 
       return { ok: true, step: "research/facts" }
     })
 
-    await step.run("research/examples", async () => {
+    const researchExamplesPromise = step.run("research/examples", async () => {
       const prompt = getResearchExamplesPrompt({
         topic: "test",
         format: "test",
@@ -40,27 +40,16 @@ export const researchFn = inngest.createFunction(
 
       const researchExamples = await callMiniModel(prompt)
 
-      const research = await db.query.scriptPhaseOutputs.findFirst({
-        where: eq(scriptPhaseOutputs.scriptId, scriptId),
-        columns: {
-          payloadJson: true,
-        },
+      await db.insert(scriptPhaseOutputs).values({
+        scriptId,
+        phase: "research/examples",
+        payloadJson: { researchExamples },
       })
-
-      const payloadJson = {
-        ...(research?.payloadJson as { researchFacts: string }),
-        researchExamples,
-      }
-
-      await db
-        .update(scriptPhaseOutputs)
-        .set({ payloadJson })
-        .where(eq(scriptPhaseOutputs.scriptId, scriptId))
 
       return { ok: true, step: "research/examples" }
     })
 
-    await step.run("research/patterns", async () => {
+    const researchPatternsPromise = step.run("research/patterns", async () => {
       const prompt = getResearchPatternsPrompt({
         topic: "test",
         format: "test",
@@ -68,25 +57,20 @@ export const researchFn = inngest.createFunction(
 
       const researchPatterns = await callMiniModel(prompt)
 
-      const research = await db.query.scriptPhaseOutputs.findFirst({
-        where: eq(scriptPhaseOutputs.scriptId, scriptId),
-        columns: {
-          payloadJson: true,
-        },
+      await db.insert(scriptPhaseOutputs).values({
+        scriptId,
+        phase: "research/patterns",
+        payloadJson: { researchPatterns },
       })
-
-      const payloadJson = {
-        ...(research?.payloadJson as { researchFacts: string }),
-        researchPatterns,
-      }
-
-      await db
-        .update(scriptPhaseOutputs)
-        .set({ payloadJson })
-        .where(eq(scriptPhaseOutputs.scriptId, scriptId))
 
       return { ok: true, step: "research/patterns" }
     })
+
+    await Promise.all([
+      researchFactsPromise,
+      researchExamplesPromise,
+      researchPatternsPromise,
+    ])
 
     await step.sendEvent("transition/research->outline", {
       name: "script-pipeline/outline",

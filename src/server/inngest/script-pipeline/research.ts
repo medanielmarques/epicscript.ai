@@ -21,6 +21,7 @@ export const researchFn = inngest.createFunction(
       })
 
       const researchFacts = await callMiniModel(prompt)
+      return researchFacts
     })
 
     const researchExamplesPromise = step.run("research/examples", async () => {
@@ -30,6 +31,7 @@ export const researchFn = inngest.createFunction(
       })
 
       const researchExamples = await callMiniModel(prompt)
+      return researchExamples
     })
 
     const researchPatternsPromise = step.run("research/patterns", async () => {
@@ -39,6 +41,7 @@ export const researchFn = inngest.createFunction(
       })
 
       const researchPatterns = await callMiniModel(prompt)
+      return researchPatterns
     })
 
     const [researchFacts, researchExamples, researchPatterns] =

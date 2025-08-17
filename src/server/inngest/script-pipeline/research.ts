@@ -1,9 +1,8 @@
-import { openai } from "@/server/api/llm/openai"
 import { getResearchFactsPrompt } from "@/server/api/llm/prompts/script/research/research-phase"
 import { db } from "@/server/db"
 import { scriptPhaseOutputs, scripts } from "@/server/db/schema"
+import { callMiniModel } from "@/server/inngest/call-ai-models"
 import { inngest } from "@/server/inngest/client"
-import { ChatCompletionMessageParam } from "openai/resources/chat/completions"
 
 export const researchFn = inngest.createFunction(
   { id: "script-pipeline/research" },
@@ -29,7 +28,7 @@ export const researchFn = inngest.createFunction(
         format: "test",
       })
 
-      const researchFacts = await runPrompt({ prompt })
+      const researchFacts = await callMiniModel(prompt)
 
       return researchFacts
     })
@@ -67,24 +66,3 @@ export const researchFn = inngest.createFunction(
     return { scriptId }
   },
 )
-
-type RunPromptParams = {
-  prompt: string
-  model?: string
-}
-
-async function runPrompt({
-  prompt,
-  model = "gpt-4.1-nano-2025-04-14",
-}: RunPromptParams): Promise<string> {
-  const messages: ChatCompletionMessageParam[] = [
-    { role: "user", content: prompt },
-  ]
-
-  const res = await openai.chat.completions.create({
-    model,
-    messages,
-  })
-
-  return res.choices[0]?.message.content ?? "<empty>"
-}

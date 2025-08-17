@@ -7,7 +7,7 @@ export default async function handler(
 ) {
   await inngest.send({
     name: "script-pipeline/research",
-    data: { scriptId: "123" },
+    data: { userId: "340ed5af-20a5-49b7-b588-c95f8a4afad7" },
   })
 
   res.status(200).json({ message: "Event sent" })

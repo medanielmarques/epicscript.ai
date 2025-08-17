@@ -1,12 +1,21 @@
+import { db } from "@/server/db"
+import { scriptPhaseOutputs, scripts } from "@/server/db/schema"
 import { inngest } from "@/server/inngest/client"
 
 export const researchFn = inngest.createFunction(
   { id: "script-pipeline/research" },
   { event: "script-pipeline/research" },
   async ({ event, step }) => {
-    const { scriptId } = event.data
+    const { userId } = event.data
 
-    console.log("scriptId", scriptId)
+    const scriptId = await step.run("create-script-in-db", async () => {
+      const [script] = await db
+        .insert(scripts)
+        .values({ userId })
+        .returning({ id: scripts.id })
+
+      return script?.id ?? ""
+    })
 
     const researchFacts = await step.run("research/facts", async () => {
       console.log("research/facts")
@@ -23,30 +32,19 @@ export const researchFn = inngest.createFunction(
       return "Sample research patterns"
     })
 
-    await step.sendEvent("script-pipeline/outline", {
-      name: "script-pipeline/outline",
-      data: {
+    await step.run("save-research-to-db ", async () => {
+      await db.insert(scriptPhaseOutputs).values({
         scriptId,
-        researchFacts,
-        researchExamples,
-        researchPatterns,
-      },
+        phase: "research",
+        payloadJson: { researchFacts, researchExamples, researchPatterns },
+      })
     })
 
-    // await inngest.send({
-    //   name: "script-pipeline/outline",
-    //   data: {
-    //     scriptId,
-    //     researchFacts,
-    //     researchExamples,
-    //     researchPatterns,
-    //   },
-    // })
+    await step.sendEvent("script-pipeline/outline", {
+      name: "script-pipeline/outline",
+      data: { scriptId },
+    })
 
-    return {
-      researchFacts,
-      researchExamples,
-      researchPatterns,
-    }
+    return { scriptId }
   },
 )

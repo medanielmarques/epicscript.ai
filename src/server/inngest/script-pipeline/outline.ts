@@ -10,7 +10,7 @@ export const outlineFn = inngest.createFunction(
     const { scriptId } = event.data
 
     const { researchFacts, researchExamples, researchPatterns } =
-      await step.run("fetch-research", async () => {
+      await step.run("outline/get-research-from-db", async () => {
         const researchData = await db.query.scriptPhaseOutputs.findFirst({
           where: and(
             eq(scriptPhaseOutputs.scriptId, scriptId),

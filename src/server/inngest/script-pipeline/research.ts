@@ -1,6 +1,10 @@
-import { getResearchFactsPrompt } from "@/server/api/llm/prompts/script/research/research-phase"
+import {
+  getResearchExamplesPrompt,
+  getResearchFactsPrompt,
+  getResearchPatternsPrompt,
+} from "@/server/api/llm/prompts/script/research/research-phase"
 import { db } from "@/server/db"
-import { scriptPhaseOutputs, scripts } from "@/server/db/schema"
+import { scriptPhaseOutputs } from "@/server/db/schema"
 import { callMiniModel } from "@/server/inngest/call-ai-models"
 import { inngest } from "@/server/inngest/client"
 
@@ -8,19 +12,7 @@ export const researchFn = inngest.createFunction(
   { id: "script-pipeline/research" },
   { event: "script-pipeline/research" },
   async ({ event, step }) => {
-    const { userId } = event.data
-
-    const scriptId = await step.run(
-      "research/create-script-in-db",
-      async () => {
-        const [script] = await db
-          .insert(scripts)
-          .values({ userId })
-          .returning({ id: scripts.id })
-
-        return script?.id ?? ""
-      },
-    )
+    const { scriptId } = event.data
 
     const researchFactsPromise = step.run("research/facts", async () => {
       const prompt = getResearchFactsPrompt({
@@ -29,18 +21,24 @@ export const researchFn = inngest.createFunction(
       })
 
       const researchFacts = await callMiniModel(prompt)
-
-      return researchFacts
     })
 
     const researchExamplesPromise = step.run("research/examples", async () => {
-      console.log("research/examples")
-      return "Sample research examples"
+      const prompt = getResearchExamplesPrompt({
+        topic: "test",
+        format: "test",
+      })
+
+      const researchExamples = await callMiniModel(prompt)
     })
 
     const researchPatternsPromise = step.run("research/patterns", async () => {
-      console.log("research/patterns")
-      return "Sample research patterns"
+      const prompt = getResearchPatternsPrompt({
+        topic: "test",
+        format: "test",
+      })
+
+      const researchPatterns = await callMiniModel(prompt)
     })
 
     const [researchFacts, researchExamples, researchPatterns] =
@@ -50,7 +48,7 @@ export const researchFn = inngest.createFunction(
         researchPatternsPromise,
       ])
 
-    await step.run("save-research-to-db ", async () => {
+    await step.run("research/save-research-to-db", async () => {
       await db.insert(scriptPhaseOutputs).values({
         scriptId,
         phase: "research",
@@ -58,7 +56,7 @@ export const researchFn = inngest.createFunction(
       })
     })
 
-    await step.sendEvent("script-pipeline/outline", {
+    await step.sendEvent("transition/research->outline", {
       name: "script-pipeline/outline",
       data: { scriptId },
     })

@@ -6,7 +6,7 @@ export default async function handler(
   res: NextApiResponse,
 ) {
   await inngest.send({
-    name: "script-pipeline/research",
+    name: "script-pipeline/start",
     data: { userId: "340ed5af-20a5-49b7-b588-c95f8a4afad7" },
   })
 

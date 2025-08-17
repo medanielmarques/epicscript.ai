@@ -3,6 +3,7 @@ import { getResearchFactsPrompt } from "@/server/api/llm/prompts/script/research
 import { db } from "@/server/db"
 import { scriptPhaseOutputs, scripts } from "@/server/db/schema"
 import { inngest } from "@/server/inngest/client"
+import { ChatCompletionMessageParam } from "openai/resources/chat/completions"
 
 export const researchFn = inngest.createFunction(
   { id: "script-pipeline/research" },
@@ -23,17 +24,14 @@ export const researchFn = inngest.createFunction(
     )
 
     const researchFactsPromise = step.run("research/facts", async () => {
-      const researchFactsPrompt = getResearchFactsPrompt({
+      const prompt = getResearchFactsPrompt({
         topic: "test",
         format: "test",
       })
 
-      const { choices } = await openai.chat.completions.create({
-        model: "gpt-4.1-nano-2025-04-14",
-        messages: [{ role: "user", content: researchFactsPrompt }],
-      })
+      const researchFacts = await runPrompt({ prompt })
 
-      return choices[0]?.message.content ?? "No response"
+      return researchFacts
     })
 
     const researchExamplesPromise = step.run("research/examples", async () => {
@@ -69,3 +67,24 @@ export const researchFn = inngest.createFunction(
     return { scriptId }
   },
 )
+
+type RunPromptParams = {
+  prompt: string
+  model?: string
+}
+
+async function runPrompt({
+  prompt,
+  model = "gpt-4.1-nano-2025-04-14",
+}: RunPromptParams): Promise<string> {
+  const messages: ChatCompletionMessageParam[] = [
+    { role: "user", content: prompt },
+  ]
+
+  const res = await openai.chat.completions.create({
+    model,
+    messages,
+  })
+
+  return res.choices[0]?.message.content ?? "<empty>"
+}

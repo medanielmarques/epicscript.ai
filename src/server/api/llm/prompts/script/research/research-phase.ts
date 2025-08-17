@@ -14,35 +14,38 @@ function getPrompt(prompt: string) {
 }
 
 function getResearchStep(
-  step: "facts" | "examples" | "patterns",
+  step: "research-facts" | "research-examples" | "research-patterns",
   userInput: { topic: string; format: string },
 ) {
   const commonRules = getPrompt("research-common-rules")
   const stepPrompt = getPrompt(step)
 
-  const mustache = Mustache.render(stepPrompt, userInput, commonRules)
+  const mustache = Mustache.render(stepPrompt, userInput, { commonRules })
   const prompt = dedent(mustache)
 
   return prompt
 }
 
-export function getResearchFacts(userInput: { topic: string; format: string }) {
-  const facts = getResearchStep("facts", userInput)
+export function getResearchFactsPrompt(userInput: {
+  topic: string
+  format: string
+}) {
+  const facts = getResearchStep("research-facts", userInput)
   return facts
 }
 
-export function getResearchExamples(userInput: {
+export function getResearchExamplesPrompt(userInput: {
   topic: string
   format: string
 }) {
-  const examples = getResearchStep("examples", userInput)
+  const examples = getResearchStep("research-examples", userInput)
   return examples
 }
 
-export function getResearchPatterns(userInput: {
+export function getResearchPatternsPrompt(userInput: {
   topic: string
   format: string
 }) {
-  const patterns = getResearchStep("patterns", userInput)
+  const patterns = getResearchStep("research-patterns", userInput)
   return patterns
 }

@@ -15,7 +15,7 @@ Output format:
 2. ...  
    </facts>
 
-{{> common_rules }}
+{{> commonRules }}
 
 Video Topic: {{topic}}
 Video Format: {{format}}

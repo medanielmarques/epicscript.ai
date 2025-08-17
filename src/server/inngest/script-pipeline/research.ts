@@ -1,3 +1,5 @@
+import { openai } from "@/server/api/llm/openai"
+import { getResearchFactsPrompt } from "@/server/api/llm/prompts/script/research/research-phase"
 import { db } from "@/server/db"
 import { scriptPhaseOutputs, scripts } from "@/server/db/schema"
 import { inngest } from "@/server/inngest/client"
@@ -8,29 +10,48 @@ export const researchFn = inngest.createFunction(
   async ({ event, step }) => {
     const { userId } = event.data
 
-    const scriptId = await step.run("create-script-in-db", async () => {
-      const [script] = await db
-        .insert(scripts)
-        .values({ userId })
-        .returning({ id: scripts.id })
+    const scriptId = await step.run(
+      "research/create-script-in-db",
+      async () => {
+        const [script] = await db
+          .insert(scripts)
+          .values({ userId })
+          .returning({ id: scripts.id })
 
-      return script?.id ?? ""
+        return script?.id ?? ""
+      },
+    )
+
+    const researchFactsPromise = step.run("research/facts", async () => {
+      const researchFactsPrompt = getResearchFactsPrompt({
+        topic: "test",
+        format: "test",
+      })
+
+      const { choices } = await openai.chat.completions.create({
+        model: "gpt-4.1-nano-2025-04-14",
+        messages: [{ role: "user", content: researchFactsPrompt }],
+      })
+
+      return choices[0]?.message.content ?? "No response"
     })
 
-    const researchFacts = await step.run("research/facts", async () => {
-      console.log("research/facts")
-      return "Sample research facts"
-    })
-
-    const researchExamples = await step.run("research/examples", async () => {
+    const researchExamplesPromise = step.run("research/examples", async () => {
       console.log("research/examples")
       return "Sample research examples"
     })
 
-    const researchPatterns = await step.run("research/patterns", async () => {
+    const researchPatternsPromise = step.run("research/patterns", async () => {
       console.log("research/patterns")
       return "Sample research patterns"
     })
+
+    const [researchFacts, researchExamples, researchPatterns] =
+      await Promise.all([
+        researchFactsPromise,
+        researchExamplesPromise,
+        researchPatternsPromise,
+      ])
 
     await step.run("save-research-to-db ", async () => {
       await db.insert(scriptPhaseOutputs).values({

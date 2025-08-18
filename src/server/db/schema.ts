@@ -471,3 +471,25 @@ export const scriptPhaseOutputRelations = relations(
     }),
   }),
 )
+
+export const scriptPipelineLocks = pgTable("script_pipeline_locks", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  scriptId: text("script_id")
+    .references(() => scripts.id)
+    .notNull(),
+  lock: boolean("lock").notNull().default(false),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+export const scriptPipelineLockRelations = relations(
+  scriptPipelineLocks,
+  ({ one }) => ({
+    script: one(scripts, {
+      fields: [scriptPipelineLocks.scriptId],
+      references: [scripts.id],
+    }),
+  }),
+)

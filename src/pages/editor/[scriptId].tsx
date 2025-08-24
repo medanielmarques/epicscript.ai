@@ -6,7 +6,6 @@ import { Teleprompter } from "@/components/teleprompter/teleprompter"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
 import { useScriptEditor } from "@/hooks/use-script-editor"
-import { useSuggestions } from "@/hooks/use-suggestions"
 import { api } from "@/utils/api"
 import { useSession } from "@supabase/auth-helpers-react"
 import { EditorContent } from "@tiptap/react"
@@ -44,14 +43,6 @@ export default function EditorPage() {
 
   const isReadOnly = script?.userId !== session?.user.id
   const editor = useScriptEditor({ isReadOnly })
-  const {
-    isVisible,
-    isLoading: isSuggestionsLoading,
-    position,
-    handleAccept,
-    handleReject,
-    handleTryAgain,
-  } = useSuggestions(editor)
 
   useEffect(() => {
     if (editor && script?.content) {
@@ -73,7 +64,6 @@ export default function EditorPage() {
   useAutoSave({
     editor,
     scriptId,
-    isSuggestionActive: isVisible,
     isReadOnly,
   })
 

@@ -5,7 +5,6 @@ import { foldersRouter } from "@/server/api/routers/folders"
 import { scriptRouter } from "@/server/api/routers/script"
 import { scriptContextRouter } from "@/server/api/routers/script-context"
 import { subscriptionRouter } from "@/server/api/routers/subscription"
-import { suggestionRouter } from "@/server/api/routers/suggestion"
 import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc"
 
 /**
@@ -16,7 +15,6 @@ import { createCallerFactory, createTRPCRouter } from "@/server/api/trpc"
 export const appRouter = createTRPCRouter({
   script: scriptRouter,
   ai: aiRouter,
-  suggestion: suggestionRouter,
   scriptContext: scriptContextRouter,
   folders: foldersRouter,
   chat: chatRouter,

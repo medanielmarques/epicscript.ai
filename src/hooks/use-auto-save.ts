@@ -6,12 +6,10 @@ import { useEffect, useRef, useState } from "react"
 export function useAutoSave({
   editor,
   scriptId,
-  isSuggestionActive,
   isReadOnly,
 }: {
   editor: Editor | null
   scriptId: string
-  isSuggestionActive: boolean
   isReadOnly: boolean
 }) {
   const { mutate: updateScript } = api.script.update.useMutation()
@@ -33,9 +31,6 @@ export function useAutoSave({
             setIsFirstUpdate(false)
             return
           }
-
-          // Don't save if there's an active suggestion
-          if (isSuggestionActive) return
 
           const content = editor.getJSON()
           const contentString = JSON.stringify(content)
@@ -78,5 +73,5 @@ export function useAutoSave({
       editor.off("update", handleUpdate)
       clearTimeout(typingTimeout)
     }
-  }, [editor, updateScript, scriptId, isSuggestionActive, isFirstUpdate])
+  }, [editor, updateScript, scriptId, isFirstUpdate])
 }

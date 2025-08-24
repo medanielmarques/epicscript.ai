@@ -1,9 +1,13 @@
 import { db } from "@/server/db"
 import { scriptFolders, scripts } from "@/server/db/schema"
 import { inngest } from "@/server/inngest/client"
-import { CreateScriptInput } from "@/types/script"
 import { encrypt } from "@/utils/encryption"
 import { TRPCError } from "@trpc/server"
+import { InferInsertModel } from "drizzle-orm"
+
+export type Script = InferInsertModel<typeof scripts>
+
+export type CreateScriptInput = Pick<Script, "userId" | "title" | "content">
 
 type CreateScriptInputWithFolderId = CreateScriptInput & {
   folderId: string

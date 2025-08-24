@@ -1,12 +1,10 @@
-import { type WritingStyle } from "@/types/script"
-
 export function generateScriptFromAnswersPrompt({
   questionsAndAnswers,
   writingStyle,
   instructions,
 }: {
   questionsAndAnswers: { question: string; answer: string }[]
-  writingStyle: WritingStyle
+  writingStyle: string
   instructions: string
 }) {
   return `

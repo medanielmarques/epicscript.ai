@@ -1,9 +1,7 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { Header } from "@/components/editor/header"
-import { SuggestionMenu } from "@/components/editor/suggestion-menu"
 import { WordCount } from "@/components/editor/word-count"
 import { MetaTags } from "@/components/meta-tags"
-import { Sidebar } from "@/components/sidebar"
 import { Teleprompter } from "@/components/teleprompter/teleprompter"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
@@ -84,6 +82,7 @@ export default function EditorPage() {
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">
       <MetaTags />
+
       <Header
         editor={editor}
         script={script}
@@ -94,6 +93,7 @@ export default function EditorPage() {
           setIsTeleprompterActive(!isTeleprompterActive)
         }
       />
+
       {!isReadOnly && !isTeleprompterActive && (
         <FloatingEditorMenu editor={editor} />
       )}
@@ -118,16 +118,6 @@ export default function EditorPage() {
                     data-testid="editor-content"
                     className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
                   />
-
-                  {!isReadOnly && isVisible && (
-                    <SuggestionMenu
-                      isLoading={isSuggestionsLoading}
-                      onAccept={handleAccept}
-                      onReject={handleReject}
-                      onTryAgain={handleTryAgain}
-                      position={position}
-                    />
-                  )}
                 </>
               )}
             </div>
@@ -139,14 +129,6 @@ export default function EditorPage() {
             </div>
           )}
         </div>
-
-        {!isTeleprompterActive && !isReadOnly && (
-          <Sidebar
-            initialCollapsed={Boolean(script?.isSidebarCollapsed)}
-            editor={editor}
-            isReadOnly={isReadOnly}
-          />
-        )}
       </div>
     </div>
   )

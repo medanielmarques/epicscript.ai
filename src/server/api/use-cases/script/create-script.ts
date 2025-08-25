@@ -1,6 +1,5 @@
 import { db } from "@/server/db"
 import { scriptFolders, scripts } from "@/server/db/schema"
-import { inngest } from "@/server/inngest/client"
 import { encrypt } from "@/utils/encryption"
 import { TRPCError } from "@trpc/server"
 import { InferInsertModel } from "drizzle-orm"
@@ -43,11 +42,6 @@ export async function createScript({
     })
 
     return script
-  })
-
-  await inngest.send({
-    name: "script-pipeline/research",
-    data: { scriptId: script?.id },
   })
 
   return { success: true, id: script?.id }

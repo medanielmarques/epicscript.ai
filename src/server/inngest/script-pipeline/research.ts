@@ -4,10 +4,9 @@ import {
   getResearchPatternsPrompt,
 } from "@/server/api/llm/prompts/script/research/research-phase"
 import { db } from "@/server/db"
-import { scriptPhaseOutputs, scriptPipelineLocks } from "@/server/db/schema"
+import { scriptPhaseOutputs } from "@/server/db/schema"
 import { callMiniModel } from "@/server/inngest/call-ai-models"
 import { inngest } from "@/server/inngest/client"
-import { eq } from "drizzle-orm"
 
 export const researchFn = inngest.createFunction(
   { id: "script-pipeline/research" },
@@ -16,29 +15,6 @@ export const researchFn = inngest.createFunction(
     const { scriptId } = event.data
 
     const researchFactsPromise = step.run("research/facts", async () => {
-      const scriptLockStatus = await db.query.scriptPipelineLocks.findFirst({
-        where: eq(scriptPipelineLocks.scriptId, scriptId),
-        columns: {
-          lock: true,
-        },
-      })
-
-      const isScriptLocked = Boolean(scriptLockStatus?.lock)
-
-      if (isScriptLocked) {
-        return {
-          ok: false,
-          status: "skipped",
-          reason: `Pipeline is already running for the script -> ${scriptId}`,
-          step: "research/facts",
-        }
-      }
-
-      await db
-        .update(scriptPipelineLocks)
-        .set({ lock: true })
-        .where(eq(scriptPipelineLocks.scriptId, scriptId))
-
       const prompt = getResearchFactsPrompt({
         topic: "test",
         format: "test",

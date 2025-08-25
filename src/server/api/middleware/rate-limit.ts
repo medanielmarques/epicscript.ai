@@ -14,11 +14,8 @@ const RATE_LIMITS = {
   "script.delete": { limit: 30, windowInSeconds: 60 },
   "script.changeParentFolder": { limit: 30, windowInSeconds: 60 },
 
-  "scriptContext.generateScriptFromAnswers": { limit: 5, windowInSeconds: 60 },
   "scriptContext.get": { limit: 30, windowInSeconds: 60 },
   "scriptContext.update": { limit: 30, windowInSeconds: 60 },
-  "scriptContext.getAnswers": { limit: 15, windowInSeconds: 60 },
-  "scriptContext.updateQuestionAnswer": { limit: 30, windowInSeconds: 60 },
 
   "folder.create": { limit: 30, windowInSeconds: 60 },
   "folder.getFolderContent": { limit: 30, windowInSeconds: 60 },
@@ -28,8 +25,6 @@ const RATE_LIMITS = {
 
   "ai.ask": { limit: 10, windowInSeconds: 60 },
   "ai.enhance": { limit: 10, windowInSeconds: 60 },
-
-  "suggestion.generate": { limit: 15, windowInSeconds: 60 },
 
   "chat.create": {
     limit: 10,

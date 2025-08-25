@@ -519,6 +519,13 @@
       "when": 1755483083470,
       "tag": "0073_left_tomas",
       "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "6",
+      "when": 1756088732378,
+      "tag": "0074_nervous_swordsman",
+      "breakpoints": true
     }
   ]
 }

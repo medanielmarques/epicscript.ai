@@ -22,7 +22,7 @@ type BreadcrumbItem = {
 
 export default function ScriptsFoldersPage() {
   const router = useRouter()
-  const folderId = (router.query.id as string) ?? "home"
+  const folderId = (router.query.folderId as string) ?? "home"
 
   const [search, setSearch] = useState("")
 

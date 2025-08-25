@@ -4,7 +4,6 @@ import { WordCount } from "@/components/editor/word-count"
 import { MetaTags } from "@/components/meta-tags"
 import { Teleprompter } from "@/components/teleprompter/teleprompter"
 import { useAutoSave } from "@/hooks/use-auto-save"
-import { useParagraphAnalysis } from "@/hooks/use-paragraph-analysis"
 import { useScriptEditor } from "@/hooks/use-script-editor"
 import { api } from "@/utils/api"
 import { useSession } from "@supabase/auth-helpers-react"
@@ -66,8 +65,6 @@ export default function EditorPage() {
     scriptId,
     isReadOnly,
   })
-
-  useParagraphAnalysis(editor, scriptId)
 
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">

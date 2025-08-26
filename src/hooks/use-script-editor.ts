@@ -1,3 +1,5 @@
+import { HookSection } from "@/lib/tiptap-extensions/hook-section"
+import { OutlineSection } from "@/lib/tiptap-extensions/outline-section"
 import { cn } from "@/lib/utils"
 import Bold from "@tiptap/extension-bold"
 import Italic from "@tiptap/extension-italic"
@@ -10,6 +12,7 @@ import StarterKit from "@tiptap/starter-kit"
 import { GeistSans } from "geist/font/sans"
 import { useEffect } from "react"
 
+// Colocar em um arquivo separado
 const LoadingMark = Mark.create({
   name: "loading",
 
@@ -52,6 +55,8 @@ export function useScriptEditor({
       Strike,
       Underline,
       LoadingMark,
+      HookSection,
+      OutlineSection,
     ] as Extension[],
     editorProps: {
       attributes: {
@@ -67,6 +72,14 @@ export function useScriptEditor({
       preserveWhitespace: "full",
     },
     immediatelyRender: false,
+
+    content: `<section data-epicscript="hook">
+        <p>Comece com um gancho forte...</p>
+      </section>
+      <section data-epicscript="outline">
+        <p>Comece com um Outline...</p>
+      </section>
+  `,
   })
 
   useEffect(() => {

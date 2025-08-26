@@ -44,16 +44,16 @@ export const OutlineSection = Node.create({
           {
             class: "flex items-center gap-2 text-xs text-gray-400",
           },
-          [
-            "div",
-            {
-              class: "w-[20%] border-t border-gray-300",
-            },
-          ],
           "Outline",
         ],
       ],
-      ["div", {}, 0],
+      [
+        "section",
+        mergeAttributes(HTMLAttributes, {
+          class: "[&>p:first-of-type]:mt-0",
+        }),
+        0,
+      ],
     ]
   },
 })

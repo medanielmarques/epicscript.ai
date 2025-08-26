@@ -47,7 +47,13 @@ export const HookSection = Node.create({
           "Hook",
         ],
       ],
-      ["div", {}, 0],
+      [
+        "section",
+        mergeAttributes(HTMLAttributes, {
+          class: "[&>p:first-of-type]:mt-0",
+        }),
+        0,
+      ],
     ]
   },
 })

@@ -1,10 +1,11 @@
-import { Node, mergeAttributes } from "@tiptap/react"
+import Hook from "@/lib/tiptap-extensions/hook"
+import { Node } from "@tiptap/core"
+import { ReactNodeViewRenderer } from "@tiptap/react"
 
 export const HookSection = Node.create({
   name: "hook-section",
-
-  content: "paragraph+",
   group: "block",
+  content: "paragraph+",
   defining: true,
 
   addAttributes() {
@@ -21,39 +22,10 @@ export const HookSection = Node.create({
   },
 
   parseHTML() {
-    return [
-      {
-        tag: 'section[data-epicscript="hook"]',
-      },
-    ]
+    return [{ tag: 'section[data-epicscript="hook"]' }]
   },
 
-  renderHTML({ HTMLAttributes }) {
-    return [
-      "section",
-      mergeAttributes(HTMLAttributes, {
-        class: "relative pt-6 mb-4",
-      }),
-      [
-        "div",
-        {
-          class: "absolute top-0 left-0 w-full flex items-center justify-start",
-        },
-        [
-          "div",
-          {
-            class: "flex items-center gap-2 text-xs text-gray-400",
-          },
-          "Hook",
-        ],
-      ],
-      [
-        "section",
-        mergeAttributes(HTMLAttributes, {
-          class: "[&>p:first-of-type]:mt-0",
-        }),
-        0,
-      ],
-    ]
+  addNodeView() {
+    return ReactNodeViewRenderer(Hook)
   },
 })

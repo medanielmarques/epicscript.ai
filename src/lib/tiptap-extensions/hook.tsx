@@ -18,10 +18,10 @@ export default function Hook(props: any) {
 
   return (
     <NodeViewWrapper
-      as="section"
-      data-epicscript="hook"
-      data-status={node.attrs["data-status"]}
-      className="group relative mb-4 border border-transparent pt-6 hover:border-red-200"
+      // as="section"
+      // data-epicscript="hook"
+      // data-status={node.attrs["data-status"]}
+      className="hook-section group relative mb-4 border border-transparent pt-6 hover:border-red-200"
     >
       <div className="absolute -top-5 right-0 opacity-0 transition group-hover:opacity-100">
         <button
@@ -33,7 +33,6 @@ export default function Hook(props: any) {
       </div>
 
       <div className="mb-1 flex items-center gap-2 pl-1 text-xs text-gray-400">
-        <div className="w-[20%] border-t border-gray-300" />
         Hook
       </div>
 

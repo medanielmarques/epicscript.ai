@@ -73,13 +73,11 @@ export function useScriptEditor({
     },
     immediatelyRender: false,
 
-    // content: `<section data-epicscript="hook">
-    //       <p>Comece com um gancho forte...</p>
-    //     </section>
-    //     <section data-epicscript="outline">
-    //       <p>Comece com um Outline...</p>
-    //     </section>
-    // `,
+    content: `
+      <hook-section>
+        <p>Comece com um gancho forte...</p>
+      </hook-section>
+    `,
   })
 
   useEffect(() => {

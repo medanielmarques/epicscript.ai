@@ -15,8 +15,6 @@ export const env = createEnv({
 
     ENCRYPTION_KEY: z.string(),
 
-    DISCORD_WEBHOOK_URL_WAITLIST: z.string(),
-
     SUPABASE_SERVICE_ROLE_KEY: z.string(),
 
     PADDLE_API_KEY: z.string(),
@@ -49,8 +47,6 @@ export const env = createEnv({
     ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
 
     ENCRYPTION_KEY: process.env.ENCRYPTION_KEY,
-
-    DISCORD_WEBHOOK_URL_WAITLIST: process.env.DISCORD_WEBHOOK_URL_WAITLIST,
 
     SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
 

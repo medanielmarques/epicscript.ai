@@ -7,40 +7,33 @@ import {
 } from "@/components/ui/popover"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { cn } from "@/lib/utils"
-import { type Script } from "@/types/script"
 import { api } from "@/utils/api"
 import { type Editor } from "@tiptap/react"
 import {
   Check,
-  ChevronsLeft,
   Copy,
   Globe,
   Loader2,
   LockKeyhole,
   Menu,
   Share2,
-  Tv,
 } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useState } from "react"
+
+type Script = {
+  id: string
+  title: string
+  isPublic: boolean
+}
 
 type HeaderProps = {
   editor: Editor | null
   script: Script | null | undefined
   isReadOnly?: boolean
-  isTeleprompterPlaying?: boolean
-  isTeleprompterActive?: boolean
-  onTeleprompterToggle?: () => void
 }
 
-export function Header({
-  editor,
-  script,
-  isReadOnly,
-  isTeleprompterPlaying = false,
-  isTeleprompterActive = false,
-  onTeleprompterToggle,
-}: HeaderProps) {
+export function Header({ editor, script, isReadOnly }: HeaderProps) {
   const utils = api.useUtils()
 
   const { mutate: updateScript } = api.script.update.useMutation({
@@ -65,10 +58,7 @@ export function Header({
 
   return (
     <div
-      className={cn(
-        "border-b bg-background transition-opacity duration-300",
-        isTeleprompterPlaying && "hidden",
-      )}
+      className={cn("border-b bg-background transition-opacity duration-300")}
     >
       <div className="px-2 py-2 sm:px-6">
         <div className="flex items-center justify-between">
@@ -84,16 +74,6 @@ export function Header({
               readOnly={isReadOnly}
             />
           </div>
-
-          <Button
-            variant={isTeleprompterActive ? "default" : "ghost"}
-            size="icon"
-            onClick={onTeleprompterToggle}
-            data-testid="toggle-teleprompter"
-            className="h-8 w-10 sm:hidden"
-          >
-            <Tv className="h-4 w-4" />
-          </Button>
 
           <Popover>
             <PopoverTrigger asChild className="sm:hidden">
@@ -143,16 +123,6 @@ export function Header({
                 <ShareButton script={script} />
               </>
             )}
-
-            <Button
-              variant={isTeleprompterActive ? "default" : "ghost"}
-              size="sm"
-              onClick={onTeleprompterToggle}
-              data-testid="toggle-teleprompter"
-            >
-              <Tv className="mr-2 h-4 w-4" />
-              Teleprompter
-            </Button>
 
             <ExportMenu editor={editor} title={title} />
 

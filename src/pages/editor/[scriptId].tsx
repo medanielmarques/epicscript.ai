@@ -16,9 +16,6 @@ export default function EditorPage() {
   const { scriptId } = router.query as { scriptId: string }
   const session = useSession()
 
-  const [isTeleprompterActive, setIsTeleprompterActive] = useState(false)
-  const [isTeleprompterPlaying, setIsTeleprompterPlaying] = useState(false)
-
   const {
     data: script,
     isLoading: isScriptLoading,
@@ -43,6 +40,7 @@ export default function EditorPage() {
   const isReadOnly = script?.userId !== session?.user.id
   const editor = useScriptEditor({ isReadOnly })
 
+  // Isso impede o usuário de dar CTRL+Z quando o script é carregado
   useEffect(() => {
     if (editor && script?.content) {
       const firstParagraph = script.content.content?.[0]
@@ -70,51 +68,19 @@ export default function EditorPage() {
     <div className="flex h-screen flex-col overflow-hidden bg-background">
       <MetaTags />
 
-      <Header
-        editor={editor}
-        script={script}
-        isReadOnly={isReadOnly}
-        isTeleprompterActive={isTeleprompterActive}
-        isTeleprompterPlaying={isTeleprompterPlaying}
-        onTeleprompterToggle={() =>
-          setIsTeleprompterActive(!isTeleprompterActive)
-        }
-      />
+      <Header editor={editor} script={script} isReadOnly={isReadOnly} />
 
-      {!isReadOnly && !isTeleprompterActive && (
-        <FloatingEditorMenu editor={editor} />
-      )}
+      {!isReadOnly && <FloatingEditorMenu editor={editor} />}
 
-      {/* Main container */}
       <div className="flex overflow-hidden">
-        {/* Editor + Assistant container */}
         <div className="mx-auto flex w-full flex-col items-center">
-          {/* Editor container */}
           <div className="overflow-y-auto scrollbar-hide">
-            <div>
-              {isTeleprompterActive ? (
-                <Teleprompter
-                  content={editor?.getText() ?? ""}
-                  isPlaying={isTeleprompterPlaying}
-                  setIsPlaying={setIsTeleprompterPlaying}
-                />
-              ) : (
-                <>
-                  <EditorContent
-                    editor={editor}
-                    data-testid="editor-content"
-                    className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
-                  />
-                </>
-              )}
-            </div>
+            <EditorContent
+              editor={editor}
+              data-testid="editor-content"
+              className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
+            />
           </div>
-
-          {!isTeleprompterActive && (
-            <div className="flex w-full max-w-[800px] items-center justify-start px-3 py-3">
-              <WordCount editor={editor} />
-            </div>
-          )}
         </div>
       </div>
     </div>

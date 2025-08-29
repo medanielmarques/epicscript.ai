@@ -80,6 +80,33 @@ dependencies:
   '@tiptap/core':
     specifier: ^3.3.0
     version: 3.3.0(@tiptap/pm@3.3.0)
+  '@tiptap/extension-bold':
+    specifier: ^3.3.0
+    version: 3.3.0(@tiptap/core@3.3.0)
+  '@tiptap/extension-document':
+    specifier: ^3.3.0
+    version: 3.3.0(@tiptap/core@3.3.0)
+  '@tiptap/extension-heading':
+    specifier: ^3.3.0
+    version: 3.3.0(@tiptap/core@3.3.0)
+  '@tiptap/extension-italic':
+    specifier: ^3.3.0
+    version: 3.3.0(@tiptap/core@3.3.0)
+  '@tiptap/extension-list':
+    specifier: ^3.3.0
+    version: 3.3.0(@tiptap/core@3.3.0)(@tiptap/pm@3.3.0)
+  '@tiptap/extension-paragraph':
+    specifier: ^3.3.0
+    version: 3.3.0(@tiptap/core@3.3.0)
+  '@tiptap/extension-strike':
+    specifier: ^3.3.0
+    version: 3.3.0(@tiptap/core@3.3.0)
+  '@tiptap/extension-text':
+    specifier: ^3.3.0
+    version: 3.3.0(@tiptap/core@3.3.0)
+  '@tiptap/extension-underline':
+    specifier: ^3.3.0
+    version: 3.3.0(@tiptap/core@3.3.0)
   '@tiptap/extensions':
     specifier: ^3.3.0
     version: 3.3.0(@tiptap/core@3.3.0)(@tiptap/pm@3.3.0)
@@ -977,6 +1004,7 @@ packages:
 
   /@floating-ui/core@1.6.8:
     resolution: {integrity: sha512-7XJ9cPU+yI2QeLS+FCSlqNFZJq8arvswefkZrYI1yQBbftw6FyrZOxYSh+9S7z7TpeWlRt9zJ5IhM1WIL334jA==}
+    requiresBuild: true
     dependencies:
       '@floating-ui/utils': 0.2.8
     dev: false
@@ -1001,6 +1029,7 @@ packages:
 
   /@floating-ui/utils@0.2.8:
     resolution: {integrity: sha512-kym7SodPp8/wloecOpcmSnWJsK7M0E5Wg8UcFA+uO4B9s5d0ywXOEro/8HM9x0rW+TljRzul/14UYz3TleT3ig==}
+    requiresBuild: true
     dev: false
 
   /@humanwhocodes/config-array@0.11.14:

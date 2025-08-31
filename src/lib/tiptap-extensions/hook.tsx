@@ -17,7 +17,7 @@ export default function Hook(props: any) {
   }
 
   return (
-    <NodeViewWrapper className="hook-section group relative mb-4 border-transparent hover:border-red-200">
+    <NodeViewWrapper className="hook-section-node group relative mb-4 border-transparent hover:border-red-200">
       <div className="absolute -top-5 right-0 opacity-0 transition group-hover:opacity-100">
         <Button
           size="sm"

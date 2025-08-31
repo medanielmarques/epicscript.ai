@@ -1,5 +1,5 @@
-import { HookSection } from "@/lib/tiptap-extensions/hook-section"
-import { OutlineSection } from "@/lib/tiptap-extensions/outline-section"
+import { HookSectionNode } from "@/lib/tiptap-extensions/hook-section-node"
+import { OutlineSectionNode } from "@/lib/tiptap-extensions/outline-section-node"
 import { cn } from "@/lib/utils"
 import Bold from "@tiptap/extension-bold"
 import Italic from "@tiptap/extension-italic"
@@ -53,8 +53,8 @@ export function useScriptEditor({
       Italic,
       Strike,
       LoadingMark,
-      HookSection,
-      // OutlineSection,
+      HookSectionNode,
+      OutlineSectionNode,
     ] as Extension[],
     editorProps: {
       attributes: {
@@ -72,9 +72,12 @@ export function useScriptEditor({
     immediatelyRender: false,
 
     content: `
-      <hook-section>
+      <hook-section-node>
         <p>Comece com um gancho forte...</p>
-      </hook-section>
+      </hook-section-node>
+      <outline-section-node>
+        <p>Comece com um gancho forte...</p>
+      </outline-section-node>
     `,
   })
 

@@ -1,31 +1,31 @@
-import Hook from "@/lib/tiptap-extensions/hook"
+import Outline from "@/lib/tiptap-extensions/outline"
 import { Node, mergeAttributes } from "@tiptap/core"
 import { Node as ProseMirrorNode } from "@tiptap/pm/model"
 import { Plugin, PluginKey } from "@tiptap/pm/state"
 import { EditorState, Transaction } from "@tiptap/pm/state"
 import { ReactNodeViewRenderer } from "@tiptap/react"
 
-export const HookSection = Node.create({
-  name: "hookSection",
+export const OutlineSectionNode = Node.create({
+  name: "outlineSectionNode",
   group: "block",
   atom: true,
 
   parseHTML() {
-    return [{ tag: "hook-section" }]
+    return [{ tag: "outline-section-node" }]
   },
 
   renderHTML({ HTMLAttributes }) {
-    return ["hook-section", mergeAttributes(HTMLAttributes)]
+    return ["outline-section-node", mergeAttributes(HTMLAttributes)]
   },
 
   addNodeView() {
-    return ReactNodeViewRenderer(Hook)
+    return ReactNodeViewRenderer(Outline)
   },
 
   addGlobalAttributes() {
     return [
       {
-        types: ["hookSection"],
+        types: ["outlineSectionNode"],
         attributes: {
           "data-undeletable": {
             default: "true",
@@ -38,7 +38,7 @@ export const HookSection = Node.create({
   addProseMirrorPlugins() {
     return [
       new Plugin({
-        key: new PluginKey("preventHookDeletion"),
+        key: new PluginKey("preventOutlineSectionNodeDeletion"),
         filterTransaction: (transaction: Transaction, state: EditorState) => {
           let result = true // true for keep, false for stop transaction
           const replaceSteps: number[] = []
@@ -59,7 +59,7 @@ export const HookSection = Node.create({
                   step.from,
                   step.to,
                   (node: ProseMirrorNode) => {
-                    if (node.type.name === "hookSection") {
+                    if (node.type.name === "outlineSectionNode") {
                       result = false
                       return false // stop iteration
                     }

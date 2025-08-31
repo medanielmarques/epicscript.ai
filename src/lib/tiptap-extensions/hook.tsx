@@ -17,28 +17,21 @@ export default function Hook(props: any) {
   }
 
   return (
-    <NodeViewWrapper
-      // as="section"
-      // data-epicscript="hook"
-      // data-status={node.attrs["data-status"]}
-      className="hook-section group relative mb-4 border border-transparent pt-6 hover:border-red-200"
-    >
+    <NodeViewWrapper className="hook-section group relative mb-4 border-transparent hover:border-red-200">
       <div className="absolute -top-5 right-0 opacity-0 transition group-hover:opacity-100">
-        <button
-          className="px-2 py-1 text-xs text-red-400 hover:text-red-600"
+        <Button
+          size="sm"
+          variant="ghost"
+          className="py-1 text-xs text-red-400 hover:text-red-600"
           onClick={removeSection}
         >
-          ❌ remover
-        </button>
+          <XIcon className="h-4 w-4" /> remover
+        </Button>
       </div>
 
-      <div className="mb-1 flex items-center gap-2 pl-1 text-xs text-gray-400">
-        Hook
-      </div>
+      <div className="flex items-center gap-2 text-xs text-gray-400">Hook</div>
 
-      <div className="[&>p:first-of-type]:mt-0">
-        <NodeViewContent />
-      </div>
+      <NodeViewContent />
     </NodeViewWrapper>
   )
 }

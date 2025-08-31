@@ -1,15 +1,13 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { Header } from "@/components/editor/header"
-import { WordCount } from "@/components/editor/word-count"
 import { MetaTags } from "@/components/meta-tags"
-import { Teleprompter } from "@/components/teleprompter/teleprompter"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useScriptEditor } from "@/hooks/use-script-editor"
 import { api } from "@/utils/api"
 import { useSession } from "@supabase/auth-helpers-react"
 import { EditorContent } from "@tiptap/react"
 import { useRouter } from "next/router"
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 
 export default function EditorPage() {
   const router = useRouter()
@@ -41,6 +39,7 @@ export default function EditorPage() {
   const editor = useScriptEditor({ isReadOnly })
 
   // Isso impede o usuário de dar CTRL+Z quando o script é carregado
+  // Criar arquivo separado para isso
   useEffect(() => {
     if (editor && script?.content) {
       const firstParagraph = script.content.content?.[0]
@@ -64,20 +63,21 @@ export default function EditorPage() {
     isReadOnly,
   })
 
+  const showFloatingMenu = !isReadOnly && !!script
+
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-background">
       <MetaTags />
 
       <Header editor={editor} script={script} isReadOnly={isReadOnly} />
 
-      {!isReadOnly && <FloatingEditorMenu editor={editor} />}
+      {showFloatingMenu && <FloatingEditorMenu editor={editor} />}
 
       <div className="flex overflow-hidden">
         <div className="mx-auto flex w-full flex-col items-center">
           <div className="overflow-y-auto scrollbar-hide">
             <EditorContent
               editor={editor}
-              data-testid="editor-content"
               className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
             />
           </div>

@@ -22,9 +22,16 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 
 type Script = {
+  title: string | null
+  content: any
+  status: "draft" | "reviewed" | "finished" | "recorded" | "edited"
   id: string
-  title: string
+  isSidebarCollapsed: boolean | null
   isPublic: boolean
+  userId: string
+  createdAt: Date
+  updatedAt: Date | null
+  deletedAt: Date | null
 }
 
 type HeaderProps = {

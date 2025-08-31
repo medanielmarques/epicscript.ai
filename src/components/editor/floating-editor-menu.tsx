@@ -1,3 +1,4 @@
+import { AICommandsMenu } from "@/components/editor/ai-commands-menu"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -27,8 +28,6 @@ import {
   UnderlineIcon,
 } from "lucide-react"
 import { useEffect, useState } from "react"
-
-import { AICommandsMenu } from "./ai-commands-menu"
 
 export type FloatingMenuPosition = {
   x: number
@@ -234,7 +233,7 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
       <Button
         size="sm"
         variant="ghost"
-        onClick={() => editor?.chain().focus().toggleUnderline().run()}
+        onClick={() => (editor as any)?.chain().focus().toggleUnderline().run()}
         className={cn(
           "hover:bg-accent",
           editor?.isActive("underline") && "bg-accent",

@@ -104,9 +104,6 @@ dependencies:
   '@tiptap/extension-text':
     specifier: ^3.3.0
     version: 3.3.0(@tiptap/core@3.3.0)
-  '@tiptap/extension-underline':
-    specifier: ^3.3.0
-    version: 3.3.0(@tiptap/core@3.3.0)
   '@tiptap/extensions':
     specifier: ^3.3.0
     version: 3.3.0(@tiptap/core@3.3.0)(@tiptap/pm@3.3.0)

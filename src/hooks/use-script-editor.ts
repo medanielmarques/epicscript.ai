@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils"
 import Bold from "@tiptap/extension-bold"
 import Italic from "@tiptap/extension-italic"
 import Strike from "@tiptap/extension-strike"
-import Underline from "@tiptap/extension-underline"
 import { Placeholder } from "@tiptap/extensions"
 import { Mark } from "@tiptap/react"
 import { Extension, useEditor } from "@tiptap/react"
@@ -53,7 +52,6 @@ export function useScriptEditor({
       Bold,
       Italic,
       Strike,
-      Underline,
       LoadingMark,
       HookSection,
       // OutlineSection,

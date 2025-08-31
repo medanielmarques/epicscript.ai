@@ -29,7 +29,9 @@ export default function Hook(props: any) {
         </Button>
       </div>
 
-      <div className="flex items-center gap-2 text-xs text-gray-400">Hook</div>
+      <div className="mb-[-16px] flex items-center gap-2 text-xs text-gray-400">
+        Hook
+      </div>
 
       <NodeViewContent />
     </NodeViewWrapper>

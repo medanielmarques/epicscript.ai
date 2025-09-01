@@ -1,5 +1,9 @@
+import { createSectionNode } from "@/lib/tiptap-extensions/create-section-node"
 import { HookSectionNode } from "@/lib/tiptap-extensions/hook-section-node"
 import { OutlineSectionNode } from "@/lib/tiptap-extensions/outline-section-node"
+// Para criar novos section nodes, use:
+// import { createSectionNode } from "@/lib/tiptap-extensions/create-section-node"
+// const MyCustomNode = createSectionNode({ sectionName: "myCustom" })
 import { cn } from "@/lib/utils"
 import Bold from "@tiptap/extension-bold"
 import Italic from "@tiptap/extension-italic"
@@ -36,6 +40,8 @@ const LoadingMark = Mark.create({
   },
 })
 
+const MyCustomNode = createSectionNode({ sectionName: "myCustom" })
+
 export function useScriptEditor({
   isReadOnly = false,
 }: {
@@ -55,6 +61,7 @@ export function useScriptEditor({
       LoadingMark,
       HookSectionNode,
       OutlineSectionNode,
+      MyCustomNode,
     ] as Extension[],
     editorProps: {
       attributes: {
@@ -78,6 +85,9 @@ export function useScriptEditor({
       <outline-section-node>
         <p>Comece com um gancho forte...</p>
       </outline-section-node>
+      <myCustom-section-node>
+        <p>Minha seção personalizada...</p>
+      </myCustom-section-node>
     `,
   })
 

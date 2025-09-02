@@ -1,9 +1,4 @@
-import { createSectionNode } from "@/lib/tiptap-extensions/create-section-node"
-import { HookSectionNode } from "@/lib/tiptap-extensions/hook-section-node"
-import { OutlineSectionNode } from "@/lib/tiptap-extensions/outline-section-node"
-// Para criar novos section nodes, use:
-// import { createSectionNode } from "@/lib/tiptap-extensions/create-section-node"
-// const MyCustomNode = createSectionNode({ sectionName: "myCustom" })
+import { createScriptSectionNode } from "@/lib/tiptap-extensions/create-script-section-node"
 import { cn } from "@/lib/utils"
 import Bold from "@tiptap/extension-bold"
 import Italic from "@tiptap/extension-italic"
@@ -40,7 +35,11 @@ const LoadingMark = Mark.create({
   },
 })
 
-const MyCustomNode = createSectionNode({ sectionName: "myCustom" })
+const HookSection = createScriptSectionNode({
+  sectionName: "hook",
+  includeRemoveButton: true,
+})
+const ConclusionSection = createScriptSectionNode({ sectionName: "conclusion" })
 
 export function useScriptEditor({
   isReadOnly = false,
@@ -59,9 +58,8 @@ export function useScriptEditor({
       Italic,
       Strike,
       LoadingMark,
-      HookSectionNode,
-      OutlineSectionNode,
-      MyCustomNode,
+      HookSection,
+      ConclusionSection,
     ] as Extension[],
     editorProps: {
       attributes: {
@@ -79,15 +77,12 @@ export function useScriptEditor({
     immediatelyRender: false,
 
     content: `
-      <hook-section-node>
+      <hook-script-section-node>
         <p>Comece com um gancho forte...</p>
-      </hook-section-node>
-      <outline-section-node>
-        <p>Escreva o outline do seu roteiro...</p>
-      </outline-section-node>
-      <myCustom-section-node>
-        <p>Minha seção personalizada...</p>
-      </myCustom-section-node>
+      </hook-script-section-node>
+      <conclusion-script-section-node>
+        <p>Conclua o seu roteiro...</p>
+      </conclusion-script-section-node>
     `,
   })
 

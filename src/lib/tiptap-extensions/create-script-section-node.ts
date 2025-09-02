@@ -1,25 +1,27 @@
-import SectionComponent from "@/lib/tiptap-extensions/section-component"
+import { ScriptSectionComponent } from "@/lib/tiptap-extensions/script-section-component"
 import { Node, mergeAttributes } from "@tiptap/core"
 import { Node as ProseMirrorNode } from "@tiptap/pm/model"
 import { Plugin, PluginKey } from "@tiptap/pm/state"
 import { EditorState, Transaction } from "@tiptap/pm/state"
 import { ReactNodeViewRenderer } from "@tiptap/react"
 
-type CreateSectionNodeOptions = {
+type CreateScriptSectionNodeOptions = {
   sectionName: string
   className?: string
   preventDeletion?: boolean
   preventDuplicates?: boolean
+  includeRemoveButton?: boolean
 }
 
-export function createSectionNode({
+export function createScriptSectionNode({
   sectionName,
   className = "",
   preventDeletion = true,
   preventDuplicates = true,
-}: CreateSectionNodeOptions) {
-  const nodeName = `${sectionName}SectionNode`
-  const tagName = `${sectionName}-section-node`
+  includeRemoveButton,
+}: CreateScriptSectionNodeOptions) {
+  const nodeName = `${sectionName}script-section-node`
+  const tagName = `${sectionName}-script-section-node`
 
   return Node.create({
     name: nodeName,
@@ -36,10 +38,11 @@ export function createSectionNode({
 
     addNodeView() {
       return ReactNodeViewRenderer((props: any) =>
-        SectionComponent({
+        ScriptSectionComponent({
           ...props,
           sectionName,
           className,
+          includeRemoveButton,
         }),
       )
     },

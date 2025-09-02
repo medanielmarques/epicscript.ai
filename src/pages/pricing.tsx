@@ -176,28 +176,28 @@ export function PricingCard() {
               Annual
             </span>
             {isAnnual && (
-              <span className="rounded-full bg-primary/10 px-2 py-1 text-xs font-medium text-primary">
-                Save up to 27%
+              <span className="rounded-full bg-primary/10 px-2 py-1 text-xs font-bold text-primary">
+                2 months free
               </span>
             )}
           </div>
         </div>
 
-        <div className="space-y-8 sm:gap-6 lg:grid lg:grid-cols-3 lg:space-y-0 xl:gap-10">
+        <div className="mx-auto flex w-fit gap-12">
           {/* Draft Plan */}
-          <div className="mx-auto flex max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
+          <div className="mx-auto flex w-96 max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
             <h3 className="mb-4 text-2xl font-semibold">Essentials</h3>
             <p className="font-light text-muted-foreground sm:text-lg">
               Ideal for active content creators
             </p>
             <div className="my-8 flex items-baseline justify-center">
               <span className="mr-2 text-5xl font-extrabold">
-                ${isAnnual ? "22" : "29"}
+                ${isAnnual ? "24" : "29"}
               </span>
               <span className="text-muted-foreground">/month</span>
             </div>
             {isAnnual && (
-              <div className="mb-4 text-sm text-primary">Save 25% annually</div>
+              <div className="mb-4 text-sm text-primary">Save 17%</div>
             )}
             <ul role="list" className="mb-8 space-y-4 text-left">
               <li className="flex items-center space-x-3">
@@ -271,7 +271,7 @@ export function PricingCard() {
           </div>
 
           {/* Storyboard Plan */}
-          <div className="relative mx-auto flex max-w-lg flex-col rounded-lg border-2 border-primary bg-card p-6 text-center text-card-foreground shadow-lg xl:p-8">
+          <div className="relative mx-auto flex w-96 max-w-lg flex-col rounded-lg border-2 border-primary bg-card p-6 text-center text-card-foreground shadow-lg xl:p-8">
             <div className="absolute -top-3 left-1/2 -translate-x-1/2 transform">
               <span className="rounded-full bg-primary px-3 py-1 text-sm font-medium text-primary-foreground">
                 Most Popular
@@ -283,12 +283,12 @@ export function PricingCard() {
             </p>
             <div className="my-8 flex items-baseline justify-center">
               <span className="mr-2 text-5xl font-extrabold">
-                ${isAnnual ? "40" : "54"}
+                ${isAnnual ? "45" : "54"}
               </span>
               <span className="text-muted-foreground">/month</span>
             </div>
             {isAnnual && (
-              <div className="mb-4 text-sm text-primary">Save 25% annually</div>
+              <div className="mb-4 text-sm text-primary">Save 17%</div>
             )}
             <ul role="list" className="mb-8 space-y-4 text-left">
               <li className="flex items-center space-x-3">
@@ -361,19 +361,19 @@ export function PricingCard() {
           </div>
 
           {/* Showrunner Plan */}
-          <div className="mx-auto flex max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
+          <div className="mx-auto flex w-96 max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
             <h3 className="mb-4 text-2xl font-semibold"> Executive Producer</h3>
             <p className="font-light text-muted-foreground sm:text-lg">
               For professional content studios
             </p>
             <div className="my-8 flex items-baseline justify-center">
               <span className="mr-2 text-5xl font-extrabold">
-                ${isAnnual ? "80" : "110"}
+                ${isAnnual ? "90" : "110"}
               </span>
               <span className="text-muted-foreground">/month</span>
             </div>
             {isAnnual && (
-              <div className="mb-4 text-sm text-primary">Save 27% annually</div>
+              <div className="mb-4 text-sm text-primary">Save 17%</div>
             )}
             <ul role="list" className="mb-8 space-y-4 text-left">
               <li className="flex items-center space-x-3">

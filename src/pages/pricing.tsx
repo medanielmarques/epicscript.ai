@@ -173,13 +173,11 @@ export function PricingCard() {
             <span
               className={`text-sm ${isAnnual ? "font-semibold text-foreground" : "text-muted-foreground"}`}
             >
-              Annual
-            </span>
-            {isAnnual && (
-              <span className="rounded-full bg-primary/10 px-2 py-1 text-xs font-bold text-primary">
+              Annual{" "}
+              <span className="rounded-full bg-primary/10 px-2 py-1 text-sm font-bold text-primary">
                 2 months free
               </span>
-            )}
+            </span>
           </div>
         </div>
 
@@ -197,8 +195,16 @@ export function PricingCard() {
               <span className="text-muted-foreground">/month</span>
             </div>
             {isAnnual && (
-              <div className="mb-4 text-sm text-primary">Save 17%</div>
+              <div className="mb-4 text-sm text-primary">
+                $288 billed annually{" "}
+                <span className="rounded-full bg-primary/10 px-2 py-1 text-sm font-bold text-primary">
+                  Save 17%
+                </span>
+              </div>
             )}
+            <span className="mb-4 text-sm text-muted-foreground">
+              Cancel anytime
+            </span>
             <ul role="list" className="mb-8 space-y-4 text-left">
               <li className="flex items-center space-x-3">
                 <svg
@@ -288,7 +294,12 @@ export function PricingCard() {
               <span className="text-muted-foreground">/month</span>
             </div>
             {isAnnual && (
-              <div className="mb-4 text-sm text-primary">Save 17%</div>
+              <div className="mb-4 text-sm text-primary">
+                $540 billed annually{" "}
+                <span className="rounded-full bg-primary/10 px-2 py-1 text-sm font-bold text-primary">
+                  Save 17%
+                </span>
+              </div>
             )}
             <ul role="list" className="mb-8 space-y-4 text-left">
               <li className="flex items-center space-x-3">
@@ -373,7 +384,12 @@ export function PricingCard() {
               <span className="text-muted-foreground">/month</span>
             </div>
             {isAnnual && (
-              <div className="mb-4 text-sm text-primary">Save 17%</div>
+              <div className="mb-4 text-sm text-primary">
+                $1080 billed annually{" "}
+                <span className="rounded-full bg-primary/10 px-2 py-1 text-sm font-bold text-primary">
+                  Save 17%
+                </span>
+              </div>
             )}
             <ul role="list" className="mb-8 space-y-4 text-left">
               <li className="flex items-center space-x-3">

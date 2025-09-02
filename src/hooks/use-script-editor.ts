@@ -83,7 +83,7 @@ export function useScriptEditor({
         <p>Comece com um gancho forte...</p>
       </hook-section-node>
       <outline-section-node>
-        <p>Comece com um gancho forte...</p>
+        <p>Escreva o outline do seu roteiro...</p>
       </outline-section-node>
       <myCustom-section-node>
         <p>Minha seção personalizada...</p>

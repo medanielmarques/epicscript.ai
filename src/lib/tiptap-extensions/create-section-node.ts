@@ -9,12 +9,14 @@ type CreateSectionNodeOptions = {
   sectionName: string
   className?: string
   preventDeletion?: boolean
+  preventDuplicates?: boolean
 }
 
 export function createSectionNode({
   sectionName,
   className = "",
   preventDeletion = true,
+  preventDuplicates = true,
 }: CreateSectionNodeOptions) {
   const nodeName = `${sectionName}SectionNode`
   const tagName = `${sectionName}-section-node`
@@ -56,49 +58,105 @@ export function createSectionNode({
     },
 
     addProseMirrorPlugins() {
-      if (!preventDeletion) {
-        return []
+      const plugins = []
+
+      // Plugin para prevenir deleção
+      if (preventDeletion) {
+        plugins.push(
+          new Plugin({
+            key: new PluginKey(
+              `prevent${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}SectionNodeDeletion`,
+            ),
+            filterTransaction: (
+              transaction: Transaction,
+              state: EditorState,
+            ) => {
+              let result = true // true for keep, false for stop transaction
+              const replaceSteps: number[] = []
+
+              transaction.steps.forEach((step: any, index: number) => {
+                if (step.jsonID === "replace") {
+                  replaceSteps.push(index)
+                }
+              })
+
+              replaceSteps.forEach((index: number) => {
+                const map = transaction.mapping.maps[index]
+                if (map) {
+                  // Get the range that was modified by checking the step
+                  const step = transaction.steps[index] as any
+                  if (
+                    step &&
+                    step.from !== undefined &&
+                    step.to !== undefined
+                  ) {
+                    state.doc.nodesBetween(
+                      step.from,
+                      step.to,
+                      (node: ProseMirrorNode) => {
+                        if (node.type.name === nodeName) {
+                          result = false
+                          return false // stop iteration
+                        }
+                      },
+                    )
+                  }
+                }
+              })
+
+              return result
+            },
+          }),
+        )
       }
 
-      return [
-        new Plugin({
-          key: new PluginKey(
-            `prevent${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}SectionNodeDeletion`,
-          ),
-          filterTransaction: (transaction: Transaction, state: EditorState) => {
-            let result = true // true for keep, false for stop transaction
-            const replaceSteps: number[] = []
+      // Plugin para prevenir duplicação
+      if (preventDuplicates) {
+        plugins.push(
+          new Plugin({
+            key: new PluginKey(
+              `prevent${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}SectionNodeDuplication`,
+            ),
+            filterTransaction: (
+              transaction: Transaction,
+              state: EditorState,
+            ) => {
+              let result = true // true for keep, false for stop transaction
 
-            transaction.steps.forEach((step: any, index: number) => {
-              if (step.jsonID === "replace") {
-                replaceSteps.push(index)
-              }
-            })
-
-            replaceSteps.forEach((index: number) => {
-              const map = transaction.mapping.maps[index]
-              if (map) {
-                // Get the range that was modified by checking the step
-                const step = transaction.steps[index] as any
-                if (step && step.from !== undefined && step.to !== undefined) {
-                  state.doc.nodesBetween(
-                    step.from,
-                    step.to,
-                    (node: ProseMirrorNode) => {
+              transaction.steps.forEach((step: any) => {
+                if (step.jsonID === "replace" && step.slice) {
+                  // Verifica se estamos inserindo um novo nó
+                  const slice = step.slice
+                  if (slice.content && slice.content.content) {
+                    slice.content.content.forEach((node: ProseMirrorNode) => {
                       if (node.type.name === nodeName) {
-                        result = false
-                        return false // stop iteration
-                      }
-                    },
-                  )
-                }
-              }
-            })
+                        // Verifica se já existe um nó do mesmo tipo no documento
+                        let nodeExists = false
+                        state.doc.descendants(
+                          (existingNode: ProseMirrorNode) => {
+                            if (existingNode.type.name === nodeName) {
+                              nodeExists = true
+                              return false // stop iteration
+                            }
+                          },
+                        )
 
-            return result
-          },
-        }),
-      ]
+                        if (nodeExists) {
+                          result = false
+                        }
+                      }
+                    })
+                  }
+                }
+              })
+
+              return result
+            },
+          }),
+        )
+      }
+
+      return plugins
     },
   })
 }

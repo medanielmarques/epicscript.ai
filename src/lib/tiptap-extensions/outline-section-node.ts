@@ -37,6 +37,7 @@ export const OutlineSectionNode = Node.create({
 
   addProseMirrorPlugins() {
     return [
+      // Plugin para prevenir deleção
       new Plugin({
         key: new PluginKey("preventOutlineSectionNodeDeletion"),
         filterTransaction: (transaction: Transaction, state: EditorState) => {
@@ -65,6 +66,40 @@ export const OutlineSectionNode = Node.create({
                     }
                   },
                 )
+              }
+            }
+          })
+
+          return result
+        },
+      }),
+      // Plugin para prevenir duplicação
+      new Plugin({
+        key: new PluginKey("preventOutlineSectionNodeDuplication"),
+        filterTransaction: (transaction: Transaction, state: EditorState) => {
+          let result = true // true for keep, false for stop transaction
+
+          transaction.steps.forEach((step: any) => {
+            if (step.jsonID === "replace" && step.slice) {
+              // Verifica se estamos inserindo um novo nó
+              const slice = step.slice
+              if (slice.content && slice.content.content) {
+                slice.content.content.forEach((node: ProseMirrorNode) => {
+                  if (node.type.name === "outlineSectionNode") {
+                    // Verifica se já existe um nó do mesmo tipo no documento
+                    let nodeExists = false
+                    state.doc.descendants((existingNode: ProseMirrorNode) => {
+                      if (existingNode.type.name === "outlineSectionNode") {
+                        nodeExists = true
+                        return false // stop iteration
+                      }
+                    })
+
+                    if (nodeExists) {
+                      result = false
+                    }
+                  }
+                })
               }
             }
           })

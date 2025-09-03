@@ -1,3 +1,4 @@
+import { PricingPlanCard } from "@/components/landing-page/pricing-plan-card"
 import { SignInButton } from "@/components/landing-page/sign-in-button"
 import { MetaTags } from "@/components/meta-tags"
 import { Button } from "@/components/ui/button"
@@ -11,7 +12,6 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 
 const PRICE_IDS = {
-  SHORTS: "pri_01jznbwc0g2e5tap56rmpc847r",
   DRAFT: "pri_01jznbwc0g2e5tap56rmpc847r",
   STORYBOARD: "pri_01jznbwc0g2e5tap56rmpc847r",
   SHOWRUNNER: "pri_01jznbwc0g2e5tap56rmpc847r",
@@ -173,292 +173,60 @@ export function PricingCard() {
             <span
               className={`text-sm ${isAnnual ? "font-semibold text-foreground" : "text-muted-foreground"}`}
             >
-              Annual{" "}
-              <span className="rounded-full bg-primary/10 px-2 py-1 text-sm font-bold text-primary">
-                2 months free
-              </span>
+              Annual (2 months free)
             </span>
           </div>
         </div>
 
         <div className="mx-auto flex w-fit gap-12">
-          {/* Draft Plan */}
-          <div className="mx-auto flex w-96 max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
-            <h3 className="mb-4 text-2xl font-semibold">Essentials</h3>
-            <p className="font-light text-muted-foreground sm:text-lg">
-              Ideal for active content creators
-            </p>
-            <div className="my-8 flex items-baseline justify-center">
-              <span className="mr-2 text-5xl font-extrabold">
-                ${isAnnual ? "24" : "29"}
-              </span>
-              <span className="text-muted-foreground">/month</span>
-            </div>
-            {isAnnual && (
-              <div className="mb-4 text-sm text-primary">
-                $288 billed annually{" "}
-                <span className="rounded-full bg-primary/10 px-2 py-1 text-sm font-bold text-primary">
-                  Save 17%
-                </span>
-              </div>
-            )}
-            <span className="mb-4 text-sm text-muted-foreground">
-              Cancel anytime
-            </span>
-            <ul role="list" className="mb-8 space-y-4 text-left">
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>
-                  <strong>8-10 scripts</strong> per month
-                </span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>AI-powered script generation</span>
-              </li>
+          <PricingPlanCard
+            heading="Essentials"
+            subHeading="Ideal for active content creators"
+            monthlyPrice={29}
+            annualPrice={24}
+            isAnnual={isAnnual}
+            features={[
+              "<strong>8-10 scripts</strong> per month",
+              "AI-powered script generation",
+              "Research assistant",
+              "Export in multiple formats",
+            ]}
+            buttonText="Get started"
+            buttonHref={`/checkout/${PRICE_IDS.DRAFT}`}
+          />
 
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>Research assistant</span>
-              </li>
+          <PricingPlanCard
+            heading="Creator"
+            subHeading="For growing content teams"
+            monthlyPrice={54}
+            annualPrice={45}
+            isAnnual={isAnnual}
+            isPopular={true}
+            features={[
+              "<strong>16-20 scripts</strong> per month",
+              "AI-powered script generation",
+              "Research assistant",
+              "Export in multiple formats",
+            ]}
+            buttonText="Get started"
+            buttonHref={`/checkout/${PRICE_IDS.STORYBOARD}`}
+          />
 
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>Export in multiple formats</span>
-              </li>
-            </ul>
-            <Button className="w-full" asChild>
-              <Link href={`/checkout/${PRICE_IDS.DRAFT}`}>Get started</Link>
-            </Button>
-          </div>
-
-          {/* Storyboard Plan */}
-          <div className="relative mx-auto flex w-96 max-w-lg flex-col rounded-lg border-2 border-primary bg-card p-6 text-center text-card-foreground shadow-lg xl:p-8">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 transform">
-              <span className="rounded-full bg-primary px-3 py-1 text-sm font-medium text-primary-foreground">
-                Most Popular
-              </span>
-            </div>
-            <h3 className="mb-4 text-2xl font-semibold">Creator</h3>
-            <p className="font-light text-muted-foreground sm:text-lg">
-              For growing content teams
-            </p>
-            <div className="my-8 flex items-baseline justify-center">
-              <span className="mr-2 text-5xl font-extrabold">
-                ${isAnnual ? "45" : "54"}
-              </span>
-              <span className="text-muted-foreground">/month</span>
-            </div>
-            {isAnnual && (
-              <div className="mb-4 text-sm text-primary">
-                $540 billed annually{" "}
-                <span className="rounded-full bg-primary/10 px-2 py-1 text-sm font-bold text-primary">
-                  Save 17%
-                </span>
-              </div>
-            )}
-            <ul role="list" className="mb-8 space-y-4 text-left">
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>
-                  <strong>16-20 scripts</strong> per month
-                </span>
-              </li>
-
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>AI-powered script generation</span>
-              </li>
-
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>Research assistant</span>
-              </li>
-
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>Export in multiple formats</span>
-              </li>
-            </ul>
-            <Button className="w-full">Get started</Button>
-          </div>
-
-          {/* Showrunner Plan */}
-          <div className="mx-auto flex w-96 max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8">
-            <h3 className="mb-4 text-2xl font-semibold"> Executive Producer</h3>
-            <p className="font-light text-muted-foreground sm:text-lg">
-              For professional content studios
-            </p>
-            <div className="my-8 flex items-baseline justify-center">
-              <span className="mr-2 text-5xl font-extrabold">
-                ${isAnnual ? "90" : "110"}
-              </span>
-              <span className="text-muted-foreground">/month</span>
-            </div>
-            {isAnnual && (
-              <div className="mb-4 text-sm text-primary">
-                $1080 billed annually{" "}
-                <span className="rounded-full bg-primary/10 px-2 py-1 text-sm font-bold text-primary">
-                  Save 17%
-                </span>
-              </div>
-            )}
-            <ul role="list" className="mb-8 space-y-4 text-left">
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>
-                  <strong>35-40 scripts</strong> per month
-                </span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>AI-powered script generation</span>
-              </li>
-
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>Research assistant</span>
-              </li>
-
-              <li className="flex items-center space-x-3">
-                <svg
-                  className="h-5 w-5 flex-shrink-0 text-primary"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  ></path>
-                </svg>
-                <span>Export in multiple formats</span>
-              </li>
-            </ul>
-            <Button className="w-full">Get started</Button>
-          </div>
+          <PricingPlanCard
+            heading="Executive Producer"
+            subHeading="For professional content studios"
+            monthlyPrice={110}
+            annualPrice={90}
+            isAnnual={isAnnual}
+            features={[
+              "<strong>35-40 scripts</strong> per month",
+              "AI-powered script generation",
+              "Research assistant",
+              "Export in multiple formats",
+            ]}
+            buttonText="Get started"
+            buttonHref={`/checkout/${PRICE_IDS.SHOWRUNNER}`}
+          />
         </div>
       </div>
     </section>

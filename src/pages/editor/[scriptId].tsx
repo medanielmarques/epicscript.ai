@@ -35,8 +35,15 @@ export default function EditorPage() {
     }
   }, [script, isScriptLoading, router, scriptId, error])
 
+  // Exemplo de seções customizadas - na prática, isso viria de alguma fonte de dados
+  const customSections = ["introduction", "development", "examples", "tips"]
+
   const isReadOnly = script?.userId !== session?.user.id
-  const editor = useScriptEditor({ isReadOnly })
+  const editor = useScriptEditor({
+    isReadOnly,
+    customSections,
+    initialContent: script?.content ? undefined : undefined, // Deixa o hook gerar o conteúdo inicial
+  })
 
   // Isso impede o usuário de dar CTRL+Z quando o script é carregado
   // Criar arquivo separado para isso

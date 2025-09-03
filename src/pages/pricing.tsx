@@ -130,22 +130,29 @@ function BillingToggle({
   setIsAnnual: (isAnnual: boolean) => void
 }) {
   return (
-    <div className="mb-8 flex justify-center">
+    <div className="mb-8 flex flex-col items-center">
+      <div className="mb-2 mr-6 w-64 sm:hidden sm:w-auto">
+        <p className="text-right text-xs font-bold text-primary">
+          (2 months free)
+        </p>
+      </div>
+
       <div className="flex rounded-lg bg-muted p-1">
         <Button
           onClick={() => setIsAnnual(false)}
           variant={!isAnnual ? "default" : "ghost"}
-          className="w-60"
+          className="w-32 sm:w-60"
         >
-          Monthly
+          <span>Monthly</span>
         </Button>
 
         <Button
           onClick={() => setIsAnnual(true)}
           variant={isAnnual ? "default" : "ghost"}
-          className="w-60"
+          className="w-32 sm:w-60"
         >
-          Yearly (2 months free)
+          <span className="block sm:hidden">Yearly</span>
+          <span className="hidden sm:block">Yearly (2 months free)</span>
         </Button>
       </div>
     </div>
@@ -186,7 +193,7 @@ export function PricingCard() {
           <BillingToggle isAnnual={isAnnual} setIsAnnual={setIsAnnual} />
         </div>
 
-        <div className="mx-auto flex w-fit gap-12">
+        <div className="mx-auto flex w-fit flex-col gap-12 sm:flex-row">
           <PricingPlanCard
             heading="Essentials"
             subHeading="Ideal for active content creators"

@@ -52,8 +52,8 @@ export function PricingPlanCard({
   )
 
   const cardClasses = isPopular
-    ? "relative mx-auto flex w-96 max-w-lg flex-col rounded-lg border-2 border-primary bg-card p-6 text-center text-card-foreground shadow-lg xl:p-8"
-    : "mx-auto flex w-96 max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8"
+    ? "relative mx-auto flex w-92 max-w-lg flex-col rounded-lg border-2 border-primary bg-card p-6 text-center text-card-foreground shadow-lg xl:p-8"
+    : "mx-auto flex w-92 max-w-lg flex-col rounded-lg border bg-card p-6 text-center text-card-foreground shadow xl:p-8"
 
   return (
     <div className={cardClasses}>

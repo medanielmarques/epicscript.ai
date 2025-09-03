@@ -121,6 +121,37 @@ export default function Pricing() {
     </div>
   )
 }
+
+function BillingToggle({
+  isAnnual,
+  setIsAnnual,
+}: {
+  isAnnual: boolean
+  setIsAnnual: (isAnnual: boolean) => void
+}) {
+  return (
+    <div className="mb-8 flex justify-center">
+      <div className="flex rounded-lg bg-muted p-1">
+        <Button
+          onClick={() => setIsAnnual(false)}
+          variant={!isAnnual ? "default" : "ghost"}
+          className="w-60"
+        >
+          Monthly
+        </Button>
+
+        <Button
+          onClick={() => setIsAnnual(true)}
+          variant={isAnnual ? "default" : "ghost"}
+          className="w-60"
+        >
+          Yearly (2 months free)
+        </Button>
+      </div>
+    </div>
+  )
+}
+
 export function PricingCard() {
   const [isAnnual, setIsAnnual] = useState(true)
 
@@ -152,30 +183,7 @@ export function PricingCard() {
           </div>
 
           {/* Billing Toggle */}
-          <div className="mb-8 flex items-center justify-center gap-4">
-            <span
-              className={`text-sm ${!isAnnual ? "font-semibold text-foreground" : "text-muted-foreground"}`}
-            >
-              Monthly
-            </span>
-            <button
-              onClick={() => setIsAnnual(!isAnnual)}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                isAnnual ? "bg-primary" : "bg-muted"
-              }`}
-            >
-              <span
-                className={`inline-block h-4 w-4 transform rounded-full bg-background transition-transform ${
-                  isAnnual ? "translate-x-6" : "translate-x-1"
-                }`}
-              />
-            </button>
-            <span
-              className={`text-sm ${isAnnual ? "font-semibold text-foreground" : "text-muted-foreground"}`}
-            >
-              Annual (2 months free)
-            </span>
-          </div>
+          <BillingToggle isAnnual={isAnnual} setIsAnnual={setIsAnnual} />
         </div>
 
         <div className="mx-auto flex w-fit gap-12">

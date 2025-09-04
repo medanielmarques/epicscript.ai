@@ -5,11 +5,18 @@ import { Node } from "@tiptap/react"
  * Cria uma extensão de seção dinamicamente a partir do nome
  */
 function createDynamicSectionExtension(sectionName: string): Node {
+  if (DEFAULT_SECTIONS.includes(sectionName)) {
+    return createScriptSectionNode({
+      sectionName,
+      includeRemoveButton: false,
+      preventDeletion: true,
+    })
+  }
+
   return createScriptSectionNode({
     sectionName,
-    includeRemoveButton: true, // Todas as seções customizadas são editáveis
-    preventDeletion: true,
-    preventDuplicates: true,
+    includeRemoveButton: true,
+    preventDeletion: false,
   })
 }
 

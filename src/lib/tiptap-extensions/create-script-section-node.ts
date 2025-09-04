@@ -9,16 +9,14 @@ type CreateScriptSectionNodeOptions = {
   sectionName: string
   className?: string
   preventDeletion?: boolean
-  preventDuplicates?: boolean
   includeRemoveButton: boolean
 }
 
 export function createScriptSectionNode({
   sectionName,
-  className = "",
-  preventDeletion = true,
-  preventDuplicates = true,
-  includeRemoveButton = true,
+  className,
+  preventDeletion,
+  includeRemoveButton,
 }: CreateScriptSectionNodeOptions) {
   const nodeName = `${sectionName}script-section-node`
   const tagName = `${sectionName}-script-section-node`
@@ -42,6 +40,7 @@ export function createScriptSectionNode({
           ...props,
           sectionName,
           className,
+          includeRemoveButton,
         }),
       )
     },
@@ -62,7 +61,6 @@ export function createScriptSectionNode({
     addProseMirrorPlugins() {
       const plugins = []
 
-      // Plugin para prevenir deleção
       if (preventDeletion) {
         plugins.push(
           new Plugin({
@@ -112,51 +110,43 @@ export function createScriptSectionNode({
         )
       }
 
-      // Plugin para prevenir duplicação
-      if (preventDuplicates) {
-        plugins.push(
-          new Plugin({
-            key: new PluginKey(
-              `prevent${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}SectionNodeDuplication`,
-            ),
-            filterTransaction: (
-              transaction: Transaction,
-              state: EditorState,
-            ) => {
-              let result = true // true for keep, false for stop transaction
+      plugins.push(
+        new Plugin({
+          key: new PluginKey(
+            `prevent${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}SectionNodeDuplication`,
+          ),
+          filterTransaction: (transaction: Transaction, state: EditorState) => {
+            let result = true // true for keep, false for stop transaction
 
-              transaction.steps.forEach((step: any) => {
-                if (step.jsonID === "replace" && step.slice) {
-                  // Verifica se estamos inserindo um novo nó
-                  const slice = step.slice
-                  if (slice.content && slice.content.content) {
-                    slice.content.content.forEach((node: ProseMirrorNode) => {
-                      if (node.type.name === nodeName) {
-                        // Verifica se já existe um nó do mesmo tipo no documento
-                        let nodeExists = false
-                        state.doc.descendants(
-                          (existingNode: ProseMirrorNode) => {
-                            if (existingNode.type.name === nodeName) {
-                              nodeExists = true
-                              return false // stop iteration
-                            }
-                          },
-                        )
-
-                        if (nodeExists) {
-                          result = false
+            transaction.steps.forEach((step: any) => {
+              if (step.jsonID === "replace" && step.slice) {
+                // Verifica se estamos inserindo um novo nó
+                const slice = step.slice
+                if (slice.content && slice.content.content) {
+                  slice.content.content.forEach((node: ProseMirrorNode) => {
+                    if (node.type.name === nodeName) {
+                      // Verifica se já existe um nó do mesmo tipo no documento
+                      let nodeExists = false
+                      state.doc.descendants((existingNode: ProseMirrorNode) => {
+                        if (existingNode.type.name === nodeName) {
+                          nodeExists = true
+                          return false // stop iteration
                         }
-                      }
-                    })
-                  }
-                }
-              })
+                      })
 
-              return result
-            },
-          }),
-        )
-      }
+                      if (nodeExists) {
+                        result = false
+                      }
+                    }
+                  })
+                }
+              }
+            })
+
+            return result
+          },
+        }),
+      )
 
       return plugins
     },

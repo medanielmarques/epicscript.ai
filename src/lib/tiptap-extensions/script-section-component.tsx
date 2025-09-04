@@ -16,8 +16,8 @@ export function ScriptSectionComponent({
   getPos,
   node,
   sectionName,
-  className = "",
-  includeRemoveButton = false,
+  className,
+  includeRemoveButton,
 }: SectionComponentProps) {
   const removeSection = () => {
     const pos = getPos()

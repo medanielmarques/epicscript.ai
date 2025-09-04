@@ -4,11 +4,11 @@ import { Node } from "@tiptap/react"
 /**
  * Cria uma extensão de seção dinamicamente a partir do nome
  */
-export function createDynamicSectionExtension(sectionName: string): Node {
+function createDynamicSectionExtension(sectionName: string): Node {
   return createScriptSectionNode({
     sectionName,
     includeRemoveButton: true, // Todas as seções customizadas são editáveis
-    preventDeletion: false,
+    preventDeletion: true,
     preventDuplicates: true,
   })
 }
@@ -22,10 +22,7 @@ export function createDynamicSectionsExtensions(
   return sectionNames.map(createDynamicSectionExtension)
 }
 
-/**
- * Seções padrão do sistema
- */
-export const DEFAULT_SECTIONS = ["hook", "conclusion"]
+const DEFAULT_SECTIONS = ["hook", "conclusion"]
 
 /**
  * Gera o HTML inicial para uma seção
@@ -38,9 +35,6 @@ export function generateSectionHTML(
   return `<${sectionName}-script-section-node><p>${placeholder || defaultPlaceholder}</p></${sectionName}-script-section-node>`
 }
 
-/**
- * Combina seções padrão com customizadas e remove duplicatas
- */
 export function combineAndDeduplicateSections(
   customSections: string[] = [],
 ): string[] {

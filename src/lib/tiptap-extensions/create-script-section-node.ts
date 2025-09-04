@@ -10,7 +10,7 @@ type CreateScriptSectionNodeOptions = {
   className?: string
   preventDeletion?: boolean
   preventDuplicates?: boolean
-  includeRemoveButton?: boolean
+  includeRemoveButton: boolean
 }
 
 export function createScriptSectionNode({
@@ -18,7 +18,7 @@ export function createScriptSectionNode({
   className = "",
   preventDeletion = true,
   preventDuplicates = true,
-  includeRemoveButton,
+  includeRemoveButton = true,
 }: CreateScriptSectionNodeOptions) {
   const nodeName = `${sectionName}script-section-node`
   const tagName = `${sectionName}-script-section-node`
@@ -42,7 +42,6 @@ export function createScriptSectionNode({
           ...props,
           sectionName,
           className,
-          includeRemoveButton,
         }),
       )
     },

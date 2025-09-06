@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button"
-import { ToggleTheme, ToggleThemeAnimated } from "@/components/ui/toggle-theme"
+import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { useSupabaseClient } from "@supabase/auth-helpers-react"
 import Link from "next/link"
 import { useRouter } from "next/router"
@@ -28,7 +28,7 @@ export function Header() {
           <Button variant="ghost" onClick={handleSignOut}>
             Sign out
           </Button>
-          <ToggleThemeAnimated />
+          <ToggleTheme />
         </div>
       </div>
     </header>

@@ -159,69 +159,16 @@ function StatusCell({
         defaultValue={item.status ?? "draft"}
         onValueChange={(value) => onStatusChange(item.id, value)}
       >
-        <SelectTrigger
-          className={cn(
-            "h-8 w-[100px] border-none text-sm font-medium sm:w-[130px]",
-            {
-              "bg-gray-500/10 text-gray-600 dark:bg-gray-500/20 dark:text-gray-400":
-                item.status === "draft",
-              "bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400":
-                item.status === "reviewed",
-              "bg-green-500/10 text-green-600 dark:bg-green-500/20 dark:text-green-400":
-                item.status === "finished",
-              "bg-purple-500/10 text-purple-600 dark:bg-purple-500/20 dark:text-purple-400":
-                item.status === "recorded",
-              "bg-orange-500/10 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400":
-                item.status === "edited",
-              "bg-teal-500/10 text-teal-600 dark:bg-teal-500/20 dark:text-teal-400":
-                item.status === "published",
-            },
-          )}
-        >
+        <SelectTrigger className="h-8 w-[100px] sm:w-[130px]">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem
-            value="draft"
-            className="text-gray-600 dark:text-gray-400"
-          >
-            Draft
-          </SelectItem>
-
-          <SelectItem
-            value="reviewed"
-            className="text-blue-600 dark:text-blue-400"
-          >
-            Reviewed
-          </SelectItem>
-
-          <SelectItem
-            value="finished"
-            className="text-green-600 dark:text-green-400"
-          >
-            Finished
-          </SelectItem>
-
-          <SelectItem
-            value="recorded"
-            className="text-purple-600 dark:text-purple-400"
-          >
-            Recorded
-          </SelectItem>
-
-          <SelectItem
-            value="edited"
-            className="text-orange-600 dark:text-orange-400"
-          >
-            Edited
-          </SelectItem>
-
-          <SelectItem
-            value="published"
-            className="text-teal-600 dark:text-teal-400"
-          >
-            Published
-          </SelectItem>
+          <SelectItem value="draft">Draft</SelectItem>
+          <SelectItem value="reviewed">Reviewed</SelectItem>
+          <SelectItem value="finished">Finished</SelectItem>
+          <SelectItem value="recorded">Recorded</SelectItem>
+          <SelectItem value="edited">Edited</SelectItem>
+          <SelectItem value="published">Published</SelectItem>
         </SelectContent>
       </Select>
     </TableCell>

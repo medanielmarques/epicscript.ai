@@ -6,40 +6,41 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import {
+  type Theme,
   ThemeAnimationType,
   useThemeAnimation,
 } from "@space-man/react-theme-animation"
 import { Monitor, Moon, Sun } from "lucide-react"
 
+function getThemeIcon(theme: Theme): React.ReactNode {
+  switch (theme) {
+    case "light":
+      return <Sun className="h-[1rem] w-[1rem]" />
+    case "dark":
+      return <Moon className="h-[1rem] w-[1rem]" />
+    case "system":
+      return <Monitor className="h-[1rem] w-[1rem]" />
+    default:
+      return <Sun className="h-[1rem] w-[1rem]" />
+  }
+}
+
 export function ToggleTheme() {
-  const { theme, switchTheme, ref } = useThemeAnimation({
+  const { switchTheme, ref, theme } = useThemeAnimation({
     themes: ["light", "dark", "system"],
     animationType: ThemeAnimationType.CIRCLE,
-    duration: 500,
+    duration: 900,
   })
 
-  const handleThemeSwitch = async (newTheme: "light" | "dark" | "system") => {
+  const handleThemeSwitch = async (newTheme: Theme) => {
     await switchTheme(newTheme)
-  }
-
-  const getThemeIcon = () => {
-    switch (theme) {
-      case "light":
-        return <Sun className="h-[1rem] w-[1rem]" />
-      case "dark":
-        return <Moon className="h-[1rem] w-[1rem]" />
-      case "system":
-        return <Monitor className="h-[1rem] w-[1rem]" />
-      default:
-        return <Sun className="h-[1rem] w-[1rem]" />
-    }
   }
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" ref={ref as any}>
-          {getThemeIcon()}
+          {getThemeIcon(theme)}
           <span className="sr-only">Toggle theme</span>
         </Button>
       </DropdownMenuTrigger>

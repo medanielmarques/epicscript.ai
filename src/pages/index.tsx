@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { PricingCard } from "@/pages/pricing"
+import { useThemeAnimation } from "@space-man/react-theme-animation"
 import { Clapperboard } from "lucide-react"
-import { useTheme } from "next-themes"
 import { Noto_Sans_Mono } from "next/font/google"
 import Link from "next/link"
 import { useEffect, useState } from "react"
@@ -44,7 +44,7 @@ function useTypewriter(text: string, speed = 150) {
 }
 
 export default function HomePage() {
-  const { setTheme, theme } = useTheme()
+  const { setTheme, theme } = useThemeAnimation()
 
   // Force light theme
   useEffect(() => {

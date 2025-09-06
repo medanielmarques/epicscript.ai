@@ -7,7 +7,7 @@ import {
   type Paddle,
   initializePaddle,
 } from "@paddle/paddle-js"
-import { useTheme } from "next-themes"
+import { useThemeAnimation } from "@space-man/react-theme-animation"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
@@ -18,7 +18,7 @@ const PRICE_IDS = {
 }
 
 export default function Pricing() {
-  const { setTheme, theme } = useTheme()
+  const { setTheme, theme } = useThemeAnimation()
   const [paddle, setPaddle] = useState<Paddle | null>(null)
   const [userEmail, setUserEmail] = useState<string | null>(null)
   const [priceId, setPriceId] = useState<string | null>(null)

@@ -1,9 +1,21 @@
-import { ThemeProvider as NextThemesProvider } from "next-themes"
+import {
+  SpacemanThemeProvider,
+  ThemeAnimationType,
+} from "@space-man/react-theme-animation"
 import { ComponentProps } from "react"
 
 export function ThemeProvider({
   children,
   ...props
-}: ComponentProps<typeof NextThemesProvider>) {
-  return <NextThemesProvider {...props}>{children}</NextThemesProvider>
+}: ComponentProps<typeof SpacemanThemeProvider>) {
+  return (
+    <SpacemanThemeProvider
+      defaultTheme="system"
+      themes={["light", "dark", "system"]}
+      animationType={ThemeAnimationType.CIRCLE}
+      duration={500}
+    >
+      {children}
+    </SpacemanThemeProvider>
+  )
 }

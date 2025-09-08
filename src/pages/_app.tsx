@@ -5,6 +5,14 @@ import { Toaster } from "@/components/ui/toaster"
 import "@/styles/globals.css"
 import { api } from "@/utils/api"
 import { supabase } from "@/utils/supabase"
+import {
+  ClerkProvider,
+  SignInButton,
+  SignUpButton,
+  SignedIn,
+  SignedOut,
+  UserButton,
+} from "@clerk/nextjs"
 import { Session, SessionContextProvider } from "@supabase/auth-helpers-react"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -36,20 +44,31 @@ const MyApp = ({ Component, pageProps, router }: CustomAppProps) => {
     <>
       <main className={GeistMono.className}>
         <PostHogProvider>
-          <SessionContextProvider
-            initialSession={pageProps.initialSession as Session | null}
-            supabaseClient={supabase}
-          >
-            <ErrorBoundary>
-              <AuthGuard>
-                <ThemeProvider attribute="class" defaultTheme="system">
-                  <Component {...pageProps} />
-                  <Analytics />
-                  <SpeedInsights />
-                </ThemeProvider>
-              </AuthGuard>
-            </ErrorBoundary>
-          </SessionContextProvider>
+          <ClerkProvider>
+            <SessionContextProvider
+              initialSession={pageProps.initialSession as Session | null}
+              supabaseClient={supabase}
+            >
+              <ErrorBoundary>
+                <AuthGuard>
+                  <ThemeProvider attribute="class" defaultTheme="system">
+                    <Component {...pageProps} />
+                    <Analytics />
+                    <SpeedInsights />
+                  </ThemeProvider>
+                </AuthGuard>
+              </ErrorBoundary>
+            </SessionContextProvider>
+
+            <SignedOut>
+              <SignInButton />
+              <SignUpButton>
+                <button className="h-10 cursor-pointer rounded-full bg-[#6c47ff] px-4 text-sm font-medium text-white sm:h-12 sm:px-5 sm:text-base">
+                  Sign Up
+                </button>
+              </SignUpButton>
+            </SignedOut>
+          </ClerkProvider>
         </PostHogProvider>
       </main>
       <Toaster />

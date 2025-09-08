@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
-import { Editor, useEditor } from "@tiptap/react"
+import { Editor } from "@tiptap/react"
 import {
   Bold as BoldIcon,
   Heading,
@@ -33,7 +33,7 @@ export type FloatingMenuPosition = {
   show: boolean
 }
 
-function useFloatingMenu(editor: ReturnType<typeof useEditor>) {
+function useFloatingMenu(editor: Editor | null) {
   const [menuPosition, setMenuPosition] = useState<FloatingMenuPosition>({
     x: 0,
     y: 0,

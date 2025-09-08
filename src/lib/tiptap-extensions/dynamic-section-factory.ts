@@ -1,6 +1,8 @@
 import { createScriptSectionNode } from "@/lib/tiptap-extensions/create-script-section-node"
 import { Node } from "@tiptap/react"
 
+const DEFAULT_SECTIONS = ["hook", "body", "conclusion"]
+
 /**
  * Cria uma extensão de seção dinamicamente a partir do nome
  */
@@ -29,8 +31,6 @@ export function createDynamicSectionsExtensions(
   return sectionNames.map(createDynamicSectionExtension)
 }
 
-const DEFAULT_SECTIONS = ["hook", "conclusion"]
-
 /**
  * Gera o HTML inicial para uma seção
  */
@@ -45,6 +45,6 @@ export function generateSectionHTML(
 export function combineAndDeduplicateSections(
   customSections: string[] = [],
 ): string[] {
-  const allSections = [...DEFAULT_SECTIONS, ...customSections]
+  const allSections = ["hook", "body", ...customSections, "conclusion"]
   return [...new Set(allSections)] // Remove duplicatas
 }

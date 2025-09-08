@@ -16,9 +16,7 @@ import { cn } from "@/lib/utils"
 import { Editor, useEditor } from "@tiptap/react"
 import {
   Bold as BoldIcon,
-  Heading1,
-  Heading2,
-  Heading3,
+  Heading,
   Italic as ItalicIcon,
   List,
   ListOrdered,
@@ -105,17 +103,13 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
 
       <Select
         value={
-          editor?.isActive("heading", { level: 1 })
-            ? "h1"
-            : editor?.isActive("heading", { level: 2 })
-              ? "h2"
-              : editor?.isActive("heading", { level: 3 })
-                ? "h3"
-                : editor?.isActive("bulletList")
-                  ? "bullet"
-                  : editor?.isActive("orderedList")
-                    ? "ordered"
-                    : "paragraph"
+          editor?.isActive("heading", { level: 3 })
+            ? "h3"
+            : editor?.isActive("bulletList")
+              ? "bullet"
+              : editor?.isActive("orderedList")
+                ? "ordered"
+                : "paragraph"
         }
         onValueChange={(value) => {
           if (!editor) return
@@ -123,12 +117,6 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
           switch (value) {
             case "paragraph":
               editor.chain().focus().setParagraph().run()
-              break
-            case "h1":
-              editor.chain().focus().setHeading({ level: 1 }).run()
-              break
-            case "h2":
-              editor.chain().focus().setHeading({ level: 2 }).run()
               break
             case "h3":
               editor.chain().focus().setHeading({ level: 3 }).run()
@@ -157,24 +145,10 @@ export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
                 </div>
               </SelectItem>
 
-              <SelectItem value="h1">
-                <div className="flex items-center gap-2">
-                  <Heading1 className="h-4 w-4" />
-                  <span>Heading 1</span>
-                </div>
-              </SelectItem>
-
-              <SelectItem value="h2">
-                <div className="flex items-center gap-2">
-                  <Heading2 className="h-4 w-4" />
-                  <span>Heading 2</span>
-                </div>
-              </SelectItem>
-
               <SelectItem value="h3">
                 <div className="flex items-center gap-2">
-                  <Heading3 className="h-4 w-4" />
-                  <span>Heading 3</span>
+                  <Heading className="h-4 w-4" />
+                  <span>Heading</span>
                 </div>
               </SelectItem>
             </SelectGroup>

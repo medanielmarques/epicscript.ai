@@ -65,9 +65,6 @@ export async function scheduleSubscriptionPlanChange({
 
       const paddle = getPaddleInstance()
 
-      console.log("Updating subscription", subscription.paddleSubscriptionId)
-      console.log("New plan period", newPlanPeriod.paddlePriceId)
-
       await paddle.subscriptions.update(
         subscription.paddleSubscriptionId ?? "",
         {

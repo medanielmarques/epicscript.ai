@@ -35,18 +35,6 @@ export default async function handler(
     await webhookProcessor(eventData)
   }
 
-  console.log("##################################")
-  console.log("##################################")
-  console.log("eventType -> ", eventData.eventType)
-  console.log("##################################")
-  console.log("##################################")
-  console.log("data -> ", eventData.data)
-  console.log("##################################")
-  console.log("##################################")
-  console.log("items -> ", eventData.data.items[0])
-  console.log("##################################")
-  console.log("##################################")
-
   res.status(200).end("OK")
 }
 

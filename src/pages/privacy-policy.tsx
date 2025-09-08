@@ -1,8 +1,8 @@
-import { useTheme } from "next-themes"
+import { useThemeAnimation } from "@space-man/react-theme-animation"
 import { useEffect } from "react"
 
 export default function PrivacyPolicy() {
-  const { setTheme, theme } = useTheme()
+  const { setTheme, theme } = useThemeAnimation()
 
   // Force light theme
   useEffect(() => {

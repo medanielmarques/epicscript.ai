@@ -431,3 +431,43 @@ export const subscriptionHistoryRelations = relations(
     }),
   }),
 )
+
+export const scriptPhaseOutputs = pgTable("script_phase_outputs", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  scriptId: text("script_id")
+    .references(() => scripts.id)
+    .notNull(),
+  phase: text("script_phase", {
+    enum: [
+      "research/facts",
+      "research/examples",
+      "research/patterns",
+      "outline/macro",
+      "outline/expansion",
+      "outline/detailed",
+      "hooks/generation",
+      "hooks/selection",
+      "draft",
+      "refine/diagnostic",
+      "refine/draft",
+      "review",
+    ],
+  })
+    .notNull()
+    .default("research/facts"),
+  payloadJson: json("payload_json").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at")
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+})
+
+export const scriptPhaseOutputRelations = relations(
+  scriptPhaseOutputs,
+  ({ one }) => ({
+    script: one(scripts, {
+      fields: [scriptPhaseOutputs.scriptId],
+      references: [scripts.id],
+    }),
+  }),
+)

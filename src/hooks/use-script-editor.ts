@@ -1,43 +1,20 @@
+import { LoadingMark } from "@/lib/tiptap-extensions/loading-mark"
 import { cn } from "@/lib/utils"
-import { Mark } from "@tiptap/core"
 import Bold from "@tiptap/extension-bold"
 import Italic from "@tiptap/extension-italic"
-import Placeholder from "@tiptap/extension-placeholder"
 import Strike from "@tiptap/extension-strike"
-import Underline from "@tiptap/extension-underline"
+import { Placeholder } from "@tiptap/extensions"
 import { Extension, useEditor } from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import { GeistSans } from "geist/font/sans"
-import { useEffect } from "react"
-
-const LoadingMark = Mark.create({
-  name: "loading",
-
-  addAttributes() {
-    return {
-      class: {
-        default: "opacity-50",
-      },
-    }
-  },
-
-  parseHTML() {
-    return [
-      {
-        tag: "span.loading",
-      },
-    ]
-  },
-
-  renderHTML({ HTMLAttributes }) {
-    return ["span", { class: HTMLAttributes.class }, 0]
-  },
-})
+import { useEffect, useMemo } from "react"
 
 export function useScriptEditor({
   isReadOnly = false,
 }: {
   isReadOnly?: boolean
+  customSections?: string[]
+  initialContent?: string
 }) {
   const editor = useEditor({
     extensions: [
@@ -50,7 +27,6 @@ export function useScriptEditor({
       Bold,
       Italic,
       Strike,
-      Underline,
       LoadingMark,
     ] as Extension[],
     editorProps: {

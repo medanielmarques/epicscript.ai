@@ -1,13 +1,12 @@
 import { anthropic } from "@/server/api/llm/anthropic-client"
 import { generateScriptFromAnswersPrompt } from "@/server/api/llm/prompts/generate-script-from-answers-prompt"
 import { generateScriptFromAnswersMock } from "@/server/api/mocks/generate-script-from-answers-mock"
-import { type WritingStyle } from "@/types/script"
 import { TRPCError } from "@trpc/server"
 
 type GenerateScriptInput = {
   scriptId: string
   questionsAndAnswers?: { question: string; answer: string }[]
-  writingStyle: WritingStyle
+  writingStyle: string
   instructions: string
 }
 

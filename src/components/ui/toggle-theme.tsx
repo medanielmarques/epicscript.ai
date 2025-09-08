@@ -5,51 +5,59 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Moon, Sun } from "lucide-react"
-import { useTheme } from "next-themes"
+import {
+  type Theme,
+  ThemeAnimationType,
+  useThemeAnimation,
+} from "@space-man/react-theme-animation"
+import { Monitor, Moon, Sun } from "lucide-react"
+
+function getThemeIcon(theme: Theme): React.ReactNode {
+  switch (theme) {
+    case "light":
+      return <Sun className="h-[1rem] w-[1rem]" />
+    case "dark":
+      return <Moon className="h-[1rem] w-[1rem]" />
+    case "system":
+      return <Monitor className="h-[1rem] w-[1rem]" />
+    default:
+      return <Sun className="h-[1rem] w-[1rem]" />
+  }
+}
 
 export function ToggleTheme() {
-  const { setTheme } = useTheme()
+  const { switchTheme, ref, theme } = useThemeAnimation({
+    themes: ["light", "dark", "system"],
+    animationType: ThemeAnimationType.CIRCLE,
+    duration: 900,
+  })
+
+  const handleThemeSwitch = async (newTheme: Theme) => {
+    await switchTheme(newTheme)
+  }
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <Sun className="h-[1rem] w-[1rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-[1rem] w-[1rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+        <Button variant="ghost" size="icon" ref={ref as any}>
+          {getThemeIcon(theme)}
           <span className="sr-only">Toggle theme</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
+        <DropdownMenuItem onClick={() => handleThemeSwitch("light")}>
+          <Sun className="mr-2 h-4 w-4" />
           Light
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
+        <DropdownMenuItem onClick={() => handleThemeSwitch("dark")}>
+          <Moon className="mr-2 h-4 w-4" />
           Dark
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
+        <DropdownMenuItem onClick={() => handleThemeSwitch("system")}>
+          <Monitor className="mr-2 h-4 w-4" />
           System
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  )
-}
-
-export function ToggleThemeSimplified() {
-  const { setTheme, theme } = useTheme()
-
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-    >
-      {theme === "light" ? (
-        <Sun className="h-[1rem] w-[1rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-      ) : (
-        <Moon className="h-[1rem] w-[1rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-      )}
-      <span className="sr-only">Toggle theme</span>
-    </Button>
   )
 }

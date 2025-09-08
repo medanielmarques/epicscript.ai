@@ -505,6 +505,27 @@
       "when": 1754367823806,
       "tag": "0071_violet_azazel",
       "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "6",
+      "when": 1755386537293,
+      "tag": "0072_careful_wallop",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "6",
+      "when": 1755483083470,
+      "tag": "0073_left_tomas",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "6",
+      "when": 1756088732378,
+      "tag": "0074_nervous_swordsman",
+      "breakpoints": true
     }
   ]
 }

@@ -24,9 +24,6 @@ export default function Document() {
           sizes="180x180"
           href="/favicon/apple-touch-icon.png"
         />
-
-        {/* Web manifest for PWA support */}
-        <link rel="manifest" href="/favicon/site.webmanifest" />
       </Head>
       <body>
         <Main />

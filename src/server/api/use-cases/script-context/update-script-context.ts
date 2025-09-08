@@ -1,13 +1,12 @@
 import { env } from "@/env"
 import { db } from "@/server/db"
 import { scriptContext } from "@/server/db/schema"
-import type { WritingStyle } from "@/types/script"
 
 type UpdateScriptContextParams = {
   scriptId: string
   instructions?: string
   category?: string
-  writingStyle?: WritingStyle
+  writingStyle?: string
   showQuestions?: boolean
   userId: string
 }

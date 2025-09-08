@@ -5,9 +5,9 @@ import { TRPCError } from "@trpc/server"
 import { eq } from "drizzle-orm"
 
 export async function getScript(id: string, userId?: string) {
-  if (process.env.NODE_ENV === "development") {
-    await new Promise((resolve) => setTimeout(resolve, 1000))
-  }
+  // if (process.env.NODE_ENV === "development") {
+  //   await new Promise((resolve) => setTimeout(resolve, 1000))
+  // }
 
   try {
     const script = await db.query.scripts.findFirst({

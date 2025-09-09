@@ -1,5 +1,4 @@
 import { Demo } from "@/components/landing-page/demo"
-import { SignInButton } from "@/components/landing-page/sign-in-button"
 import { MetaTags } from "@/components/meta-tags"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -83,10 +82,9 @@ export default function HomePage() {
                 <Link href="/pricing">Pricing</Link>
               </Button>
 
-              <SignInButton
-                isSignButtonOpen={isSignButtonOpen}
-                handleSignButtonOpen={handleSignButtonOpen}
-              />
+              <Button variant="ghost" className="text-base" asChild>
+                <Link href="/sign-in">Sign In</Link>
+              </Button>
 
               <Button variant="outline" className="hidden sm:block" asChild>
                 <Link href="https://dub.sh/danieltwitter" target="_blank">

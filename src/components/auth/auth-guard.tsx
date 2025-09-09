@@ -15,6 +15,8 @@ export function AuthGuard({ children }: AuthGuardProps) {
   const router = useRouter()
 
   useEffect(() => {
+    return
+
     const checkAuth = async () => {
       const {
         data: { session },

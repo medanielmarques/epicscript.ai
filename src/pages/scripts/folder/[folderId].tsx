@@ -8,7 +8,6 @@ import {
 } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
 import { ChevronRight, Folder, Loader2, PlusCircle } from "lucide-react"
@@ -87,33 +86,6 @@ export default function ScriptsFoldersPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <button
-        onClick={() =>
-          authClient.signIn.social({
-            provider: "google",
-            /**
-             * A URL to redirect after the user authenticates with the provider
-             * @default "/"
-             */
-            callbackURL: "/dashboard",
-            /**
-             * A URL to redirect if an error occurs during the sign in process
-             */
-            errorCallbackURL: "/error",
-            /**
-             * A URL to redirect if the user is newly registered
-             */
-            newUserCallbackURL: "/welcome",
-            /**
-             * disable the automatic redirect to the provider.
-             * @default false
-             */
-            disableRedirect: true,
-          })
-        }
-      >
-        Sign in with Google
-      </button>
       <MetaTags />
       <Header />
       <main className="container mx-auto">

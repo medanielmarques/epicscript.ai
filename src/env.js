@@ -19,6 +19,7 @@ export const env = createEnv({
     PADDLE_NOTIFICATION_WEBHOOK_SECRET: z.string(),
 
     CLERK_SECRET_KEY: z.string(),
+    CLERK_WEBHOOK_SECRET: z.string(),
   },
 
   client: {
@@ -71,6 +72,7 @@ export const env = createEnv({
       process.env.NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL,
     NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL:
       process.env.NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL,
+    CLERK_WEBHOOK_SECRET: process.env.CLERK_WEBHOOK_SECRET,
   },
 
   skipValidation: !!process.env.SKIP_ENV_VALIDATION,

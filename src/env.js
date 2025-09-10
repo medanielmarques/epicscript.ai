@@ -15,8 +15,6 @@ export const env = createEnv({
 
     ENCRYPTION_KEY: z.string(),
 
-    SUPABASE_SERVICE_ROLE_KEY: z.string(),
-
     PADDLE_API_KEY: z.string(),
     PADDLE_NOTIFICATION_WEBHOOK_SECRET: z.string(),
 
@@ -26,9 +24,6 @@ export const env = createEnv({
   client: {
     NEXT_PUBLIC_POSTHOG_KEY: z.string(),
     NEXT_PUBLIC_POSTHOG_HOST: z.string(),
-
-    NEXT_PUBLIC_SUPABASE_URL: z.string(),
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string(),
 
     NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: z.string(),
     NEXT_PUBLIC_PADDLE_ENV: z
@@ -55,17 +50,12 @@ export const env = createEnv({
 
     ENCRYPTION_KEY: process.env.ENCRYPTION_KEY,
 
-    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
-
     PADDLE_API_KEY: process.env.PADDLE_API_KEY,
     PADDLE_NOTIFICATION_WEBHOOK_SECRET:
       process.env.PADDLE_NOTIFICATION_WEBHOOK_SECRET,
 
     NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
     NEXT_PUBLIC_POSTHOG_HOST: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-
-    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
-    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
 
     NEXT_PUBLIC_PADDLE_CLIENT_TOKEN:
       process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,

@@ -4,7 +4,7 @@ import { MetaTags } from "@/components/meta-tags"
 import { useAutoSave } from "@/hooks/use-auto-save"
 import { useScriptEditor } from "@/hooks/use-script-editor"
 import { api } from "@/utils/api"
-import { useSession } from "@supabase/auth-helpers-react"
+import { useUser } from "@clerk/nextjs"
 import { EditorContent } from "@tiptap/react"
 import { useRouter } from "next/router"
 import { useEffect } from "react"
@@ -12,7 +12,7 @@ import { useEffect } from "react"
 export default function EditorPage() {
   const router = useRouter()
   const { scriptId } = router.query as { scriptId: string }
-  const session = useSession()
+  const { user } = useUser()
 
   const {
     data: script,
@@ -38,7 +38,7 @@ export default function EditorPage() {
   // Exemplo de seções customizadas - na prática, isso viria de alguma fonte de dados
   const customSections = ["introduction", "development", "examples", "tips"]
 
-  const isReadOnly = script?.userId !== session?.user.id
+  const isReadOnly = script?.userId !== user?.id
   const editor = useScriptEditor({
     isReadOnly,
     customSections,

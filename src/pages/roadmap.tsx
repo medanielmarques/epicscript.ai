@@ -1,18 +1,9 @@
 import { Button } from "@/components/ui/button"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
-import { useSupabaseClient } from "@supabase/auth-helpers-react"
+import { UserButton } from "@clerk/nextjs"
 import Link from "next/link"
-import { useRouter } from "next/router"
 
 export default function RoadmapPage() {
-  const supabaseClient = useSupabaseClient()
-  const router = useRouter()
-
-  const handleSignOut = async () => {
-    await supabaseClient.auth.signOut()
-    router.push("/")
-  }
-
   return (
     <>
       <header className="border-b border-border bg-background">
@@ -28,10 +19,11 @@ export default function RoadmapPage() {
               <Link href="/scripts/folder/home">My Scripts</Link>
             </Button>
 
-            <Button variant="ghost" onClick={handleSignOut}>
-              Sign out
-            </Button>
-            <ToggleTheme />
+            <div className="mr-2">
+              <ToggleTheme />
+            </div>
+
+            <UserButton />
           </div>
         </div>
       </header>

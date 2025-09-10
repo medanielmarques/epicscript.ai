@@ -1,5 +1,4 @@
 import { PricingPlanCard } from "@/components/landing-page/pricing-plan-card"
-import { SignInButton } from "@/components/landing-page/sign-in-button"
 import { MetaTags } from "@/components/meta-tags"
 import { Button } from "@/components/ui/button"
 import {
@@ -54,10 +53,9 @@ export default function Pricing() {
           <h1 className="text-2xl font-bold">epicscript</h1>
 
           <div className="flex items-center gap-2">
-            <SignInButton
-              isSignButtonOpen={isSignButtonOpen}
-              handleSignButtonOpen={handleSignButtonOpen}
-            />
+            <Button variant="ghost" className="text-base" asChild>
+              <Link href="/sign-in">Sign In</Link>
+            </Button>
 
             <Button variant="outline" className="hidden sm:block" asChild>
               <Link href="https://dub.sh/danieltwitter" target="_blank">

@@ -320,9 +320,10 @@ export const creditLedger = pgTable(
   "credit_ledger",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: text("user_id")
-      .references(() => users.id)
-      .notNull(),
+    userId: text("user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    formerUserId: text("former_user_id"),
     delta: integer("delta").notNull(), // + or – credits
     reason: text("reason", {
       enum: [

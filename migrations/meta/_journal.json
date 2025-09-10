@@ -526,6 +526,27 @@
       "when": 1756088732378,
       "tag": "0074_nervous_swordsman",
       "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "6",
+      "when": 1757363518766,
+      "tag": "0075_watery_hedge_knight",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "6",
+      "when": 1757380956519,
+      "tag": "0076_shallow_tarantula",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "6",
+      "when": 1757460977236,
+      "tag": "0077_nasty_lila_cheney",
+      "breakpoints": true
     }
   ]
 }

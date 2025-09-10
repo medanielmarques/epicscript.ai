@@ -7,10 +7,11 @@
  * need to use are documented accordingly near the end.
  */
 import { getUserFromContext } from "@/utils/serverUser"
+import { type User } from "@clerk/nextjs/server"
 import * as Sentry from "@sentry/nextjs"
-import { type User } from "@supabase/supabase-js"
 import { TRPCError, initTRPC } from "@trpc/server"
 import { type CreateNextContextOptions } from "@trpc/server/adapters/next"
+import { GetServerSidePropsContext } from "next"
 import superjson from "superjson"
 import { ZodError } from "zod"
 
@@ -23,7 +24,7 @@ import { ZodError } from "zod"
  */
 
 export type Context = {
-  user: User | undefined
+  user: User | null
 }
 
 type CreateContextOptions = Record<string, never>
@@ -54,7 +55,9 @@ const createInnerTRPCContext = (
  * @see https://trpc.io/docs/context
  */
 export const createTRPCContext = async (_opts: CreateNextContextOptions) => {
-  const user = await getUserFromContext(_opts)
+  const user = await getUserFromContext(
+    _opts as unknown as GetServerSidePropsContext,
+  )
 
   return createInnerTRPCContext({}, user)
 }

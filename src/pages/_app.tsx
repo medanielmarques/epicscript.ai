@@ -1,11 +1,10 @@
 import { AuthGuard } from "@/components/auth/auth-guard"
+import { ClerkProvider } from "@/components/clerk-provider"
 import { ErrorBoundary } from "@/components/error-boundary"
 import { ThemeProvider } from "@/components/ui/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import "@/styles/globals.css"
 import { api } from "@/utils/api"
-import { supabase } from "@/utils/supabase"
-import { Session, SessionContextProvider } from "@supabase/auth-helpers-react"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { GeistMono } from "geist/font/mono"
@@ -36,20 +35,17 @@ const MyApp = ({ Component, pageProps, router }: CustomAppProps) => {
     <>
       <main className={GeistMono.className}>
         <PostHogProvider>
-          <SessionContextProvider
-            initialSession={pageProps.initialSession as Session | null}
-            supabaseClient={supabase}
-          >
+          <ClerkProvider>
             <ErrorBoundary>
               <AuthGuard>
-                <ThemeProvider attribute="class" defaultTheme="system">
+                <ThemeProvider defaultTheme="system">
                   <Component {...pageProps} />
                   <Analytics />
                   <SpeedInsights />
                 </ThemeProvider>
               </AuthGuard>
             </ErrorBoundary>
-          </SessionContextProvider>
+          </ClerkProvider>
         </PostHogProvider>
       </main>
       <Toaster />

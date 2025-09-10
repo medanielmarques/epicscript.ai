@@ -1,17 +1,15 @@
-import {
-  type User,
-  createPagesServerClient,
-} from "@supabase/auth-helpers-nextjs"
+import { getAuth } from "@clerk/nextjs/server"
+import type { User } from "@clerk/nextjs/server"
 import type { GetServerSidePropsContext } from "next"
 
 export const getUserFromContext = async (
   ctx: GetServerSidePropsContext,
 ): Promise<User | null> => {
-  const supabaseServerClient = createPagesServerClient(ctx)
+  const { userId } = getAuth(ctx.req)
 
-  const {
-    data: { user },
-  } = await supabaseServerClient.auth.getUser()
+  if (!userId) {
+    return null
+  }
 
-  return user
+  return { id: userId } as User
 }

@@ -1,75 +1,63 @@
 # Language
 
-- Respostas no composer sempre em português do Brasil.
-- Código e copy sempre em inglês.
+- Responses in Portuguese BR, code and copy in English
 
-# About the app
+# App Overview
 
-- The app is called Epic Script, a script writer and a research assistant for content creators.
+Epic Script is a script writing and research assistant for content creators. Key features:
 
-The goal of the app is:
+- AI-powered script generation and enhancement
+- Research assistant with script context
 
-- Reduce time spent on research, letting users chat with AI inside the app, with AI always having full context about the script
-- Allow creators to write scripts faster by generating scripts with AI and AI autocompletions
+# Development Philosophy
 
-Some other features of the app include:
+- Ship fast, iterate often
+- Simple solutions first
+- Ask user when uncertain
 
-- Share the script with the team/other people
-- Export the script in various formats
+# Tech Stack
 
-I wanna make Epic Script the goto app for content creation, working as an assistant for the creators from the pre production stage, production and finally post production. Assisting not only the creator, but also his team, like video editors.
+- Next.js (Pages Router) + TypeScript
+- tRPC for API layer
+- Drizzle ORM + PostgreSQL
+- Clerk for authentication
+- Paddle for payments
+- TipTap for rich text editing
+- Tailwind CSS + Shadcn/ui
+- OpenAI + Anthropic for AI
+- PostHog for analytics
+- Sentry for monitoring
 
-# About me
+# Code Rules
 
-- I'm an indie developer and I always try to make the simplest solution first.
-- I'm shipping fast and often, so the user can test and give feedback. So that's why I wanna avoid complex solutions unless it's really necessary.
-
-# Rules
-
-- Never try to run type checks in the terminal.
-- Always try the simplest solution first.
-- If you can't find the answer, ask the user.
-- If you need to do something more complex, ask the user.
-- If you are unsure about something, ask the user.
-- Never modify the original shadcn components under src/components/ui. If you need to change something, call the original component and modify it passing className prop.
-- Never remove comments from the code.
-- Never create React components inside other React components
+- Never run type checks in terminal
+- Never modify shadcn components in src/components/ui (use className prop instead)
+- Never create React components inside other components
 - Never use barrel exports
-- Never change random pieces of copy language, unless I explicitly ask you to do that
+- Never remove comments
+- Never change copy language unless explicitly asked
+- Prefer types over interfaces
+- Use @/ for src imports
 
-# About the user
+# Naming Conventions
 
-- The user is a content creator writing scripts for videos.
+- Files: kebab-case (research-assistant.tsx)
+- Components: PascalCase (ResearchAssistant)
+- Functions/variables: camelCase (generateScript)
+- Constants: UPPER_CASE (API_KEY)
+- Types: PascalCase (ScriptResponse)
 
-# About the tech
+# Architecture
 
-- I'm using Cursor to write the code.
-- I'm using tRPC to connect the frontend and backend.
-- I'm using Shadcn and tailwind to style the app.
-- I'm using Next.js and the pages router to build the app.
-- I'm using Clerk.dev for auth.
-- The db is postgres.
-- I'm using drizzle orm.
-- I'm using OpenAI to generate the content.
-- I'm using tiptap as the editor.
-- I'm using posthog for analytics.
-- File naming convention is kebab-case, example: research-assistant.tsx.
-- Component naming convention is PascalCase, example: ResearchAssistant.tsx.
-- Functions and variables naming convention is camelCase, example: generateResearch.
-- Constants naming convention is UPPER_CASE, example: OPENAI_API_KEY.
-- Types naming convention is PascalCase, example: ResearchResponse.ts.
-- Prefer types over interfaces.
-- The backend file structure is in the folder src/server/api.
-  - It has a main file that exports all the routers: root.ts, and then each router has its own file.
-  - Routers are under the folder src/server/api/routers and should act as controllers, that means they shouldnt have business logic, they should just call the use cases.
-  - Use cases are under folder src/server/api/use-cases. They should have the logic to perform actions, such as db operations, ai operations, etc.
-- I'm using @/ to refer to the src folder.
-- I'm using data-testid to test the components.
+Backend structure (src/server/api/):
 
-# Design
+- Routers: Controllers that call use cases
+- Use cases: Business logic, DB operations, AI calls
+- Services: Shared utilities
+- LLM: AI model integrations
 
-- The design should be simple and clean.
-- The design should be easy to use.
-- The design should be beautiful.
-- The design should be consistent.
-- Leverage shadcn components design as much as possible, don't reinvent the wheel. That means not changing the default styles of the components so much, only when it makes sense. Leverage shadcn ui components to do that, even if i dont have the component in the codebase yet, I'll install it if you in include one that is not in the codebase yet.
+# Design Principles
+
+- Clean, simple, consistent
+- Leverage Shadcn components
+- Don't reinvent the wheel

@@ -1,6 +1,5 @@
-import { env } from "@/env"
+import { useAuth, useUser } from "@clerk/nextjs"
 import * as Sentry from "@sentry/nextjs"
-import { useSupabaseClient } from "@supabase/auth-helpers-react"
 import { useRouter } from "next/router"
 import { type ReactNode, useEffect } from "react"
 
@@ -11,57 +10,38 @@ type AuthGuardProps = {
 }
 
 export function AuthGuard({ children }: AuthGuardProps) {
-  const supabase = useSupabaseClient()
+  const { isSignedIn, isLoaded } = useAuth()
+  const { user } = useUser()
   const router = useRouter()
 
   useEffect(() => {
-    return
+    // Wait for Clerk to load before making auth decisions
+    if (!isLoaded) return
 
-    const checkAuth = async () => {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession()
+    const isProtectedRoute = PROTECTED_ROUTES.some((route) =>
+      router.pathname.startsWith(route),
+    )
 
-      const isProtectedRoute = PROTECTED_ROUTES.some((route) =>
-        router.pathname.startsWith(route),
-      )
-
-      if (!session && isProtectedRoute) {
-        void router.push("/")
-      } else if (
-        process.env.NODE_ENV !== "development" &&
-        session &&
-        router.pathname === "/"
-      ) {
-        void router.push("/scripts/folder/home")
-      }
+    if (!isSignedIn && isProtectedRoute) {
+      void router.push("/")
+    } else if (
+      process.env.NODE_ENV !== "development" &&
+      isSignedIn &&
+      router.pathname === "/"
+    ) {
+      void router.push("/scripts/folder/home")
     }
 
-    // Initial check
-    void checkAuth()
-
-    // Listen to auth changes
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      // Immediately check and redirect if needed
-      if (
-        !session &&
-        PROTECTED_ROUTES.some((route) => router.pathname.startsWith(route))
-      ) {
-        void router.push("/")
-      }
-
+    // Set Sentry user info when user is available
+    if (user) {
       Sentry.setUser({
-        id: session?.user.id,
-        email: session?.user.email,
+        id: user.id,
+        email: user.primaryEmailAddress?.emailAddress,
       })
-    })
-
-    return () => {
-      subscription.unsubscribe()
+    } else {
+      Sentry.setUser(null)
     }
-  }, [supabase, router])
+  }, [isLoaded, isSignedIn, user, router])
 
   return <>{children}</>
 }

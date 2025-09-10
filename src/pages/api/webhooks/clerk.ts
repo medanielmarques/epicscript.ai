@@ -1,13 +1,11 @@
 import { env } from "@/env"
-import { db } from "@/server/db"
-import { creditLedger, users } from "@/server/db/schema"
-import { createClerkClient } from "@clerk/backend"
-import { eq } from "drizzle-orm"
+import { deleteUser } from "@/server/api/use-cases/users/delete-user"
+import { upsertUser } from "@/server/api/use-cases/users/upsert-user"
 import { NextApiRequest, NextApiResponse } from "next"
 import getRawBody from "raw-body"
 import { Webhook } from "svix"
 
-type EventType = "user.created" | "user.updated" | "user.deleted"
+export type EventType = "user.created" | "user.updated" | "user.deleted"
 
 const eventTypes: EventType[] = ["user.created", "user.updated", "user.deleted"]
 
@@ -74,55 +72,22 @@ export default async function handler(
       const name = getName(body.first_name, body.last_name)
       const avatarUrl = body.image_url || null
 
-      await db.transaction(async (tx) => {
-        await tx
-          .insert(users)
-          .values({
-            id,
-            email,
-            name,
-            avatarUrl,
-          })
-          .onConflictDoUpdate({
-            target: [users.id],
-            set: {
-              email,
-              name,
-              avatarUrl,
-            },
-          })
-
-        if (eventType === "user.created") {
-          await tx.insert(creditLedger).values({
-            userId: id,
-            delta: 1,
-            reason: "trial_start",
-          })
-        }
+      await upsertUser({
+        id,
+        email,
+        name,
+        avatarUrl,
+        eventType,
       })
 
       res.status(200).json({ message: "User created" })
     }
 
     if (eventType === "user.deleted") {
-      const id = body.data.id
+      const id = body.id
+      await deleteUser(id)
 
-      await db.transaction(async (tx) => {
-        const user = await tx.query.users.findFirst({
-          where: eq(users.id, id),
-        })
-
-        if (!user) {
-          throw new Error("User not found")
-        }
-
-        await tx
-          .update(creditLedger)
-          .set({ formerUserId: id })
-          .where(eq(creditLedger.userId, id))
-
-        await tx.delete(users).where(eq(users.id, id))
-      })
+      res.status(200).json({ message: "User deleted" })
     }
   } catch (error) {
     console.error(error)

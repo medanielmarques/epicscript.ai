@@ -47,7 +47,8 @@ I wanna make Epic Script the goto app for content creation, working as an assist
 - I'm using tRPC to connect the frontend and backend.
 - I'm using Shadcn and tailwind to style the app.
 - I'm using Next.js and the pages router to build the app.
-- I'm using Supabase for auth and db. The db is postgres.
+- I'm using Clerk.dev for auth.
+- The db is postgres.
 - I'm using drizzle orm.
 - I'm using OpenAI to generate the content.
 - I'm using tiptap as the editor.

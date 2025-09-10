@@ -8,9 +8,6 @@ dependencies:
   '@anthropic-ai/sdk':
     specifier: ^0.55.0
     version: 0.55.0
-  '@clerk/backend':
-    specifier: ^2.13.0
-    version: 2.13.0(react-dom@18.3.1)(react@18.3.1)
   '@clerk/nextjs':
     specifier: ^6.31.9
     version: 6.31.9(next@14.2.5)(react-dom@18.3.1)(react@18.3.1)

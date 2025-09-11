@@ -33,7 +33,11 @@ const SUPPORTED_EVENT_TYPES: EventType[] = [
 
 function buildUserName(firstName?: string, lastName?: string): string | null {
   const parts = [firstName, lastName].filter(Boolean)
-  return parts.length > 0 ? parts.join(" ") : null
+
+  const hasValidParts = parts.length > 0
+  const fullName = parts.join(" ")
+
+  return hasValidParts ? fullName : null
 }
 
 function extractUserData(userData: ClerkUserData) {

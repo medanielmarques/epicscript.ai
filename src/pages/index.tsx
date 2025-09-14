@@ -2,9 +2,10 @@ import { Demo } from "@/components/landing-page/demo"
 import { MetaTags } from "@/components/meta-tags"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useSyncDataStyle } from "@/hooks/use-sync-data-style"
+import { useSyncDataTheme } from "@/hooks/use-sync-data-theme"
 import { cn } from "@/lib/utils"
 import { PricingCard } from "@/pages/pricing"
-import { useThemeAnimation } from "@space-man/react-theme-animation"
 import { Clapperboard } from "lucide-react"
 import { Noto_Sans_Mono } from "next/font/google"
 import Link from "next/link"
@@ -43,20 +44,8 @@ function useTypewriter(text: string, speed = 150) {
 }
 
 export default function HomePage() {
-  const { setTheme, theme } = useThemeAnimation()
-
-  // Force light theme
-  useEffect(() => {
-    const previousTheme = theme
-    setTheme("light")
-
-    // Restore the previous theme when component unmounts
-    return () => {
-      if (previousTheme) {
-        setTheme(previousTheme)
-      }
-    }
-  }, [])
+  useSyncDataTheme()
+  useSyncDataStyle()
 
   const [isSignButtonOpen, setIsSignButtonOpen] = useState(false)
   const { text: typewriterText, isComplete } = useTypewriter("One Place.")

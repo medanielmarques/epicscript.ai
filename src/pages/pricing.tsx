@@ -1,12 +1,13 @@
 import { PricingPlanCard } from "@/components/landing-page/pricing-plan-card"
 import { MetaTags } from "@/components/meta-tags"
 import { Button } from "@/components/ui/button"
+import { useSyncDataStyle } from "@/hooks/use-sync-data-style"
+import { useSyncDataTheme } from "@/hooks/use-sync-data-theme"
 import {
   type Environments,
   type Paddle,
   initializePaddle,
 } from "@paddle/paddle-js"
-import { useThemeAnimation } from "@space-man/react-theme-animation"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
@@ -17,23 +18,12 @@ const PRICE_IDS = {
 }
 
 export default function Pricing() {
-  const { setTheme, theme } = useThemeAnimation()
   const [paddle, setPaddle] = useState<Paddle | null>(null)
   const [userEmail, setUserEmail] = useState<string | null>(null)
   const [priceId, setPriceId] = useState<string | null>(null)
 
-  // Force light theme
-  useEffect(() => {
-    const previousTheme = theme
-    setTheme("light")
-
-    // Restore the previous theme when component unmounts
-    return () => {
-      if (previousTheme) {
-        setTheme(previousTheme)
-      }
-    }
-  }, [])
+  useSyncDataTheme()
+  useSyncDataStyle()
 
   const [isSignButtonOpen, setIsSignButtonOpen] = useState(false)
 

@@ -32,7 +32,16 @@ import {
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import { api } from "@/utils/api"
-import { Edit, Folder, FolderInput, NotebookPen, Trash2 } from "lucide-react"
+import {
+  CheckCircle,
+  Edit,
+  FileEdit,
+  Folder,
+  FolderInput,
+  NotebookPen,
+  Pencil,
+  Trash2,
+} from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/router"
 import { useState } from "react"
@@ -159,16 +168,30 @@ function StatusCell({
         defaultValue={item.status ?? "draft"}
         onValueChange={(value) => onStatusChange(item.id, value)}
       >
-        <SelectTrigger className="h-8 w-[100px] sm:w-[130px]">
+        <SelectTrigger className="h-8 w-[100px] sm:w-[180px]">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="draft">Draft</SelectItem>
-          <SelectItem value="reviewed">Reviewed</SelectItem>
-          <SelectItem value="finished">Finished</SelectItem>
-          <SelectItem value="recorded">Recorded</SelectItem>
-          <SelectItem value="edited">Edited</SelectItem>
-          <SelectItem value="published">Published</SelectItem>
+          <SelectItem value="draft">
+            <div className="flex items-center gap-2">
+              <FileEdit className="h-3 w-3" />
+              Draft
+            </div>
+          </SelectItem>
+
+          <SelectItem value="edited">
+            <div className="flex items-center gap-2">
+              <Pencil className="h-3 w-3" />
+              In Progress
+            </div>
+          </SelectItem>
+
+          <SelectItem className="flex items-center gap-2" value="published">
+            <div className="flex items-center gap-2">
+              <CheckCircle className="h-3 w-3 text-green-500" />
+              Done
+            </div>
+          </SelectItem>
         </SelectContent>
       </Select>
     </TableCell>

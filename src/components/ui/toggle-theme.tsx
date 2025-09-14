@@ -46,16 +46,7 @@ function getThemeIcon(theme: Theme): ReactNode {
   }
 }
 
-function getStyleIcon(style: ScriptStyle): ReactNode {
-  return style === "ghibli" ? (
-    <Leaf className="h-[1rem] w-[1rem]" />
-  ) : (
-    <Palette className="h-[1rem] w-[1rem]" />
-  )
-}
-
 export function ToggleTheme() {
-  // color theme (light/dark/system) with animation
   const { switchTheme, ref, theme } = useThemeAnimation({
     themes: ["light", "dark", "system"],
     animationType: ThemeAnimationType.CIRCLE,

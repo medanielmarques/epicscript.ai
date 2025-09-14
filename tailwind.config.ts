@@ -85,6 +85,14 @@ const config = {
     require("tailwindcss-animate"),
     require("@tailwindcss/typography"),
     require("tailwind-scrollbar-hide"),
+    function ({
+      addVariant,
+    }: {
+      addVariant: (variant: string, selector: string) => void
+    }) {
+      addVariant("ghibli", '&[data-style="ghibli"] &')
+      addVariant("defaultStyle", '&[data-style="default"] &')
+    },
   ],
 } satisfies Config
 

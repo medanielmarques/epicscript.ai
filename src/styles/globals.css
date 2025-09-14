@@ -11,109 +11,101 @@
 
 @layer base {
   :root[data-style="default"] {
-    --background: 24 100% 98.0392%;
-    --foreground: 346.6667 7.9646% 22.1569%;
-    --card: 0 0% 100%;
-    --card-foreground: 346.6667 7.9646% 22.1569%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 346.6667 7.9646% 22.1569%;
-    --primary: 11.625 100% 68.6275%;
+    --background: 0 0% 97%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 99%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 99%;
+    --popover-foreground: 0 0% 12%;
+    --primary: 17 22% 32%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 8.5714 100% 95.8824%;
-    --secondary-foreground: 9.913 47.3251% 47.6471%;
-    --muted: 15 100% 96.0784%;
-    --muted-foreground: 25 5.2632% 44.7059%;
-    --accent: 26.1069 98.4962% 73.9216%;
-    --accent-foreground: 346.6667 7.9646% 22.1569%;
-    --destructive: 355.4913 77.5785% 56.2745%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 14.6341 100% 91.9608%;
-    --input: 14.6341 100% 91.9608%;
-    --ring: 11.625 100% 68.6275%;
-    --chart-1: 11.625 100% 68.6275%;
-    --chart-2: 26.1069 98.4962% 73.9216%;
-    --chart-3: 23.8636 100% 82.7451%;
-    --chart-4: 16.0714 100% 78.0392%;
-    --chart-5: 9.5798 54.8387% 57.451%;
-    --sidebar: 15 100% 96.0784%;
-    --sidebar-foreground: 346.6667 7.9646% 22.1569%;
-    --sidebar-primary: 11.625 100% 68.6275%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 26.1069 98.4962% 73.9216%;
-    --sidebar-accent-foreground: 346.6667 7.9646% 22.1569%;
-    --sidebar-border: 14.6341 100% 91.9608%;
-    --sidebar-ring: 11.625 100% 68.6275%;
-    --font-sans: Montserrat, sans-serif;
-    --font-serif: Merriweather, serif;
-    --font-mono: Ubuntu Mono, monospace;
-    --radius: 1rem;
-    --shadow-2xs: 0px 6px 12px -3px hsl(0 0% 0% / 0.04);
-    --shadow-xs: 0px 6px 12px -3px hsl(0 0% 0% / 0.04);
-    --shadow-sm: 0px 6px 12px -3px hsl(0 0% 0% / 0.09),
-      0px 1px 2px -4px hsl(0 0% 0% / 0.09);
-    --shadow: 0px 6px 12px -3px hsl(0 0% 0% / 0.09),
-      0px 1px 2px -4px hsl(0 0% 0% / 0.09);
-    --shadow-md: 0px 6px 12px -3px hsl(0 0% 0% / 0.09),
-      0px 2px 4px -4px hsl(0 0% 0% / 0.09);
-    --shadow-lg: 0px 6px 12px -3px hsl(0 0% 0% / 0.09),
-      0px 4px 6px -4px hsl(0 0% 0% / 0.09);
-    --shadow-xl: 0px 6px 12px -3px hsl(0 0% 0% / 0.09),
-      0px 8px 10px -4px hsl(0 0% 0% / 0.09);
-    --shadow-2xl: 0px 6px 12px -3px hsl(0 0% 0% / 0.22);
-    --tracking-normal: 0em;
-    --spacing: 0.25rem;
+    --secondary: 35 100% 85%;
+    --secondary-foreground: 17 52% 23%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 39%;
+    --accent: 0 0% 91%;
+    --accent-foreground: 0 0% 12%;
+    --destructive: 10 77% 55%;
+    --border: 0 0% 84%;
+    --input: 0 0% 84%;
+    --ring: 17 22% 32%;
+    --chart-1: 17 22% 32%;
+    --chart-2: 35 100% 85%;
+    --chart-3: 0 0% 91%;
+    --chart-4: 34 100% 89%;
+    --chart-5: 17 22% 32%;
+    --sidebar: 0 0% 99%;
+    --sidebar-foreground: 0 0% 14%;
+    --sidebar-primary: 0 0% 21%;
+    --sidebar-primary-foreground: 0 0% 99%;
+    --sidebar-accent: 0 0% 97%;
+    --sidebar-accent-foreground: 0 0% 21%;
+    --sidebar-border: 0 0% 92%;
+    --sidebar-ring: 0 0% 71%;
+
+    --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui,
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-serif: "Geist", "Geist Fallback", ui-serif, Georgia, Cambria,
+      "Times New Roman", Times, serif;
+    --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace,
+      SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+      monospace;
+
+    --radius: 0.5rem;
+
+    --shadow-2xs: 0 1px 3px 0px 0 0% 0% / 0.05;
+    --shadow-xs: 0 1px 3px 0px 0 0% 0% / 0.05;
+    --shadow-sm: 0 1px 3px 0px 0 0% 0% / 0.1, 0 1px 2px -1px 0 0% 0% / 0.1;
+    --shadow: 0 1px 3px 0px 0 0% 0% / 0.1, 0 1px 2px -1px 0 0% 0% / 0.1;
+    --shadow-md: 0 1px 3px 0px 0 0% 0% / 0.1, 0 2px 4px -1px 0 0% 0% / 0.1;
+    --shadow-lg: 0 1px 3px 0px 0 0% 0% / 0.1, 0 4px 6px -1px 0 0% 0% / 0.1;
+    --shadow-xl: 0 1px 3px 0px 0 0% 0% / 0.1, 0 8px 10px -1px 0 0% 0% / 0.1;
+    --shadow-2xl: 0 1px 3px 0px 0 0% 0% / 0.25;
   }
 
   .dark[data-style="default"][data-theme="dark"] {
-    --background: 336 13.5135% 14.5098%;
-    --foreground: 21.4286 35% 92.1569%;
-    --card: 324 9.6154% 20.3922%;
-    --card-foreground: 21.4286 35% 92.1569%;
-    --popover: 324 9.6154% 20.3922%;
-    --popover-foreground: 21.4286 35% 92.1569%;
-    --primary: 11.625 100% 68.6275%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 325 9.375% 25.098%;
-    --secondary-foreground: 21.4286 35% 92.1569%;
-    --muted: 324 9.6154% 20.3922%;
-    --muted-foreground: 22.2222 25.2336% 79.0196%;
-    --accent: 26.1069 98.4962% 73.9216%;
-    --accent-foreground: 336 13.5135% 14.5098%;
-    --destructive: 355.4913 77.5785% 56.2745%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 325 9.375% 25.098%;
-    --input: 325 9.375% 25.098%;
-    --ring: 11.625 100% 68.6275%;
-    --chart-1: 11.625 100% 68.6275%;
-    --chart-2: 26.1069 98.4962% 73.9216%;
-    --chart-3: 23.8636 100% 82.7451%;
-    --chart-4: 16.0714 100% 78.0392%;
-    --chart-5: 9.5798 54.8387% 57.451%;
-    --sidebar: 336 13.5135% 14.5098%;
-    --sidebar-foreground: 21.4286 35% 92.1569%;
-    --sidebar-primary: 11.625 100% 68.6275%;
+    --background: 0 0% 7%;
+    --foreground: 0 0% 93%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 93%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 93%;
+    --primary: 30 91% 87%;
+    --primary-foreground: 184 44% 7%;
+    --secondary: 30 18% 19%;
+    --secondary-foreground: 30 91% 87%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 0 0% 71%;
+    --accent: 0 0% 17%;
+    --accent-foreground: 0 0% 93%;
+    --destructive: 10 77% 55%;
+    --border: 43 12% 12%;
+    --input: 0 0% 28%;
+    --ring: 30 91% 87%;
+    --chart-1: 30 91% 87%;
+    --chart-2: 30 18% 19%;
+    --chart-3: 0 0% 17%;
+    --chart-4: 30 16% 22%;
+    --chart-5: 30 91% 87%;
+    --sidebar: 240 9% 10%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 224 77% 48%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 26.1069 98.4962% 73.9216%;
-    --sidebar-accent-foreground: 336 13.5135% 14.5098%;
-    --sidebar-border: 325 9.375% 25.098%;
-    --sidebar-ring: 11.625 100% 68.6275%;
-    --font-sans: Montserrat, sans-serif;
-    --font-serif: Merriweather, serif;
-    --font-mono: Ubuntu Mono, monospace;
-    --radius: 1rem;
-    --shadow-2xs: 0px 6px 12px -3px hsl(0 0% 0% / 0.04);
-    --shadow-xs: 0px 6px 12px -3px hsl(0 0% 0% / 0.04);
-    --shadow-sm: 0px 6px 12px -3px hsl(0 0% 0% / 0.09),
-      0px 1px 2px -4px hsl(0 0% 0% / 0.09);
-    --shadow: 0px 6px 12px -3px hsl(0 0% 0% / 0.09),
-      0px 1px 2px -4px hsl(0 0% 0% / 0.09);
-    --shadow-md: 0px 6px 12px -3px hsl(0 0% 0% / 0.09),
-      0px 2px 4px -4px hsl(0 0% 0% / 0.09);
-    --shadow-lg: 0px 6px 12px -3px hsl(0 0% 0% / 0.09),
-      0px 4px 6px -4px hsl(0 0% 0% / 0.09);
-    --shadow-xl: 0px 6px 12px -3px hsl(0 0% 0% / 0.09),
-      0px 8px 10px -4px hsl(0 0% 0% / 0.09);
-    --shadow-2xl: 0px 6px 12px -3px hsl(0 0% 0% / 0.22);
+    --sidebar-accent: 240 6% 16%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 240 6% 16%;
+    --sidebar-ring: 240 10% 84%;
+
+    --shadow-2xs: 0 1px 3px 0px 0 0% 0% / 0.05;
+    --shadow-xs: 0 1px 3px 0px 0 0% 0% / 0.05;
+    --shadow-sm: 0 1px 3px 0px 0 0% 0% / 0.1, 0 1px 2px -1px 0 0% 0% / 0.1;
+    --shadow: 0 1px 3px 0px 0 0% 0% / 0.1, 0 1px 2px -1px 0 0% 0% / 0.1;
+    --shadow-md: 0 1px 3px 0px 0 0% 0% / 0.1, 0 2px 4px -1px 0 0% 0% / 0.1;
+    --shadow-lg: 0 1px 3px 0px 0 0% 0% / 0.1, 0 4px 6px -1px 0 0% 0% / 0.1;
+    --shadow-xl: 0 1px 3px 0px 0 0% 0% / 0.1, 0 8px 10px -1px 0 0% 0% / 0.1;
+    --shadow-2xl: 0 1px 3px 0px 0 0% 0% / 0.25;
   }
 
   :root[data-style="ghibli"] {

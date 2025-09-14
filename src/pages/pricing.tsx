@@ -1,8 +1,7 @@
 import { PricingPlanCard } from "@/components/landing-page/pricing-plan-card"
 import { MetaTags } from "@/components/meta-tags"
 import { Button } from "@/components/ui/button"
-import { useSyncDataStyle } from "@/hooks/use-sync-data-style"
-import { useSyncDataTheme } from "@/hooks/use-sync-data-theme"
+import { useForceLightTheme } from "@/hooks/use-force-light-theme"
 import {
   type Environments,
   type Paddle,
@@ -18,12 +17,11 @@ const PRICE_IDS = {
 }
 
 export default function Pricing() {
+  useForceLightTheme()
+
   const [paddle, setPaddle] = useState<Paddle | null>(null)
   const [userEmail, setUserEmail] = useState<string | null>(null)
   const [priceId, setPriceId] = useState<string | null>(null)
-
-  useSyncDataTheme()
-  useSyncDataStyle()
 
   const [isSignButtonOpen, setIsSignButtonOpen] = useState(false)
 

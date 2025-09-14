@@ -2,8 +2,7 @@ import { Demo } from "@/components/landing-page/demo"
 import { MetaTags } from "@/components/meta-tags"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { useSyncDataStyle } from "@/hooks/use-sync-data-style"
-import { useSyncDataTheme } from "@/hooks/use-sync-data-theme"
+import { useForceLightTheme } from "@/hooks/use-force-light-theme"
 import { cn } from "@/lib/utils"
 import { PricingCard } from "@/pages/pricing"
 import { Clapperboard } from "lucide-react"
@@ -44,8 +43,7 @@ function useTypewriter(text: string, speed = 150) {
 }
 
 export default function HomePage() {
-  useSyncDataTheme()
-  useSyncDataStyle()
+  useForceLightTheme()
 
   const [isSignButtonOpen, setIsSignButtonOpen] = useState(false)
   const { text: typewriterText, isComplete } = useTypewriter("One Place.")

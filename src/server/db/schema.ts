@@ -19,7 +19,7 @@ const nanoid = (defaultLength = 20) => customAlphabet(alphabet, defaultLength)
 export const users = pgTable("users", {
   id: text("id").primaryKey(),
   paddleCustomerId: text("paddle_customer_id"),
-  email: text("email").notNull(),
+  email: text("email").notNull().unique(),
   name: text("name"),
   avatarUrl: text("avatar_url"),
   createdAt: timestamp("created_at").defaultNow().notNull(),

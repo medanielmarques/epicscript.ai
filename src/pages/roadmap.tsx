@@ -16,7 +16,7 @@ export default function RoadmapPage() {
 
           <div className="flex items-center gap-0 sm:gap-2">
             <Button variant="ghost">
-              <Link href="/scripts/folder/home">My Scripts</Link>
+              <Link href="/scripts/folder/home">Dashboard</Link>
             </Button>
 
             <div className="mr-2">

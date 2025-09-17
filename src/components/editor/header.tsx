@@ -93,7 +93,7 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
               {!isReadOnly && (
                 <>
                   <Button variant="ghost" size="sm" asChild>
-                    <Link href="/scripts/folder/home">My scripts</Link>
+                    <Link href="/scripts/folder/home">Dashboard</Link>
                   </Button>
 
                   <div className="h-px bg-border" />
@@ -126,7 +126,7 @@ export function Header({ editor, script, isReadOnly }: HeaderProps) {
                     size="sm"
                     data-testid="back-to-scripts"
                   >
-                    My scripts
+                    Dashboard
                   </Button>
                 </Link>
 

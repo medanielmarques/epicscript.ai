@@ -6,7 +6,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useToast } from "@/hooks/use-toast"
-import { type Editor } from "@tiptap/react"
+import { useScriptEditorContext } from "@/providers/script-editor-provider"
 import { Copy, Download, File, FileText, FileType } from "lucide-react"
 
 // Importar dinamicamente os helpers de exportação
@@ -17,11 +17,12 @@ const exportHelpers = {
 }
 
 type ExportMenuProps = {
-  editor: Editor | null
   title: string
 }
 
-export function ExportMenu({ editor, title }: ExportMenuProps) {
+export function ExportMenu({ title }: ExportMenuProps) {
+  const { editor } = useScriptEditorContext()
+
   const { toast } = useToast()
 
   const handleExport = async (format: "pdf" | "docx" | "txt" | "copy") => {
@@ -46,9 +47,8 @@ export function ExportMenu({ editor, title }: ExportMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button data-testid="export-menu-trigger" variant="ghost" size="sm">
-          <Download className="mr-2 h-4 w-4" />
-          <span>Export</span>
+        <Button data-testid="export-menu-trigger" variant="ghost" size="icon">
+          <Download className="h-4 w-4" />
         </Button>
       </DropdownMenuTrigger>
 

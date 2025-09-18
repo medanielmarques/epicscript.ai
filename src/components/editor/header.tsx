@@ -116,7 +116,7 @@ export function Header({ script }: { script: Script | null | undefined }) {
               </>
             )}
 
-            <ExportMenu editor={editor} title={title} />
+            <ExportMenu title={title} />
 
             <ToggleTheme />
           </div>

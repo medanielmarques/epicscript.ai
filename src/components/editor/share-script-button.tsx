@@ -50,12 +50,8 @@ export function ShareScriptButton({
   return (
     <Popover open={isSharePopoverOpen} onOpenChange={setIsSharePopoverOpen}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="sm">
-          <Share2 className="mr-2 h-4 w-4" />
-
-          <div className="flex items-center gap-1">
-            <span>Share</span>
-          </div>
+        <Button variant="ghost" size="icon">
+          <Share2 className="h-4 w-4" />
         </Button>
       </PopoverTrigger>
 

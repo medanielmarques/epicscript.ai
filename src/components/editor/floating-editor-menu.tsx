@@ -6,6 +6,7 @@ import {
   DropdownMenu,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useIsFloatingMenuOpen } from "@/hooks/use-is-floating-menu-open"
 import { useScriptEditorContext } from "@/providers/script-editor-provider"
 import { Editor } from "@tiptap/react"
 import { Sparkles } from "lucide-react"
@@ -80,7 +81,16 @@ function AICommandsSection({ editor }: { editor: Editor | null }) {
 
 export function FloatingEditorMenu() {
   const { editor } = useScriptEditorContext()
+  const { setIsFloatingMenuOpen } = useIsFloatingMenuOpen()
   const position = useFloatingMenu(editor)
+
+  useEffect(() => {
+    if (position.show) {
+      setIsFloatingMenuOpen(true)
+    } else {
+      setIsFloatingMenuOpen(false)
+    }
+  }, [setIsFloatingMenuOpen, position.show])
 
   if (!position.show) return null
 

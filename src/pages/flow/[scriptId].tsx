@@ -3,6 +3,7 @@ import { FooterMenu } from "@/components/editor/footer-menu"
 import { Header } from "@/components/editor/header"
 import { MetaTags } from "@/components/meta-tags"
 import { useScript } from "@/hooks/script/use-script"
+import { useIsFloatingMenuOpen } from "@/hooks/use-is-floating-menu-open"
 import { useScriptEditor } from "@/hooks/use-script-editor"
 import { useSyncDataStyle } from "@/hooks/use-sync-data-style"
 import { useSyncDataTheme } from "@/hooks/use-sync-data-theme"
@@ -20,6 +21,8 @@ export default function FlowPage() {
   const { script, isScriptLoading, scriptError } = useScript(router)
   const { user } = useUser()
   const isReadOnly = script?.userId !== user?.id
+
+  const { isFloatingMenuOpen } = useIsFloatingMenuOpen()
 
   const editor = useScriptEditor({
     isReadOnly,
@@ -59,7 +62,7 @@ export default function FlowPage() {
           </div>
         </div>
 
-        <FooterMenu />
+        {!isFloatingMenuOpen && <FooterMenu />}
       </div>
     </ScriptEditorProvider>
   )

@@ -1,3 +1,4 @@
+import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { FooterMenu } from "@/components/editor/footer-menu"
 import { Header } from "@/components/editor/header"
 import { MetaTags } from "@/components/meta-tags"
@@ -41,6 +42,8 @@ export default function FlowPage() {
       scriptId={script?.id ?? ""}
     >
       <MetaTags />
+
+      <FloatingEditorMenu />
 
       <div className="flex h-screen flex-col overflow-hidden bg-background">
         <Header script={script} />

@@ -1,3 +1,4 @@
+import { useAutoSave } from "@/hooks/use-auto-save"
 import { useScriptEditor } from "@/hooks/use-script-editor"
 import { Editor } from "@tiptap/react"
 import { createContext, useContext } from "react"
@@ -12,17 +13,19 @@ const ScriptEditorContext =
 
 export function ScriptEditorProvider({
   children,
+  editor,
   isReadOnly,
-  initialContent,
+  scriptId,
 }: {
   children: React.ReactNode
+  editor: Editor | null
   isReadOnly: boolean
-  initialContent: string
+  scriptId: string
 }) {
-  const editor = useScriptEditor({
+  useAutoSave({
+    editor,
+    scriptId,
     isReadOnly,
-    customSections: [],
-    initialContent,
   })
 
   return (

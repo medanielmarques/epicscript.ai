@@ -1,11 +1,14 @@
 import { Header } from "@/components/editor/header"
 import { MetaTags } from "@/components/meta-tags"
 import { useGetScript } from "@/hooks/script/use-get-script"
+import { useScriptEditor } from "@/hooks/use-script-editor"
 import { useSyncDataStyle } from "@/hooks/use-sync-data-style"
 import { useSyncDataTheme } from "@/hooks/use-sync-data-theme"
 import { ScriptEditorProvider } from "@/providers/script-editor-provider"
 import { useUser } from "@clerk/nextjs"
+import { EditorContent } from "@tiptap/react"
 import { useRouter } from "next/router"
+import { useEffect } from "react"
 
 export default function FlowPage() {
   useSyncDataStyle()
@@ -16,15 +19,39 @@ export default function FlowPage() {
   const { user } = useUser()
   const isReadOnly = script?.userId !== user?.id
 
+  const editor = useScriptEditor({
+    isReadOnly,
+    customSections: [],
+    initialContent: script?.content,
+  })
+
+  useEffect(() => {
+    if (scriptError) {
+      router.replace("/scripts/folder/home")
+    }
+  }, [isScriptLoading, router, scriptError])
+
   return (
     <ScriptEditorProvider
       isReadOnly={isReadOnly}
-      initialContent={script?.content}
+      editor={editor}
+      scriptId={script?.id ?? ""}
     >
       <MetaTags />
 
       <div className="flex h-screen flex-col overflow-hidden bg-background">
         <Header script={script} />
+
+        <div className="flex overflow-hidden">
+          <div className="mx-auto flex w-full flex-col items-center">
+            <div className="overflow-y-auto scrollbar-hide">
+              <EditorContent
+                editor={editor}
+                className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </ScriptEditorProvider>
   )

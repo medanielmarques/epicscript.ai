@@ -74,7 +74,6 @@ function AICommandsSection({ editor }: { editor: Editor | null }) {
         </DropdownMenuTrigger>
         <AICommandsMenu editor={editor} />
       </DropdownMenu>
-      <div className="my-auto h-5 w-[1px] bg-border" />
     </>
   )
 }
@@ -99,9 +98,14 @@ export function FloatingEditorMenu() {
         transform: "translateX(-50%) translateY(-100%)",
       }}
     >
-      <AICommandsSection editor={editor} />
-      <TextStyleSelector />
-      <TextFormattingButtons />
+      <div className="flex flex-col gap-2">
+        <AICommandsSection editor={editor} />
+
+        <div className="flex items-center gap-1">
+          <TextStyleSelector />
+          <TextFormattingButtons />
+        </div>
+      </div>
     </div>
   )
 }

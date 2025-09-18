@@ -46,7 +46,7 @@ export function TextStyleSelector() {
       value={getActiveTextStyle(editor)}
       onValueChange={(value) => applyTextStyle(editor, value as TextStyle)}
     >
-      <SelectTrigger className="h-8 w-[180px] border-none hover:bg-muted">
+      <SelectTrigger className="h-8 w-[180px] border-none bg-transparent hover:bg-muted">
         <SelectValue placeholder="Select style" />
       </SelectTrigger>
 

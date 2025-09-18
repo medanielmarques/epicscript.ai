@@ -128,7 +128,7 @@ export function Header({ script }: { script: Script | null | undefined }) {
   const { isReadOnly } = useScriptEditorContext()
 
   return (
-    <div className="border-b bg-background transition-opacity duration-300">
+    <div>
       <div className="px-2 py-2 sm:px-6">
         <div className="flex items-center justify-between">
           <div className="flex w-full max-w-md items-center gap-2">

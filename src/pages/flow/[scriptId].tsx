@@ -60,7 +60,6 @@ export default function FlowPage() {
 }
 
 // Isso impede o usuário de dar CTRL+Z quando o script é carregado
-// Criar arquivo separado para isso
 function usePreventUndo({
   editor,
   scriptContent,

@@ -1,7 +1,7 @@
 import { api } from "@/utils/api"
 import { type NextRouter } from "next/router"
 
-export function useGetScript(router: NextRouter) {
+export function useScript(router: NextRouter) {
   const { scriptId } = router.query as { scriptId: string }
 
   const {

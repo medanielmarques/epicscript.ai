@@ -1,6 +1,6 @@
 import { Header } from "@/components/editor/header"
 import { MetaTags } from "@/components/meta-tags"
-import { useGetScript } from "@/hooks/script/use-get-script"
+import { useScript } from "@/hooks/script/use-script"
 import { useScriptEditor } from "@/hooks/use-script-editor"
 import { useSyncDataStyle } from "@/hooks/use-sync-data-style"
 import { useSyncDataTheme } from "@/hooks/use-sync-data-theme"
@@ -15,7 +15,7 @@ export default function FlowPage() {
   useSyncDataTheme()
   const router = useRouter()
 
-  const { script, isScriptLoading, scriptError } = useGetScript(router)
+  const { script, isScriptLoading, scriptError } = useScript(router)
   const { user } = useUser()
   const isReadOnly = script?.userId !== user?.id
 

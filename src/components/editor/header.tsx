@@ -36,7 +36,7 @@ type Script = {
 
 export function Header({ script }: { script: Script | null | undefined }) {
   const utils = api.useUtils()
-  const { editor, isReadOnly, initialContent } = useScriptEditorContext()
+  const { editor, isReadOnly } = useScriptEditorContext()
 
   const { mutate: updateScript } = api.script.update.useMutation({
     onSuccess: () => {

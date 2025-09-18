@@ -5,7 +5,6 @@ import { createContext, useContext } from "react"
 type ScriptEditorContextProviderProps = {
   editor: Editor | null
   isReadOnly: boolean
-  initialContent: string
 }
 
 const ScriptEditorContext =
@@ -23,13 +22,11 @@ export function ScriptEditorProvider({
   const editor = useScriptEditor({
     isReadOnly,
     customSections: [],
-    initialContent: undefined,
+    initialContent,
   })
 
   return (
-    <ScriptEditorContext.Provider
-      value={{ editor, isReadOnly, initialContent }}
-    >
+    <ScriptEditorContext.Provider value={{ editor, isReadOnly }}>
       {children}
     </ScriptEditorContext.Provider>
   )

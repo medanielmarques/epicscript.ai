@@ -78,7 +78,7 @@ export default function EditorPage() {
 
       {/* <Header script={script} /> */}
 
-      {showFloatingMenu && <FloatingEditorMenu editor={editor} />}
+      {/* {showFloatingMenu && <FloatingEditorMenu editor={editor} />} */}
 
       <div className="flex overflow-hidden">
         <div className="mx-auto flex w-full flex-col items-center">

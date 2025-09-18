@@ -6,6 +6,7 @@ import {
   DropdownMenu,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useScriptEditorContext } from "@/providers/script-editor-provider"
 import { Editor } from "@tiptap/react"
 import { Sparkles } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -77,7 +78,8 @@ function AICommandsSection({ editor }: { editor: Editor | null }) {
   )
 }
 
-export function FloatingEditorMenu({ editor }: { editor: Editor | null }) {
+export function FloatingEditorMenu() {
+  const { editor } = useScriptEditorContext()
   const position = useFloatingMenu(editor)
 
   if (!position.show) return null

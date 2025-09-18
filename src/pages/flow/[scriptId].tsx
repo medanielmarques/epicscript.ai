@@ -6,7 +6,7 @@ import { useSyncDataStyle } from "@/hooks/use-sync-data-style"
 import { useSyncDataTheme } from "@/hooks/use-sync-data-theme"
 import { ScriptEditorProvider } from "@/providers/script-editor-provider"
 import { useUser } from "@clerk/nextjs"
-import { EditorContent } from "@tiptap/react"
+import { Editor, EditorContent } from "@tiptap/react"
 import { useRouter } from "next/router"
 import { useEffect } from "react"
 
@@ -24,6 +24,8 @@ export default function FlowPage() {
     customSections: [],
     initialContent: script?.content,
   })
+
+  usePreventUndo({ editor, scriptContent: script?.content })
 
   useEffect(() => {
     if (scriptError) {
@@ -55,4 +57,31 @@ export default function FlowPage() {
       </div>
     </ScriptEditorProvider>
   )
+}
+
+// Isso impede o usuário de dar CTRL+Z quando o script é carregado
+// Criar arquivo separado para isso
+function usePreventUndo({
+  editor,
+  scriptContent,
+}: {
+  editor: Editor | null
+  scriptContent: any
+}) {
+  useEffect(() => {
+    if (editor && scriptContent) {
+      const firstParagraph = scriptContent.content?.[0]
+      const hasContent = firstParagraph?.content?.length > 0
+
+      if (hasContent) {
+        editor.chain().setMeta("addToHistory", false).clearContent().run()
+
+        editor
+          .chain()
+          .setMeta("addToHistory", false)
+          .insertContent(scriptContent)
+          .run()
+      }
+    }
+  }, [editor, scriptContent])
 }

@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/popover"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { cn } from "@/lib/utils"
+import { useScriptEditorContext } from "@/providers/script-editor-provider"
 import { api } from "@/utils/api"
 import { type Editor } from "@tiptap/react"
 import {
@@ -26,7 +27,6 @@ type Script = {
   content: any
   status: "draft" | "reviewed" | "finished" | "recorded" | "edited"
   id: string
-  isSidebarCollapsed: boolean | null
   isPublic: boolean
   userId: string
   createdAt: Date
@@ -34,14 +34,9 @@ type Script = {
   deletedAt: Date | null
 }
 
-type HeaderProps = {
-  editor: Editor | null
-  script: Script | null | undefined
-  isReadOnly?: boolean
-}
-
-export function Header({ editor, script, isReadOnly }: HeaderProps) {
+export function Header({ script }: { script: Script | null | undefined }) {
   const utils = api.useUtils()
+  const { editor, isReadOnly, initialContent } = useScriptEditorContext()
 
   const { mutate: updateScript } = api.script.update.useMutation({
     onSuccess: () => {

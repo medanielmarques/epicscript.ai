@@ -31,7 +31,7 @@ export function TextFormattingButtons() {
   const { editor } = useScriptEditorContext()
 
   return (
-    <>
+    <div className="flex items-center gap-1">
       <Button
         size="sm"
         variant="ghost"
@@ -79,6 +79,6 @@ export function TextFormattingButtons() {
       >
         <UnderlineIcon className={ICON_SIZE} />
       </Button>
-    </>
+    </div>
   )
 }

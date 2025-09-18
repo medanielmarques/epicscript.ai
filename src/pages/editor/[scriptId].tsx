@@ -76,7 +76,7 @@ export default function EditorPage() {
     <div className="flex h-screen flex-col overflow-hidden bg-background">
       <MetaTags />
 
-      <Header editor={editor} script={script} isReadOnly={isReadOnly} />
+      <Header script={script} />
 
       {showFloatingMenu && <FloatingEditorMenu editor={editor} />}
 

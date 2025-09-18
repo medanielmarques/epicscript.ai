@@ -1,3 +1,4 @@
+import { FooterMenu } from "@/components/editor/footer-menu"
 import { Header } from "@/components/editor/header"
 import { MetaTags } from "@/components/meta-tags"
 import { useScript } from "@/hooks/script/use-script"
@@ -54,6 +55,8 @@ export default function FlowPage() {
             </div>
           </div>
         </div>
+
+        <FooterMenu />
       </div>
     </ScriptEditorProvider>
   )

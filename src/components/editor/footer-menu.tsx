@@ -11,15 +11,22 @@ export function FooterMenu() {
             <TextFormattingButtons />
           </div>
 
-          <div className="flex gap-4 text-xs text-muted-foreground">
-            <div className="flex flex-col gap-1">
-              <p>1000 words</p>
-              <p>Reading grade: 10</p>
+          <div className="flex gap-2 text-xs">
+            <div className="rounded bg-muted px-2 py-1">
+              <span className="font-medium">1000</span>
+              <span className="ml-1 text-muted-foreground">words</span>
             </div>
-
-            <div className="flex flex-col gap-1">
-              <p>Speaking time: 10 minutes</p>
-              <p>Readability: 10</p>
+            <div className="rounded bg-muted px-2 py-1">
+              <span className="font-medium">10</span>
+              <span className="ml-1 text-muted-foreground">min</span>
+            </div>
+            <div className="rounded bg-muted px-2 py-1">
+              <span className="font-medium">10</span>
+              <span className="ml-1 text-muted-foreground">grade</span>
+            </div>
+            <div className="rounded bg-muted px-2 py-1">
+              <span className="font-medium">10</span>
+              <span className="ml-1 text-muted-foreground">readability</span>
             </div>
           </div>
         </div>

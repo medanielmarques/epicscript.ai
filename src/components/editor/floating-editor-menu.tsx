@@ -85,11 +85,7 @@ export function FloatingEditorMenu() {
   const position = useFloatingMenu(editor)
 
   useEffect(() => {
-    if (position.show) {
-      setIsFloatingMenuOpen(true)
-    } else {
-      setIsFloatingMenuOpen(false)
-    }
+    setIsFloatingMenuOpen(Boolean(position.show))
   }, [setIsFloatingMenuOpen, position.show])
 
   if (!position.show) return null

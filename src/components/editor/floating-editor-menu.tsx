@@ -1,4 +1,5 @@
 import { AICommandsMenu } from "@/components/editor/ai-commands-menu"
+import { NewAICommandsMenu } from "@/components/editor/new-ai-commands-menu"
 import { TextFormattingButtons } from "@/components/editor/text-formatting-buttons"
 import { TextStyleSelector } from "@/components/editor/text-style-selector"
 import { Button } from "@/components/ui/button"
@@ -72,7 +73,6 @@ function AICommandsSection({ editor }: { editor: Editor | null }) {
             AI Commands
           </Button>
         </DropdownMenuTrigger>
-        <AICommandsMenu editor={editor} />
       </DropdownMenu>
     </>
   )
@@ -83,6 +83,7 @@ export function FloatingEditorMenu() {
   const { setIsFloatingMenuOpen } = useIsFloatingMenuOpen()
   const position = useFloatingMenu(editor)
 
+  // Esconde o FooterMenu quando esse menu está aberto
   useEffect(() => {
     setIsFloatingMenuOpen(Boolean(position.show))
   }, [setIsFloatingMenuOpen, position.show])
@@ -90,22 +91,33 @@ export function FloatingEditorMenu() {
   if (!position.show) return null
 
   return (
-    <div
-      className="fixed z-50 flex gap-1 rounded-md border bg-popover p-1 shadow-lg"
-      style={{
-        left: `${position.x}px`,
-        top: `${position.y}px`,
-        transform: "translateX(-50%) translateY(-100%)",
-      }}
-    >
-      <div className="flex flex-col gap-2">
-        <AICommandsSection editor={editor} />
-
-        <div className="flex items-center gap-1">
-          <TextStyleSelector />
-          <TextFormattingButtons />
+    <>
+      <div
+        className="fixed z-50 flex gap-1 rounded-md border bg-popover p-1 shadow-lg"
+        style={{
+          left: `${position.x}px`,
+          top: `${position.y}px`,
+          transform: "translateX(-50%) translateY(-100%)",
+        }}
+      >
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-1">
+            <TextStyleSelector />
+            <TextFormattingButtons />
+          </div>
         </div>
       </div>
-    </div>
+
+      <div
+        className="fixed z-50 flex gap-1"
+        style={{
+          left: `${position.x}px`,
+          top: `${position.y}px`,
+          transform: "translateX(-81%) translateY(-113%)",
+        }}
+      >
+        <NewAICommandsMenu />
+      </div>
+    </>
   )
 }

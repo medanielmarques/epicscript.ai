@@ -20,17 +20,17 @@ export function NewAICommandsMenu() {
   }
 
   return (
-    <div className="w-56 rounded-md border bg-popover p-1 shadow-lg">
+    <div className="w-72 rounded-md border bg-popover p-1 shadow-lg">
       {/* Header */}
       <div className="flex items-center gap-2 px-2 py-1.5 text-sm font-semibold">
         <Sparkles className="h-4 w-4" />
-        AI Comandos
+        AI Commands
       </div>
 
       {/* Seção Reescrever */}
       <div className="flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-muted-foreground">
         <RotateCcw className="h-4 w-4" />
-        Reescrever
+        Rewrite
       </div>
 
       <Button
@@ -40,7 +40,7 @@ export function NewAICommandsMenu() {
         className="h-8 w-full justify-start pl-8"
       >
         <Expand className="mr-2 h-4 w-4" />
-        Expandir
+        Expand
       </Button>
 
       <Button
@@ -50,7 +50,7 @@ export function NewAICommandsMenu() {
         className="h-8 w-full justify-start pl-8"
       >
         <Shrink className="mr-2 h-4 w-4" />
-        Encurtar
+        Shorten
       </Button>
 
       <Button
@@ -60,13 +60,13 @@ export function NewAICommandsMenu() {
         className="h-8 w-full justify-start pl-8"
       >
         <RefreshCw className="mr-2 h-4 w-4" />
-        Reformular
+        Rephrase
       </Button>
 
       {/* Seção Estilo */}
       <div className="mt-2 flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-muted-foreground">
         <Palette className="h-4 w-4" />
-        Estilo
+        Style
       </div>
 
       <Button
@@ -76,7 +76,7 @@ export function NewAICommandsMenu() {
         className="h-8 w-full justify-start pl-8"
       >
         <Volume2 className="mr-2 h-4 w-4" />
-        Ajustar Tom
+        Adjust Tone
       </Button>
 
       <Button
@@ -86,7 +86,7 @@ export function NewAICommandsMenu() {
         className="h-8 w-full justify-start pl-8"
       >
         <Plus className="mr-2 h-4 w-4" />
-        Adicionar Advérbios
+        Add Adverbs
       </Button>
 
       <Button
@@ -96,13 +96,13 @@ export function NewAICommandsMenu() {
         className="h-8 w-full justify-start pl-8"
       >
         <BookOpen className="mr-2 h-4 w-4" />
-        Story Bible Summary
+        Story Bible Summarys
       </Button>
 
       {/* Seção Estrutura */}
       <div className="mt-2 flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-muted-foreground">
         <AlignLeft className="h-4 w-4" />
-        Estrutura
+        Structure
       </div>
 
       <Button
@@ -112,7 +112,7 @@ export function NewAICommandsMenu() {
         className="h-8 w-full justify-start pl-8"
       >
         <MessageSquare className="mr-2 h-4 w-4" />
-        Transformar em Diálogo
+        Transform to Dialogue
       </Button>
     </div>
   )

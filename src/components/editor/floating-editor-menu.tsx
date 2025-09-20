@@ -15,11 +15,13 @@ import { useEffect, useState } from "react"
 
 const MENU_OFFSET_Y = 10
 const ICON_SIZE = "h-4 w-4"
+const AI_MENU_HEIGHT = 400 // Altura aproximada do menu AI Commands
 
 export type FloatingMenuPosition = {
   x: number
   y: number
   show: boolean
+  aiMenuBelow: boolean
 }
 
 function useFloatingMenu(editor: Editor | null) {
@@ -27,6 +29,7 @@ function useFloatingMenu(editor: Editor | null) {
     x: 0,
     y: 0,
     show: false,
+    aiMenuBelow: false,
   })
 
   useEffect(() => {
@@ -42,10 +45,15 @@ function useFloatingMenu(editor: Editor | null) {
       const range = selection.getRangeAt(0)
       const rect = range.getBoundingClientRect()
 
+      // Verifica se há espaço suficiente em cima para o menu AI Commands
+      const spaceAbove = rect.top
+      const aiMenuBelow = spaceAbove < AI_MENU_HEIGHT
+
       setMenuPosition({
         x: rect.left + window.scrollX + rect.width / 2,
         y: rect.top + window.scrollY - MENU_OFFSET_Y,
         show: true,
+        aiMenuBelow,
       })
     }
 
@@ -92,12 +100,15 @@ export function FloatingEditorMenu() {
 
   return (
     <>
+      {/* Menu de formatação */}
       <div
         className="fixed z-50 flex gap-1 rounded-md border bg-popover p-1 shadow-lg"
         style={{
           left: `${position.x}px`,
           top: `${position.y}px`,
-          transform: "translateX(-50%) translateY(-100%)",
+          transform: position.aiMenuBelow
+            ? "translateX(-50%) translateY(-30%)"
+            : "translateX(-50%) translateY(-100%)",
         }}
       >
         <div className="flex flex-col gap-2">
@@ -108,12 +119,15 @@ export function FloatingEditorMenu() {
         </div>
       </div>
 
+      {/* Menu AI Commands */}
       <div
         className="fixed z-50 flex gap-1"
         style={{
           left: `${position.x}px`,
           top: `${position.y}px`,
-          transform: "translateX(-81%) translateY(-113%)",
+          transform: position.aiMenuBelow
+            ? "translateX(-81%) translateY(9%)"
+            : "translateX(-81%) translateY(-113%)",
         }}
       >
         <NewAICommandsMenu />

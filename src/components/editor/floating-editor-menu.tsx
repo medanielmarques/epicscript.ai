@@ -11,7 +11,7 @@ import { useIsFloatingMenuOpen } from "@/hooks/use-is-floating-menu-open"
 import { useScriptEditorContext } from "@/providers/script-editor-provider"
 import { Editor } from "@tiptap/react"
 import { Sparkles } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 const MENU_OFFSET_Y = 10
 const ICON_SIZE = "h-4 w-4"
@@ -31,35 +31,50 @@ function useFloatingMenu(editor: Editor | null) {
     show: false,
     aiMenuBelow: false,
   })
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null)
 
   useEffect(() => {
     function updateMenu() {
       if (!editor) return
 
-      const selection = window.getSelection()
-      if (!selection || selection.isCollapsed) {
-        setMenuPosition((prev) => ({ ...prev, show: false }))
-        return
+      // Limpa timeout anterior se existir
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
       }
 
-      const range = selection.getRangeAt(0)
-      const rect = range.getBoundingClientRect()
+      // Esconde o menu imediatamente
+      setMenuPosition((prev) => ({ ...prev, show: false }))
 
-      // Verifica se há espaço suficiente em cima para o menu AI Commands
-      const spaceAbove = rect.top
-      const aiMenuBelow = spaceAbove < AI_MENU_HEIGHT
+      // Delay de 500ms para mostrar o menu
+      timeoutRef.current = setTimeout(() => {
+        const selection = window.getSelection()
+        if (!selection || selection.isCollapsed) {
+          setMenuPosition((prev) => ({ ...prev, show: false }))
+          return
+        }
 
-      setMenuPosition({
-        x: rect.left + window.scrollX + rect.width / 2,
-        y: rect.top + window.scrollY - MENU_OFFSET_Y,
-        show: true,
-        aiMenuBelow,
-      })
+        const range = selection.getRangeAt(0)
+        const rect = range.getBoundingClientRect()
+
+        // Verifica se há espaço suficiente em cima para o menu AI Commands
+        const spaceAbove = rect.top
+        const aiMenuBelow = spaceAbove < AI_MENU_HEIGHT
+
+        setMenuPosition({
+          x: rect.left + window.scrollX + rect.width / 2,
+          y: rect.top + window.scrollY - MENU_OFFSET_Y,
+          show: true,
+          aiMenuBelow,
+        })
+      }, 200)
     }
 
     editor?.on("selectionUpdate", updateMenu)
     return () => {
       editor?.off("selectionUpdate", updateMenu)
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
     }
   }, [editor])
 

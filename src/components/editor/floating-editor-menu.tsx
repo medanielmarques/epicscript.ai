@@ -126,8 +126,8 @@ export function FloatingEditorMenu() {
           left: `${position.x}px`,
           top: `${position.y}px`,
           transform: position.aiMenuBelow
-            ? "translateX(-81%) translateY(9%)"
-            : "translateX(-81%) translateY(-113%)",
+            ? "translateX(-63%) translateY(9%)"
+            : "translateX(-63%) translateY(-113%)",
         }}
       >
         <NewAICommandsMenu />

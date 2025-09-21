@@ -21,7 +21,7 @@ const TRANSFORM_CONFIG = {
   },
   AI_MENU: {
     ABOVE: "translateX(-63%) translateY(-113%)",
-    BELOW: "translateX(-63%) translateY(9%)",
+    BELOW: "translateX(-63%) translateY(10.5%)",
   },
 } as const
 

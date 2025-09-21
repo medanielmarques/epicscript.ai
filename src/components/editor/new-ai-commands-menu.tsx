@@ -20,16 +20,9 @@ export function NewAICommandsMenu() {
   }
 
   return (
-    <div className="w-72 rounded-md border bg-popover p-1 shadow-lg">
-      {/* Header */}
-      <div className="flex items-center gap-2 px-2 py-1.5 text-sm font-semibold">
-        <Sparkles className="h-4 w-4" />
-        AI Commands
-      </div>
-
+    <div className="w-72 rounded-md border bg-popover p-1 py-2 shadow-lg">
       {/* Seção Reescrever */}
-      <div className="flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-muted-foreground">
-        <RotateCcw className="h-4 w-4" />
+      <div className="flex items-center gap-2 px-4 py-1.5 text-sm font-semibold text-muted-foreground">
         Rewrite
       </div>
 
@@ -64,8 +57,7 @@ export function NewAICommandsMenu() {
       </Button>
 
       {/* Seção Estilo */}
-      <div className="mt-2 flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-muted-foreground">
-        <Palette className="h-4 w-4" />
+      <div className="mt-2 flex items-center gap-2 px-4 py-1.5 text-sm font-semibold text-muted-foreground">
         Style
       </div>
 
@@ -100,8 +92,7 @@ export function NewAICommandsMenu() {
       </Button>
 
       {/* Seção Estrutura */}
-      <div className="mt-2 flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-muted-foreground">
-        <AlignLeft className="h-4 w-4" />
+      <div className="mt-2 flex items-center gap-2 px-4 py-1.5 text-sm font-semibold text-muted-foreground">
         Structure
       </div>
 

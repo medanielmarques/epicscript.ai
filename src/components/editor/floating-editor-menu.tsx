@@ -9,7 +9,7 @@ import { AICommandsMenu } from "./ai-commands-menu"
 
 // Constantes para configuração do menu flutuante
 const MENU_CONFIG = {
-  OFFSET_Y: 10,
+  OFFSET_Y: -40,
   SHOW_DELAY_MS: 200,
 } as const
 
@@ -26,6 +26,7 @@ function useFloatingMenu(editor: Editor | null) {
     show: false,
   })
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
 
   const clearExistingTimeout = () => {
     if (timeoutRef.current) {
@@ -45,6 +46,35 @@ function useFloatingMenu(editor: Editor | null) {
       show: true,
     }
   }
+
+  // Listener global para fechar o menu quando clicar fora
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (!menuPosition.show) return
+
+      const target = event.target as Node
+      const editorElement = editor?.view.dom
+
+      // Se clicou no menu ou no editor, não fecha
+      if (
+        menuRef.current?.contains(target) ||
+        editorElement?.contains(target)
+      ) {
+        return
+      }
+
+      // Se clicou fora do editor e do menu, fecha o menu
+      hideMenu()
+    }
+
+    if (menuPosition.show) {
+      document.addEventListener("mousedown", handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside)
+    }
+  }, [menuPosition.show, editor])
 
   useEffect(() => {
     const updateMenu = () => {
@@ -76,27 +106,28 @@ function useFloatingMenu(editor: Editor | null) {
     }
   }, [editor])
 
-  return menuPosition
+  return { menuPosition, menuRef }
 }
 
 export function FloatingEditorMenu() {
   const { editor } = useScriptEditorContext()
   const { setIsFloatingMenuOpen } = useIsFloatingMenuOpen()
-  const position = useFloatingMenu(editor)
+  const { menuPosition, menuRef } = useFloatingMenu(editor)
 
   // Esconde o FooterMenu quando esse menu está aberto
   useEffect(() => {
-    setIsFloatingMenuOpen(Boolean(position.show))
-  }, [setIsFloatingMenuOpen, position.show])
+    setIsFloatingMenuOpen(Boolean(menuPosition.show))
+  }, [setIsFloatingMenuOpen, menuPosition.show])
 
-  if (!position.show) return null
+  if (!menuPosition.show) return null
 
   return (
     <div
+      ref={menuRef}
       className="fixed z-50 flex flex-col items-start gap-1"
       style={{
-        left: `${position.x}px`,
-        top: `${position.y}px`,
+        left: `${menuPosition.x}px`,
+        top: `${menuPosition.y}px`,
         transform: "translateX(-50%) translateY(-100%)",
       }}
     >

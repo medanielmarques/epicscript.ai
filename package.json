@@ -9,7 +9,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "NODE_ENV=development tsx --env-file .env src/scripts/seed-db.ts",
     "db:studio": "drizzle-kit studio",
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "lint": "next lint",
     "postinstall": "pnpm db:generate && pnpm db:migrate",
     "start": "next start"
@@ -69,7 +69,7 @@
     "lucide-react": "^0.408.0",
     "mustache": "^4.2.0",
     "nanoid": "^5.0.7",
-    "next": "^14.2.4",
+    "next": "^15.5.4",
     "openai": "^5.12.2",
     "pg": "^8.13.1",
     "posthog-js": "^1.146.0",

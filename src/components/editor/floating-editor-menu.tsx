@@ -1,11 +1,8 @@
 import { TextFormattingButtons } from "@/components/editor/text-formatting-buttons"
 import { TextStyleSelector } from "@/components/editor/text-style-selector"
-import { Button } from "@/components/ui/button"
 import { useIsFloatingMenuOpen } from "@/hooks/use-is-floating-menu-open"
 import { useScriptEditorContext } from "@/providers/script-editor-provider"
-import { Separator } from "@radix-ui/react-dropdown-menu"
 import { Editor } from "@tiptap/react"
-import { Sparkles } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { AICommandsMenu } from "./ai-commands-menu"
@@ -86,7 +83,6 @@ export function FloatingEditorMenu() {
   const { editor } = useScriptEditorContext()
   const { setIsFloatingMenuOpen } = useIsFloatingMenuOpen()
   const position = useFloatingMenu(editor)
-  const [isAiMenuOpen, setIsAiMenuOpen] = useState(false)
 
   // Esconde o FooterMenu quando esse menu está aberto
   useEffect(() => {
@@ -97,19 +93,21 @@ export function FloatingEditorMenu() {
 
   return (
     <div
-      className="fixed z-50 flex items-center gap-1 rounded-md border bg-popover p-1 shadow-lg"
+      className="fixed z-50 flex flex-col items-start gap-1"
       style={{
         left: `${position.x}px`,
         top: `${position.y}px`,
         transform: "translateX(-50%) translateY(-100%)",
       }}
     >
-      <AICommandsMenu editor={editor} />
+      <div className="flex items-center gap-1 rounded-md border bg-popover p-1 shadow-lg">
+        <TextStyleSelector />
+        <TextFormattingButtons />
+      </div>
 
-      <Separator className="mx-1 h-6 w-px bg-border" />
-
-      <TextStyleSelector />
-      <TextFormattingButtons />
+      <div className="flex items-center gap-1 rounded-md border bg-popover p-1 shadow-lg">
+        <AICommandsMenu editor={editor} />
+      </div>
     </div>
   )
 }

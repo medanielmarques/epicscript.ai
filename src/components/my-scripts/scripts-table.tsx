@@ -126,7 +126,7 @@ function TableRowItem({
         </TableCell>
       ) : (
         <TableCell>
-          <Link href={`/editor/${item.id}`}>
+          <Link href={`/flow/${item.id}`}>
             <div className="flex items-center gap-2 sm:gap-4">
               <NotebookPen className="size-[14px]" />
               <span className="truncate">{item.name}</span>

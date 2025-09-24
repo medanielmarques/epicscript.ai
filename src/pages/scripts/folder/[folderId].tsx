@@ -36,7 +36,7 @@ export default function ScriptsFoldersPage() {
   )
 
   const createScriptMutation = api.script.create.useMutation({
-    onSuccess: (script) => router.push(`/editor/${script.id}`),
+    onSuccess: (script) => router.push(`/flow/${script.id}`),
   })
 
   const createFolderMutation = api.folders.create.useMutation({

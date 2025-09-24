@@ -38,7 +38,7 @@ export function ShareScriptButton({
 
   const handleCopyLink = () => {
     if (!script?.id) return
-    const link = `${window.location.origin}/editor/${script.id}`
+    const link = `${window.location.origin}/flow/${script.id}`
     void navigator.clipboard.writeText(link)
 
     setIsCopyingLink(true)

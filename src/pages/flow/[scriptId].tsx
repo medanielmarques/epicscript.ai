@@ -29,7 +29,6 @@ export default function FlowPage() {
     initialContent: script?.content,
   })
 
-  const { isFloatingMenuOpen } = useIsFloatingMenuOpen()
   usePreventUndo({ editor, scriptContent: script?.content })
 
   useEffect(() => {
@@ -48,22 +47,31 @@ export default function FlowPage() {
 
       <div className="flex h-screen flex-col overflow-hidden bg-background">
         <Header script={script} />
-
-        <FloatingEditorMenu />
-
-        <div className="flex overflow-hidden">
-          <div className="mx-auto flex w-full flex-col items-center">
-            <div className="overflow-y-auto scrollbar-hide">
-              <EditorContent
-                editor={editor}
-                className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
-              />
-            </div>
-          </div>
-        </div>
-
-        {!isFloatingMenuOpen && <FooterMenu />}
+        <ScriptEditorContent editor={editor} />
       </div>
     </ScriptEditorProvider>
+  )
+}
+
+function ScriptEditorContent({ editor }: { editor: Editor | null }) {
+  const { isFloatingMenuOpen } = useIsFloatingMenuOpen()
+
+  return (
+    <>
+      <FloatingEditorMenu />
+
+      <div className="flex overflow-hidden">
+        <div className="mx-auto flex w-full flex-col items-center">
+          <div className="overflow-y-auto scrollbar-hide">
+            <EditorContent
+              editor={editor}
+              className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
+            />
+          </div>
+        </div>
+      </div>
+
+      {!isFloatingMenuOpen && <FooterMenu />}
+    </>
   )
 }

@@ -2,6 +2,7 @@ import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { FooterMenu } from "@/components/editor/footer-menu"
 import { Header } from "@/components/editor/header"
 import { MetaTags } from "@/components/meta-tags"
+import { usePreventUndo } from "@/hooks/script/use-prevent-undo"
 import { useScript } from "@/hooks/script/use-script"
 import { useIsFloatingMenuOpen } from "@/hooks/use-is-floating-menu-open"
 import { useScriptEditor } from "@/hooks/use-script-editor"
@@ -22,14 +23,13 @@ export default function FlowPage() {
   const { user } = useUser()
   const isReadOnly = script?.userId !== user?.id
 
-  const { isFloatingMenuOpen } = useIsFloatingMenuOpen()
-
   const editor = useScriptEditor({
     isReadOnly,
     customSections: [],
     initialContent: script?.content,
   })
 
+  const { isFloatingMenuOpen } = useIsFloatingMenuOpen()
   usePreventUndo({ editor, scriptContent: script?.content })
 
   useEffect(() => {
@@ -46,10 +46,10 @@ export default function FlowPage() {
     >
       <MetaTags />
 
-      <FloatingEditorMenu />
-
       <div className="flex h-screen flex-col overflow-hidden bg-background">
         <Header script={script} />
+
+        <FloatingEditorMenu />
 
         <div className="flex overflow-hidden">
           <div className="mx-auto flex w-full flex-col items-center">
@@ -66,30 +66,4 @@ export default function FlowPage() {
       </div>
     </ScriptEditorProvider>
   )
-}
-
-// Isso impede o usuário de dar CTRL+Z quando o script é carregado
-function usePreventUndo({
-  editor,
-  scriptContent,
-}: {
-  editor: Editor | null
-  scriptContent: any
-}) {
-  useEffect(() => {
-    if (editor && scriptContent) {
-      const firstParagraph = scriptContent.content?.[0]
-      const hasContent = firstParagraph?.content?.length > 0
-
-      if (hasContent) {
-        editor.chain().setMeta("addToHistory", false).clearContent().run()
-
-        editor
-          .chain()
-          .setMeta("addToHistory", false)
-          .insertContent(scriptContent)
-          .run()
-      }
-    }
-  }, [editor, scriptContent])
 }

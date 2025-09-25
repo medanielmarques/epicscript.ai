@@ -1,5 +1,6 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { FooterMenu } from "@/components/editor/footer-menu"
+import { GuidedChat } from "@/components/editor/guided-chat"
 import { Header } from "@/components/editor/header"
 import { MetaTags } from "@/components/meta-tags"
 import { usePreventUndo } from "@/hooks/script/use-prevent-undo"
@@ -45,8 +46,9 @@ export default function FlowPage() {
     >
       <MetaTags />
 
-      <div className="flex h-screen flex-col overflow-hidden bg-background">
+      <div className="flex h-screen flex-col bg-background">
         <Header script={script} />
+        {/* <GuidedChat /> */}
         <ScriptEditorContent editor={editor} />
       </div>
     </ScriptEditorProvider>

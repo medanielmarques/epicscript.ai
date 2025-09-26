@@ -13,21 +13,14 @@ function getStepStatus(stepNumber: number, currentStep: number) {
 }
 
 function getStepClasses(status: "current" | "completed" | "pending") {
-  const baseClasses = "flex items-center space-x-2"
+  const baseClasses = "flex items-center space-x-1.5"
 
-  switch (status) {
-    case "current":
-      return `${baseClasses} text-primary font-semibold`
-    case "completed":
-      return `${baseClasses} text-chart-2`
-    default:
-      return `${baseClasses} text-muted-foreground`
-  }
+  return baseClasses
 }
 
 function getStepIconClasses(status: "current" | "completed" | "pending") {
   const baseClasses =
-    "w-5 h-5 rounded-full flex items-center justify-center text-xs"
+    "w-4 h-4 rounded-full flex items-center justify-center text-xs"
 
   switch (status) {
     case "current":
@@ -53,7 +46,15 @@ function StepItem({
       <div className={getStepIconClasses(status)}>
         {status === "completed" ? "✓" : step.number}
       </div>
-      <span className="text-xs">{step.label}</span>
+      <span
+        className={`text-xs ${
+          status === "current"
+            ? "font-medium text-primary"
+            : "text-muted-foreground"
+        }`}
+      >
+        {step.label}
+      </span>
     </div>
   )
 }
@@ -66,38 +67,20 @@ export function ProgressBar({
   currentStep: number
 }) {
   return (
-    <div className="flex items-center gap-8">
-      {/* Steps na esquerda */}
-      <div className="flex items-center space-x-4">
+    <div className="flex items-center justify-between gap-4">
+      {/* Steps compactos */}
+      <div className="flex items-center space-x-3">
         {STEPS.map((step) => (
           <StepItem key={step.number} step={step} currentStep={currentStep} />
         ))}
       </div>
 
-      {/* Progress Section na direita */}
+      {/* Progress compacto */}
       <div className="flex items-center gap-2">
-        {/* Progress Info */}
-        <div className="flex flex-col items-center gap-1">
-          <div className="flex w-full items-center justify-between gap-2 px-1">
-            <div className="flex items-center gap-1">
-              <span className="text-xs text-muted-foreground">
-                Step {currentStep}/{STEPS.length}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />
-              <span className="text-xs font-medium text-foreground">
-                {progress}%
-              </span>
-            </div>
-          </div>
-
-          {/* Progress Bar Container */}
-          <div className="flex w-44 items-center gap-2">
-            <Progress value={progress} className="h-2 flex-1" />
-          </div>
-        </div>
+        <Progress value={progress} className="h-1.5 w-20" />
+        <span className="min-w-[32px] text-xs font-medium text-foreground">
+          {progress}%
+        </span>
       </div>
     </div>
   )

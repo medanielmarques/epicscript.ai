@@ -1,5 +1,6 @@
 import { SampleScriptButton } from "@/components/editor/add-sample-script-button"
 import { ExportMenu } from "@/components/editor/export-menu"
+import { ProgressBar } from "@/components/editor/progress-bar"
 import { ShareScriptButton } from "@/components/editor/share-script-button"
 import { Button } from "@/components/ui/button"
 import {
@@ -110,6 +111,7 @@ function DesktopActions({ script, isReadOnly, title }: DesktopActionsProps) {
       {!isReadOnly && (
         <>
           {process.env.NODE_ENV === "development" && <SampleScriptButton />}
+
           <Link href="/scripts/folder/home">
             <Button variant="ghost" size="sm" data-testid="back-to-scripts">
               Dashboard
@@ -133,6 +135,10 @@ export function Header({ script }: { script: Script | null | undefined }) {
         <div className="flex items-center justify-between">
           <div className="flex w-full max-w-md items-center gap-2">
             <TitleInput script={script} isReadOnly={isReadOnly} />
+          </div>
+
+          <div className="mr-4">
+            <ProgressBar progress={80} currentStep={2} />
           </div>
 
           <MobileMenu

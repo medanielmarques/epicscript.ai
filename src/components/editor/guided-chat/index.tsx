@@ -20,15 +20,13 @@ interface FormData {
   duration: number
   targetWords: number
   creditsUsed: number
-  keyPoints: string[]
 }
 
 const STEPS = [
-  { id: "topic", title: "What's your video about?", progress: 20 },
-  { id: "tone", title: "Choose your tone", progress: 40 },
-  { id: "audience", title: "Who's your audience?", progress: 60 },
-  { id: "duration", title: "Video duration", progress: 80 },
-  { id: "keypoints", title: "Key points to cover", progress: 100 },
+  { id: "topic", title: "What's your video about?", progress: 25 },
+  { id: "tone", title: "Choose your tone", progress: 50 },
+  { id: "audience", title: "Who's your audience?", progress: 75 },
+  { id: "duration", title: "Video duration", progress: 100 },
 ]
 
 export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
@@ -40,7 +38,6 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
     duration: 0,
     targetWords: 0,
     creditsUsed: 0,
-    keyPoints: [],
   })
 
   const currentStepData = STEPS[currentStep]
@@ -55,7 +52,7 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
         ...formData,
         structure: {
           hook: `Compelling opening about ${formData.topic}`,
-          outline: formData.keyPoints,
+          outline: "formData.keyPoints",
           payoff: `Main value proposition for ${formData.audience}`,
           conclusion: `Strong call-to-action related to ${formData.topic}`,
         },
@@ -81,7 +78,7 @@ ${
 </hook>
 
 <outline>
-${data.keyPoints.map((point) => `• ${point}`).join("\n")}
+
 </outline>
 
 <payoff>
@@ -103,8 +100,6 @@ Ready to take action? Start implementing these insights today!
         return formData.audience.trim().length > 0
       case "duration":
         return formData.duration > 0
-      case "keypoints":
-        return formData.keyPoints.length > 0
       default:
         return false
     }
@@ -130,14 +125,6 @@ Ready to take action? Start implementing these insights today!
                 }
                 className="min-h-[100px]"
               />
-              <div className="text-sm text-muted-foreground">
-                <p className="mb-2 font-medium">Examples:</p>
-                <ul className="space-y-1">
-                  <li>• "How to start a successful online business"</li>
-                  <li>• "5 productivity hacks that changed my life"</li>
-                  <li>• "The science behind better sleep"</li>
-                </ul>
-              </div>
             </div>
           )}
 
@@ -158,23 +145,6 @@ Ready to take action? Start implementing these insights today!
                 }
                 chatPlaceholder="Or describe your preferred tone..."
               />
-              <div className="text-sm text-muted-foreground">
-                <p className="mb-2 font-medium">Tone Examples:</p>
-                <ul className="space-y-1">
-                  <li>
-                    • <strong>Formal:</strong> Professional, authoritative
-                  </li>
-                  <li>
-                    • <strong>Casual:</strong> Friendly, conversational
-                  </li>
-                  <li>
-                    • <strong>Storytelling:</strong> Narrative, engaging
-                  </li>
-                  <li>
-                    • <strong>Educational:</strong> Informative, clear
-                  </li>
-                </ul>
-              </div>
             </div>
           )}
 
@@ -187,14 +157,6 @@ Ready to take action? Start implementing these insights today!
                   setFormData((prev) => ({ ...prev, audience: e.target.value }))
                 }
               />
-              <div className="text-sm text-muted-foreground">
-                <p className="mb-2 font-medium">Examples:</p>
-                <ul className="space-y-1">
-                  <li>• "Entrepreneurs and small business owners"</li>
-                  <li>• "Students preparing for exams"</li>
-                  <li>• "Fitness enthusiasts and beginners"</li>
-                </ul>
-              </div>
             </div>
           )}
 
@@ -210,66 +172,6 @@ Ready to take action? Start implementing these insights today!
                 }))
               }
             />
-          )}
-
-          {currentStepData?.id === "keypoints" && (
-            <div className="space-y-4">
-              <div className="space-y-2">
-                {formData.keyPoints.map((point, index) => (
-                  <div key={index} className="flex items-center gap-2">
-                    <Badge variant="secondary">{index + 1}</Badge>
-                    <span className="flex-1">{point}</span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() =>
-                        setFormData((prev) => ({
-                          ...prev,
-                          keyPoints: prev.keyPoints.filter(
-                            (_, i) => i !== index,
-                          ),
-                        }))
-                      }
-                    >
-                      Remove
-                    </Button>
-                  </div>
-                ))}
-              </div>
-              <div className="flex gap-2">
-                <Input
-                  placeholder="Add a key point..."
-                  onKeyPress={(e) => {
-                    if (e.key === "Enter") {
-                      const input = e.target as HTMLInputElement
-                      if (input.value.trim()) {
-                        setFormData((prev) => ({
-                          ...prev,
-                          keyPoints: [...prev.keyPoints, input.value.trim()],
-                        }))
-                        input.value = ""
-                      }
-                    }
-                  }}
-                />
-                <Button
-                  onClick={() => {
-                    const input = document.querySelector(
-                      'input[placeholder="Add a key point..."]',
-                    ) as HTMLInputElement
-                    if (input?.value.trim()) {
-                      setFormData((prev) => ({
-                        ...prev,
-                        keyPoints: [...prev.keyPoints, input.value.trim()],
-                      }))
-                      input.value = ""
-                    }
-                  }}
-                >
-                  Add
-                </Button>
-              </div>
-            </div>
           )}
 
           {/* Navigation */}

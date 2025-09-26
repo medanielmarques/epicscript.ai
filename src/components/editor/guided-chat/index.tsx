@@ -111,7 +111,7 @@ Ready to take action? Start implementing these insights today!
   }
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto w-full max-w-3xl">
       <Card className="w-full">
         <CardHeader>
           <CardTitle className="text-center text-2xl">

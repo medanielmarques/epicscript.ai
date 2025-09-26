@@ -2,6 +2,7 @@ import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { FooterMenu } from "@/components/editor/footer-menu"
 import { GuidedChat } from "@/components/editor/guided-chat"
 import { Header } from "@/components/editor/header"
+import { ScriptFlow } from "@/components/editor/script-flow"
 import { MetaTags } from "@/components/meta-tags"
 import { usePreventUndo } from "@/hooks/script/use-prevent-undo"
 import { useScript } from "@/hooks/script/use-script"
@@ -59,7 +60,8 @@ export default function FlowPage() {
 
       <div className="flex h-screen flex-col bg-background">
         <Header script={script} />
-        <GuidedChat onComplete={() => {}} onProgressUpdate={() => {}} />
+        <ScriptFlow onComplete={() => {}} />
+        {/* <GuidedChat onComplete={() => {}} onProgressUpdate={() => {}} /> */}
         {/* <ScriptEditorContent editor={editor} /> */}
       </div>
     </ScriptEditorProvider>

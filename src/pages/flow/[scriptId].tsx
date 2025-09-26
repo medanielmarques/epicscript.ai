@@ -13,12 +13,23 @@ import { ScriptEditorProvider } from "@/providers/script-editor-provider"
 import { useUser } from "@clerk/nextjs"
 import { Editor, EditorContent } from "@tiptap/react"
 import { useRouter } from "next/router"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
+
+type AppMode =
+  | "guided"
+  | "summary"
+  | "confirmation"
+  | "generating"
+  | "outline"
+  | "writing"
 
 export default function FlowPage() {
   useSyncDataStyle()
   useSyncDataTheme()
   const router = useRouter()
+
+  const [mode, setMode] = useState<AppMode>("guided")
+  const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1)
 
   const { script, isScriptLoading, scriptError } = useScript(router)
   const { user } = useUser()
@@ -48,8 +59,8 @@ export default function FlowPage() {
 
       <div className="flex h-screen flex-col bg-background">
         <Header script={script} />
-        {/* <GuidedChat /> */}
-        <ScriptEditorContent editor={editor} />
+        <GuidedChat onComplete={() => {}} onProgressUpdate={() => {}} />
+        {/* <ScriptEditorContent editor={editor} /> */}
       </div>
     </ScriptEditorProvider>
   )

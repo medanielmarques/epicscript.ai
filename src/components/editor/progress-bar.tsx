@@ -1,5 +1,7 @@
+import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
-import { CheckIcon } from "lucide-react"
+import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import { useState } from "react"
 
 const STEPS = [
   { number: 1, label: "Guided" },
@@ -71,8 +73,45 @@ export function ProgressBar({
   progress: number
   currentStep: number
 }) {
+  const [isCollapsed, setIsCollapsed] = useState(false)
+
+  const toggleCollapsed = () => {
+    setIsCollapsed(!isCollapsed)
+  }
+
+  if (isCollapsed) {
+    return (
+      <div className="flex items-center gap-2">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-8 w-8"
+          onClick={toggleCollapsed}
+          aria-label="Expand progress bar"
+        >
+          <ChevronRightIcon className="h-3 w-3 text-muted-foreground" />
+        </Button>
+
+        <Progress value={progress} className="h-1.5 w-10" />
+        <span className="min-w-[32px] text-xs font-medium text-foreground">
+          {progress}%
+        </span>
+      </div>
+    )
+  }
+
   return (
     <div className="flex items-center justify-between gap-4">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="h-8 w-8"
+        onClick={toggleCollapsed}
+        aria-label="Collapse progress bar"
+      >
+        <ChevronLeftIcon className="h-3 w-3 text-muted-foreground" />
+      </Button>
+
       {/* Steps compactos */}
       <div className="flex items-center space-x-3">
         {STEPS.map((step) => (

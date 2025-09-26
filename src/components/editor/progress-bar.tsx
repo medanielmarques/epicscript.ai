@@ -75,17 +75,20 @@ export function ProgressBar({
       </div>
 
       {/* Progress Section na direita */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2">
         {/* Progress Info */}
         <div className="flex flex-col items-center gap-1">
-          <div className="flex items-center gap-4">
-            <span className="text-xs font-medium text-foreground">
-              {progress}% Complete
-            </span>
+          <div className="flex w-full items-center justify-between gap-2 px-1">
             <div className="flex items-center gap-1">
-              <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />
               <span className="text-xs text-muted-foreground">
                 Step {currentStep}/{STEPS.length}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1">
+              <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />
+              <span className="text-xs font-medium text-foreground">
+                {progress}%
               </span>
             </div>
           </div>

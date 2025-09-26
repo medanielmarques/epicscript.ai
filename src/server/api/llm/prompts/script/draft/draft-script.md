@@ -22,7 +22,6 @@ Do not change the order or remove sections unless specified in the refinement go
 - Writing Style: {WRITING_STYLE}
 - Tone: {TONE}
 - Channel Voice: {CHANNEL_VOICE}
-- Key Points to Cover: {KEY_POINTS}
 - CTA Type: {CTA_TYPE}
 - Special Requirements: {SPECIAL_REQUIREMENTS}
   </input_context>

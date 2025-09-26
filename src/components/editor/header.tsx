@@ -133,12 +133,12 @@ export function Header({ script }: { script: Script | null | undefined }) {
     <div>
       <div className="px-2 py-2 sm:px-6">
         <div className="flex items-center justify-between">
-          <div className="flex w-full max-w-md items-center gap-2">
+          {/* <div className="flex w-full max-w-md items-center gap-2">
             <TitleInput script={script} isReadOnly={isReadOnly} />
-          </div>
+          </div> */}
 
           <div className="mr-4">
-            <ProgressBar progress={80} currentStep={2} />
+            <ProgressBar progress={75} currentStep={3} />
           </div>
 
           <MobileMenu

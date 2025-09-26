@@ -1,4 +1,5 @@
 import { Progress } from "@/components/ui/progress"
+import { CheckIcon } from "lucide-react"
 
 const STEPS = [
   { number: 1, label: "Guided" },
@@ -44,7 +45,11 @@ function StepItem({
   return (
     <div className={getStepClasses(status)}>
       <div className={getStepIconClasses(status)}>
-        {status === "completed" ? "✓" : step.number}
+        {status === "completed" ? (
+          <CheckIcon className="h-4 w-4" />
+        ) : (
+          step.number
+        )}
       </div>
       <span
         className={`text-xs ${

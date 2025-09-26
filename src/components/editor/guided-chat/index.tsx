@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { Bot, ChevronLeft, ChevronRight, User } from "lucide-react"
 import { useState } from "react"
 
 interface GuidedModeProps {
@@ -22,15 +22,24 @@ interface FormData {
   creditsUsed: number
 }
 
+interface ChatMessage {
+  id: string
+  type: "user" | "bot"
+  content: string
+  stepId?: string
+}
+
 const STEPS = [
-  { id: "topic", title: "What's your video about?", progress: 25 },
-  { id: "tone", title: "Choose your tone", progress: 50 },
-  { id: "audience", title: "Who's your audience?", progress: 75 },
+  { id: "audience", title: "Who's your audience?", progress: 25 },
+  { id: "topic", title: "What's your video about?", progress: 50 },
+  { id: "tone", title: "Choose your tone", progress: 75 },
   { id: "duration", title: "Video duration", progress: 100 },
 ]
 
 export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
   const [currentStep, setCurrentStep] = useState(0)
+  const [isChatMode, setIsChatMode] = useState(false)
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([])
   const [formData, setFormData] = useState<FormData>({
     topic: "",
     tone: "",
@@ -47,6 +56,43 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
       const nextStep = currentStep + 1
       setCurrentStep(nextStep)
       onProgressUpdate(STEPS[nextStep]?.progress ?? 0)
+
+      // Ativa o modo chat após a primeira pergunta (audience) ser respondida
+      if (currentStep === 0) {
+        setIsChatMode(true)
+        // Adiciona a resposta do usuário como primeira mensagem do chat
+        const userMessage: ChatMessage = {
+          id: Date.now().toString(),
+          type: "user",
+          content: formData.audience,
+          stepId: "audience",
+        }
+        setChatMessages([userMessage])
+
+        // Adiciona a próxima pergunta como mensagem do bot
+        const nextStepData = STEPS[nextStep]
+        if (nextStepData) {
+          const botMessage: ChatMessage = {
+            id: (Date.now() + 1).toString(),
+            type: "bot",
+            content: nextStepData.title,
+            stepId: nextStepData.id,
+          }
+          setChatMessages((prev) => [...prev, botMessage])
+        }
+      } else if (isChatMode) {
+        // Adiciona a próxima pergunta como mensagem do bot
+        const nextStepData = STEPS[nextStep]
+        if (nextStepData) {
+          const botMessage: ChatMessage = {
+            id: Date.now().toString(),
+            type: "bot",
+            content: nextStepData.title,
+            stepId: nextStepData.id,
+          }
+          setChatMessages((prev) => [...prev, botMessage])
+        }
+      }
     } else {
       const scriptData = {
         ...formData,
@@ -67,6 +113,58 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
       const prevStep = currentStep - 1
       setCurrentStep(prevStep)
       onProgressUpdate(STEPS[prevStep]?.progress ?? 0)
+    }
+  }
+
+  const handleChatResponse = (response: string) => {
+    // Adiciona a resposta do usuário ao chat
+    const userMessage: ChatMessage = {
+      id: Date.now().toString(),
+      type: "user",
+      content: response,
+      stepId: currentStepData?.id,
+    }
+    setChatMessages((prev) => [...prev, userMessage])
+
+    // Atualiza os dados do formulário baseado no step atual
+    if (currentStepData?.id === "topic") {
+      setFormData((prev) => ({ ...prev, topic: response }))
+    } else if (currentStepData?.id === "tone") {
+      setFormData((prev) => ({ ...prev, tone: response }))
+    }
+
+    // Avança para o próximo step
+    setTimeout(() => {
+      handleNext()
+    }, 100)
+  }
+
+  const handleDurationSelect = (
+    duration: number,
+    words: number,
+    credits: number,
+  ) => {
+    setFormData((prev) => ({
+      ...prev,
+      duration,
+      targetWords: words,
+      creditsUsed: credits,
+    }))
+
+    if (isChatMode) {
+      // Adiciona a resposta do usuário ao chat
+      const userMessage: ChatMessage = {
+        id: Date.now().toString(),
+        type: "user",
+        content: `${duration} minutes`,
+        stepId: "duration",
+      }
+      setChatMessages((prev) => [...prev, userMessage])
+
+      // Avança para finalizar
+      setTimeout(() => {
+        handleNext()
+      }, 100)
     }
   }
 
@@ -105,6 +203,118 @@ Ready to take action? Start implementing these insights today!
     }
   }
 
+  if (isChatMode) {
+    return (
+      <div className="mx-auto w-full max-w-3xl">
+        <Card className="w-full">
+          <CardHeader>
+            <CardTitle className="text-center text-2xl">
+              Let's build your script together
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {/* Chat Messages */}
+            <div className="max-h-96 space-y-4 overflow-y-auto">
+              {chatMessages.map((message) => (
+                <div
+                  key={message.id}
+                  className={`flex ${message.type === "user" ? "justify-end" : "justify-start"}`}
+                >
+                  <div
+                    className={`flex max-w-[80%] items-start gap-3 ${
+                      message.type === "user" ? "flex-row-reverse" : "flex-row"
+                    }`}
+                  >
+                    <div
+                      className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                        message.type === "user"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-secondary text-secondary-foreground"
+                      }`}
+                    >
+                      {message.type === "user" ? (
+                        <User className="h-4 w-4" />
+                      ) : (
+                        <Bot className="h-4 w-4" />
+                      )}
+                    </div>
+                    <div
+                      className={`rounded-lg px-4 py-2 ${
+                        message.type === "user"
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-secondary text-secondary-foreground"
+                      }`}
+                    >
+                      {message.content}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Current Step Input */}
+            {currentStepData?.id === "topic" && (
+              <div className="space-y-4">
+                <Textarea
+                  placeholder="Describe your video topic..."
+                  className="min-h-[100px]"
+                  onKeyDown={(e) => {
+                    if (
+                      e.key === "Enter" &&
+                      !e.shiftKey &&
+                      e.currentTarget.value.trim()
+                    ) {
+                      e.preventDefault()
+                      handleChatResponse(e.currentTarget.value.trim())
+                      e.currentTarget.value = ""
+                    }
+                  }}
+                />
+              </div>
+            )}
+
+            {currentStepData?.id === "tone" && (
+              <div className="space-y-4">
+                <QuickPicks
+                  options={[
+                    { label: "Formal", value: "formal" },
+                    { label: "Casual", value: "casual" },
+                    { label: "Storytelling", value: "storytelling" },
+                    { label: "Educational", value: "educational" },
+                  ]}
+                  selected=""
+                  onSelect={handleChatResponse}
+                  showChat={true}
+                  onChatSubmit={handleChatResponse}
+                  chatPlaceholder="Or describe your preferred tone..."
+                />
+              </div>
+            )}
+
+            {currentStepData?.id === "duration" && (
+              <DurationGrid
+                selected={formData.duration}
+                onSelect={handleDurationSelect}
+              />
+            )}
+
+            {/* Navigation */}
+            <div className="flex justify-between pt-6">
+              <Button
+                variant="outline"
+                onClick={handleBack}
+                disabled={currentStep === 0}
+              >
+                <ChevronLeft className="mr-2 h-4 w-4" />
+                Back
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    )
+  }
+
   return (
     <div className="mx-auto w-full max-w-3xl">
       <Card className="w-full">
@@ -114,40 +324,7 @@ Ready to take action? Start implementing these insights today!
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
-          {/* Step Content */}
-          {currentStepData?.id === "topic" && (
-            <div className="space-y-4">
-              <Textarea
-                placeholder="Describe your video topic..."
-                value={formData.topic}
-                onChange={(e) =>
-                  setFormData((prev) => ({ ...prev, topic: e.target.value }))
-                }
-                className="min-h-[100px]"
-              />
-            </div>
-          )}
-
-          {currentStepData?.id === "tone" && (
-            <div className="space-y-4">
-              <QuickPicks
-                options={[
-                  { label: "Formal", value: "formal" },
-                  { label: "Casual", value: "casual" },
-                  { label: "Storytelling", value: "storytelling" },
-                  { label: "Educational", value: "educational" },
-                ]}
-                selected={formData.tone}
-                onSelect={(tone) => setFormData((prev) => ({ ...prev, tone }))}
-                showChat={true}
-                onChatSubmit={(message) =>
-                  setFormData((prev) => ({ ...prev, tone: message }))
-                }
-                chatPlaceholder="Or describe your preferred tone..."
-              />
-            </div>
-          )}
-
+          {/* Step Content - Only for first step (audience) */}
           {currentStepData?.id === "audience" && (
             <div className="space-y-4">
               <Input
@@ -158,20 +335,6 @@ Ready to take action? Start implementing these insights today!
                 }
               />
             </div>
-          )}
-
-          {currentStepData?.id === "duration" && (
-            <DurationGrid
-              selected={formData.duration}
-              onSelect={(duration, words, credits) =>
-                setFormData((prev) => ({
-                  ...prev,
-                  duration,
-                  targetWords: words,
-                  creditsUsed: credits,
-                }))
-              }
-            />
           )}
 
           {/* Navigation */}

@@ -25,9 +25,9 @@ function getStepIconClasses(status: "current" | "completed" | "pending") {
 
   switch (status) {
     case "current":
-      return `${baseClasses} bg-primary/20 text-primary`
+      return `${baseClasses} bg-primary text-primary-foreground`
     case "completed":
-      return `${baseClasses} bg-chart-2/20 text-chart-2`
+      return `${baseClasses} bg-chart-2 text-chart-2-foreground`
     default:
       return `${baseClasses} bg-muted text-muted-foreground`
   }
@@ -54,7 +54,7 @@ function StepItem({
       <span
         className={`text-xs ${
           status === "current"
-            ? "font-medium text-primary"
+            ? "font-semibold text-foreground"
             : "text-muted-foreground"
         }`}
       >

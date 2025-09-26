@@ -49,7 +49,7 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
     if (currentStep < STEPS.length - 1) {
       const nextStep = currentStep + 1
       setCurrentStep(nextStep)
-      onProgressUpdate(STEPS[nextStep].progress)
+      onProgressUpdate(STEPS[nextStep]?.progress ?? 0)
     } else {
       const scriptData = {
         ...formData,
@@ -69,7 +69,7 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
     if (currentStep > 0) {
       const prevStep = currentStep - 1
       setCurrentStep(prevStep)
-      onProgressUpdate(STEPS[prevStep].progress)
+      onProgressUpdate(STEPS[prevStep]?.progress ?? 0)
     }
   }
 
@@ -94,7 +94,7 @@ Ready to take action? Start implementing these insights today!
   }
 
   const canProceed = () => {
-    switch (currentStepData.id) {
+    switch (currentStepData?.id) {
       case "topic":
         return formData.topic.trim().length > 0
       case "tone":
@@ -115,12 +115,12 @@ Ready to take action? Start implementing these insights today!
       <Card className="w-full">
         <CardHeader>
           <CardTitle className="text-center text-2xl">
-            {currentStepData.title}
+            {currentStepData?.title}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           {/* Step Content */}
-          {currentStepData.id === "topic" && (
+          {currentStepData?.id === "topic" && (
             <div className="space-y-4">
               <Textarea
                 placeholder="Describe your video topic..."
@@ -141,7 +141,7 @@ Ready to take action? Start implementing these insights today!
             </div>
           )}
 
-          {currentStepData.id === "tone" && (
+          {currentStepData?.id === "tone" && (
             <div className="space-y-4">
               <QuickPicks
                 options={[
@@ -178,7 +178,7 @@ Ready to take action? Start implementing these insights today!
             </div>
           )}
 
-          {currentStepData.id === "audience" && (
+          {currentStepData?.id === "audience" && (
             <div className="space-y-4">
               <Input
                 placeholder="Who is your target audience?"
@@ -198,7 +198,7 @@ Ready to take action? Start implementing these insights today!
             </div>
           )}
 
-          {currentStepData.id === "duration" && (
+          {currentStepData?.id === "duration" && (
             <DurationGrid
               selected={formData.duration}
               onSelect={(duration, words, credits) =>
@@ -212,7 +212,7 @@ Ready to take action? Start implementing these insights today!
             />
           )}
 
-          {currentStepData.id === "keypoints" && (
+          {currentStepData?.id === "keypoints" && (
             <div className="space-y-4">
               <div className="space-y-2">
                 {formData.keyPoints.map((point, index) => (

@@ -127,41 +127,11 @@ Target words: ${scriptData.targetWords}`
   }
 
   return (
-    <div className="mx-auto flex h-screen max-w-7xl flex-col">
-      {/* Header */}
-      <div className="flex-shrink-0 border-b bg-background px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold">Refine Your Outline</h1>
-            <p className="text-muted-foreground">
-              Work with the AI assistant to perfect your script outline
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Badge variant="secondary" className="flex items-center gap-1">
-              <Clock className="h-3 w-3" />
-              {data.duration} min
-            </Badge>
-            <Badge variant="secondary" className="flex items-center gap-1">
-              <FileText className="h-3 w-3" />
-              {data.targetWords} words
-            </Badge>
-            <Badge variant="secondary" className="flex items-center gap-1">
-              <Users className="h-3 w-3" />
-              {data.tone}
-            </Badge>
-          </div>
-        </div>
-      </div>
-
+    <div className="mx-auto flex h-screen flex-col">
       {/* Main Content */}
       <div className="flex flex-1 overflow-hidden">
         {/* Left Column - Chat Assistant */}
-        <div className="flex w-1/2 flex-col border-r">
-          <div className="border-b px-4 py-3">
-            <h2 className="text-lg font-semibold">AI Assistant</h2>
-          </div>
-
+        <div className="flex w-1/2 flex-col border-r border-border">
           {/* Chat Messages */}
           <div className="flex-1 space-y-4 overflow-y-auto p-4">
             {chatMessages.map((message, index) => (
@@ -170,12 +140,12 @@ Target words: ${scriptData.targetWords}`
                 className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`flex max-w-[80%] items-start gap-3 ${
+                  className={`flex w-full items-start gap-3 ${
                     message.role === "user" ? "flex-row-reverse" : "flex-row"
                   }`}
                 >
                   <div
-                    className={`flex h-8 w-8 items-center justify-center overflow-hidden rounded-full ${
+                    className={`flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full ${
                       message.role === "user"
                         ? "bg-primary text-primary-foreground"
                         : "bg-secondary text-secondary-foreground"
@@ -198,7 +168,7 @@ Target words: ${scriptData.targetWords}`
                     )}
                   </div>
                   <div
-                    className={`rounded-lg px-4 py-2 ${
+                    className={`max-w-[85%] rounded-lg px-4 py-2 ${
                       message.role === "user"
                         ? "bg-primary text-primary-foreground"
                         : "bg-secondary text-secondary-foreground"
@@ -212,7 +182,7 @@ Target words: ${scriptData.targetWords}`
           </div>
 
           {/* Chat Input */}
-          <div className="border-t p-4">
+          <div className="p-4">
             <div className="relative">
               <Input
                 placeholder="Ask about the outline, request changes, or get suggestions..."
@@ -249,10 +219,6 @@ Target words: ${scriptData.targetWords}`
 
         {/* Right Column - Outline Editor */}
         <div className="flex w-1/2 flex-col">
-          <div className="border-b px-4 py-3">
-            <h2 className="text-lg font-semibold">Script Outline</h2>
-          </div>
-
           {/* TipTap Editor */}
           <div className="flex-1 overflow-y-auto">
             <EditorContent editor={editor} className="h-full" />

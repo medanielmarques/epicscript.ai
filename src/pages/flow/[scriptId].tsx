@@ -59,10 +59,15 @@ export default function FlowPage() {
       <MetaTags />
 
       <div className="flex h-screen flex-col bg-background">
-        <Header script={script} />
-        <ScriptFlow onComplete={() => {}} />
-        {/* <GuidedChat onComplete={() => {}} onProgressUpdate={() => {}} /> */}
-        {/* <ScriptEditorContent editor={editor} /> */}
+        <div className="sticky top-0 z-50">
+          <Header script={script} />
+        </div>
+
+        <div className="flex-1 overflow-y-auto">
+          <ScriptFlow onComplete={() => {}} />
+          {/* <GuidedChat onComplete={() => {}} onProgressUpdate={() => {}} /> */}
+          {/* <ScriptEditorContent editor={editor} /> */}
+        </div>
       </div>
     </ScriptEditorProvider>
   )

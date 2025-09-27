@@ -90,7 +90,7 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-background">
       {mode === "guided" && (
         <GuidedChat
           onComplete={handleGuidedComplete}

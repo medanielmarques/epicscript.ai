@@ -5,7 +5,9 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { useUser } from "@clerk/nextjs"
 import { Bot, ChevronLeft, ChevronRight, User } from "lucide-react"
+import Image from "next/image"
 import { useState } from "react"
 
 interface GuidedModeProps {
@@ -37,6 +39,7 @@ const STEPS = [
 ]
 
 export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
+  const { user } = useUser()
   const [currentStep, setCurrentStep] = useState(0)
   const [isChatMode, setIsChatMode] = useState(false)
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([])
@@ -205,16 +208,16 @@ Ready to take action? Start implementing these insights today!
 
   if (isChatMode) {
     return (
-      <div className="mx-auto w-full max-w-3xl">
-        <Card className="w-full">
-          <CardHeader>
+      <div className="flex h-screen max-w-4xl flex-col items-center justify-center">
+        <Card className="flex h-full flex-col">
+          <CardHeader className="flex-shrink-0">
             <CardTitle className="text-center text-2xl">
               Let's build your script together
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-6">
+          <CardContent className="flex flex-1 flex-col space-y-6">
             {/* Chat Messages */}
-            <div className="max-h-96 space-y-4 overflow-y-auto">
+            <div className="flex-1 space-y-4 overflow-y-auto">
               {chatMessages.map((message) => (
                 <div
                   key={message.id}
@@ -226,14 +229,24 @@ Ready to take action? Start implementing these insights today!
                     }`}
                   >
                     <div
-                      className={`flex h-8 w-8 items-center justify-center rounded-full ${
+                      className={`flex h-8 w-8 items-center justify-center overflow-hidden rounded-full ${
                         message.type === "user"
                           ? "bg-primary text-primary-foreground"
                           : "bg-secondary text-secondary-foreground"
                       }`}
                     >
                       {message.type === "user" ? (
-                        <User className="h-4 w-4" />
+                        user?.imageUrl ? (
+                          <Image
+                            src={user.imageUrl}
+                            alt={user.firstName || "User"}
+                            width={32}
+                            height={32}
+                            className="h-8 w-8 rounded-full object-cover"
+                          />
+                        ) : (
+                          <User className="h-4 w-4" />
+                        )
                       ) : (
                         <Bot className="h-4 w-4" />
                       )}
@@ -299,7 +312,7 @@ Ready to take action? Start implementing these insights today!
             )}
 
             {/* Navigation */}
-            <div className="flex justify-between pt-6">
+            <div className="flex flex-shrink-0 justify-between pt-6">
               <Button
                 variant="outline"
                 onClick={handleBack}

@@ -56,16 +56,6 @@ export function ScriptSummary({ data, onConfirm, onBack }: ScriptSummaryProps) {
                 <h4 className="text-sm font-medium text-muted-foreground">
                   Key Points
                 </h4>
-                <div className="mt-2 space-y-1">
-                  {data.keyPoints.map((point, index) => (
-                    <div key={index} className="flex items-start gap-2">
-                      <Badge variant="secondary" className="mt-0.5 text-xs">
-                        {index + 1}
-                      </Badge>
-                      <span className="text-sm">{point}</span>
-                    </div>
-                  ))}
-                </div>
               </div>
             </CardContent>
           </Card>

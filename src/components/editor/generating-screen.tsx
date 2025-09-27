@@ -130,8 +130,7 @@ ${scriptData.keyPoints
 <conclusion>
 To wrap up, ${scriptData.topic.toLowerCase()} is crucial for ${scriptData.audience.toLowerCase()}.
 
-The key takeaways are:
-${scriptData.keyPoints.map((point) => `• ${point}`).join("\n")}
+
 
 Ready to take action? Start implementing these insights today and see the difference they make in your journey.
 

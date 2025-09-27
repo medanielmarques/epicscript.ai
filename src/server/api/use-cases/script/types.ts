@@ -7,7 +7,6 @@ export const scriptResponseSchema = z.object({
     confidence: z.enum(["high", "medium", "low"]),
   }),
   essentials: z.object({
-    keyPoints: z.array(z.string()),
     quickFacts: z.array(
       z.object({
         fact: z.string(),

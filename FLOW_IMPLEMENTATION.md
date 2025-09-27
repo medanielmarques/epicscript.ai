@@ -119,7 +119,6 @@ interface ScriptData {
   duration: number
   targetWords: number
   creditsUsed: number
-  keyPoints: string[]
   outline?: string
   generatedScript?: string
   // ... outros campos

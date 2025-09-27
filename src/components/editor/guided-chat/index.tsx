@@ -101,7 +101,7 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
         ...formData,
         structure: {
           hook: `Compelling opening about ${formData.topic}`,
-          outline: "formData.keyPoints",
+          outline: "outline",
           payoff: `Main value proposition for ${formData.audience}`,
           conclusion: `Strong call-to-action related to ${formData.topic}`,
         },

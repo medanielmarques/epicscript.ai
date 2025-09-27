@@ -116,17 +116,6 @@ In this ${scriptData.duration}-minute video, we'll explore ${scriptData.topic}.
 Whether you're ${scriptData.audience.toLowerCase()}, this content will provide actionable insights you can implement right away.
 </intro>
 
-<main_points>
-${scriptData.keyPoints
-  .map(
-    (point, index) => `${index + 1}. ${point}
-   - Key insight about ${point.toLowerCase()}
-   - Practical application for ${scriptData.audience.toLowerCase()}
-   - Real-world example or case study`,
-  )
-  .join("\n\n")}
-</main_points>
-
 <conclusion>
 To wrap up, ${scriptData.topic.toLowerCase()} is crucial for ${scriptData.audience.toLowerCase()}.
 

@@ -19,7 +19,6 @@ export interface ScriptData {
   duration: number
   targetWords: number
   creditsUsed: number
-  keyPoints: string[]
   objective?: string
   customQuestions?: { question: string; answer: string }[]
   outline?: string
@@ -46,7 +45,6 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
     duration: 0,
     targetWords: 0,
     creditsUsed: 0,
-    keyPoints: [],
   })
 
   const handleGuidedComplete = (data: ScriptData) => {

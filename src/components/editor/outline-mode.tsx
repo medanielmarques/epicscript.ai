@@ -219,37 +219,29 @@ Target words: ${scriptData.targetWords}`
 
         {/* Right Column - Outline Editor */}
         <div className="flex w-1/2 flex-col">
+          <Button
+            onClick={handleGenerateScript}
+            disabled={!outline.trim() || isGenerating}
+            className="max-w-fit px-6"
+          >
+            {isGenerating ? (
+              <>
+                <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
+                Generating...
+              </>
+            ) : (
+              <>
+                <Zap className="mr-2 h-4 w-4" />
+                Generate Full Script
+              </>
+            )}
+          </Button>
+
           {/* TipTap Editor */}
           <div className="flex-1 overflow-y-auto">
             <EditorContent editor={editor} className="h-full" />
           </div>
         </div>
-      </div>
-
-      {/* Footer Actions */}
-      <div className="flex flex-shrink-0 justify-between border-t bg-background px-6 py-4">
-        <Button variant="outline" onClick={onBack}>
-          <ChevronLeft className="mr-2 h-4 w-4" />
-          Back
-        </Button>
-
-        <Button
-          onClick={handleGenerateScript}
-          disabled={!outline.trim() || isGenerating}
-          className="px-6"
-        >
-          {isGenerating ? (
-            <>
-              <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
-              Generating...
-            </>
-          ) : (
-            <>
-              <Zap className="mr-2 h-4 w-4" />
-              Generate Full Script
-            </>
-          )}
-        </Button>
       </div>
     </div>
   )

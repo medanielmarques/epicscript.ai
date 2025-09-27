@@ -208,122 +208,120 @@ Ready to take action? Start implementing these insights today!
 
   if (isChatMode) {
     return (
-      <div className="flex h-screen max-w-4xl flex-col items-center justify-center">
-        <Card className="flex h-full flex-col">
-          <CardHeader className="flex-shrink-0">
-            <CardTitle className="text-center text-2xl">
-              Let's build your script together
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="flex flex-1 flex-col space-y-6">
-            {/* Chat Messages */}
-            <div className="flex-1 space-y-4 overflow-y-auto">
-              {chatMessages.map((message) => (
+      <div className="mx-auto flex h-screen max-w-3xl flex-col">
+        <div className="flex-shrink-0 py-6">
+          <h2 className="text-center text-2xl font-semibold">
+            Let's build your script together
+          </h2>
+        </div>
+        <div className="flex flex-1 flex-col space-y-6 px-4">
+          {/* Chat Messages */}
+          <div className="flex-1 space-y-4 overflow-y-auto">
+            {chatMessages.map((message) => (
+              <div
+                key={message.id}
+                className={`flex ${message.type === "user" ? "justify-end" : "justify-start"}`}
+              >
                 <div
-                  key={message.id}
-                  className={`flex ${message.type === "user" ? "justify-end" : "justify-start"}`}
+                  className={`flex max-w-[80%] items-start gap-3 ${
+                    message.type === "user" ? "flex-row-reverse" : "flex-row"
+                  }`}
                 >
                   <div
-                    className={`flex max-w-[80%] items-start gap-3 ${
-                      message.type === "user" ? "flex-row-reverse" : "flex-row"
+                    className={`flex h-8 w-8 items-center justify-center overflow-hidden rounded-full ${
+                      message.type === "user"
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-secondary-foreground"
                     }`}
                   >
-                    <div
-                      className={`flex h-8 w-8 items-center justify-center overflow-hidden rounded-full ${
-                        message.type === "user"
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-secondary text-secondary-foreground"
-                      }`}
-                    >
-                      {message.type === "user" ? (
-                        user?.imageUrl ? (
-                          <Image
-                            src={user.imageUrl}
-                            alt={user.firstName || "User"}
-                            width={32}
-                            height={32}
-                            className="h-8 w-8 rounded-full object-cover"
-                          />
-                        ) : (
-                          <User className="h-4 w-4" />
-                        )
+                    {message.type === "user" ? (
+                      user?.imageUrl ? (
+                        <Image
+                          src={user.imageUrl}
+                          alt={user.firstName || "User"}
+                          width={32}
+                          height={32}
+                          className="h-8 w-8 rounded-full object-cover"
+                        />
                       ) : (
-                        <Bot className="h-4 w-4" />
-                      )}
-                    </div>
-                    <div
-                      className={`rounded-lg px-4 py-2 ${
-                        message.type === "user"
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-secondary text-secondary-foreground"
-                      }`}
-                    >
-                      {message.content}
-                    </div>
+                        <User className="h-4 w-4" />
+                      )
+                    ) : (
+                      <Bot className="h-4 w-4" />
+                    )}
+                  </div>
+                  <div
+                    className={`rounded-lg px-4 py-2 ${
+                      message.type === "user"
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-secondary-foreground"
+                    }`}
+                  >
+                    {message.content}
                   </div>
                 </div>
-              ))}
-            </div>
-
-            {/* Current Step Input */}
-            {currentStepData?.id === "topic" && (
-              <div className="space-y-4">
-                <Textarea
-                  placeholder="Describe your video topic..."
-                  className="min-h-[100px]"
-                  onKeyDown={(e) => {
-                    if (
-                      e.key === "Enter" &&
-                      !e.shiftKey &&
-                      e.currentTarget.value.trim()
-                    ) {
-                      e.preventDefault()
-                      handleChatResponse(e.currentTarget.value.trim())
-                      e.currentTarget.value = ""
-                    }
-                  }}
-                />
               </div>
-            )}
+            ))}
+          </div>
 
-            {currentStepData?.id === "tone" && (
-              <div className="space-y-4">
-                <QuickPicks
-                  options={[
-                    { label: "Formal", value: "formal" },
-                    { label: "Casual", value: "casual" },
-                    { label: "Storytelling", value: "storytelling" },
-                    { label: "Educational", value: "educational" },
-                  ]}
-                  selected=""
-                  onSelect={handleChatResponse}
-                  showChat={true}
-                  onChatSubmit={handleChatResponse}
-                  chatPlaceholder="Or describe your preferred tone..."
-                />
-              </div>
-            )}
-
-            {currentStepData?.id === "duration" && (
-              <DurationGrid
-                selected={formData.duration}
-                onSelect={handleDurationSelect}
+          {/* Current Step Input */}
+          {currentStepData?.id === "topic" && (
+            <div className="space-y-4">
+              <Textarea
+                placeholder="Describe your video topic..."
+                className="min-h-[100px]"
+                onKeyDown={(e) => {
+                  if (
+                    e.key === "Enter" &&
+                    !e.shiftKey &&
+                    e.currentTarget.value.trim()
+                  ) {
+                    e.preventDefault()
+                    handleChatResponse(e.currentTarget.value.trim())
+                    e.currentTarget.value = ""
+                  }
+                }}
               />
-            )}
-
-            {/* Navigation */}
-            <div className="flex flex-shrink-0 justify-between pt-6">
-              <Button
-                variant="outline"
-                onClick={handleBack}
-                disabled={currentStep === 0}
-              >
-                <ChevronLeft className="mr-2 h-4 w-4" />
-                Back
-              </Button>
             </div>
-          </CardContent>
-        </Card>
+          )}
+
+          {currentStepData?.id === "tone" && (
+            <div className="space-y-4">
+              <QuickPicks
+                options={[
+                  { label: "Formal", value: "formal" },
+                  { label: "Casual", value: "casual" },
+                  { label: "Storytelling", value: "storytelling" },
+                  { label: "Educational", value: "educational" },
+                ]}
+                selected=""
+                onSelect={handleChatResponse}
+                showChat={true}
+                onChatSubmit={handleChatResponse}
+                chatPlaceholder="Or describe your preferred tone..."
+              />
+            </div>
+          )}
+
+          {currentStepData?.id === "duration" && (
+            <DurationGrid
+              selected={formData.duration}
+              onSelect={handleDurationSelect}
+            />
+          )}
+
+          {/* Navigation */}
+          <div className="flex flex-shrink-0 justify-between pt-6">
+            <Button
+              variant="outline"
+              onClick={handleBack}
+              disabled={currentStep === 0}
+            >
+              <ChevronLeft className="mr-2 h-4 w-4" />
+              Back
+            </Button>
+          </div>
+        </div>
       </div>
     )
   }

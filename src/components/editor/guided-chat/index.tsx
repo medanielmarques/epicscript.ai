@@ -327,44 +327,49 @@ Ready to take action? Start implementing these insights today!
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <Card className="w-full">
-        <CardHeader>
-          <CardTitle className="text-center text-2xl">
-            {currentStepData?.title}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          {/* Step Content - Only for first step (audience) */}
-          {currentStepData?.id === "audience" && (
-            <div className="space-y-4">
-              <Input
-                placeholder="Who is your target audience?"
-                value={formData.audience}
-                onChange={(e) =>
-                  setFormData((prev) => ({ ...prev, audience: e.target.value }))
-                }
-              />
-            </div>
-          )}
+    <div className="flex h-screen w-full items-center justify-center">
+      <div className="w-full max-w-3xl">
+        <Card className="w-full">
+          <CardHeader>
+            <CardTitle className="text-center text-2xl">
+              {currentStepData?.title}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {/* Step Content - Only for first step (audience) */}
+            {currentStepData?.id === "audience" && (
+              <div className="space-y-4">
+                <Input
+                  placeholder="Who is your target audience?"
+                  value={formData.audience}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      audience: e.target.value,
+                    }))
+                  }
+                />
+              </div>
+            )}
 
-          {/* Navigation */}
-          <div className="flex justify-between pt-6">
-            <Button
-              variant="outline"
-              onClick={handleBack}
-              disabled={currentStep === 0}
-            >
-              <ChevronLeft className="mr-2 h-4 w-4" />
-              Back
-            </Button>
-            <Button onClick={handleNext} disabled={!canProceed()}>
-              {currentStep === STEPS.length - 1 ? "Generate Script" : "Next"}
-              <ChevronRight className="ml-2 h-4 w-4" />
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+            {/* Navigation */}
+            <div className="flex justify-between pt-6">
+              <Button
+                variant="outline"
+                onClick={handleBack}
+                disabled={currentStep === 0}
+              >
+                <ChevronLeft className="mr-2 h-4 w-4" />
+                Back
+              </Button>
+              <Button onClick={handleNext} disabled={!canProceed()}>
+                {currentStep === STEPS.length - 1 ? "Generate Script" : "Next"}
+                <ChevronRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   )
 }

@@ -3,16 +3,25 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
-import { Textarea } from "@/components/ui/textarea"
+import {
+  convertHeadingsToTags,
+  convertTagsToHeadings,
+  useOutlineEditor,
+} from "@/hooks/use-outline-editor"
+import { useUser } from "@clerk/nextjs"
+import { EditorContent } from "@tiptap/react"
 import {
   ArrowUp,
+  Bot,
   ChevronLeft,
   Clock,
   FileText,
   Mic,
+  User,
   Users,
   Zap,
 } from "lucide-react"
+import Image from "next/image"
 import { useState } from "react"
 
 import { ScriptData } from "./script-flow"
@@ -29,6 +38,7 @@ interface ChatMessage {
 }
 
 export function OutlineMode({ data, onComplete, onBack }: OutlineModeProps) {
+  const { user } = useUser()
   const [outline, setOutline] = useState(data.outline || "")
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
     {
@@ -39,6 +49,13 @@ export function OutlineMode({ data, onComplete, onBack }: OutlineModeProps) {
   ])
   const [chatInput, setChatInput] = useState("")
   const [isGenerating, setIsGenerating] = useState(false)
+
+  const editor = useOutlineEditor({
+    initialContent: convertTagsToHeadings(data.outline || ""),
+    onUpdate: (content) => {
+      setOutline(convertHeadingsToTags(content))
+    },
+  })
 
   const handleChatSubmit = () => {
     if (!chatInput.trim()) return
@@ -110,19 +127,16 @@ Target words: ${scriptData.targetWords}`
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl p-6">
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Left Column - Chat Assistant */}
-        <div className="space-y-6">
-          {/* Header */}
+    <div className="mx-auto flex h-screen max-w-7xl flex-col">
+      {/* Header */}
+      <div className="flex-shrink-0 border-b bg-background px-6 py-4">
+        <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold">Refine Your Outline</h1>
             <p className="text-muted-foreground">
               Work with the AI assistant to perfect your script outline
             </p>
           </div>
-
-          {/* Script Info */}
           <div className="flex flex-wrap gap-2">
             <Badge variant="secondary" className="flex items-center gap-1">
               <Clock className="h-3 w-3" />
@@ -137,113 +151,139 @@ Target words: ${scriptData.targetWords}`
               {data.tone}
             </Badge>
           </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="flex flex-1 overflow-hidden">
+        {/* Left Column - Chat Assistant */}
+        <div className="flex w-1/2 flex-col border-r">
+          <div className="border-b px-4 py-3">
+            <h2 className="text-lg font-semibold">AI Assistant</h2>
+          </div>
 
           {/* Chat Messages */}
-          <Card className="flex-1">
-            <CardHeader>
-              <CardTitle className="text-lg">AI Assistant</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="max-h-96 space-y-4 overflow-y-auto">
-                {chatMessages.map((message, index) => (
+          <div className="flex-1 space-y-4 overflow-y-auto p-4">
+            {chatMessages.map((message, index) => (
+              <div
+                key={index}
+                className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+              >
+                <div
+                  className={`flex max-w-[80%] items-start gap-3 ${
+                    message.role === "user" ? "flex-row-reverse" : "flex-row"
+                  }`}
+                >
                   <div
-                    key={index}
-                    className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                    className={`flex h-8 w-8 items-center justify-center overflow-hidden rounded-full ${
+                      message.role === "user"
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-secondary-foreground"
+                    }`}
                   >
-                    <div
-                      className={`max-w-[80%] rounded-lg p-3 text-sm ${
-                        message.role === "user"
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-muted"
-                      }`}
-                    >
-                      {message.content}
-                    </div>
+                    {message.role === "user" ? (
+                      user?.imageUrl ? (
+                        <Image
+                          src={user.imageUrl}
+                          alt={user.firstName || "User"}
+                          width={32}
+                          height={32}
+                          className="h-8 w-8 rounded-full object-cover"
+                        />
+                      ) : (
+                        <User className="h-4 w-4" />
+                      )
+                    ) : (
+                      <Bot className="h-4 w-4" />
+                    )}
                   </div>
-                ))}
-              </div>
-
-              <Separator className="my-4" />
-
-              {/* Chat Input */}
-              <div className="relative">
-                <Input
-                  placeholder="Ask about the outline, request changes, or get suggestions..."
-                  value={chatInput}
-                  onChange={(e) => setChatInput(e.target.value)}
-                  className="h-12 rounded-full border-input/40 bg-secondary px-6 pr-20"
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && chatInput.trim()) {
-                      e.preventDefault()
-                      handleChatSubmit()
-                    }
-                  }}
-                />
-                <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-8 w-8 rounded-full p-0 hover:bg-muted"
+                  <div
+                    className={`rounded-lg px-4 py-2 ${
+                      message.role === "user"
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-secondary-foreground"
+                    }`}
                   >
-                    <Mic className="h-4 w-4 text-muted-foreground" />
-                  </Button>
-                  <Button
-                    onClick={handleChatSubmit}
-                    disabled={!chatInput.trim()}
-                    size="sm"
-                    className="h-8 w-8 rounded-full p-0"
-                  >
-                    <ArrowUp className="h-4 w-4" />
-                  </Button>
+                    {message.content}
+                  </div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
+            ))}
+          </div>
+
+          {/* Chat Input */}
+          <div className="border-t p-4">
+            <div className="relative">
+              <Input
+                placeholder="Ask about the outline, request changes, or get suggestions..."
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                className="h-12 rounded-full border-input/40 bg-secondary px-6 pr-20"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && chatInput.trim()) {
+                    e.preventDefault()
+                    handleChatSubmit()
+                  }
+                }}
+              />
+              <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 w-8 rounded-full p-0 hover:bg-muted"
+                >
+                  <Mic className="h-4 w-4 text-muted-foreground" />
+                </Button>
+                <Button
+                  onClick={handleChatSubmit}
+                  disabled={!chatInput.trim()}
+                  size="sm"
+                  className="h-8 w-8 rounded-full p-0"
+                >
+                  <ArrowUp className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Right Column - Outline Editor */}
-        <div className="space-y-6">
-          {/* Outline Editor */}
-          <Card className="flex-1">
-            <CardHeader>
-              <CardTitle className="text-lg">Script Outline</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Textarea
-                value={outline}
-                onChange={(e) => setOutline(e.target.value)}
-                placeholder="Your script outline will appear here..."
-                className="min-h-[400px] resize-none font-mono text-sm"
-              />
-            </CardContent>
-          </Card>
+        <div className="flex w-1/2 flex-col">
+          <div className="border-b px-4 py-3">
+            <h2 className="text-lg font-semibold">Script Outline</h2>
+          </div>
 
-          {/* Actions */}
-          <div className="flex justify-between">
-            <Button variant="outline" onClick={onBack}>
-              <ChevronLeft className="mr-2 h-4 w-4" />
-              Back
-            </Button>
-
-            <Button
-              onClick={handleGenerateScript}
-              disabled={!outline.trim() || isGenerating}
-              className="px-6"
-            >
-              {isGenerating ? (
-                <>
-                  <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
-                  Generating...
-                </>
-              ) : (
-                <>
-                  <Zap className="mr-2 h-4 w-4" />
-                  Generate Full Script
-                </>
-              )}
-            </Button>
+          {/* TipTap Editor */}
+          <div className="flex-1 overflow-y-auto">
+            <EditorContent editor={editor} className="h-full" />
           </div>
         </div>
+      </div>
+
+      {/* Footer Actions */}
+      <div className="flex flex-shrink-0 justify-between border-t bg-background px-6 py-4">
+        <Button variant="outline" onClick={onBack}>
+          <ChevronLeft className="mr-2 h-4 w-4" />
+          Back
+        </Button>
+
+        <Button
+          onClick={handleGenerateScript}
+          disabled={!outline.trim() || isGenerating}
+          className="px-6"
+        >
+          {isGenerating ? (
+            <>
+              <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-background border-t-transparent" />
+              Generating...
+            </>
+          ) : (
+            <>
+              <Zap className="mr-2 h-4 w-4" />
+              Generate Full Script
+            </>
+          )}
+        </Button>
       </div>
     </div>
   )

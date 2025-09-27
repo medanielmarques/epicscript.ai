@@ -12,10 +12,10 @@ interface ScriptSummaryProps {
 
 export function ScriptSummary({ data, onConfirm, onBack }: ScriptSummaryProps) {
   return (
-    <div className="mx-auto w-full max-w-2xl p-8">
-      <div className="space-y-8">
+    <div className="mx-auto w-full max-w-xl p-6">
+      <div className="space-y-6">
         {/* Header */}
-        <div className="space-y-2 text-center">
+        <div className="space-y-1 text-center">
           <h1 className="text-2xl font-semibold tracking-tight">
             Script Summary
           </h1>
@@ -25,10 +25,10 @@ export function ScriptSummary({ data, onConfirm, onBack }: ScriptSummaryProps) {
         </div>
 
         {/* Content Grid */}
-        <div className="space-y-6">
+        <div className="space-y-4">
           {/* Topic & Content */}
-          <div className="space-y-4 rounded-lg bg-muted/30 p-6">
-            <div className="mb-3 flex items-center gap-2 text-sm font-medium text-muted-foreground">
+          <div className="space-y-3 rounded-lg bg-muted/30 p-4">
+            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <FileText className="h-4 w-4" />
               Topic & Content
             </div>
@@ -42,8 +42,8 @@ export function ScriptSummary({ data, onConfirm, onBack }: ScriptSummaryProps) {
           </div>
 
           {/* Style & Audience */}
-          <div className="space-y-4 rounded-lg bg-muted/30 p-6">
-            <div className="mb-3 flex items-center gap-2 text-sm font-medium text-muted-foreground">
+          <div className="space-y-3 rounded-lg bg-muted/30 p-4">
+            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <FileText className="h-4 w-4" />
               Style & Audience
             </div>
@@ -68,13 +68,13 @@ export function ScriptSummary({ data, onConfirm, onBack }: ScriptSummaryProps) {
           </div>
 
           {/* Specifications */}
-          <div className="rounded-lg bg-muted/30 p-6">
-            <div className="mb-4 flex items-center gap-2 text-sm font-medium text-muted-foreground">
+          <div className="rounded-lg bg-muted/30 p-4">
+            <div className="mb-3 flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <Clock className="h-4 w-4" />
               Script Specifications
             </div>
 
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-4">
               <div className="text-center">
                 <div className="text-2xl font-bold">{data.duration}</div>
                 <div className="text-xs text-muted-foreground">min</div>
@@ -94,7 +94,7 @@ export function ScriptSummary({ data, onConfirm, onBack }: ScriptSummaryProps) {
         </div>
 
         {/* Actions */}
-        <div className="flex items-center justify-between pt-4">
+        <div className="flex items-center justify-between pt-2">
           <Button
             variant="ghost"
             onClick={onBack}
@@ -106,7 +106,7 @@ export function ScriptSummary({ data, onConfirm, onBack }: ScriptSummaryProps) {
 
           <Button onClick={onConfirm} className="px-6">
             <Zap className="mr-2 h-4 w-4" />
-            Generate Script
+            Generate Outline
           </Button>
         </div>
       </div>

@@ -16,6 +16,10 @@ const config = {
     defaultLocale: "en",
   },
   transpilePackages: ["geist"],
+
+  images: {
+    remotePatterns: [new URL("https://img.clerk.com/**")],
+  },
 }
 
 export default withSentryConfig(config, {

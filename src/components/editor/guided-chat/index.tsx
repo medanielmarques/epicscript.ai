@@ -327,62 +327,60 @@ Ready to take action? Start implementing these insights today!
   }
 
   return (
-    <div className="mt- flex h-screen w-full justify-center">
-      <div className="w-full max-w-2xl px-6">
-        {/* Step Content - Only for first step (audience) */}
-        {currentStepData?.id === "audience" && (
-          <div className="space-y-8 text-center">
-            <h1 className="text-4xl font-bold">{currentStepData?.title}</h1>
+    <div className="w-full max-w-2xl px-6">
+      {/* Step Content - Only for first step (audience) */}
+      {currentStepData?.id === "audience" && (
+        <div className="space-y-6 text-center">
+          <h1 className="text-3xl font-bold">{currentStepData?.title}</h1>
 
-            <div className="space-y-6">
-              <Textarea
-                placeholder="Who is your target audience?"
-                value={formData.audience}
-                onChange={(e) =>
-                  setFormData((prev) => ({
-                    ...prev,
-                    audience: e.target.value,
-                  }))
+          <div className="flex w-full max-w-2xl flex-col space-y-6">
+            <Textarea
+              placeholder="Who is your target audience?"
+              value={formData.audience}
+              onChange={(e) =>
+                setFormData((prev) => ({
+                  ...prev,
+                  audience: e.target.value,
+                }))
+              }
+              className="max min-h-[120px] w-full resize-none px-6 py-4 text-lg"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey && canProceed()) {
+                  e.preventDefault()
+                  handleNext()
                 }
-                className="min-h-[120px] resize-none px-6 py-4 text-lg"
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey && canProceed()) {
-                    e.preventDefault()
-                    handleNext()
-                  }
-                }}
-              />
+              }}
+            />
 
-              <div className="flex justify-center">
-                <Button
-                  onClick={handleNext}
-                  disabled={!canProceed()}
-                  size="lg"
-                  className="px-8 py-3 text-lg"
-                >
-                  Next
-                  <ChevronRight className="ml-2 h-5 w-5" />
-                </Button>
-              </div>
+            <div className="flex justify-center">
+              <Button
+                onClick={handleNext}
+                disabled={!canProceed()}
+                size="lg"
+                className="px-8 py-3 text-lg"
+              >
+                Next
+                <ChevronRight className="ml-2 h-5 w-5" />
+              </Button>
             </div>
-
-            {/* Navigation - only show back button if not first step */}
-            {currentStep > 0 && (
-              <div className="flex justify-start">
-                <Button
-                  variant="outline"
-                  onClick={handleBack}
-                  size="lg"
-                  className="px-6 py-3"
-                >
-                  <ChevronLeft className="mr-2 h-5 w-5" />
-                  Back
-                </Button>
-              </div>
-            )}
           </div>
-        )}
-      </div>
+
+          {/* Navigation - only show back button if not first step */}
+          {currentStep > 0 && (
+            <div className="flex justify-start">
+              <Button
+                variant="outline"
+                onClick={handleBack}
+                size="lg"
+                className="px-6 py-3"
+              >
+                <ChevronLeft className="mr-2 h-5 w-5" />
+                Back
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 }

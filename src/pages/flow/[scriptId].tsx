@@ -63,7 +63,7 @@ export default function FlowPage() {
           <Header script={script} />
         </div>
 
-        <div className="flex-1 overflow-y-auto">
+        <div className="mx-auto flex flex-1 items-center overflow-y-auto scrollbar-hide">
           <ScriptFlow onComplete={() => {}} />
           {/* <GuidedChat onComplete={() => {}} onProgressUpdate={() => {}} /> */}
           {/* <ScriptEditorContent editor={editor} /> */}

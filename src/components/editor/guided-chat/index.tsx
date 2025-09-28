@@ -334,21 +334,21 @@ Ready to take action? Start implementing these insights today!
   }
 
   return (
-    <div className="w-full max-w-2xl px-6">
+    <div className="mx-auto w-full max-w-3xl px-6">
       {/* Step Content - Only for first step (audience) */}
       {currentStepData?.id === "audience" && (
-        <div className="space-y-6 text-center">
+        <div className="space-y-7 text-center">
           <h1 className="text-2xl">{currentStepData?.title}</h1>
 
-          <div className="flex w-full max-w-2xl flex-col space-y-6">
+          <div className="flex w-full flex-col space-y-6">
             {/* Chat Input */}
-            <div className="p-4">
-              <div className="relative">
+            <div className="w-full p-4">
+              <div className="relative w-full">
                 <Input
                   placeholder="Ask about the outline, request changes, or get suggestions..."
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
-                  className="h-12 rounded-full border-input/40 bg-secondary px-6 pr-20"
+                  className="h-14 w-full rounded-full border-input/40 bg-secondary px-6 pr-20"
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && chatInput.trim()) {
                       e.preventDefault()

@@ -1,12 +1,10 @@
 import { DurationGrid } from "@/components/editor/guided-chat/duration-grid"
 import { QuickPicks } from "@/components/editor/guided-chat/quick-picks"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { useUser } from "@clerk/nextjs"
-import { Bot, ChevronLeft, ChevronRight, User } from "lucide-react"
+import { ArrowUp, Bot, ChevronLeft, Mic, User } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
 
@@ -32,7 +30,7 @@ interface ChatMessage {
 }
 
 const STEPS = [
-  { id: "audience", title: "Who's your audience?", progress: 25 },
+  { id: "audience", title: "What are we writing today?", progress: 25 },
   { id: "topic", title: "What's your video about?", progress: 50 },
   { id: "tone", title: "Choose your tone", progress: 75 },
   { id: "duration", title: "Video duration", progress: 100 },
@@ -206,6 +204,15 @@ Ready to take action? Start implementing these insights today!
     }
   }
 
+  const [chatInput, setChatInput] = useState("")
+
+  const handleChatSubmit = () => {
+    if (chatInput.trim()) {
+      handleChatResponse(chatInput.trim())
+      setChatInput("")
+    }
+  }
+
   if (isChatMode) {
     return (
       <div className="mx-auto flex h-screen max-w-3xl flex-col">
@@ -331,54 +338,44 @@ Ready to take action? Start implementing these insights today!
       {/* Step Content - Only for first step (audience) */}
       {currentStepData?.id === "audience" && (
         <div className="space-y-6 text-center">
-          <h1 className="text-3xl font-bold">{currentStepData?.title}</h1>
+          <h1 className="text-2xl">{currentStepData?.title}</h1>
 
           <div className="flex w-full max-w-2xl flex-col space-y-6">
-            <Textarea
-              placeholder="Who is your target audience?"
-              value={formData.audience}
-              onChange={(e) =>
-                setFormData((prev) => ({
-                  ...prev,
-                  audience: e.target.value,
-                }))
-              }
-              className="max min-h-[120px] w-full resize-none px-6 py-4 text-lg"
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey && canProceed()) {
-                  e.preventDefault()
-                  handleNext()
-                }
-              }}
-            />
-
-            <div className="flex justify-center">
-              <Button
-                onClick={handleNext}
-                disabled={!canProceed()}
-                size="lg"
-                className="px-8 py-3 text-lg"
-              >
-                Next
-                <ChevronRight className="ml-2 h-5 w-5" />
-              </Button>
+            {/* Chat Input */}
+            <div className="p-4">
+              <div className="relative">
+                <Input
+                  placeholder="Ask about the outline, request changes, or get suggestions..."
+                  value={chatInput}
+                  onChange={(e) => setChatInput(e.target.value)}
+                  className="h-12 rounded-full border-input/40 bg-secondary px-6 pr-20"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && chatInput.trim()) {
+                      e.preventDefault()
+                      handleChatSubmit()
+                    }
+                  }}
+                />
+                <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-8 w-8 rounded-full p-0 hover:bg-muted"
+                  >
+                    <Mic className="h-4 w-4 text-muted-foreground" />
+                  </Button>
+                  <Button
+                    onClick={handleChatSubmit}
+                    disabled={!chatInput.trim()}
+                    size="sm"
+                    className="h-8 w-8 rounded-full p-0"
+                  >
+                    <ArrowUp className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
             </div>
           </div>
-
-          {/* Navigation - only show back button if not first step */}
-          {currentStep > 0 && (
-            <div className="flex justify-start">
-              <Button
-                variant="outline"
-                onClick={handleBack}
-                size="lg"
-                className="px-6 py-3"
-              >
-                <ChevronLeft className="mr-2 h-5 w-5" />
-                Back
-              </Button>
-            </div>
-          )}
         </div>
       )}
     </div>

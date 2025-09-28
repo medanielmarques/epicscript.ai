@@ -337,7 +337,7 @@ Ready to take action? Start implementing these insights today!
     <div className="mx-auto w-full max-w-3xl px-6">
       {/* Step Content - Only for first step (audience) */}
       {currentStepData?.id === "audience" && (
-        <div className="space-y-7 text-center">
+        <div className="space-y-4 text-center">
           <h1 className="text-2xl">{currentStepData?.title}</h1>
 
           <div className="flex w-full flex-col space-y-6">
@@ -348,7 +348,7 @@ Ready to take action? Start implementing these insights today!
                   placeholder="Ask about the outline, request changes, or get suggestions..."
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
-                  className="h-14 w-full rounded-full border-input/40 bg-secondary px-6 pr-20"
+                  className="h-14 rounded-full border-input px-6 pr-20 shadow-md"
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && chatInput.trim()) {
                       e.preventDefault()
@@ -356,6 +356,7 @@ Ready to take action? Start implementing these insights today!
                     }
                   }}
                 />
+
                 <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-2">
                   <Button
                     variant="ghost"

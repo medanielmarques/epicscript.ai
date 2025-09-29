@@ -8,7 +8,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { useScriptEditorContext } from "@/providers/script-editor-provider"
 import { api } from "@/utils/api"
 import { Menu } from "lucide-react"
@@ -90,10 +89,6 @@ function MobileMenu({ script, isReadOnly, title }: MobileMenuProps) {
         <div className="h-px bg-border" />
         <ExportMenu title={title} />
         <div className="h-px bg-border" />
-
-        <div className="flex items-center justify-center pr-2">
-          <ToggleTheme />
-        </div>
       </PopoverContent>
     </Popover>
   )
@@ -121,7 +116,6 @@ function DesktopActions({ script, isReadOnly, title }: DesktopActionsProps) {
         </>
       )}
       <ExportMenu title={title} />
-      <ToggleTheme />
     </div>
   )
 }

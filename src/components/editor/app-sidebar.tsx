@@ -1,8 +1,9 @@
 import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import {
   Sidebar,
   SidebarContent,
@@ -13,11 +14,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
   SidebarRail,
   SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { UserButton } from "@clerk/nextjs"
@@ -25,13 +24,13 @@ import {
   AudioWaveform,
   BookOpen,
   Bot,
-  ChevronRight,
   Command,
   Frame,
   GalleryVerticalEnd,
   LayoutDashboard,
   LucideIcon,
   Map,
+  MoreHorizontal,
   PieChart,
   Settings2,
   SquarePen,
@@ -219,6 +218,8 @@ export function NavMain({
     }[]
   }[]
 }) {
+  const { isMobile } = useSidebar()
+
   return (
     <SidebarGroup className="gap-4">
       <div className="flex flex-col gap-1">
@@ -239,38 +240,31 @@ export function NavMain({
         </SidebarMenuButton>
       </div>
 
-      <SidebarGroupLabel>Scripts</SidebarGroupLabel>
       <SidebarMenu>
+        <SidebarGroupLabel>Scripts</SidebarGroupLabel>
         {items.map((item) => (
-          <Collapsible
-            key={item.title}
-            asChild
-            defaultOpen={item.isActive}
-            className="group/collapsible"
-          >
+          <DropdownMenu key={item.title}>
             <SidebarMenuItem>
-              <CollapsibleTrigger asChild>
-                <SidebarMenuButton tooltip={item.title}>
-                  {item.icon && <item.icon />}
-                  <span>{item.title}</span>
-                  <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+              <DropdownMenuTrigger asChild>
+                <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
+                  {item.title} <MoreHorizontal className="ml-auto" />
                 </SidebarMenuButton>
-              </CollapsibleTrigger>
-              <CollapsibleContent>
-                <SidebarMenuSub>
-                  {item.items?.map((subItem) => (
-                    <SidebarMenuSubItem key={subItem.title}>
-                      <SidebarMenuSubButton asChild>
-                        <a href={subItem.url}>
-                          <span>{subItem.title}</span>
-                        </a>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
+              </DropdownMenuTrigger>
+              {item.items?.length ? (
+                <DropdownMenuContent
+                  side={isMobile ? "bottom" : "right"}
+                  align={isMobile ? "end" : "start"}
+                  className="min-w-56 rounded-lg"
+                >
+                  {item.items.map((item) => (
+                    <DropdownMenuItem asChild key={item.title}>
+                      <a href={item.url}>{item.title}</a>
+                    </DropdownMenuItem>
                   ))}
-                </SidebarMenuSub>
-              </CollapsibleContent>
+                </DropdownMenuContent>
+              ) : null}
             </SidebarMenuItem>
-          </Collapsible>
+          </DropdownMenu>
         ))}
       </SidebarMenu>
     </SidebarGroup>

@@ -27,7 +27,7 @@ function getThemeIcon(theme: Theme) {
   }
 }
 
-export function ToggleTheme() {
+export function ToggleTheme({ className }: { className?: string }) {
   const { ref, theme, handleThemeSwitch } = useSyncDataTheme()
   const { style, setStyle } = useSyncDataStyle()
 
@@ -39,6 +39,7 @@ export function ToggleTheme() {
           size="icon"
           ref={ref as React.RefObject<HTMLButtonElement>}
           aria-label="Open theme menu"
+          className={className}
         >
           {getThemeIcon(theme)}
           <span className="sr-only">Toggle theme</span>

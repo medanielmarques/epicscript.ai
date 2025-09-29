@@ -2,7 +2,7 @@ import { DurationGrid } from "@/components/editor/guided-chat/duration-grid"
 import { QuickPicks } from "@/components/editor/guided-chat/quick-picks"
 import { PromptInput } from "@/components/editor/prompt-input"
 import { useUser } from "@clerk/nextjs"
-import { Bot, User } from "lucide-react"
+import { User } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
 
@@ -252,7 +252,13 @@ Ready to take action? Start implementing these insights today!
                         <User className="h-4 w-4" />
                       )
                     ) : (
-                      <Bot className="h-4 w-4" />
+                      <Image
+                        src="/favicon/favicon.svg"
+                        alt="Epic Script"
+                        width={16}
+                        height={16}
+                        className="h-4 w-4"
+                      />
                     )}
                   </div>
                   <div

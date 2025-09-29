@@ -1,7 +1,6 @@
 import { SampleScriptButton } from "@/components/editor/add-sample-script-button"
 import { ExportMenu } from "@/components/editor/export-menu"
 import { ProgressBar } from "@/components/editor/progress-bar"
-import { ShareScriptButton } from "@/components/editor/share-script-button"
 import { Button } from "@/components/ui/button"
 import {
   Popover,
@@ -75,13 +74,6 @@ function MobileMenu({ script, isReadOnly, title }: MobileMenuProps) {
       </PopoverTrigger>
 
       <PopoverContent className="flex w-52 flex-col gap-2 bg-background py-4">
-        {!isReadOnly && (
-          <>
-            <div className="h-px bg-border" />
-            <ShareScriptButton script={script} />
-          </>
-        )}
-
         <div className="h-px bg-border" />
         <ExportMenu title={title} />
         <div className="h-px bg-border" />
@@ -99,12 +91,8 @@ type DesktopActionsProps = {
 function DesktopActions({ script, isReadOnly, title }: DesktopActionsProps) {
   return (
     <div className="hidden items-center gap-1 sm:flex sm:gap-2">
-      {!isReadOnly && (
-        <>
-          {process.env.NODE_ENV === "development" && <SampleScriptButton />}
-
-          <ShareScriptButton script={script} />
-        </>
+      {!isReadOnly && process.env.NODE_ENV === "development" && (
+        <SampleScriptButton />
       )}
       <ExportMenu title={title} />
     </div>

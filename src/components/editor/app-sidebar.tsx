@@ -19,6 +19,8 @@ import {
   SidebarRail,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
+import { ToggleTheme } from "@/components/ui/toggle-theme"
+import { UserButton } from "@clerk/nextjs"
 import {
   AudioWaveform,
   BookOpen,
@@ -169,18 +171,35 @@ const data = {
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
     <Sidebar collapsible="icon" {...props}>
-      <SidebarHeader className="flex flex-row items-center justify-between">
-        <Link href="/" className="text-xl font-bold">
+      <SidebarHeader className="flex flex-row items-center justify-between group-data-[collapsible=icon]:justify-center">
+        <Link
+          href="/"
+          className="text-xl font-bold group-data-[collapsible=icon]:hidden"
+        >
           epicscript
         </Link>
 
-        <SidebarTrigger className="" />
+        <div className="flex items-center gap-1">
+          <ToggleTheme className="group-data-[collapsible=icon]:hidden" />
+          <SidebarTrigger className="h-10 w-10 group-data-[collapsible=icon]:mx-auto" />
+        </div>
       </SidebarHeader>
+
       <SidebarContent>
         <NavMain items={data.navMain} />
-        {/* <NavProjects projects={data.projects} /> */}
       </SidebarContent>
-      <SidebarFooter>{/* <NavUser user={data.user} /> */}</SidebarFooter>
+
+      <SidebarFooter className="border-t border-border/50 p-2">
+        <div className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-accent/50 group-data-[collapsible=icon]:justify-center">
+          <UserButton />
+          <div className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
+            <span className="truncate text-sm font-medium text-foreground">
+              Daniel Marques
+            </span>
+            <span className="text-xs text-muted-foreground">Creator</span>
+          </div>
+        </div>
+      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   )
@@ -201,7 +220,7 @@ export function NavMain({
 }) {
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Platform</SidebarGroupLabel>
+      <SidebarGroupLabel>Scripts</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible

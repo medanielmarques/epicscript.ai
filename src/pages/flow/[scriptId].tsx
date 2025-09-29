@@ -71,7 +71,6 @@ export default function FlowPage() {
             <div className="sticky top-0 z-50">
               <Header script={script} />
             </div>
-            <SidebarTrigger className="-ml-1" />
 
             <div className="mx-auto flex w-full flex-col justify-end overflow-y-auto scrollbar-hide max-sm:justify-center sm:min-h-[42svh]">
               <ScriptFlow onComplete={() => {}} />

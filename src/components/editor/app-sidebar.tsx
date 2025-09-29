@@ -29,16 +29,17 @@ import {
   Command,
   Frame,
   GalleryVerticalEnd,
+  LayoutDashboard,
   LucideIcon,
   Map,
   PieChart,
   Settings2,
+  SquarePen,
   SquareTerminal,
 } from "lucide-react"
 import Link from "next/link"
 import * as React from "react"
 
-// This is sample data.
 const data = {
   user: {
     name: "shadcn",
@@ -219,7 +220,25 @@ export function NavMain({
   }[]
 }) {
   return (
-    <SidebarGroup>
+    <SidebarGroup className="gap-4">
+      <div className="flex flex-col gap-1">
+        <SidebarMenuButton className="justify-start px-4" tooltip="New Script">
+          <SquarePen className="h-4 w-4" />
+          <span className="group-data-[collapsible=icon]:hidden">
+            New Script
+          </span>
+        </SidebarMenuButton>
+
+        <SidebarMenuButton className="justify-start px-4" tooltip="Dashboard">
+          <LayoutDashboard className="h-4 w-4" />
+          <Link href="/dashboard">
+            <span className="group-data-[collapsible=icon]:hidden">
+              Dashboard
+            </span>
+          </Link>
+        </SidebarMenuButton>
+      </div>
+
       <SidebarGroupLabel>Scripts</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (

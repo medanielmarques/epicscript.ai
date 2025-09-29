@@ -11,7 +11,6 @@ import {
 import { useScriptEditorContext } from "@/providers/script-editor-provider"
 import { api } from "@/utils/api"
 import { Menu } from "lucide-react"
-import Link from "next/link"
 import { useEffect, useState } from "react"
 
 type Script = {
@@ -78,9 +77,6 @@ function MobileMenu({ script, isReadOnly, title }: MobileMenuProps) {
       <PopoverContent className="flex w-52 flex-col gap-2 bg-background py-4">
         {!isReadOnly && (
           <>
-            <Button variant="ghost" size="sm" asChild>
-              <Link href="/scripts/folder/home">Dashboard</Link>
-            </Button>
             <div className="h-px bg-border" />
             <ShareScriptButton script={script} />
           </>
@@ -107,11 +103,6 @@ function DesktopActions({ script, isReadOnly, title }: DesktopActionsProps) {
         <>
           {process.env.NODE_ENV === "development" && <SampleScriptButton />}
 
-          <Link href="/scripts/folder/home">
-            <Button variant="ghost" size="sm" data-testid="back-to-scripts">
-              Dashboard
-            </Button>
-          </Link>
           <ShareScriptButton script={script} />
         </>
       )}

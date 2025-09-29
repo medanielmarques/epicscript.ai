@@ -1,9 +1,15 @@
+import { AppSidebar } from "@/components/editor/app-sidebar"
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { FooterMenu } from "@/components/editor/footer-menu"
-import { GuidedChat } from "@/components/editor/guided-chat"
 import { Header } from "@/components/editor/header"
 import { ScriptFlow } from "@/components/editor/script-flow"
 import { MetaTags } from "@/components/meta-tags"
+import {
+  Sidebar,
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar"
 import { usePreventUndo } from "@/hooks/script/use-prevent-undo"
 import { useScript } from "@/hooks/script/use-script"
 import { useIsFloatingMenuOpen } from "@/hooks/use-is-floating-menu-open"
@@ -58,17 +64,23 @@ export default function FlowPage() {
     >
       <MetaTags />
 
-      <div className="flex h-screen flex-col bg-background">
-        <div className="sticky top-0 z-50">
-          <Header script={script} />
-        </div>
+      <SidebarProvider>
+        <AppSidebar />
+        <SidebarInset>
+          <div className="flex h-screen flex-col bg-background">
+            <div className="sticky top-0 z-50">
+              <Header script={script} />
+            </div>
+            <SidebarTrigger className="-ml-1" />
 
-        <div className="mx-auto flex w-full flex-col justify-end overflow-y-auto scrollbar-hide max-sm:justify-center sm:min-h-[42svh]">
-          <ScriptFlow onComplete={() => {}} />
-          {/* <GuidedChat onComplete={() => {}} onProgressUpdate={() => {}} /> */}
-          {/* <ScriptEditorContent editor={editor} /> */}
-        </div>
-      </div>
+            <div className="mx-auto flex w-full flex-col justify-end overflow-y-auto scrollbar-hide max-sm:justify-center sm:min-h-[42svh]">
+              <ScriptFlow onComplete={() => {}} />
+
+              {/* <ScriptEditorContent editor={editor} /> */}
+            </div>
+          </div>
+        </SidebarInset>
+      </SidebarProvider>
     </ScriptEditorProvider>
   )
 }

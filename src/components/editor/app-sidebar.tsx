@@ -174,7 +174,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarHeader className="flex flex-row items-center justify-between group-data-[collapsible=icon]:justify-center">
         <Link
           href="/"
-          className="text-xl font-bold group-data-[collapsible=icon]:hidden"
+          className="ml-2 text-xl font-bold group-data-[collapsible=icon]:hidden"
         >
           epicscript
         </Link>

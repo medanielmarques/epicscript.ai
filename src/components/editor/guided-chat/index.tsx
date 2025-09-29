@@ -1,10 +1,8 @@
 import { DurationGrid } from "@/components/editor/guided-chat/duration-grid"
 import { QuickPicks } from "@/components/editor/guided-chat/quick-picks"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
+import { PromptInput } from "@/components/editor/prompt-input"
 import { useUser } from "@clerk/nextjs"
-import { ArrowUp, Bot, ChevronLeft, Mic, User } from "lucide-react"
+import { Bot, User } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
 
@@ -221,7 +219,7 @@ Ready to take action? Start implementing these insights today!
             Let's build your script together
           </h2>
         </div>
-        <div className="flex flex-1 flex-col space-y-6 px-4">
+        <div className="flex flex-1 flex-col space-y-6 p-4">
           {/* Chat Messages */}
           <div className="flex-1 space-y-4 overflow-y-auto">
             {chatMessages.map((message) => (
@@ -273,23 +271,12 @@ Ready to take action? Start implementing these insights today!
 
           {/* Current Step Input */}
           {currentStepData?.id === "topic" && (
-            <div className="space-y-4">
-              <Textarea
-                placeholder="Describe your video topic..."
-                className="min-h-[100px]"
-                onKeyDown={(e) => {
-                  if (
-                    e.key === "Enter" &&
-                    !e.shiftKey &&
-                    e.currentTarget.value.trim()
-                  ) {
-                    e.preventDefault()
-                    handleChatResponse(e.currentTarget.value.trim())
-                    e.currentTarget.value = ""
-                  }
-                }}
-              />
-            </div>
+            <PromptInput
+              placeholder="Describe your video topic..."
+              chatInput={chatInput}
+              setChatInput={setChatInput}
+              handleChatSubmit={handleChatSubmit}
+            />
           )}
 
           {currentStepData?.id === "tone" && (
@@ -316,18 +303,6 @@ Ready to take action? Start implementing these insights today!
               onSelect={handleDurationSelect}
             />
           )}
-
-          {/* Navigation */}
-          <div className="flex flex-shrink-0 justify-between pt-6">
-            <Button
-              variant="outline"
-              onClick={handleBack}
-              disabled={currentStep === 0}
-            >
-              <ChevronLeft className="mr-2 h-4 w-4" />
-              Back
-            </Button>
-          </div>
         </div>
       </div>
     )
@@ -340,43 +315,12 @@ Ready to take action? Start implementing these insights today!
         <div className="space-y-4 text-center">
           <h1 className="text-2xl">{currentStepData?.title}</h1>
 
-          <div className="flex w-full flex-col space-y-6">
-            {/* Chat Input */}
-            <div className="w-full p-4">
-              <div className="relative w-full">
-                <Input
-                  placeholder="Ask about the outline, request changes, or get suggestions..."
-                  value={chatInput}
-                  onChange={(e) => setChatInput(e.target.value)}
-                  className="h-14 rounded-full border-input px-6 pr-20 shadow-md"
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && chatInput.trim()) {
-                      e.preventDefault()
-                      handleChatSubmit()
-                    }
-                  }}
-                />
-
-                <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-2">
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-8 w-8 rounded-full p-0 hover:bg-muted"
-                  >
-                    <Mic className="h-4 w-4 text-muted-foreground" />
-                  </Button>
-                  <Button
-                    onClick={handleChatSubmit}
-                    disabled={!chatInput.trim()}
-                    size="sm"
-                    className="h-8 w-8 rounded-full p-0"
-                  >
-                    <ArrowUp className="h-4 w-4" />
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <PromptInput
+            placeholder="Ask about the outline, request changes, or get suggestions..."
+            chatInput={chatInput}
+            setChatInput={setChatInput}
+            handleChatSubmit={handleChatSubmit}
+          />
         </div>
       )}
     </div>

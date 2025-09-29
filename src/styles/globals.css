@@ -34,7 +34,7 @@
     --chart-3: 0 0% 91%;
     --chart-4: 34 100% 89%;
     --chart-5: 17 22% 32%;
-    --sidebar: 0 0% 99%;
+    --sidebar-background: 0 0% 99%;
     --sidebar-foreground: 0 0% 14%;
     --sidebar-primary: 0 0% 21%;
     --sidebar-primary-foreground: 0 0% 99%;
@@ -89,7 +89,7 @@
     --chart-3: 0 0% 17%;
     --chart-4: 30 16% 22%;
     --chart-5: 30 91% 87%;
-    --sidebar: 240 9% 10%;
+    --sidebar-background: 240 9% 10%;
     --sidebar-foreground: 0 0% 96%;
     --sidebar-primary: 224 77% 48%;
     --sidebar-primary-foreground: 0 0% 100%;
@@ -132,7 +132,7 @@
     --chart-3: 188 79% 26%;
     --chart-4: 45 98% 53%;
     --chart-5: 32 93% 51%;
-    --sidebar: 40 57% 78%;
+    --sidebar-background: 40 57% 78%;
     --sidebar-foreground: 40 81% 21%;
     --sidebar-primary: 340 16% 15%;
     --sidebar-primary-foreground: 347 100% 98%;
@@ -181,7 +181,7 @@
     --chart-3: 188 79% 26%;
     --chart-4: 45 98% 53%;
     --chart-5: 32 93% 51%;
-    --sidebar: 27 16% 11%;
+    --sidebar-background: 27 16% 11%;
     --sidebar-foreground: 37 55% 81%;
     --sidebar-primary: 69 13% 50%;
     --sidebar-primary-foreground: 347 100% 98%;

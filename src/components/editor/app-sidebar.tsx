@@ -246,7 +246,7 @@ export function NavMain({
           <DropdownMenu key={item.title}>
             <SidebarMenuItem className="group/item">
               <DropdownMenuTrigger asChild>
-                <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
+                <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden">
                   {item.title}{" "}
                   <MoreHorizontal className="ml-auto opacity-0 transition-opacity group-hover/item:opacity-100" />
                 </SidebarMenuButton>

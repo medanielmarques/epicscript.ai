@@ -1,30 +1,14 @@
-import { Badge } from "@/components/ui/badge"
+import { PromptInput } from "@/components/editor/prompt-input"
+import { ScriptData } from "@/components/editor/script-flow"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Separator } from "@/components/ui/separator"
-import {
-  convertHeadingsToTags,
-  convertTagsToHeadings,
-  useOutlineEditor,
-} from "@/hooks/use-outline-editor"
+import { useScriptEditor } from "@/hooks/use-script-editor"
 import { useUser } from "@clerk/nextjs"
 import { EditorContent } from "@tiptap/react"
-import {
-  ArrowUp,
-  Bot,
-  ChevronLeft,
-  Clock,
-  FileText,
-  Mic,
-  User,
-  Users,
-  Zap,
-} from "lucide-react"
+import { Bot, User, Zap } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
 
-import { ScriptData } from "./script-flow"
+import { FloatingEditorMenu } from "./floating-editor-menu"
 
 interface OutlineModeProps {
   data: ScriptData
@@ -50,12 +34,7 @@ export function OutlineMode({ data, onComplete, onBack }: OutlineModeProps) {
   const [chatInput, setChatInput] = useState("")
   const [isGenerating, setIsGenerating] = useState(false)
 
-  const editor = useOutlineEditor({
-    initialContent: convertTagsToHeadings(data.outline || ""),
-    onUpdate: (content) => {
-      setOutline(convertHeadingsToTags(content))
-    },
-  })
+  const editor = useScriptEditor({})
 
   const handleChatSubmit = () => {
     if (!chatInput.trim()) return
@@ -181,40 +160,12 @@ Target words: ${scriptData.targetWords}`
             ))}
           </div>
 
-          {/* Chat Input */}
-          <div className="p-4">
-            <div className="relative">
-              <Input
-                placeholder="Ask about the outline, request changes, or get suggestions..."
-                value={chatInput}
-                onChange={(e) => setChatInput(e.target.value)}
-                className="h-12 rounded-full border-input/40 bg-secondary px-6 pr-20"
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && chatInput.trim()) {
-                    e.preventDefault()
-                    handleChatSubmit()
-                  }
-                }}
-              />
-              <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-8 w-8 rounded-full p-0 hover:bg-muted"
-                >
-                  <Mic className="h-4 w-4 text-muted-foreground" />
-                </Button>
-                <Button
-                  onClick={handleChatSubmit}
-                  disabled={!chatInput.trim()}
-                  size="sm"
-                  className="h-8 w-8 rounded-full p-0"
-                >
-                  <ArrowUp className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          </div>
+          <PromptInput
+            placeholder="Ask about the outline, request changes, or get suggestions..."
+            chatInput={chatInput}
+            setChatInput={setChatInput}
+            handleChatSubmit={handleChatSubmit}
+          />
         </div>
 
         {/* Right Column - Outline Editor */}
@@ -237,9 +188,14 @@ Target words: ${scriptData.targetWords}`
             )}
           </Button>
 
+          <FloatingEditorMenu />
+
           {/* TipTap Editor */}
           <div className="flex-1 overflow-y-auto">
-            <EditorContent editor={editor} className="h-full" />
+            <EditorContent
+              editor={editor}
+              className="prose max-w-[800px] px-8 pb-32 dark:prose-invert focus:outline-none prose-headings:text-foreground prose-p:text-foreground prose-pre:whitespace-pre-wrap sm:px-0"
+            />
           </div>
         </div>
       </div>

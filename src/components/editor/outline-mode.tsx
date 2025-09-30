@@ -1,3 +1,4 @@
+import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { PromptInput } from "@/components/editor/prompt-input"
 import { ScriptData } from "@/components/editor/script-flow"
 import { Button } from "@/components/ui/button"
@@ -7,8 +8,6 @@ import { EditorContent } from "@tiptap/react"
 import { Bot, User, Zap } from "lucide-react"
 import Image from "next/image"
 import { useState } from "react"
-
-import { FloatingEditorMenu } from "./floating-editor-menu"
 
 interface OutlineModeProps {
   data: ScriptData
@@ -106,7 +105,7 @@ Target words: ${scriptData.targetWords}`
   }
 
   return (
-    <div className="mx-auto flex h-screen flex-col">
+    <div className="mx-auto flex h-[calc(100vh-56px)] flex-col">
       {/* Main Content */}
       <div className="flex flex-1 overflow-hidden">
         {/* Left Column - Chat Assistant */}

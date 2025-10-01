@@ -27,7 +27,7 @@ export function PromptInput({
           placeholder={placeholder}
           value={chatInput}
           onChange={(e) => setChatInput(e.target.value)}
-          className="h-14 rounded-full border-input px-6 pr-20 shadow-md"
+          className="h-14 rounded-full border-input px-6 pr-20 shadow-md focus-visible:ring-0 focus-visible:ring-offset-0"
           onKeyDown={handleKeyDown}
         />
 

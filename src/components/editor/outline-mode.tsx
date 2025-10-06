@@ -1,6 +1,6 @@
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { PromptInput } from "@/components/editor/prompt-input"
-import { ScriptData } from "@/components/editor/script-flow"
+import { ScriptData } from "@/components/editor/types"
 import { Button } from "@/components/ui/button"
 import { useScriptEditor } from "@/hooks/use-script-editor"
 import { useUser } from "@clerk/nextjs"

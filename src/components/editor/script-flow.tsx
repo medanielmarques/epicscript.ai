@@ -2,6 +2,7 @@ import { GeneratingScreen } from "@/components/editor/generating-screen"
 import { GuidedChat } from "@/components/editor/guided-chat"
 import { OutlineMode } from "@/components/editor/outline-mode"
 import { ScriptSummary } from "@/components/editor/script-summary"
+import { ScriptData } from "@/components/editor/types"
 import { WritingMode } from "@/components/editor/writing-mode"
 import { useState } from "react"
 
@@ -12,25 +13,6 @@ export type AppMode =
   | "outline"
   | "writing"
 
-export interface ScriptData {
-  topic: string
-  tone: string
-  audience: string
-  duration: number
-  targetWords: number
-  creditsUsed: number
-  objective?: string
-  customQuestions?: { question: string; answer: string }[]
-  outline?: string
-  generatedScript?: string
-  structure?: {
-    hook: string
-    outline: string[]
-    payoff: string
-    conclusion: string
-  }
-}
-
 interface ScriptFlowProps {
   onComplete?: (data: ScriptData) => void
 }
@@ -40,8 +22,9 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
   const [progress, setProgress] = useState(20)
   const [scriptData, setScriptData] = useState<ScriptData>({
     topic: "",
-    tone: "",
-    audience: "",
+    angle: null,
+    followUpAnswers: [],
+    directionAnswers: [],
     duration: 0,
     targetWords: 0,
     creditsUsed: 0,

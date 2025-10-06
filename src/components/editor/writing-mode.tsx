@@ -1,3 +1,4 @@
+import { ScriptData } from "@/components/editor/types"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -14,8 +15,6 @@ import {
   RotateCcw,
 } from "lucide-react"
 import { useEffect, useState } from "react"
-
-import { ScriptData } from "./script-flow"
 
 interface WritingModeProps {
   data: ScriptData
@@ -103,15 +102,13 @@ export function WritingMode({ data, onComplete, onBack }: WritingModeProps) {
 
 ${scriptData.outline}
 
-[This is an alternative ${scriptData.duration}-minute script with a different approach, new examples, and varied structure while maintaining the same core message and targeting ${scriptData.audience}.]
+[This is an alternative ${scriptData.duration}-minute script exploring another perspective for the angle "${scriptData.angle?.title ?? "Chosen angle"}".]
 
 Alternative script generated with:
-- Different opening hook
-- Varied examples and case studies  
-- Alternative call-to-action
-- Same core message with fresh perspective
+- New hook focusing on a different gancho emocional
+- Exemplos complementares reforçando a direção escolhida  
+- Variedade na estrutura mantendo o mesmo objetivo
 
-Tone: ${scriptData.tone}
 Duration: ${scriptData.duration} minutes
 Target words: ${scriptData.targetWords}`
   }
@@ -157,12 +154,10 @@ Target words: ${scriptData.targetWords}`
                 <p className="text-muted-foreground">Topic</p>
               </div>
               <div>
-                <p className="font-medium">{data.audience}</p>
-                <p className="text-muted-foreground">Audience</p>
-              </div>
-              <div>
-                <p className="font-medium">{data.tone}</p>
-                <p className="text-muted-foreground">Tone</p>
+                <p className="font-medium">
+                  {data.angle?.title ?? "Chosen angle"}
+                </p>
+                <p className="text-muted-foreground">Angle</p>
               </div>
               <div>
                 <p className="font-medium">{data.duration} min</p>

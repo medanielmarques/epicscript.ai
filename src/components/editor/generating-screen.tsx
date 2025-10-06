@@ -1,9 +1,8 @@
+import { ScriptData } from "@/components/editor/types"
 import { Card, CardContent } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { CheckCircle, FileText, Lightbulb, Target, Zap } from "lucide-react"
 import { useEffect, useState } from "react"
-
-import { ScriptData } from "./script-flow"
 
 interface GeneratingScreenProps {
   data: ScriptData
@@ -99,31 +98,20 @@ export function GeneratingScreen({ data, onComplete }: GeneratingScreenProps) {
   }, [data, onComplete])
 
   const generateOutline = (scriptData: ScriptData): string => {
-    const hookContent =
-      scriptData.tone === "storytelling"
-        ? `Once upon a time, ${scriptData.topic.toLowerCase()}...`
-        : `Did you know that ${scriptData.topic.toLowerCase()}?`
+    const angleTitle = scriptData.angle?.title ?? "Chosen direction"
 
     return `<hook>
-${hookContent}
-
-This opening will immediately grab your ${scriptData.audience}'s attention and make them want to keep watching.
+Establish the angle: ${angleTitle}.
+Use the intro to conectar os pontos mais fortes que surgiram nas respostas do usuário.
 </hook>
 
-<intro>
-In this ${scriptData.duration}-minute video, we'll explore ${scriptData.topic}. 
-
-Whether you're ${scriptData.audience.toLowerCase()}, this content will provide actionable insights you can implement right away.
-</intro>
+<outline>
+Conecte a narrativa usando os detalhes respondidos nas perguntas de descoberta e direção.
+Reforce o objetivo principal do vídeo e como isso gera valor.
+</outline>
 
 <conclusion>
-To wrap up, ${scriptData.topic.toLowerCase()} is crucial for ${scriptData.audience.toLowerCase()}.
-
-
-
-Ready to take action? Start implementing these insights today and see the difference they make in your journey.
-
-Don't forget to like this video if it helped you, and subscribe for more content like this!
+Deixe claro qual é o próximo passo e amarre com a chamada para ação definida.
 </conclusion>`
   }
 
@@ -231,8 +219,10 @@ Don't forget to like this video if it helped you, and subscribe for more content
                 <p className="text-muted-foreground">Target Words</p>
               </div>
               <div>
-                <p className="font-medium">{data.tone}</p>
-                <p className="text-muted-foreground">Tone</p>
+                <p className="font-medium">
+                  {data.angle?.title ?? "Chosen angle"}
+                </p>
+                <p className="text-muted-foreground">Angle</p>
               </div>
             </div>
           </CardContent>

@@ -376,29 +376,6 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
                 }`}
               >
                 <div
-                  className={`flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full ${
-                    message.type === "user"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-secondary-foreground"
-                  }`}
-                >
-                  {message.type === "user" ? (
-                    user?.imageUrl ? (
-                      <Image
-                        src={user.imageUrl}
-                        alt={user.firstName || "User"}
-                        width={32}
-                        height={32}
-                        className="h-8 w-8 rounded-full object-cover"
-                      />
-                    ) : (
-                      <User className="h-4 w-4" />
-                    )
-                  ) : (
-                    <Bot className="h-4 w-4" />
-                  )}
-                </div>
-                <div
                   className={`rounded-lg px-4 py-3 text-sm leading-relaxed ${
                     message.type === "user"
                       ? "bg-primary text-primary-foreground"

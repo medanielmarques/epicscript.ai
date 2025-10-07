@@ -2,7 +2,7 @@ import { GeneratingScreen } from "@/components/editor/generating-screen"
 import { GuidedChat } from "@/components/editor/guided-chat"
 import { OutlineMode } from "@/components/editor/outline-mode"
 import { ScriptSummary } from "@/components/editor/script-summary"
-import { ScriptData } from "@/components/editor/types"
+import { ScriptData, ScriptMessage } from "@/components/editor/types"
 import { WritingMode } from "@/components/editor/writing-mode"
 import { useState } from "react"
 
@@ -19,7 +19,6 @@ interface ScriptFlowProps {
 
 export function ScriptFlow({ onComplete }: ScriptFlowProps) {
   const [mode, setMode] = useState<AppMode>("guided")
-  const [progress, setProgress] = useState(20)
   const [scriptData, setScriptData] = useState<ScriptData>({
     topic: "",
     angle: null,
@@ -41,11 +40,6 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
   const handleGeneratingComplete = (outline: string) => {
     setScriptData((prev) => ({ ...prev, outline }))
     setMode("outline")
-  }
-
-  const handleOutlineComplete = (script: string) => {
-    setScriptData((prev) => ({ ...prev, generatedScript: script }))
-    setMode("writing")
   }
 
   const handleWritingComplete = (finalScript: string) => {
@@ -76,7 +70,7 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
       {mode === "guided" && (
         <GuidedChat
           onComplete={handleGuidedComplete}
-          onProgressUpdate={setProgress}
+          onProgressUpdate={() => {}}
         />
       )}
 
@@ -98,8 +92,9 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
       {mode === "outline" && (
         <OutlineMode
           data={scriptData}
-          onComplete={handleOutlineComplete}
-          onBack={handleBack}
+          onMessagesUpdate={(messages) =>
+            setScriptData((prev) => ({ ...prev, messages }))
+          }
         />
       )}
 

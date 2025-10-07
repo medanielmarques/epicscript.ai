@@ -356,7 +356,7 @@ export const subscriptionHistoryRelations = relations(
 export const scriptPhaseOutputs = pgTable("script_phase_outputs", {
   id: uuid("id").primaryKey().defaultRandom(),
   scriptId: text("script_id")
-    .references(() => scripts.id)
+    .references(() => scripts.id, { onDelete: "cascade" })
     .notNull(),
   phase: text("script_phase", {
     enum: [

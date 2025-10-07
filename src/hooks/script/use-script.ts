@@ -3,6 +3,7 @@ import { type NextRouter } from "next/router"
 
 export function useScript(router: NextRouter) {
   const { scriptId } = router.query as { scriptId: string }
+  const isEnabled = !!scriptId && scriptId !== "chat"
 
   const {
     data: script,
@@ -13,7 +14,7 @@ export function useScript(router: NextRouter) {
       id: scriptId,
     },
     {
-      enabled: !!scriptId,
+      enabled: isEnabled,
       refetchOnWindowFocus: false,
       retry: false,
     },

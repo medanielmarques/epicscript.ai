@@ -7,8 +7,8 @@ import {
 } from "@/components/editor/types"
 import { Card, CardContent } from "@/components/ui/card"
 import { useUser } from "@clerk/nextjs"
-import { Bot, Lightbulb, User } from "lucide-react"
-import Image from "next/image"
+import { Lightbulb } from "lucide-react"
+import { nanoid } from "nanoid"
 import { useEffect, useRef, useState } from "react"
 
 interface GuidedModeProps {
@@ -167,7 +167,7 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
 
   const appendUserMessage = (content: string, currentStep: StepId) => {
     appendMessage({
-      id: `user-${Date.now()}`,
+      id: nanoid(),
       type: "user",
       content,
       stepId: currentStep,
@@ -176,7 +176,7 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
 
   const appendBotMessage = (content: string, nextStep: StepId) => {
     appendMessage({
-      id: `bot-${Date.now()}`,
+      id: nanoid(),
       type: "bot",
       content,
       stepId: nextStep,
@@ -196,7 +196,7 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
       return [
         ...updated,
         {
-          id: `bot-${Date.now()}`,
+          id: nanoid(),
           type: "bot",
           content,
           stepId,

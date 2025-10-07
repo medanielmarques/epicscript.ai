@@ -29,7 +29,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
       isSignedIn &&
       router.pathname === "/"
     ) {
-      void router.push("/scripts/folder/home")
+      void router.push("/flow/chat")
     }
 
     // Set Sentry user info when user is available

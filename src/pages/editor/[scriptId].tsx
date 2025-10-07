@@ -31,7 +31,7 @@ export default function EditorPage() {
 
   useEffect(() => {
     if (error) {
-      router.replace("/scripts/folder/home")
+      router.replace("/flow/chat")
     }
   }, [script, isScriptLoading, router, scriptId, error])
 

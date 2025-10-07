@@ -52,7 +52,7 @@ export default function FlowPage() {
 
   useEffect(() => {
     if (scriptError) {
-      router.replace("/scripts/folder/home")
+      router.replace("/flow/chat")
     }
   }, [isScriptLoading, router, scriptError])
 

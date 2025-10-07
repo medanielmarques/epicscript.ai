@@ -20,7 +20,7 @@ export default function CheckoutSuccess() {
 
           <div className="space-y-4">
             <Button size="lg" asChild>
-              <Link href="/scripts/folder/home">Go to Scripts</Link>
+              <Link href="/flow/chat">Go to Scripts</Link>
             </Button>
 
             <div>

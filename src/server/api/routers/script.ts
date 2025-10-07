@@ -4,7 +4,6 @@ import {
   protectedProcedure,
   publicProcedure,
 } from "@/server/api/trpc"
-import { changeScriptParentFolder } from "@/server/api/use-cases/script/change-script-parent-folder"
 import { createScript } from "@/server/api/use-cases/script/create-script"
 import { deleteScript } from "@/server/api/use-cases/script/delete-script"
 import { generateScript } from "@/server/api/use-cases/script/generate-script"
@@ -15,7 +14,7 @@ import { z } from "zod"
 export const scriptRouter = createTRPCRouter({
   // Create a script line in the DB
   create: protectedProcedure
-    .input(z.object({ title: z.string().optional(), folderId: z.string() }))
+    .input(z.object({ title: z.string().optional() }))
     .mutation(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "script.create")
       return createScript({
@@ -37,7 +36,7 @@ export const scriptRouter = createTRPCRouter({
       z.object({
         id: z.string(),
         title: z.string().optional(),
-        content: z.record(z.any()).optional(),
+        content: z.record(z.any(), z.any()).optional(),
         isSidebarCollapsed: z.boolean().optional(),
         status: z.string().optional(),
         isPublic: z.boolean().optional(),
@@ -62,12 +61,5 @@ export const scriptRouter = createTRPCRouter({
     .mutation(async ({ input, ctx }) => {
       await checkRateLimit(ctx.user.id, "script.delete")
       return deleteScript({ userId: ctx.user.id, ...input })
-    }),
-
-  changeParentFolder: protectedProcedure
-    .input(z.object({ scriptId: z.string(), folderId: z.string().nullable() }))
-    .mutation(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.user.id, "script.changeParentFolder")
-      return changeScriptParentFolder(input)
     }),
 })

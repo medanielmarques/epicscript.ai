@@ -16,12 +16,8 @@ function getTitle(pathname: string) {
     baseTitle = `${baseTitle} | Research, Write and Record. All in One Place.`
   }
 
-  if (pathname.startsWith("/scripts/folder/")) {
-    baseTitle = `${baseTitle} | Folders`
-  }
-
-  if (pathname.startsWith("/editor/")) {
-    baseTitle = `${baseTitle} | Editor`
+  if (pathname.startsWith("/flow/")) {
+    baseTitle = `${baseTitle} | Flow`
   }
 
   if (process.env.NODE_ENV === "development") {

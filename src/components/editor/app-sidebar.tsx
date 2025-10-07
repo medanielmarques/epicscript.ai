@@ -21,7 +21,13 @@ import {
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { api } from "@/utils/api"
 import { UserButton } from "@clerk/nextjs"
-import { LayoutDashboard, MoreHorizontal, SquarePen } from "lucide-react"
+import {
+  LayoutDashboard,
+  MoreHorizontal,
+  Pencil,
+  SquarePen,
+  Trash,
+} from "lucide-react"
 import Link from "next/link"
 import * as React from "react"
 
@@ -109,10 +115,16 @@ export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
               <DropdownMenuContent
                 side={isMobile ? "bottom" : "right"}
                 align={isMobile ? "end" : "start"}
-                className="min-w-56 rounded-lg"
+                className="rounded-lg"
               >
-                <DropdownMenuItem asChild key={script.title}>
-                  {/* <a href={script.url}>{item.title}</a> */}
+                <DropdownMenuItem>
+                  <Pencil className="h-4 w-4" />
+                  Rename
+                </DropdownMenuItem>
+
+                <DropdownMenuItem className="text-destructive focus:bg-destructive/10 focus:text-destructive">
+                  <Trash className="h-4 w-4" />
+                  Delete
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </SidebarMenuItem>

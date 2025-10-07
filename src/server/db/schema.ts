@@ -28,62 +28,6 @@ export const users = pgTable("users", {
     .$onUpdate(() => new Date()),
 })
 
-export const folders = pgTable(
-  "folders",
-  {
-    id: text("id").primaryKey().$default(nanoid(12)),
-    userId: text("user_id").notNull(),
-    name: text("name").notNull(),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at")
-      .defaultNow()
-      .$onUpdate(() => new Date()),
-    deletedAt: timestamp("deleted_at"),
-  },
-  (table) => {
-    return {
-      idxFolderUserId: index("idx_folder_user_id").on(table.userId),
-    }
-  },
-)
-
-export const scriptFolders = pgTable(
-  "script_folders",
-  {
-    scriptId: text("script_id").references(() => scripts.id, {
-      onDelete: "cascade",
-    }),
-    folderId: text("folder_id").references(() => folders.id),
-    userId: text("user_id").notNull(),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at")
-      .defaultNow()
-      .$onUpdate(() => new Date()),
-    deletedAt: timestamp("deleted_at"),
-  },
-  (table) => {
-    return {
-      pk: unique().on(table.scriptId, table.folderId),
-      idxScriptFolderUserId: index("idx_script_folder_user_id").on(
-        table.scriptId,
-        table.folderId,
-        table.userId,
-      ),
-    }
-  },
-)
-
-export const scriptFoldersRelations = relations(scriptFolders, ({ one }) => ({
-  script: one(scripts, {
-    fields: [scriptFolders.scriptId],
-    references: [scripts.id],
-  }),
-  folder: one(folders, {
-    fields: [scriptFolders.folderId],
-    references: [folders.id],
-  }),
-}))
-
 export const scripts = pgTable(
   "scripts",
   {

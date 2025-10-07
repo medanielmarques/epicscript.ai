@@ -1,9 +1,7 @@
 import { checkRateLimit } from "@/server/api/middleware/rate-limit"
 import { createTRPCRouter, protectedProcedure } from "@/server/api/trpc"
 import { generateScriptFromAnswers } from "@/server/api/use-cases/script-context/generate-script-from-answers"
-import { getAnswers } from "@/server/api/use-cases/script-context/get-answers"
 import { getScriptContext } from "@/server/api/use-cases/script-context/get-script-context"
-import { updateQuestionAnswer } from "@/server/api/use-cases/script-context/update-question-answer"
 import { updateScriptContext } from "@/server/api/use-cases/script-context/update-script-context"
 import { z } from "zod"
 
@@ -56,26 +54,6 @@ export const scriptContextRouter = createTRPCRouter({
       return updateScriptContext({ ...input, userId: ctx.user.id })
     }),
 
-  getAnswers: protectedProcedure
-    .input(z.object({ scriptId: z.string() }))
-    .query(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.user.id, "scriptContext.getAnswers")
-      return getAnswers(input)
-    }),
-
-  updateQuestionAnswer: protectedProcedure
-    .input(
-      z.object({
-        scriptId: z.string(),
-        questionNumber: z.number(),
-        answer: z.string(),
-      }),
-    )
-    .mutation(async ({ input, ctx }) => {
-      await checkRateLimit(ctx.user.id, "scriptContext.updateQuestionAnswer")
-      return updateQuestionAnswer({ ...input, userId: ctx.user.id })
-    }),
-
   generateScriptFromAnswers: protectedProcedure
     .input(
       z.object({
@@ -101,11 +79,6 @@ export const scriptContextRouter = createTRPCRouter({
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      await checkRateLimit(
-        ctx.user.id,
-        "scriptContext.generateScriptFromAnswers",
-      )
-
       return generateScriptFromAnswers(input)
     }),
 })

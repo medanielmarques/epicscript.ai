@@ -281,9 +281,10 @@ export const jobs = pgTable(
   "jobs",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: text("user_id")
-      .references(() => users.id)
-      .notNull(),
+    userId: text("user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    formerUserId: text("former_user_id"),
     promptTokens: integer("prompt_tokens"), // Tokens sent to the model
     completionTokens: integer("completion_tokens"), // Tokens received from the model
     creditsCharged: integer("credits_charged"), // filled after generation

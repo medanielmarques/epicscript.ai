@@ -19,156 +19,17 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
+import { api } from "@/utils/api"
 import { UserButton } from "@clerk/nextjs"
-import {
-  AudioWaveform,
-  BookOpen,
-  Bot,
-  Command,
-  Frame,
-  GalleryVerticalEnd,
-  LayoutDashboard,
-  LucideIcon,
-  Map,
-  MoreHorizontal,
-  PieChart,
-  Settings2,
-  SquarePen,
-  SquareTerminal,
-} from "lucide-react"
+import { LayoutDashboard, MoreHorizontal, SquarePen } from "lucide-react"
 import Link from "next/link"
 import * as React from "react"
 
-const data = {
-  user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
-  teams: [
-    {
-      name: "Acme Inc",
-      logo: GalleryVerticalEnd,
-      plan: "Enterprise",
-    },
-    {
-      name: "Acme Corp.",
-      logo: AudioWaveform,
-      plan: "Startup",
-    },
-    {
-      name: "Evil Corp.",
-      logo: Command,
-      plan: "Free",
-    },
-  ],
-  navMain: [
-    {
-      title: "Playground",
-      url: "#",
-      icon: SquareTerminal,
-      isActive: true,
-      items: [
-        {
-          title: "History",
-          url: "#",
-        },
-        {
-          title: "Starred",
-          url: "#",
-        },
-        {
-          title: "Settings",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Models",
-      url: "#",
-      icon: Bot,
-      items: [
-        {
-          title: "Genesis",
-          url: "#",
-        },
-        {
-          title: "Explorer",
-          url: "#",
-        },
-        {
-          title: "Quantum",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Documentation",
-      url: "#",
-      icon: BookOpen,
-      items: [
-        {
-          title: "Introduction",
-          url: "#",
-        },
-        {
-          title: "Get Started",
-          url: "#",
-        },
-        {
-          title: "Tutorials",
-          url: "#",
-        },
-        {
-          title: "Changelog",
-          url: "#",
-        },
-      ],
-    },
-    {
-      title: "Settings",
-      url: "#",
-      icon: Settings2,
-      items: [
-        {
-          title: "General",
-          url: "#",
-        },
-        {
-          title: "Team",
-          url: "#",
-        },
-        {
-          title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
-          url: "#",
-        },
-      ],
-    },
-  ],
-  projects: [
-    {
-      name: "Design Engineering",
-      url: "#",
-      icon: Frame,
-    },
-    {
-      name: "Sales & Marketing",
-      url: "#",
-      icon: PieChart,
-    },
-    {
-      name: "Travel",
-      url: "#",
-      icon: Map,
-    },
-  ],
-}
-
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { data: scripts } = api.script.getAll.useQuery(undefined, {
+    refetchOnWindowFocus: false,
+  })
+
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader className="flex flex-row items-center justify-between group-data-[collapsible=icon]:justify-center">
@@ -186,7 +47,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
 
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <NavMain scripts={scripts} />
       </SidebarContent>
 
       <SidebarFooter className="p-2">
@@ -204,20 +65,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     </Sidebar>
   )
 }
-export function NavMain({
-  items,
-}: {
-  items: {
-    title: string
-    url: string
-    icon?: LucideIcon
-    isActive?: boolean
-    items?: {
-      title: string
-      url: string
-    }[]
-  }[]
-}) {
+
+type Script = {
+  title: string | null
+  id: string
+  updatedAt: Date | null
+}
+
+export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
   const { isMobile } = useSidebar()
 
   return (
@@ -242,28 +97,24 @@ export function NavMain({
 
       <SidebarMenu>
         <SidebarGroupLabel>Scripts</SidebarGroupLabel>
-        {items.map((item) => (
-          <DropdownMenu key={item.title}>
+        {scripts?.map((script) => (
+          <DropdownMenu key={script.id}>
             <SidebarMenuItem className="group/item">
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden">
-                  {item.title}{" "}
+                  {script.title}{" "}
                   <MoreHorizontal className="ml-auto opacity-0 transition-opacity group-hover/item:opacity-100" />
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
-              {item.items?.length ? (
-                <DropdownMenuContent
-                  side={isMobile ? "bottom" : "right"}
-                  align={isMobile ? "end" : "start"}
-                  className="min-w-56 rounded-lg"
-                >
-                  {item.items.map((item) => (
-                    <DropdownMenuItem asChild key={item.title}>
-                      <a href={item.url}>{item.title}</a>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              ) : null}
+              <DropdownMenuContent
+                side={isMobile ? "bottom" : "right"}
+                align={isMobile ? "end" : "start"}
+                className="min-w-56 rounded-lg"
+              >
+                <DropdownMenuItem asChild key={script.title}>
+                  {/* <a href={script.url}>{item.title}</a> */}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
             </SidebarMenuItem>
           </DropdownMenu>
         ))}

@@ -8,6 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
 import { api } from "@/utils/api"
 import { Trash2 } from "lucide-react"
 import * as React from "react"
@@ -22,7 +23,10 @@ export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
   }
 
   const deleteScriptMutation = api.script.delete.useMutation({
-    onSuccess: () => invalidateScriptContent(),
+    onSuccess: () => {
+      invalidateScriptContent()
+      setIsDeleteDialogOpen(false)
+    },
   })
 
   function handleDelete() {
@@ -32,12 +36,14 @@ export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
   return (
     <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
       <DialogTrigger asChild>
-        <Button
-          variant="ghost"
-          className="hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive/20"
+        <DropdownMenuItem
+          onSelect={(event) => {
+            event.preventDefault()
+          }}
+          className="text-destructive focus:bg-destructive/10 focus:text-destructive"
         >
           <Trash2 className="h-4 w-4" /> Delete
-        </Button>
+        </DropdownMenuItem>
       </DialogTrigger>
 
       <DialogContent>
@@ -55,10 +61,9 @@ export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
           </Button>
 
           <Button
-            variant="destructive"
+            variant="outline"
             onClick={handleDelete}
-            className="w-20"
-            data-testid="confirm-delete-button"
+            className="w-20 border border-destructive text-destructive hover:bg-destructive/10 hover:text-destructive"
             disabled={deleteScriptMutation.isPending}
           >
             {deleteScriptMutation.isPending ? (

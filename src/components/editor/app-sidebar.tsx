@@ -81,6 +81,10 @@ type Script = {
 export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
   const { isMobile } = useSidebar()
 
+  function formatScriptTitle(title: string) {
+    return title.length > 20 ? `${title.slice(0, 20)}...` : title
+  }
+
   return (
     <SidebarGroup className="gap-4">
       <div className="flex flex-col gap-1">
@@ -108,7 +112,7 @@ export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
             <SidebarMenuItem className="group/item">
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden">
-                  {script.title}{" "}
+                  {script.title && formatScriptTitle(script.title)}
                   <MoreHorizontal className="ml-auto opacity-0 transition-opacity group-hover/item:opacity-100" />
                 </SidebarMenuButton>
               </DropdownMenuTrigger>

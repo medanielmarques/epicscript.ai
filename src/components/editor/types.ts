@@ -1,8 +1,3 @@
-export interface DetailAnswer {
-  question: string
-  answer: string
-}
-
 export interface AngleDetails {
   id: string
   title: string
@@ -10,11 +5,16 @@ export interface AngleDetails {
   idea: string
 }
 
+export interface ScriptMessage {
+  id: string
+  role: "user" | "assistant"
+  content: string
+}
+
 export interface ScriptData {
   topic: string
   angle: AngleDetails | null
-  followUpAnswers: DetailAnswer[]
-  directionAnswers: DetailAnswer[]
+  messages: ScriptMessage[]
   duration: number
   targetWords: number
   creditsUsed: number

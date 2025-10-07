@@ -23,8 +23,7 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
   const [scriptData, setScriptData] = useState<ScriptData>({
     topic: "",
     angle: null,
-    followUpAnswers: [],
-    directionAnswers: [],
+    messages: [],
     duration: 0,
     targetWords: 0,
     creditsUsed: 0,

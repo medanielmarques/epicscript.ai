@@ -71,61 +71,32 @@ export function ScriptSummary({ data, onConfirm, onBack }: ScriptSummaryProps) {
             )}
           </div>
 
-          {/* Discovery Answers */}
-          {(data.followUpAnswers.length > 0 ||
-            data.directionAnswers.length > 0) && (
+          {/* Conversation Preview */}
+          {data.messages.length > 0 && (
             <div className="space-y-3 rounded-lg bg-muted/30 p-4">
               <div className="mb-2 flex items-center gap-2 text-sm font-medium text-muted-foreground">
                 <ListChecks className="h-4 w-4" />
-                Discovery Details
+                Conversation Highlights
               </div>
 
-              <div className="space-y-3">
-                {data.followUpAnswers.length > 0 && (
-                  <div className="space-y-2">
-                    <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                      Context
-                    </div>
-                    <div className="space-y-2">
-                      {data.followUpAnswers.map((detail) => (
-                        <div
-                          key={detail.question}
-                          className="rounded-md border border-border/40 bg-background p-3 text-xs"
-                        >
-                          <p className="font-medium text-foreground">
-                            {detail.question}
-                          </p>
-                          <p className="mt-1 text-muted-foreground">
-                            {detail.answer}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
+              <div className="max-h-48 space-y-2 overflow-y-auto rounded-md border border-border/40 bg-background p-3 text-xs">
+                {data.messages.map((message) => (
+                  <div
+                    key={message.id}
+                    className={`rounded-md px-3 py-2 ${
+                      message.role === "assistant"
+                        ? "bg-secondary text-secondary-foreground"
+                        : "bg-primary/10 text-foreground"
+                    }`}
+                  >
+                    <span className="mr-2 font-semibold capitalize">
+                      {message.role === "assistant" ? "Assistant" : "You"}:
+                    </span>
+                    <span className="whitespace-pre-line">
+                      {message.content}
+                    </span>
                   </div>
-                )}
-
-                {data.directionAnswers.length > 0 && (
-                  <div className="space-y-2">
-                    <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                      Direction
-                    </div>
-                    <div className="space-y-2">
-                      {data.directionAnswers.map((detail) => (
-                        <div
-                          key={detail.question}
-                          className="rounded-md border border-border/40 bg-background p-3 text-xs"
-                        >
-                          <p className="font-medium text-foreground">
-                            {detail.question}
-                          </p>
-                          <p className="mt-1 text-muted-foreground">
-                            {detail.answer}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                ))}
               </div>
             </div>
           )}

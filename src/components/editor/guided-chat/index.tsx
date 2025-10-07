@@ -2,14 +2,14 @@ import { DurationGrid } from "@/components/editor/guided-chat/duration-grid"
 import { PromptInput } from "@/components/editor/prompt-input"
 import {
   AngleDetails,
-  DetailAnswer,
   ScriptData,
+  ScriptMessage,
 } from "@/components/editor/types"
 import { Card, CardContent } from "@/components/ui/card"
 import { useUser } from "@clerk/nextjs"
 import { Bot, Lightbulb, User } from "lucide-react"
 import Image from "next/image"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 interface GuidedModeProps {
   onComplete: (data: ScriptData) => void
@@ -23,44 +23,11 @@ interface ChatMessage {
   stepId?: StepId
 }
 
-type StepId = "topic" | "followUp" | "angles" | "direction" | "duration"
-
-const FOLLOW_UP_QUESTIONS = [
-  {
-    id: "follow-1",
-    question:
-      "Qual é o objetivo principal desse vídeo? (ex: gerar leads, educar, entreter)",
-  },
-  {
-    id: "follow-2",
-    question: "Quem precisa assistir esse vídeo para que ele seja um sucesso?",
-  },
-]
-
-const DIRECTION_QUESTIONS = [
-  {
-    id: "direction-1",
-    question:
-      "Qual é a transformação ou insight mais importante que o público deve ter?",
-  },
-  {
-    id: "direction-2",
-    question:
-      "Existem histórias, dados ou exemplos obrigatórios que você quer incluir?",
-  },
-  {
-    id: "direction-3",
-    question: "Como você quer que o público se sinta ao final do vídeo?",
-  },
-  {
-    id: "direction-4",
-    question: "Qual chamada para ação você quer usar no final?",
-  },
-]
+type StepId = "topic" | "context" | "angles" | "direction" | "duration"
 
 const PROGRESS_BY_STEP: Record<StepId, number> = {
   topic: 20,
-  followUp: 35,
+  context: 35,
   angles: 55,
   direction: 75,
   duration: 90,
@@ -157,17 +124,19 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
       stepId: "topic",
     },
   ])
+  const [sessionMessages, setSessionMessages] = useState<ScriptMessage[]>([
+    {
+      id: "session-bot-topic",
+      role: "assistant",
+      content: "What's your video about?",
+    },
+  ])
   const [chatInput, setChatInput] = useState("")
   const [topic, setTopic] = useState("")
-  const [followUpQuestions, setFollowUpQuestions] = useState<DetailQuestion[]>(
-    [],
-  )
-  const [followUpIndex, setFollowUpIndex] = useState(0)
-  const [followUpAnswers, setFollowUpAnswers] = useState<DetailAnswer[]>([])
   const [angleOptions, setAngleOptions] = useState<AngleDetails[]>([])
   const [selectedAngle, setSelectedAngle] = useState<AngleDetails | null>(null)
-  const [directionIndex, setDirectionIndex] = useState(0)
-  const [directionAnswers, setDirectionAnswers] = useState<DetailAnswer[]>([])
+  const contextRequestedRef = useRef(false)
+  const directionPromptSentRef = useRef(false)
   const [duration, setDuration] = useState(0)
   const [targetWords, setTargetWords] = useState(0)
   const [creditsUsed, setCreditsUsed] = useState(0)
@@ -178,14 +147,22 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
 
   const placeholderByStep: Record<StepId, string> = {
     topic: "Conte rapidamente sobre o seu vídeo...",
-    followUp: "Escreva sua resposta...",
+    context: "Dá mais detalhes pra gente entender o contexto...",
     angles: "Quer um outro ângulo? Conta pra gente...",
-    direction: "Explique com o máximo de clareza...",
+    direction: "Responda as 4 perguntas em uma mensagem...",
     duration: "",
   }
 
   const appendMessage = (message: ChatMessage) => {
     setChatMessages((prev) => [...prev, message])
+    setSessionMessages((prev) => [
+      ...prev,
+      {
+        id: `session-${message.id}`,
+        role: message.type === "bot" ? "assistant" : "user",
+        content: message.content,
+      },
+    ])
   }
 
   const appendUserMessage = (content: string, currentStep: StepId) => {
@@ -206,6 +183,48 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
     })
   }
 
+  const replaceLastBotMessage = (stepId: StepId, content: string) => {
+    setChatMessages((prev) => {
+      const updated = [...prev]
+      for (let i = updated.length - 1; i >= 0; i--) {
+        const message = updated[i]
+        if (message?.type === "bot") {
+          updated[i] = { ...message, content, stepId }
+          return updated
+        }
+      }
+      return [
+        ...updated,
+        {
+          id: `bot-${Date.now()}`,
+          type: "bot",
+          content,
+          stepId,
+        },
+      ]
+    })
+
+    setSessionMessages((prev) => {
+      const updated = [...prev]
+      for (let i = updated.length - 1; i >= 0; i--) {
+        const message = updated[i]
+        if (message?.role === "assistant") {
+          updated[i] = { ...message, content }
+          return updated
+        }
+      }
+
+      return [
+        ...updated,
+        {
+          id: `session-${Date.now()}`,
+          role: "assistant",
+          content,
+        },
+      ]
+    })
+  }
+
   const startAnglesStep = (currentTopic: string) => {
     const options = generateAngles(currentTopic)
     setAngleOptions(options)
@@ -218,14 +237,14 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
 
   const startDirectionStep = (angle: AngleDetails) => {
     setSelectedAngle(angle)
-    setDirectionIndex(0)
-    setDirectionAnswers([])
     setStep("direction")
-    appendBotMessage(
-      "Fechado! Agora preciso de mais 4 detalhes para acertar na mosca.",
-      "direction",
-    )
-    appendBotMessage(DIRECTION_QUESTIONS[0]!.question, "direction")
+    if (!directionPromptSentRef.current) {
+      appendBotMessage(
+        "Fechado! Agora preciso de 4 respostas em uma mensagem só: 1) objetivo do vídeo, 2) quem precisa assistir, 3) qual transformação ou insight precisa acontecer, 4) CTA desejado.",
+        "direction",
+      )
+      directionPromptSentRef.current = true
+    }
   }
 
   const handleTopicResponse = (response: string) => {
@@ -236,41 +255,26 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
     setTopic(trimmed)
     appendUserMessage(trimmed, "topic")
 
-    if (shouldAskFollowUps(trimmed)) {
-      setFollowUpQuestions(FOLLOW_UP_QUESTIONS)
-      setFollowUpIndex(0)
-      setStep("followUp")
+    if (shouldAskFollowUps(trimmed) && !contextRequestedRef.current) {
       appendBotMessage(
-        "Me conta um pouco mais pra eu entender o contexto certinho.",
-        "followUp",
+        "Me dá mais detalhes pra eu entender melhor? Pode mandar tudo em uma mensagem só.",
+        "context",
       )
-      appendBotMessage(FOLLOW_UP_QUESTIONS[0]!.question, "followUp")
+      contextRequestedRef.current = true
+      setStep("context")
     } else {
       startAnglesStep(trimmed)
     }
   }
 
-  const handleFollowUpResponse = (response: string) => {
+  const handleContextResponse = (response: string) => {
     const trimmed = response.trim()
     if (!trimmed) return
 
-    const question = followUpQuestions[followUpIndex]
-    if (!question) return
-
     setChatInput("")
-    appendUserMessage(trimmed, "followUp")
-    setFollowUpAnswers((prev) => [
-      ...prev,
-      { question: question.question, answer: trimmed },
-    ])
-
-    const nextIndex = followUpIndex + 1
-    if (nextIndex < followUpQuestions.length) {
-      setFollowUpIndex(nextIndex)
-      appendBotMessage(followUpQuestions[nextIndex]!.question, "followUp")
-    } else {
-      startAnglesStep(topic || trimmed)
-    }
+    appendUserMessage(trimmed, "context")
+    appendBotMessage("Boa! Já consigo imaginar umas possibilidades.", "angles")
+    startAnglesStep(topic || trimmed)
   }
 
   const handleCustomAngle = (response: string) => {
@@ -288,27 +292,13 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
     const trimmed = response.trim()
     if (!trimmed) return
 
-    const question = DIRECTION_QUESTIONS[directionIndex]
-    if (!question) return
-
     setChatInput("")
     appendUserMessage(trimmed, "direction")
-    setDirectionAnswers((prev) => [
-      ...prev,
-      { question: question.question, answer: trimmed },
-    ])
-
-    const nextIndex = directionIndex + 1
-    if (nextIndex < DIRECTION_QUESTIONS.length) {
-      setDirectionIndex(nextIndex)
-      appendBotMessage(DIRECTION_QUESTIONS[nextIndex]!.question, "direction")
-    } else {
-      setStep("duration")
-      appendBotMessage(
-        "Show! Agora é só escolher a duração que combina com esse roteiro.",
-        "duration",
-      )
-    }
+    setStep("duration")
+    replaceLastBotMessage(
+      "duration",
+      "Show! Agora é só escolher a duração que combina com esse roteiro.",
+    )
   }
 
   const handleDurationSelect = (
@@ -326,8 +316,7 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
     const payload: ScriptData = {
       topic,
       angle: selectedAngle,
-      followUpAnswers,
-      directionAnswers,
+      messages: sessionMessages,
       duration: selectedDuration,
       targetWords: words,
       creditsUsed: credits,
@@ -350,8 +339,8 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
       case "topic":
         handleTopicResponse(trimmed)
         break
-      case "followUp":
-        handleFollowUpResponse(trimmed)
+      case "context":
+        handleContextResponse(trimmed)
         break
       case "angles":
         handleCustomAngle(trimmed)

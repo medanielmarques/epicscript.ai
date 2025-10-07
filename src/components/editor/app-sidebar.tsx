@@ -31,6 +31,9 @@ import {
 import Link from "next/link"
 import * as React from "react"
 
+import { Dialog } from "../ui/dialog"
+import { DeleteScriptDialog } from "./delete-script-dialog"
+
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { data: scripts } = api.script.getAll.useQuery(undefined, {
     refetchOnWindowFocus: false,
@@ -80,9 +83,19 @@ type Script = {
 
 export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
   const { isMobile } = useSidebar()
+  const MAX_TITLE_LENGTH = 20
+
+  const utils = api.useUtils()
+  const { mutate: deleteScriptMutation } = api.script.delete.useMutation({
+    onSuccess: () => {
+      void utils.script.getAll.invalidate()
+    },
+  })
 
   function formatScriptTitle(title: string) {
-    return title.length > 20 ? `${title.slice(0, 20)}...` : title
+    return title.length > MAX_TITLE_LENGTH
+      ? `${title.slice(0, MAX_TITLE_LENGTH)}...`
+      : title
   }
 
   return (
@@ -126,10 +139,7 @@ export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
                   Rename
                 </DropdownMenuItem>
 
-                <DropdownMenuItem className="text-destructive focus:bg-destructive/10 focus:text-destructive">
-                  <Trash className="h-4 w-4" />
-                  Delete
-                </DropdownMenuItem>
+                <DeleteScriptDialog scriptId={script.id} />
               </DropdownMenuContent>
             </SidebarMenuItem>
           </DropdownMenu>

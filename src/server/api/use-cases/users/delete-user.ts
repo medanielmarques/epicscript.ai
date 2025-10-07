@@ -1,5 +1,5 @@
 import { db } from "@/server/db"
-import { creditLedger, users } from "@/server/db/schema"
+import { creditLedger, jobs, users } from "@/server/db/schema"
 import { eq } from "drizzle-orm"
 
 export async function deleteUser(id: string) {
@@ -16,6 +16,8 @@ export async function deleteUser(id: string) {
       .update(creditLedger)
       .set({ formerUserId: id })
       .where(eq(creditLedger.userId, id))
+
+    await tx.update(jobs).set({ formerUserId: id }).where(eq(jobs.userId, id))
 
     await tx.delete(users).where(eq(users.id, id))
   })

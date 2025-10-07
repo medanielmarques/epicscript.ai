@@ -105,31 +105,6 @@ export const scriptContext = pgTable(
   },
 )
 
-export const scriptContextAnswers = pgTable(
-  "script_context_answers",
-  {
-    id: uuid("id").primaryKey().defaultRandom(),
-    scriptId: text("script_id")
-      .notNull()
-      .references(() => scripts.id, { onDelete: "cascade" }),
-    userId: text("user_id"),
-    questionNumber: integer("question_number").notNull(),
-    answer: text("answer").notNull(),
-    createdAt: timestamp("created_at").notNull().defaultNow(),
-    updatedAt: timestamp("updated_at")
-      .defaultNow()
-      .$onUpdate(() => new Date()),
-  },
-  (table) => {
-    return {
-      scriptIdQuestionNumberUnique: unique().on(
-        table.scriptId,
-        table.questionNumber,
-      ),
-    }
-  },
-)
-
 export const scriptContextRelations = relations(scriptContext, ({ one }) => ({
   script: one(scripts, {
     fields: [scriptContext.scriptId],

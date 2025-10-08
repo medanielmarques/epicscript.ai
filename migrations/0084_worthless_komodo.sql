@@ -1,0 +1,1 @@
+ALTER TABLE "scripts" DROP COLUMN IF EXISTS "is_sidebar_collapsed";

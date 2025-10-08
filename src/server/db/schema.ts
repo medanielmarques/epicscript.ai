@@ -44,7 +44,6 @@ export const scripts = pgTable(
     ])("status")
       .default("draft")
       .notNull(),
-    isSidebarCollapsed: boolean("is_sidebar_collapsed").default(false),
     isPublic: boolean("is_public").default(false).notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at")

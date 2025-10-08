@@ -16,7 +16,6 @@ import {
   SidebarMenuItem,
   SidebarRail,
   SidebarTrigger,
-  useSidebar,
 } from "@/components/ui/sidebar"
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { api } from "@/utils/api"
@@ -82,15 +81,6 @@ type Script = {
 }
 
 export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
-  const { isMobile } = useSidebar()
-
-  const utils = api.useUtils()
-  const { mutate: deleteScriptMutation } = api.script.delete.useMutation({
-    onSuccess: () => {
-      void utils.script.getAll.invalidate()
-    },
-  })
-
   function formatScriptTitle(title: string | null) {
     if (!title) return ""
 
@@ -129,7 +119,7 @@ export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
             <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden">
               <span>{formatScriptTitle(script.title)}</span>
 
-              <DropdownMenu>
+              {/* <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <MoreHorizontal className="ml-auto opacity-0 transition-opacity group-hover/item:opacity-100" />
                 </DropdownMenuTrigger>
@@ -143,9 +133,9 @@ export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
                     Rename
                   </DropdownMenuItem>
 
-                  <DeleteScriptDialog scriptId={script.id} />
                 </DropdownMenuContent>
-              </DropdownMenu>
+              </DropdownMenu> */}
+              <DeleteScriptDialog scriptId={script.id} />
             </SidebarMenuButton>
           </SidebarMenuItem>
         ))}

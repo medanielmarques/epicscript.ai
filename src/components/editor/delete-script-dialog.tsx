@@ -8,12 +8,19 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { useSidebar } from "@/components/ui/sidebar"
 import { api } from "@/utils/api"
-import { Trash2 } from "lucide-react"
+import { MoreHorizontal, Pencil, Trash2 } from "lucide-react"
 import * as React from "react"
 
 export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
+  const { isMobile } = useSidebar()
   const utils = api.useUtils()
 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false)
@@ -35,16 +42,30 @@ export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
 
   return (
     <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-      <DialogTrigger asChild>
-        <DropdownMenuItem
-          onSelect={(event) => {
-            event.preventDefault()
-          }}
-          className="text-destructive focus:bg-destructive/10 focus:text-destructive"
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <MoreHorizontal className="ml-auto opacity-0 transition-opacity group-hover/item:opacity-100" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          side={isMobile ? "bottom" : "right"}
+          align={isMobile ? "end" : "start"}
+          className="rounded-lg"
         >
-          <Trash2 className="h-4 w-4" /> Delete
-        </DropdownMenuItem>
-      </DialogTrigger>
+          <DropdownMenuItem>
+            <Pencil className="h-4 w-4" />
+            Rename
+          </DropdownMenuItem>
+
+          <DialogTrigger asChild>
+            <DropdownMenuItem
+              onSelect={(e) => e.preventDefault()}
+              className="text-destructive focus:bg-destructive/10 focus:text-destructive"
+            >
+              <Trash2 className="h-4 w-4" /> Delete
+            </DropdownMenuItem>
+          </DialogTrigger>
+        </DropdownMenuContent>
+      </DropdownMenu>
 
       <DialogContent>
         <DialogHeader>

@@ -1,10 +1,4 @@
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -20,18 +14,11 @@ import {
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { api } from "@/utils/api"
 import { UserButton } from "@clerk/nextjs"
-import {
-  LayoutDashboard,
-  MoreHorizontal,
-  Pencil,
-  SquarePen,
-  Trash,
-} from "lucide-react"
+import { LayoutDashboard, SquarePen } from "lucide-react"
 import Link from "next/link"
 import * as React from "react"
 
-import { Dialog } from "../ui/dialog"
-import { DeleteScriptDialog } from "./delete-script-dialog"
+import { ScriptActionsMenu } from "./script-actions-menu"
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { data: scripts } = api.script.getAll.useQuery(undefined, {
@@ -119,23 +106,10 @@ export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
             <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden">
               <span>{formatScriptTitle(script.title)}</span>
 
-              {/* <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <MoreHorizontal className="ml-auto opacity-0 transition-opacity group-hover/item:opacity-100" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  side={isMobile ? "bottom" : "right"}
-                  align={isMobile ? "end" : "start"}
-                  className="rounded-lg"
-                >
-                  <DropdownMenuItem>
-                    <Pencil className="h-4 w-4" />
-                    Rename
-                  </DropdownMenuItem>
-
-                </DropdownMenuContent>
-              </DropdownMenu> */}
-              <DeleteScriptDialog scriptId={script.id} />
+              <ScriptActionsMenu
+                scriptId={script.id}
+                scriptTitle={script.title}
+              />
             </SidebarMenuButton>
           </SidebarMenuItem>
         ))}

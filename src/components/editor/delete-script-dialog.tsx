@@ -18,11 +18,22 @@ import { api } from "@/utils/api"
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react"
 import * as React from "react"
 
-export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
+import { RenameScriptDialog } from "./rename-script-dialog"
+
+type ScriptActionsMenuProps = {
+  scriptId: string
+  scriptTitle: string | null
+}
+
+export function ScriptActionsMenu({
+  scriptId,
+  scriptTitle,
+}: ScriptActionsMenuProps) {
   const { isMobile } = useSidebar()
   const utils = api.useUtils()
 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false)
+  const [isRenameDialogOpen, setIsRenameDialogOpen] = React.useState(false)
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false)
 
   function invalidateScriptContent() {
@@ -48,6 +59,14 @@ export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
     }, 0)
   }
 
+  function handleRenameClick() {
+    setIsDropdownOpen(false)
+    // Small delay to ensure dropdown closes before dialog opens
+    setTimeout(() => {
+      setIsRenameDialogOpen(true)
+    }, 0)
+  }
+
   return (
     <>
       <DropdownMenu open={isDropdownOpen} onOpenChange={setIsDropdownOpen}>
@@ -59,7 +78,7 @@ export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
           align={isMobile ? "end" : "start"}
           className="rounded-lg"
         >
-          <DropdownMenuItem>
+          <DropdownMenuItem onSelect={handleRenameClick}>
             <Pencil className="h-4 w-4" />
             Rename
           </DropdownMenuItem>
@@ -72,6 +91,13 @@ export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+
+      <RenameScriptDialog
+        scriptId={scriptId}
+        currentTitle={scriptTitle}
+        open={isRenameDialogOpen}
+        onOpenChange={setIsRenameDialogOpen}
+      />
 
       <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
         <DialogContent>

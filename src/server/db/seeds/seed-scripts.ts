@@ -5,7 +5,7 @@ import { encrypt } from "@/utils/encryption"
 import { nanoid } from "nanoid"
 
 function scriptsData() {
-  return Array.from({ length: 100 }, (_, index) => ({
+  return Array.from({ length: 1000 }, (_, index) => ({
     id: nanoid(12),
     title: encrypt(`Script ${index + 1}`),
   }))

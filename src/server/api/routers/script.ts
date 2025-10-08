@@ -38,7 +38,6 @@ export const scriptRouter = createTRPCRouter({
         id: z.string(),
         title: z.string().optional(),
         content: z.record(z.any(), z.any()).optional(),
-        isSidebarCollapsed: z.boolean().optional(),
         status: z.string().optional(),
         isPublic: z.boolean().optional(),
       }),

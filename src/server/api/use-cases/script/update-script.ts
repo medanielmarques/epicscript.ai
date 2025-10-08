@@ -9,7 +9,6 @@ type UpdateScriptInput = {
   id: string
   title?: string
   content?: Record<string, any>
-  isSidebarCollapsed?: boolean
   status?: string
   isPublic?: boolean
 }
@@ -18,7 +17,6 @@ export async function updateScript({
   id,
   title,
   content,
-  isSidebarCollapsed,
   status,
   isPublic,
 }: UpdateScriptInput) {
@@ -35,10 +33,6 @@ export async function updateScript({
 
     if (content) {
       updateData.content = encrypt(JSON.stringify(content))
-    }
-
-    if (isSidebarCollapsed !== undefined) {
-      updateData.isSidebarCollapsed = isSidebarCollapsed
     }
 
     if (status) {

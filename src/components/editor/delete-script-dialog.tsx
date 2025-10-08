@@ -6,7 +6,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog"
 import {
   DropdownMenu,
@@ -24,6 +23,7 @@ export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
   const utils = api.useUtils()
 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false)
+  const [isDropdownOpen, setIsDropdownOpen] = React.useState(false)
 
   function invalidateScriptContent() {
     void utils.script.getAll.invalidate()
@@ -40,9 +40,17 @@ export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
     deleteScriptMutation.mutate({ id: scriptId })
   }
 
+  function handleDeleteClick() {
+    setIsDropdownOpen(false)
+    // Small delay to ensure dropdown closes before dialog opens
+    setTimeout(() => {
+      setIsDeleteDialogOpen(true)
+    }, 0)
+  }
+
   return (
-    <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
-      <DropdownMenu>
+    <>
+      <DropdownMenu open={isDropdownOpen} onOpenChange={setIsDropdownOpen}>
         <DropdownMenuTrigger asChild>
           <MoreHorizontal className="ml-auto opacity-0 transition-opacity group-hover/item:opacity-100" />
         </DropdownMenuTrigger>
@@ -56,45 +64,48 @@ export function DeleteScriptDialog({ scriptId }: { scriptId: string }) {
             Rename
           </DropdownMenuItem>
 
-          <DialogTrigger asChild>
-            <DropdownMenuItem
-              onSelect={(e) => e.preventDefault()}
-              className="text-destructive focus:bg-destructive/10 focus:text-destructive"
-            >
-              <Trash2 className="h-4 w-4" /> Delete
-            </DropdownMenuItem>
-          </DialogTrigger>
+          <DropdownMenuItem
+            onSelect={handleDeleteClick}
+            className="text-destructive focus:bg-destructive/10 focus:text-destructive"
+          >
+            <Trash2 className="h-4 w-4" /> Delete
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Are you sure?</DialogTitle>
+      <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Are you sure?</DialogTitle>
 
-          <DialogDescription>
-            This script will be permanently deleted.
-          </DialogDescription>
-        </DialogHeader>
+            <DialogDescription>
+              This script will be permanently deleted.
+            </DialogDescription>
+          </DialogHeader>
 
-        <DialogFooter>
-          <Button variant="ghost" onClick={() => setIsDeleteDialogOpen(false)}>
-            Cancel
-          </Button>
+          <DialogFooter>
+            <Button
+              variant="ghost"
+              onClick={() => setIsDeleteDialogOpen(false)}
+            >
+              Cancel
+            </Button>
 
-          <Button
-            variant="outline"
-            onClick={handleDelete}
-            className="w-20 border border-destructive text-destructive hover:bg-destructive/10 hover:text-destructive"
-            disabled={deleteScriptMutation.isPending}
-          >
-            {deleteScriptMutation.isPending ? (
-              <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-            ) : (
-              "Delete"
-            )}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+            <Button
+              variant="outline"
+              onClick={handleDelete}
+              className="w-20 border border-destructive text-destructive hover:bg-destructive/10 hover:text-destructive"
+              disabled={deleteScriptMutation.isPending}
+            >
+              {deleteScriptMutation.isPending ? (
+                <div className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+              ) : (
+                "Delete"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   )
 }

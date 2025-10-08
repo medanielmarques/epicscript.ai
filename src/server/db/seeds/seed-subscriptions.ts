@@ -63,7 +63,7 @@ const SHORTS_PLAN = {
   annualPrice: 14400,
 }
 
-export const seedDatabase = async () => {
+export const seedSubscriptions = async () => {
   await db.transaction(async (tx) => {
     await tx.insert(plans).values([
       {

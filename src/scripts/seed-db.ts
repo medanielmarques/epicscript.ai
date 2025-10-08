@@ -1,9 +1,9 @@
-import { seedDatabase } from "@/server/db/seed"
+import { seedSubscriptions } from "@/server/db/seeds/seed-subscriptions"
 
 async function seedDB() {
   try {
     console.log("🌱 Starting database seed...")
-    await seedDatabase()
+    await seedSubscriptions()
     console.log("✅ Database seeded successfully!")
     process.exit(0)
   } catch (error) {

@@ -2,7 +2,7 @@ import { db } from "@/server/db"
 import { scripts } from "@/server/db/schema"
 import { decrypt } from "@/utils/encryption"
 import { TRPCError } from "@trpc/server"
-import { and, eq, isNull } from "drizzle-orm"
+import { and, desc, eq, isNull } from "drizzle-orm"
 
 export async function getAllScripts(userId?: string) {
   try {
@@ -13,6 +13,7 @@ export async function getAllScripts(userId?: string) {
         updatedAt: true,
       },
       where: and(eq(scripts.userId, userId ?? ""), isNull(scripts.deletedAt)),
+      orderBy: desc(scripts.updatedAt),
     })
 
     if (!userScripts) {

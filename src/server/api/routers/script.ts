@@ -56,12 +56,25 @@ export const scriptRouter = createTRPCRouter({
       return getScript(input.id, ctx.user?.id)
     }),
 
-  getAll: publicProcedure.query(async ({ ctx }) => {
-    if (ctx.user?.id) {
-      await checkRateLimit(ctx.user.id, "script.getAll")
-    }
-    return getAllScripts(ctx.user?.id)
-  }),
+  getAll: publicProcedure
+    .input(
+      z
+        .object({
+          limit: z.number().min(1).max(100).optional(),
+          cursor: z.string().optional(),
+        })
+        .optional(),
+    )
+    .query(async ({ ctx, input }) => {
+      if (ctx.user?.id) {
+        await checkRateLimit(ctx.user.id, "script.getAll")
+      }
+      return getAllScripts({
+        userId: ctx.user?.id,
+        limit: input?.limit,
+        cursor: input?.cursor,
+      })
+    }),
 
   delete: protectedProcedure
     .input(z.object({ id: z.string() }))

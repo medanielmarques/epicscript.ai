@@ -22,9 +22,61 @@ import * as React from "react"
 import { ScriptActionsMenu } from "./script-actions-menu"
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  const { data: scripts } = api.script.getAll.useQuery(undefined, {
-    refetchOnWindowFocus: false,
-  })
+  const scrollRef = React.useRef<HTMLDivElement>(null)
+
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
+    api.script.getAll.useInfiniteQuery(
+      { limit: 40 },
+      {
+        getNextPageParam: (lastPage) => lastPage.nextCursor,
+        refetchOnWindowFocus: false,
+      },
+    )
+
+  const scripts = React.useMemo(
+    () => data?.pages.flatMap((page) => page.scripts) ?? [],
+    [data],
+  )
+
+  // Auto-fetch if content doesn't fill the screen
+  React.useEffect(() => {
+    const scrollElement = scrollRef.current
+    if (!scrollElement || isLoading || isFetchingNextPage) return
+
+    // Use a small delay to ensure DOM is updated
+    const timer = setTimeout(() => {
+      const hasScroll = scrollElement.scrollHeight > scrollElement.clientHeight
+
+      // If there's no scroll and there are more pages, fetch next page
+      if (!hasScroll && hasNextPage) {
+        void fetchNextPage()
+      }
+    }, 100)
+
+    return () => clearTimeout(timer)
+  }, [scripts.length, hasNextPage, isFetchingNextPage, isLoading])
+
+  // Infinite scroll handler
+  React.useEffect(() => {
+    const scrollElement = scrollRef.current
+    if (!scrollElement) return
+
+    const handleScroll = () => {
+      const { scrollTop, scrollHeight, clientHeight } = scrollElement
+
+      // Check if user scrolled near bottom (within 100px)
+      if (
+        scrollHeight - scrollTop - clientHeight < 100 &&
+        hasNextPage &&
+        !isFetchingNextPage
+      ) {
+        void fetchNextPage()
+      }
+    }
+
+    scrollElement.addEventListener("scroll", handleScroll)
+    return () => scrollElement.removeEventListener("scroll", handleScroll)
+  }, [hasNextPage, isFetchingNextPage])
 
   return (
     <Sidebar collapsible="icon" {...props}>
@@ -42,8 +94,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </div>
       </SidebarHeader>
 
-      <SidebarContent>
-        <NavMain scripts={scripts} />
+      <SidebarContent ref={scrollRef}>
+        <NavMain
+          scripts={scripts}
+          isLoading={isLoading}
+          hasNextPage={hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+        />
       </SidebarContent>
 
       <SidebarFooter className="flex flex-col gap-2 p-2">
@@ -100,7 +157,19 @@ type Script = {
   updatedAt: Date | null
 }
 
-export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
+type NavMainProps = {
+  scripts: Script[]
+  isLoading: boolean
+  hasNextPage?: boolean
+  isFetchingNextPage: boolean
+}
+
+export function NavMain({
+  scripts,
+  isLoading,
+  hasNextPage,
+  isFetchingNextPage,
+}: NavMainProps) {
   function formatScriptTitle(title: string | null) {
     if (!title) return ""
 
@@ -134,6 +203,15 @@ export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
 
       <SidebarMenu>
         <SidebarGroupLabel>Scripts</SidebarGroupLabel>
+
+        {isLoading && (
+          <div className="flex items-center justify-center py-4">
+            <span className="text-sm text-muted-foreground group-data-[collapsible=icon]:hidden">
+              Loading...
+            </span>
+          </div>
+        )}
+
         {scripts?.map((script) => (
           <SidebarMenuItem className="group/item" key={script.id}>
             <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden">
@@ -146,6 +224,22 @@ export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
             </SidebarMenuButton>
           </SidebarMenuItem>
         ))}
+
+        {isFetchingNextPage && (
+          <div className="flex items-center justify-center py-2">
+            <span className="text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
+              Loading more...
+            </span>
+          </div>
+        )}
+
+        {!isLoading && scripts.length === 0 && (
+          <div className="flex items-center justify-center py-4">
+            <span className="text-sm text-muted-foreground group-data-[collapsible=icon]:hidden">
+              No scripts yet
+            </span>
+          </div>
+        )}
       </SidebarMenu>
     </SidebarGroup>
   )

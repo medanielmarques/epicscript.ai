@@ -14,7 +14,7 @@ import {
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { api } from "@/utils/api"
 import { UserButton } from "@clerk/nextjs"
-import { LayoutDashboard, SquarePen } from "lucide-react"
+import { LayoutDashboard, MessageSquare, SquarePen, Users } from "lucide-react"
 import Link from "next/link"
 import * as React from "react"
 
@@ -45,7 +45,33 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavMain scripts={scripts} />
       </SidebarContent>
 
-      <SidebarFooter className="p-2">
+      <SidebarFooter className="flex flex-col gap-2 p-2">
+        <div className="flex flex-col gap-1 group-data-[collapsible=icon]:items-center">
+          <Link
+            href="https://discord.gg/epicscript"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2"
+          >
+            <Users className="h-4 w-4 flex-shrink-0" />
+            <span className="text-xs group-data-[collapsible=icon]:hidden">
+              Join our Discord Community
+            </span>
+          </Link>
+
+          <Link
+            href="https://epicscript.featurebase.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2"
+          >
+            <MessageSquare className="h-4 w-4 flex-shrink-0" />
+            <span className="text-xs group-data-[collapsible=icon]:hidden">
+              Give us feedback
+            </span>
+          </Link>
+        </div>
+
         <div className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-accent/50 group-data-[collapsible=icon]:justify-center">
           <UserButton />
           <div className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">

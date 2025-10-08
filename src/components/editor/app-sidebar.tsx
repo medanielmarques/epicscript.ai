@@ -83,7 +83,6 @@ type Script = {
 
 export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
   const { isMobile } = useSidebar()
-  const MAX_TITLE_LENGTH = 20
 
   const utils = api.useUtils()
   const { mutate: deleteScriptMutation } = api.script.delete.useMutation({
@@ -92,10 +91,15 @@ export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
     },
   })
 
-  function formatScriptTitle(title: string) {
-    return title.length > MAX_TITLE_LENGTH
-      ? `${title.slice(0, MAX_TITLE_LENGTH)}...`
-      : title
+  function formatScriptTitle(title: string | null) {
+    if (!title) return ""
+
+    const MAX_TITLE_LENGTH = 20
+    const IS_TRUNCATED = title.length > MAX_TITLE_LENGTH
+
+    const truncatedTitle = `${title.slice(0, MAX_TITLE_LENGTH)}...`
+
+    return IS_TRUNCATED ? truncatedTitle : title
   }
 
   return (
@@ -121,28 +125,29 @@ export function NavMain({ scripts }: { scripts: Script[] | undefined }) {
       <SidebarMenu>
         <SidebarGroupLabel>Scripts</SidebarGroupLabel>
         {scripts?.map((script) => (
-          <DropdownMenu key={script.id}>
-            <SidebarMenuItem className="group/item">
-              <DropdownMenuTrigger asChild>
-                <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden">
-                  {script.title && formatScriptTitle(script.title)}
-                  <MoreHorizontal className="ml-auto opacity-0 transition-opacity group-hover/item:opacity-100" />
-                </SidebarMenuButton>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                side={isMobile ? "bottom" : "right"}
-                align={isMobile ? "end" : "start"}
-                className="rounded-lg"
-              >
-                <DropdownMenuItem>
-                  <Pencil className="h-4 w-4" />
-                  Rename
-                </DropdownMenuItem>
+          <SidebarMenuItem className="group/item" key={script.id}>
+            <SidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground group-data-[collapsible=icon]:hidden">
+              <span>{formatScriptTitle(script.title)}</span>
 
-                <DeleteScriptDialog scriptId={script.id} />
-              </DropdownMenuContent>
-            </SidebarMenuItem>
-          </DropdownMenu>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <MoreHorizontal className="ml-auto opacity-0 transition-opacity group-hover/item:opacity-100" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  side={isMobile ? "bottom" : "right"}
+                  align={isMobile ? "end" : "start"}
+                  className="rounded-lg"
+                >
+                  <DropdownMenuItem>
+                    <Pencil className="h-4 w-4" />
+                    Rename
+                  </DropdownMenuItem>
+
+                  <DeleteScriptDialog scriptId={script.id} />
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
         ))}
       </SidebarMenu>
     </SidebarGroup>

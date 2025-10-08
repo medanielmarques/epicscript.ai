@@ -14,7 +14,8 @@ import {
 import { ToggleTheme } from "@/components/ui/toggle-theme"
 import { api } from "@/utils/api"
 import { UserButton } from "@clerk/nextjs"
-import { LayoutDashboard, MessageSquare, SquarePen, Users } from "lucide-react"
+import { LayoutDashboard, MessageSquare, SquarePen } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 import * as React from "react"
 
@@ -48,12 +49,18 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <SidebarFooter className="flex flex-col gap-2 p-2">
         <div className="flex flex-col gap-1 group-data-[collapsible=icon]:items-center">
           <Link
-            href="https://discord.gg/epicscript"
+            href="https://discord.gg/RhzZxWzg"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2"
+            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-sidebar-accent hover:text-[#5865f2] group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2"
           >
-            <Users className="h-4 w-4 flex-shrink-0" />
+            <Image
+              src="/discord.svg"
+              alt="Discord"
+              width={16}
+              height={16}
+              className="flex-shrink-0"
+            />
             <span className="text-xs group-data-[collapsible=icon]:hidden">
               Join our Discord Community
             </span>
@@ -63,7 +70,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             href="https://epicscript.featurebase.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-accent group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2"
+            className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2"
           >
             <MessageSquare className="h-4 w-4 flex-shrink-0" />
             <span className="text-xs group-data-[collapsible=icon]:hidden">

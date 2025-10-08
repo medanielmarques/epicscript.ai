@@ -1,0 +1,27 @@
+import { db } from "@/server/db"
+import { scripts, users } from "@/server/db/schema"
+import { usersData } from "@/server/db/seeds/seed-users"
+import { encrypt } from "@/utils/encryption"
+import { nanoid } from "nanoid"
+
+function scriptsData() {
+  return Array.from({ length: 100 }, (_, index) => ({
+    id: nanoid(12),
+    title: encrypt(`Script ${index + 1}`),
+  }))
+}
+
+function scriptsDataForUser(userId: string) {
+  return scriptsData().map((script) => ({
+    ...script,
+    userId,
+  }))
+}
+
+export const seedScripts = async () => {
+  await db.transaction(async (tx) => {
+    usersData.forEach(async (user) => {
+      await tx.insert(scripts).values(scriptsDataForUser(user.id))
+    })
+  })
+}

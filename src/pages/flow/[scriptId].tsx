@@ -2,7 +2,7 @@ import { AppSidebar } from "@/components/editor/app-sidebar"
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
 import { FooterMenu } from "@/components/editor/footer-menu"
 import { Header } from "@/components/editor/header"
-import { ScriptFlow } from "@/components/editor/script-flow"
+import { AppMode, ScriptFlow } from "@/components/editor/script-flow"
 import { MetaTags } from "@/components/meta-tags"
 import {
   Sidebar,
@@ -22,21 +22,12 @@ import { Editor, EditorContent } from "@tiptap/react"
 import { useRouter } from "next/router"
 import { useEffect, useState } from "react"
 
-type AppMode =
-  | "guided"
-  | "summary"
-  | "confirmation"
-  | "generating"
-  | "outline"
-  | "writing"
-
 export default function FlowPage() {
   useSyncDataStyle()
   useSyncDataTheme()
   const router = useRouter()
 
   const [mode, setMode] = useState<AppMode>("guided")
-  const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1)
 
   const { script, isScriptLoading, scriptError } = useScript(router)
   const { user } = useUser()
@@ -69,11 +60,15 @@ export default function FlowPage() {
         <SidebarInset>
           <div className="flex h-screen flex-col bg-background">
             <div className="sticky top-0 z-50">
-              <Header script={script} />
+              <Header script={script} mode={mode} onModeChange={setMode} />
             </div>
 
             <div className="mx-auto flex w-full flex-col justify-end overflow-y-auto scrollbar-hide max-sm:justify-center sm:min-h-[42svh]">
-              <ScriptFlow onComplete={() => {}} />
+              <ScriptFlow
+                onComplete={() => {}}
+                mode={mode}
+                onModeChange={setMode}
+              />
 
               {/* <ScriptEditorContent editor={editor} /> */}
             </div>

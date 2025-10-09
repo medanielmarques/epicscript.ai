@@ -15,10 +15,17 @@ export type AppMode =
 
 interface ScriptFlowProps {
   onComplete?: (data: ScriptData) => void
+  mode?: AppMode
+  onModeChange?: (mode: AppMode) => void
 }
 
-export function ScriptFlow({ onComplete }: ScriptFlowProps) {
-  const [mode, setMode] = useState<AppMode>("guided")
+export function ScriptFlow({
+  onComplete,
+  mode: externalMode,
+  onModeChange,
+}: ScriptFlowProps) {
+  const [internalMode, setInternalMode] = useState<AppMode>("guided")
+  const mode = externalMode ?? internalMode
   const [scriptData, setScriptData] = useState<ScriptData>({
     topic: "",
     angle: null,
@@ -29,14 +36,21 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
   })
   const [shouldRestoreChat, setShouldRestoreChat] = useState(false)
 
+  const handleModeChange = (newMode: AppMode) => {
+    if (!externalMode) {
+      setInternalMode(newMode)
+    }
+    onModeChange?.(newMode)
+  }
+
   const handleGuidedComplete = (data: ScriptData) => {
     setScriptData(data)
-    setMode("summary")
+    handleModeChange("summary")
     setShouldRestoreChat(false)
   }
 
   const handleSummaryConfirm = () => {
-    setMode("generating")
+    handleModeChange("generating")
   }
 
   const handleDurationChange = (
@@ -54,7 +68,7 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
 
   const handleGeneratingComplete = (outline: string) => {
     setScriptData((prev) => ({ ...prev, outline }))
-    setMode("outline")
+    handleModeChange("outline")
   }
 
   const handleWritingComplete = (finalScript: string) => {
@@ -67,16 +81,16 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
     switch (mode) {
       case "summary":
         setShouldRestoreChat(true)
-        setMode("guided")
+        handleModeChange("guided")
         break
       case "generating":
-        setMode("summary")
+        handleModeChange("summary")
         break
       case "outline":
-        setMode("generating")
+        handleModeChange("generating")
         break
       case "writing":
-        setMode("outline")
+        handleModeChange("outline")
         break
     }
   }

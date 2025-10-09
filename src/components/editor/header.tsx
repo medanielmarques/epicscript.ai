@@ -7,54 +7,12 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { useScriptEditorContext } from "@/providers/script-editor-provider"
-import { api } from "@/utils/api"
 import { Menu } from "lucide-react"
-import { useEffect, useState } from "react"
 
 type Script = {
   title: string | null
   id: string
   isPublic: boolean
-}
-
-type TitleInputProps = {
-  script: Script | null | undefined
-  isReadOnly: boolean
-}
-
-function TitleInput({ script, isReadOnly }: TitleInputProps) {
-  const utils = api.useUtils()
-  const [title, setTitle] = useState(script?.title ?? "")
-
-  const { mutate: updateScript } = api.script.update.useMutation({
-    onSuccess: () => {
-      void utils.script.get.invalidate()
-    },
-  })
-
-  useEffect(() => {
-    if (script?.title) {
-      setTitle(script.title)
-    }
-  }, [script?.title])
-
-  const handleUpdateTitle = () => {
-    if (!script?.id || !title || title === script.title) return
-    updateScript({ id: script.id, title })
-  }
-
-  return (
-    <input
-      data-testid="script-title-input"
-      type="text"
-      value={title}
-      onChange={(e) => setTitle(e.target.value)}
-      onBlur={handleUpdateTitle}
-      placeholder="Document title"
-      className="w-full min-w-[100px] max-w-full grow bg-background font-medium text-foreground outline-none"
-      readOnly={isReadOnly}
-    />
-  )
 }
 
 type MobileMenuProps = {

@@ -26,7 +26,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
     api.script.getAll.useInfiniteQuery(
-      { limit: 40 },
+      { limit: 20 },
       {
         getNextPageParam: (lastPage) => lastPage.nextCursor,
         refetchOnWindowFocus: false,

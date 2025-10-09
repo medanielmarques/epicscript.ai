@@ -8,6 +8,9 @@ function scriptsData() {
   return Array.from({ length: 1000 }, (_, index) => ({
     id: nanoid(12),
     title: encrypt(`Script ${index + 1}`),
+    updatedAt: new Date(
+      Date.now() - Math.floor(Math.random() * 30 * 24 * 60 * 60 * 1000),
+    ),
   }))
 }
 

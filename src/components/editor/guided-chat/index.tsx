@@ -1,4 +1,3 @@
-import { DurationGrid } from "@/components/editor/guided-chat/duration-grid"
 import { PromptInput } from "@/components/editor/prompt-input"
 import {
   AngleDetails,
@@ -14,6 +13,7 @@ import { useEffect, useRef, useState } from "react"
 interface GuidedModeProps {
   onComplete: (data: ScriptData) => void
   onProgressUpdate: (progress: number) => void
+  initialData?: ScriptData
 }
 
 interface ChatMessage {
@@ -23,14 +23,13 @@ interface ChatMessage {
   stepId?: StepId
 }
 
-type StepId = "topic" | "context" | "angles" | "direction" | "duration"
+type StepId = "topic" | "context" | "angles" | "direction"
 
 const PROGRESS_BY_STEP: Record<StepId, number> = {
   topic: 20,
   context: 35,
   angles: 55,
   direction: 75,
-  duration: 90,
 }
 
 function shouldAskFollowUps(topic: string) {
@@ -113,44 +112,93 @@ function AngleSuggestionList({
   )
 }
 
-export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
+function convertScriptMessagesToChatMessages(
+  messages: ScriptMessage[],
+): ChatMessage[] {
+  return messages.map((msg) => ({
+    id: msg.id,
+    type: msg.role === "assistant" ? ("bot" as const) : ("user" as const),
+    content: msg.content,
+    stepId: undefined,
+  }))
+}
+
+export function GuidedChat({
+  onComplete,
+  onProgressUpdate,
+  initialData,
+}: GuidedModeProps) {
   const { user } = useUser()
+  const isRestoring = !!initialData
+
   const [step, setStep] = useState<StepId>("topic")
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
-    {
-      id: "bot-topic",
-      type: "bot",
-      content: "What's your video about?",
-      stepId: "topic",
-    },
-  ])
-  const [sessionMessages, setSessionMessages] = useState<ScriptMessage[]>([
-    {
-      id: "session-bot-topic",
-      role: "assistant",
-      content: "What's your video about?",
-    },
-  ])
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>(
+    isRestoring
+      ? convertScriptMessagesToChatMessages(initialData.messages)
+      : [
+          {
+            id: "bot-topic",
+            type: "bot",
+            content: "What's your video about?",
+            stepId: "topic",
+          },
+        ],
+  )
+  const [sessionMessages, setSessionMessages] = useState<ScriptMessage[]>(
+    isRestoring
+      ? initialData.messages
+      : [
+          {
+            id: "session-bot-topic",
+            role: "assistant",
+            content: "What's your video about?",
+          },
+        ],
+  )
   const [chatInput, setChatInput] = useState("")
-  const [topic, setTopic] = useState("")
+  const [topic, setTopic] = useState(initialData?.topic ?? "")
   const [angleOptions, setAngleOptions] = useState<AngleDetails[]>([])
-  const [selectedAngle, setSelectedAngle] = useState<AngleDetails | null>(null)
+  const [selectedAngle, setSelectedAngle] = useState<AngleDetails | null>(
+    initialData?.angle ?? null,
+  )
   const contextRequestedRef = useRef(false)
   const directionPromptSentRef = useRef(false)
-  const [duration, setDuration] = useState(0)
-  const [targetWords, setTargetWords] = useState(0)
-  const [creditsUsed, setCreditsUsed] = useState(0)
+  const [duration, setDuration] = useState(initialData?.duration ?? 0)
+  const [targetWords, setTargetWords] = useState(initialData?.targetWords ?? 0)
+  const [creditsUsed, setCreditsUsed] = useState(initialData?.creditsUsed ?? 0)
 
   useEffect(() => {
     onProgressUpdate(PROGRESS_BY_STEP[step] ?? 0)
   }, [step, onProgressUpdate])
+
+  useEffect(() => {
+    if (isRestoring) {
+      const editMessage: ChatMessage = {
+        id: nanoid(),
+        type: "bot",
+        content: "What would you like to change?",
+        stepId: "direction",
+      }
+
+      setChatMessages((prev) => [...prev, editMessage])
+      setSessionMessages((prev) => [
+        ...prev,
+        {
+          id: `session-${editMessage.id}`,
+          role: "assistant",
+          content: editMessage.content,
+        },
+      ])
+
+      setStep("direction")
+    }
+  }, [isRestoring])
 
   const placeholderByStep: Record<StepId, string> = {
     topic: "Conte rapidamente sobre o seu vídeo...",
     context: "Dá mais detalhes pra gente entender o contexto...",
     angles: "Quer um outro ângulo? Conta pra gente...",
     direction: "Responda as 4 perguntas em uma mensagem...",
-    duration: "",
   }
 
   const appendMessage = (message: ChatMessage) => {
@@ -294,32 +342,22 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
 
     setChatInput("")
     appendUserMessage(trimmed, "direction")
-    setStep("duration")
-    replaceLastBotMessage(
-      "duration",
-      "Show! Agora é só escolher a duração que combina com esse roteiro.",
-    )
-  }
-
-  const handleDurationSelect = (
-    selectedDuration: number,
-    words: number,
-    credits: number,
-  ) => {
-    setDuration(selectedDuration)
-    setTargetWords(words)
-    setCreditsUsed(credits)
-
-    appendUserMessage(`${selectedDuration} minutos`, "duration")
     onProgressUpdate(100)
 
     const payload: ScriptData = {
       topic,
       angle: selectedAngle,
-      messages: sessionMessages,
-      duration: selectedDuration,
-      targetWords: words,
-      creditsUsed: credits,
+      messages: [
+        ...sessionMessages,
+        {
+          id: nanoid(),
+          role: "user",
+          content: trimmed,
+        },
+      ],
+      duration,
+      targetWords,
+      creditsUsed,
     }
 
     onComplete(payload)
@@ -348,13 +386,10 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
       case "direction":
         handleDirectionResponse(trimmed)
         break
-      case "duration":
-        setChatInput("")
-        break
     }
   }
 
-  const shouldShowPrompt = step !== "duration"
+  const shouldShowPrompt = true
 
   return (
     <div className="mx-auto flex h-screen max-w-3xl flex-col">
@@ -393,10 +428,6 @@ export function GuidedChat({ onComplete, onProgressUpdate }: GuidedModeProps) {
               options={angleOptions}
               onSelect={handleAngleSelect}
             />
-          )}
-
-          {step === "duration" && (
-            <DurationGrid selected={duration} onSelect={handleDurationSelect} />
           )}
         </div>
 

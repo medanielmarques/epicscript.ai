@@ -27,14 +27,29 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
     targetWords: 0,
     creditsUsed: 0,
   })
+  const [shouldRestoreChat, setShouldRestoreChat] = useState(false)
 
   const handleGuidedComplete = (data: ScriptData) => {
     setScriptData(data)
     setMode("summary")
+    setShouldRestoreChat(false)
   }
 
   const handleSummaryConfirm = () => {
     setMode("generating")
+  }
+
+  const handleDurationChange = (
+    duration: number,
+    words: number,
+    credits: number,
+  ) => {
+    setScriptData((prev) => ({
+      ...prev,
+      duration,
+      targetWords: words,
+      creditsUsed: credits,
+    }))
   }
 
   const handleGeneratingComplete = (outline: string) => {
@@ -51,6 +66,7 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
   const handleBack = () => {
     switch (mode) {
       case "summary":
+        setShouldRestoreChat(true)
         setMode("guided")
         break
       case "generating":
@@ -71,6 +87,7 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
         <GuidedChat
           onComplete={handleGuidedComplete}
           onProgressUpdate={() => {}}
+          initialData={shouldRestoreChat ? scriptData : undefined}
         />
       )}
 
@@ -79,6 +96,7 @@ export function ScriptFlow({ onComplete }: ScriptFlowProps) {
           data={scriptData}
           onConfirm={handleSummaryConfirm}
           onBack={handleBack}
+          onDurationChange={handleDurationChange}
         />
       )}
 

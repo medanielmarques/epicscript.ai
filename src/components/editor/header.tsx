@@ -1,6 +1,5 @@
 import { SampleScriptButton } from "@/components/editor/add-sample-script-button"
 import { ExportMenu } from "@/components/editor/export-menu"
-import { ProgressBar } from "@/components/editor/progress-bar"
 import { Button } from "@/components/ui/button"
 import {
   Popover,
@@ -105,15 +104,7 @@ export function Header({ script }: { script: Script | null | undefined }) {
   return (
     <div>
       <div className="px-2 py-2 sm:px-6">
-        <div className="flex items-center justify-between">
-          {/* <div className="flex w-full max-w-md items-center gap-2">
-            <TitleInput script={script} isReadOnly={isReadOnly} />
-          </div> */}
-
-          <div className="mr-4">
-            <ProgressBar progress={75} currentStep={3} />
-          </div>
-
+        <div className="flex items-center justify-end">
           <MobileMenu
             script={script}
             isReadOnly={isReadOnly}

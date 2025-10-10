@@ -76,7 +76,7 @@ export function OutlineMode({ data, onMessagesUpdate }: OutlineModeProps) {
                     className={`max-w-[85%] rounded-lg px-4 py-2 ${
                       message.role === "user"
                         ? "bg-primary text-primary-foreground"
-                        : "bg-secondary text-secondary-foreground"
+                        : "text-secondary-foreground"
                     }`}
                   >
                     {message.content}

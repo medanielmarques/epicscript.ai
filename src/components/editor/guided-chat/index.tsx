@@ -414,7 +414,7 @@ export function GuidedChat({
                   className={`rounded-lg px-4 py-3 text-sm leading-relaxed ${
                     message.type === "user"
                       ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-secondary-foreground"
+                      : "text-accent-foreground"
                   }`}
                 >
                   {message.content}

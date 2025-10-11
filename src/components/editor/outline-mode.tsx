@@ -1,5 +1,8 @@
+import {
+  ChatContainer,
+  convertScriptMessagesToChatProps,
+} from "@/components/chat"
 import { FloatingEditorMenu } from "@/components/editor/floating-editor-menu"
-import { PromptInput } from "@/components/editor/prompt-input"
 import { ScriptData, ScriptMessage } from "@/components/editor/types"
 import { useScriptEditor } from "@/hooks/use-script-editor"
 import { EditorContent } from "@tiptap/react"
@@ -59,40 +62,14 @@ export function OutlineMode({ data, onMessagesUpdate }: OutlineModeProps) {
       {/* Main Content */}
       <div className="flex flex-1 overflow-hidden">
         {/* Left Column - Chat Assistant */}
-        <div className="flex w-1/2 flex-col border-r border-border">
-          {/* Chat Messages */}
-          <div className="flex-1 space-y-4 overflow-y-auto p-4">
-            {chatMessages.map((message, index) => (
-              <div
-                key={message.id ?? index}
-                className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
-              >
-                <div
-                  className={`flex w-full items-start gap-3 ${
-                    message.role === "user" ? "flex-row-reverse" : "flex-row"
-                  }`}
-                >
-                  <div
-                    className={`max-w-[85%] rounded-lg px-4 py-2 ${
-                      message.role === "user"
-                        ? "bg-primary text-primary-foreground"
-                        : "text-secondary-foreground"
-                    }`}
-                  >
-                    {message.content}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <PromptInput
-            placeholder="Ask about the outline, request changes, or get suggestions..."
-            chatInput={chatInput}
-            setChatInput={setChatInput}
-            handleChatSubmit={handleChatSubmit}
-          />
-        </div>
+        <ChatContainer
+          messages={convertScriptMessagesToChatProps(chatMessages)}
+          chatInput={chatInput}
+          setChatInput={setChatInput}
+          handleChatSubmit={handleChatSubmit}
+          placeholder="Ask about the outline, request changes, or get suggestions..."
+          className="w-1/2 border-r border-border"
+        />
 
         {/* Right Column - Outline Editor */}
         <div className="flex w-1/2 flex-col">

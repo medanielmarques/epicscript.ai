@@ -1,3 +1,5 @@
+import { ChatMessageProps } from "@/components/chat/chat-message"
+import { ChatMessages } from "@/components/chat/chat-messages"
 import { PromptInput } from "@/components/editor/prompt-input"
 import {
   AngleDetails,
@@ -120,6 +122,16 @@ function convertScriptMessagesToChatMessages(
     type: msg.role === "assistant" ? ("bot" as const) : ("user" as const),
     content: msg.content,
     stepId: undefined,
+  }))
+}
+
+function convertChatMessagesToMessageProps(
+  messages: ChatMessage[],
+): ChatMessageProps[] {
+  return messages.map((msg) => ({
+    id: msg.id,
+    role: msg.type === "bot" ? ("assistant" as const) : ("user" as const),
+    content: msg.content,
   }))
 }
 
@@ -400,28 +412,9 @@ export function GuidedChat({
       </div>
       <div className="flex flex-1 flex-col space-y-6 p-4">
         <div className="flex-1 space-y-4 overflow-y-auto">
-          {chatMessages.map((message) => (
-            <div
-              key={message.id}
-              className={`flex ${message.type === "user" ? "justify-end" : "justify-start"}`}
-            >
-              <div
-                className={`flex max-w-[80%] items-start gap-3 ${
-                  message.type === "user" ? "flex-row-reverse" : "flex-row"
-                }`}
-              >
-                <div
-                  className={`rounded-lg px-4 py-3 text-sm leading-relaxed ${
-                    message.type === "user"
-                      ? "bg-primary text-primary-foreground"
-                      : "text-accent-foreground"
-                  }`}
-                >
-                  {message.content}
-                </div>
-              </div>
-            </div>
-          ))}
+          <ChatMessages
+            messages={convertChatMessagesToMessageProps(chatMessages)}
+          />
 
           {step === "angles" && angleOptions.length > 0 && (
             <AngleSuggestionList
